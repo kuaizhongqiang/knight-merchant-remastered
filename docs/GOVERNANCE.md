@@ -21,7 +21,7 @@
 - **合并前置条件**：必须存在 Pull Request；必需批准数为 0（不强制额外人工批准，作者可在门禁通过后合并）；不强制 CODEOWNERS。
 - **必需状态检查**：`repo-check`（工作流 `Repository check`）与 `issue-link`（工作流 `PR policy`）；必须对最新 `main` 通过，即分支需要先同步基线。
 - **历史与保护**：要求线性历史；禁止删除 `main`；禁止非快进（强推）更新。
-- **合并方式**：仓库设置仅允许 Squash merge，不允许 Merge commit 或 Rebase merge；PR 合并后自动删除分支。
+- **合并方式**：规则集的 Pull Request 规则（`allowed_merge_methods`）与仓库设置均仅允许 Squash merge，不允许 Merge commit 或 Rebase merge；PR 合并后自动删除分支。
 - 规则集与仓库设置无法通过 Git 版本化。修改它们必须先有 Issue 和已合并的 PR 记录理由，再由仓库管理员通过 GitHub 界面或 API 执行；不得添加绕过主体或临时关闭必需检查。
 
 ## 3. PR 关联 Issue 检查
@@ -73,3 +73,5 @@ gh api repos/kuaizhongqiang/knight-merchant-remastered \
 ## 6. 规则变更
 
 任何放宽、收紧或替换上述规则与检查的行为，都按同等流程处理：先有 Issue，再建分支，提交 PR，通过所有现有必需检查后合并；合并后由管理员调整远端设置，并在本文件与 [更新日志](../CHANGELOG.md) 中记录。不得以“紧急”为由直接推送 `main`、临时移除必需检查或添加永久绕过主体；真正的紧急修复也先走最长不超过必要范围的短分支 PR。
+
+**首次启用记录**：2026-12-27，[Issue #1](https://github.com/kuaizhongqiang/knight-merchant-remastered/issues/1) / [PR #2](https://github.com/kuaizhongqiang/knight-merchant-remastered/pull/2) 首次建立 `main-governance` 与仓库合并设置。为让该 PR 本身在最终规则下合并，规则集在该 PR 的两项必需检查首次通过后、合并前预置（规则集 ID `30615346`）；此一次性引导例外不适用于后续变更。
