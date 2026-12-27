@@ -18,6 +18,8 @@
 - 新增 `quality` CI 工作流与本地命令：`pnpm dev`、`pnpm check`、`pnpm lint`、`pnpm format:check`、`pnpm typecheck`、`pnpm test`、`pnpm build`。
 - 新增 [设计文档索引](docs/design/README.md) 与游戏规则、模组、原作查证三份整理文档：记录维护者已确认的招募/进食/饥饿、窄路效率与模组方向；所有机制与数值草案保留“未确认”标注，并列出复核缺口。
 - 新增 [Proposed ADR-0004（确定性与存档）](docs/adr/0004-simulation-and-save.md) 与 [Proposed ADR-0005（内容命名空间）](docs/adr/0005-content-namespace.md)；编号由交接文档的 0002/0003 顺延，状态保持 Proposed。
+- 新增 [原版资料库](docs/reference/README.md) 与 KaM Remake 资料框架：资料库索引与引用规范、项目总览、仓库 Docs / Wiki / 源码目录来源地图、固定快照（仓库 `5a192b5`、Wiki `b6302ab`）与系统覆盖矩阵；只做事实摘要与链接引用，不复制 KaM Remake 的代码、Wiki 原文、数据表或素材。
+- 新增 [复刻设计文档体系与写作规范](docs/design/00-document-system.md)、[系统规格模板](docs/design/_template-system-spec.md) 与 [资料条目模板](docs/reference/_template.md)：明确“资料事实 vs 我们的设计”分层、状态标记、从资料到决定的流程与追溯方式。
 
 ### Changed
 
@@ -25,6 +27,7 @@
 - 补充直接第三方依赖及其许可证记录；Electron 外壳、electron-builder 与 Playwright 按路线图在后续阶段接入。
 - `GAME_CONCEPT.md` 新增两条体验支柱（每个居民都要吃饭、可扩展的模组与编辑底座）并写明模组方向；`ROADMAP.md` 将招募、饱食/饿死、拥堵与模组地基纳入 M1 范围，将内部地图编辑器（草案）纳入 M2，并对未确认细节标注草案。
 - 同步 `ARCHITECTURE.md`、`ASSET_POLICY.md`、`CONTRIBUTING.md`、`README.md` 与仓库自检清单；记录“照搬原作数值与现行素材政策冲突”的未决事项，保留现行命名规则与素材红线。交接中的详细规格、数值平衡表、职业/兵种定义与 `base:` 前缀待补。
+- 更新 README 文档导航、设计索引、原作查证与贡献指南，纳入原版资料库与文档体系框架；仓库自检的必需文件清单同步新增的 8 个文档，系统资料条目与系统规格待按覆盖矩阵补充。
 
 ## [0.0.0] - 2026-12-27
 

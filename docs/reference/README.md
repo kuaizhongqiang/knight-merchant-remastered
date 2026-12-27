@@ -1,0 +1,60 @@
+# 原版资料库（KaM Remake）
+
+> 状态：框架 v0.1 · 2026-12-27
+> 来源快照：KaM Remake 仓库 `master@5a192b5`、Wiki `b6302ab`（2026-12-27 访问，详见 [快照与复核](kam-remake/snapshot.md)）。
+> 上位约束：[素材政策](../ASSET_POLICY.md)、[贡献指南](../../CONTRIBUTING.md) 第 6、7 节、[设计文档索引](../design/README.md)。
+
+本目录整理社区重制项目 **KaM Remake（KMR）** 的开源仓库与 Wiki 中的规则、流程、数据与工具资料，供我们的设计对照使用。这里只记录**资料事实**与来源锚点；我们自己的决定、取舍与规格写在 [设计文档](../design/README.md)，两者不混写。
+
+> [!IMPORTANT]
+> KaM Remake **不是** 1998 年原版《骑士与商人》。它是社区从零重写的 Delphi 重制版，带有自己的新增与调整（Wiki 的静态脚本命令表按 Original / Remake 分列；房屋解锁顺序已注明在 KaM Remake 中改动）。资料条目必须逐条标注“原版继承 / KMR 改动 / 未知”，不得把 KMR 的实现直接当作 1998 原版规则，更不得直接当作我们的设计定案。
+
+## 1. 用途与边界
+
+- **用途**：为设计讨论提供可核验的出处（Wiki 页面、仓库 Docs、源码文件与提交）；把“原作查证”从口头结论变成可追溯条目。
+- **只记录事实**：摘要 + 来源链接/文件路径/行号；不复制 KMR 的代码、Wiki 原文、数据表、文本、美术或音频。
+- **不搬运素材**：KMR 仍依赖玩家自有的原版游戏资源文件；本文档不记录、不引入任何原版素材或资源文件内容。
+- **事实与决定分开**：资料里的做法不等于我们的设计；我们的取舍写在设计文档，并按 [设计文档体系](../design/00-document-system.md) 的状态标记区分。
+- **不是法律意见**：许可证与合规问题以 [素材政策](../ASSET_POLICY.md)、[贡献指南](../../CONTRIBUTING.md) 第 7 节与维护者复核为准。
+
+## 2. 来源与可信度
+
+| 等级 | 来源 | 含义 | 记录要求 |
+| --- | --- | --- | --- |
+| A | KaM Remake 源码（固定 commit） | KMR 的实现事实，最可核验；不等于 1998 原版 | 文件路径 + 符号/行号 + commit |
+| B | KaM Remake Wiki、仓库 Docs | 维护者/社区维护的说明、教程、脚本 API 与差异表 | 页面或文件路径 + 快照 commit |
+| C | 线索或社区说法（未核验） | 尚未在 A/B 中找到依据 | 标为待核验，不进入设计决定 |
+
+- Wiki 与代码可能滞后或不一致；冲突时以源码为准，并同时记录差异与快照日期。
+- 只有当来源明确说明（例如静态脚本命令表的 Original / Remake 列、Changelog 条目）或有其他一手资料佐证时，才写“原版继承”；否则写“未知”。
+- 资料只覆盖 KMR 快照内可见的内容；未实机验证，未核验 1998 原版的一手规则。
+
+## 3. 资料地图与状态
+
+| 文档 | 内容 | 状态 |
+| --- | --- | --- |
+| [kam-remake/README.md](kam-remake/README.md) | KMR 项目总览、许可、自述范围与“KMR 相对原版”的已知提示 | 框架完成 |
+| [kam-remake/source-map.md](kam-remake/source-map.md) | 仓库 Docs、Wiki 页面与关键源码目录/文件的地图 | 框架完成 |
+| [kam-remake/snapshot.md](kam-remake/snapshot.md) | 快照 commit、访问日期、复现命令与已核实事实 | 快照完成 |
+| [kam-remake/coverage.md](kam-remake/coverage.md) | 按系统列出整理状态、来源入口与目标文档 | 框架完成 |
+| 各系统资料条目（待建） | 经济、建造、物流、人口/食物、军事、地图、脚本、AI 等 | 待整理，见覆盖矩阵 |
+| [_template.md](_template.md) | 资料条目模板 | 模板 |
+
+## 4. 条目规范
+
+- **文件名**：`<领域>-<主题>.md`（如 `economy-buildings.md`），放在 `docs/reference/kam-remake/`；文首写状态、来源等级与快照。
+- **结论编号**：资料条目的每条事实给编号 `KMR-<领域缩写>-<序号>`（例如 `KMR-LOG-001`），设计文档引用编号并链接到条目。
+- **来源锚点**：
+  - 源码：`KMR-SRC:src/houses/KM_Houses.pas@5a192b5`，链接用固定提交的 GitHub blob 地址，必要时带行号；
+  - 仓库文档：`KMR-DOC:Docs/Readme/technical.md@5a192b5`；
+  - Wiki：`KMR-WIKI:Controls@b6302ab`（Wiki 没有逐页版本链接，快照 commit 统一记在 [snapshot.md](kam-remake/snapshot.md)）。
+- **事实表列**：结论 | 来源锚点 | 原版继承 / KMR 改动 / 未知 | 可信度 | 备注。每条结论一行。
+- **数字与公式**必须能回溯到具体文件、行或页面；不能回溯的只写“线索”，不得作为平衡依据。
+- **更新快照**时先在 snapshot.md 记录新 commit 与日期，再更新条目锚点；未复核的旧条目保留旧快照标注。
+
+## 5. 相关文档
+
+- [设计文档体系与写作规范](../design/00-document-system.md)
+- [设计文档索引](../design/README.md)
+- [资料条目模板](_template.md) · [覆盖矩阵](kam-remake/coverage.md)
+- [游戏概念](../GAME_CONCEPT.md) · [路线图](../ROADMAP.md) · [素材政策](../ASSET_POLICY.md)

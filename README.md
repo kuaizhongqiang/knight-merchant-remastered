@@ -10,7 +10,7 @@
 ## 当前状态
 
 - **阶段：M1 工程基座进行中**。技术路线已定稿，依赖与最小 Vite + React + TypeScript 页面已可运行；道路、搬运、生产等可玩切片尚未实现。
-- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md) 与 Proposed [ADR-0004](docs/adr/0004-simulation-and-save.md)、[ADR-0005](docs/adr/0005-content-namespace.md)（规则草案与待决项）。
+- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md) 与 Proposed [ADR-0004](docs/adr/0004-simulation-and-save.md)、[ADR-0005](docs/adr/0005-content-namespace.md)（规则草案与待决项）；另有以 KaM Remake 为来源的 [原版资料库](docs/reference/README.md) 与 [设计文档体系](docs/design/00-document-system.md) 框架（只做了总览、来源地图与模板，系统资料与规格待补）。
 - **尚无**：完整系统规格与数值平衡表（待补）、PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
 
 ## 我们想做成什么
@@ -48,6 +48,8 @@
 | [技术基线 ADR](docs/adr/0002-tech-baseline.md) | TypeScript、PixiJS、React、Electron（Windows）与发布形态 |
 | [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
 | [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证与待决项 |
+| [原版资料库](docs/reference/README.md) | 以 KaM Remake 仓库与 Wiki 为来源的项目总览、来源地图、快照、覆盖矩阵与引用规范（资料事实，不是我们的决定） |
+| [复刻设计文档体系](docs/design/00-document-system.md) | 资料事实与我们的设计如何分层、状态标记、从资料到决定的流程与系统规格模板 |
 | [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档与迁移草案（待评审） |
 | [内容命名空间 ADR（Proposed）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案草案（待评审） |
 | [美术方向](docs/ART_DIRECTION.md) | 视觉目标、等距规格、动画与 UI 风格 |
