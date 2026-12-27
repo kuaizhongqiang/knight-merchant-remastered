@@ -4,7 +4,40 @@
 
 ## 当前状态
 
-截至 M0 仓库基线（2026-12-27），仓库**不包含任何第三方运行时依赖、随包素材或字体**，因此暂无需要列出的第三方声明。
+截至 2026-12-27（M1 工程基座），仓库包含以下直接第三方依赖，由 pnpm 锁文件固定版本；许可证以各安装包内的 LICENSE 文件为准。
+
+### 运行时依赖
+
+| 包 | 版本 | 许可证 | 用途 |
+| --- | --- | --- | --- |
+| `pixi.js` | 8.24.0 | MIT | 2D 场景渲染 |
+| `react` | 19.3.1 | MIT | UI 组件模型 |
+| `react-dom` | 19.3.1 | MIT | DOM 渲染 |
+
+### 开发与质量工具（不随运行时包分发）
+
+| 包 | 版本 | 许可证 | 用途 |
+| --- | --- | --- | --- |
+| `@eslint/js` | 10.0.1 | MIT | ESLint 官方推荐规则 |
+| `@types/node` | 24.19.5 | MIT | Node.js 类型定义 |
+| `@types/react` | 19.3.4 | MIT | React 类型定义 |
+| `@types/react-dom` | 19.3.0 | MIT | ReactDOM 类型定义 |
+| `@vitejs/plugin-react` | 6.4.0 | MIT | Vite React 插件 |
+| `eslint` | 10.17.0 | MIT | 静态检查 |
+| `eslint-config-prettier` | 10.2.0 | MIT | 关闭与 Prettier 冲突的规则 |
+| `eslint-plugin-react-hooks` | 7.1.1 | MIT | React Hooks 规则 |
+| `globals` | 17.15.1 | MIT | ESLint 全局变量表 |
+| `prettier` | 3.10.3 | MIT | 代码格式化 |
+| `typescript` | 6.0.3 | Apache-2.0 | 类型检查与编译 |
+| `typescript-eslint` | 8.77.0 | MIT | TypeScript ESLint 集成 |
+| `vite` | 8.4.6 | MIT | 开发服务器与构建 |
+| `vitest` | 5.1.2 | MIT | 单元测试 |
+
+### 传递依赖快照
+
+`pnpm licenses list` 在 2026-12-27 的完整安装树（含直接与传递依赖）许可分布为：MIT 146、Apache-2.0 15、ISC 10、BSD-2-Clause 5、BSD-3-Clause 4、BlueOak-1.0.0 2、MPL-2.0 2、CC-BY-4.0 1。其中 MPL-2.0 为 `lightningcss` 及其平台包（Vite 构建期使用，不随运行时包分发），CC-BY-4.0 为 `caniuse-lite` 浏览器数据。完整依赖与版本以 [pnpm-lock.yaml](pnpm-lock.yaml) 为准；M4 发布前执行完整许可证审计并随包附所需声明。本段是工程记录，不构成法律意见。
+
+Electron、electron-builder 与 Playwright 尚未加入依赖；引入时同步更新本文件。
 
 ## 引入时如何更新
 

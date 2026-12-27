@@ -9,9 +9,9 @@
 
 ## 当前状态
 
-- **阶段：M0 仓库基线**。可玩版本尚未开始；已统一方向、纪律、验收方式与强制 PR 流程。
-- **已有**：项目定位与技术基线、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、路线图、美术方向与素材政策、本地与 GitHub Actions 质量门禁、无依赖的 pnpm 锁文件。
-- **尚无**：第三方依赖、运行时代码、美术与音频资产。工具链与首批代码在 M1 落地，见 [路线图](docs/ROADMAP.md)。
+- **阶段：M1 工程基座进行中**。技术路线已定稿，依赖与最小 Vite + React + TypeScript 页面已可运行；道路、搬运、生产等可玩切片尚未实现。
+- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试。
+- **尚无**：PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
 
 ## 我们想做成什么
 
@@ -27,16 +27,16 @@
 
 | 方面 | 选择 |
 | --- | --- |
-| 语言 | TypeScript，严格模式，ESM |
-| 渲染 | PixiJS 8（以 WebGL2 为验收入口） |
-| 界面 | React 19（仅负责 DOM HUD 与菜单，不承载规则） |
-| 构建与包管理 | Vite + pnpm 11 |
-| 开发运行时 | Node.js 24 LTS |
-| 代码质量 | ESLint + Prettier |
-| 测试 | Vitest（单元 / 黄金场景）+ Playwright（浏览器冒烟与截图） |
-| 首发平台 | 桌面端现代浏览器（Chrome / Edge 最新两个大版本），1920×1080 基线 |
+| 语言 | TypeScript 6.0，严格模式，ESM |
+| 渲染 | PixiJS 8.24（依赖已锁定；首个场景在 M1 接入，WebGL2 为验收入口） |
+| 界面 | React 19.3 + ReactDOM（仅负责 DOM HUD 与菜单，不承载规则） |
+| Windows 外壳 | Electron（决策已定；外壳、签名与打包在垂直切片稳定后接入） |
+| 构建与包管理 | Vite 8.4 + pnpm 11，Node.js 24 LTS |
+| 代码质量 | ESLint 10 + Prettier 3.10 |
+| 测试 | Vitest 5.1（已接入单元测试）；Playwright 在首个可交互切片后接入 |
+| 发布验收入口 | Web（最新两个大版本 Chrome / Edge）与 Windows App；1920×1080 基线 |
 
-选型依据与后果见 [ADR-0001](docs/adr/0001-tech-baseline.md)。当前仓库只有元数据、规范与一份无依赖的锁文件；依赖将在 M1 引入并更新锁文件。
+选型依据与 Rust、Phaser 4、Godot 4 C#、Unity 6、Tauri 的取舍见 [ADR-0002](docs/adr/0002-tech-baseline.md)；低分配运行时、调度与 AI 行为约束见 [ADR-0003](docs/adr/0003-runtime-memory-and-ai.md)。依赖已安装并锁定，Electron 外壳、Playwright 与最终美术按路线图接入。
 
 ## 文档导航
 
@@ -44,8 +44,9 @@
 | --- | --- |
 | [游戏概念](docs/GAME_CONCEPT.md) | 原作是什么、哪些体验必须保留、首版范围与版权边界 |
 | [路线图](docs/ROADMAP.md) | M0–M4 里程碑、退出标准与当前下一步 |
-| [架构](docs/ARCHITECTURE.md) | 确定性模拟、渲染与 UI 分层、目录约定、性能与测试预算 |
-| [技术基线 ADR](docs/adr/0001-tech-baseline.md) | 语言、引擎与工具链的选择及替代方案 |
+| [架构](docs/ARCHITECTURE.md) | 确定性模拟、渲染与 UI 分层、内存/AI 纪律、性能与测试预算 |
+| [技术基线 ADR](docs/adr/0002-tech-baseline.md) | TypeScript、PixiJS、React、Electron（Windows）与发布形态 |
+| [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
 | [美术方向](docs/ART_DIRECTION.md) | 视觉目标、等距规格、动画与 UI 风格 |
 | [素材政策](docs/ASSET_POLICY.md) | 版权红线、来源登记、AI 辅助与 Git LFS |
 | [第三方声明](THIRD_PARTY_NOTICES.md) | 随包第三方组件、字体与素材的许可证记录 |
@@ -57,9 +58,10 @@
 ## 参与开发
 
 1. 阅读 [贡献指南](CONTRIBUTING.md)、[仓库治理](docs/GOVERNANCE.md) 与 [素材政策](docs/ASSET_POLICY.md)。任何改动先创建或认领 Issue，再切工作分支；禁止在 `main` 上修改、提交或推送。
-2. 首次克隆执行 `git lfs install` 与 `pnpm run setup:git`，启用 Git LFS 与本地钩子（提交前自检、拒绝在 `main` 上提交与推送）。
-3. 当前门禁：`pnpm run check:repo`（本地与 CI 的 `repo-check`）以及 CI 的 `issue-link`。PR 正文必须写 `Closes #<issue>`，所有必需检查通过后仅允许 Squash 合并；`main` 由 GitHub 规则集保护。
-4. 构建、测试与联调命令将在 M1 写入本文件。
+2. 环境为 Node.js 24.x 与 pnpm 11.x。首次克隆执行 `git lfs install` 与 `pnpm install`（自动运行 `prepare` 启用本地钩子；也可以手动运行 `pnpm run setup:git`）。
+3. 本地命令：`pnpm dev` 启动 `http://127.0.0.1:5173`；`pnpm check` 顺序执行仓库自检、lint、format:check、typecheck、test 与 build；`pnpm build` 产物输出到 `dist/`。
+4. 门禁：`repo-check` 与 `issue-link` 是 `main` 规则集的必需检查；`quality` 工作流执行 `pnpm check`，PR 合并前必须全绿，当前尚未提升为远端必需检查。PR 正文必须写 `Closes #<issue>`，所有要求满足后仅允许 Squash 合并。
+5. Electron 外壳、Playwright 浏览器测试、美术与音频资产以及可玩垂直切片按 [路线图](docs/ROADMAP.md) 推进。
 
 ## 许可与声明
 

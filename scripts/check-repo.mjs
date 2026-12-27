@@ -15,6 +15,13 @@ const REQUIRED_FILES = [
   'CHANGELOG.md',
   'THIRD_PARTY_NOTICES.md',
   'package.json',
+  'pnpm-lock.yaml',
+  'tsconfig.json',
+  'vite.config.ts',
+  'vitest.config.ts',
+  'eslint.config.js',
+  '.prettierrc.json',
+  '.prettierignore',
   '.nvmrc',
   '.gitignore',
   '.gitattributes',
@@ -29,10 +36,13 @@ const REQUIRED_FILES = [
   'docs/ASSET_POLICY.md',
   'docs/GOVERNANCE.md',
   'docs/adr/0001-tech-baseline.md',
+  'docs/adr/0002-tech-baseline.md',
+  'docs/adr/0003-runtime-memory-and-ai.md',
   'assets/manifest/README.md',
   '.github/PULL_REQUEST_TEMPLATE.md',
   '.github/workflows/repo-check.yml',
   '.github/workflows/pr-policy.yml',
+  '.github/workflows/quality.yml',
   '.github/scripts/pr-policy.mjs',
   'scripts/setup-git.mjs',
   'scripts/check-repo.mjs',
@@ -60,6 +70,7 @@ const TEXT_BASENAMES = new Set([
   '.gitattributes',
   '.editorconfig',
   '.nvmrc',
+  '.prettierignore',
   'LICENSE',
   'pre-commit',
   'pre-merge-commit',
@@ -169,7 +180,7 @@ for (const file of files) {
     }
 
     linkCount += 1;
-    let decoded = pathPart;
+    let decoded;
     try {
       decoded = decodeURIComponent(pathPart);
     } catch {
@@ -204,7 +215,19 @@ if (existsSync(packagePath)) {
     if (pkg.type !== 'module') {
       failures.push('package.json：type 必须为 module');
     }
-    for (const scriptName of ['check:repo', 'setup:git', 'prepare']) {
+    const requiredScripts = [
+      'check:repo',
+      'setup:git',
+      'prepare',
+      'dev',
+      'build',
+      'lint',
+      'format:check',
+      'typecheck',
+      'test',
+      'check',
+    ];
+    for (const scriptName of requiredScripts) {
       if (typeof pkg.scripts?.[scriptName] !== 'string' || pkg.scripts[scriptName].trim() === '') {
         failures.push(`package.json：缺少必需脚本 ${scriptName}`);
       }

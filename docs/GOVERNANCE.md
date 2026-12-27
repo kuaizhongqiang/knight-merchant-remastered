@@ -11,7 +11,7 @@
 | 只通过 PR + 合并进入 `main` | `pre-push` 拒绝向 `main` 推送；`repo-check` 与 `issue-link` 是必需检查 | 规则集禁止直接推送、强推与删除；要求 PR 与线性历史；仓库只允许 Squash 合并 |
 | PR 必须关联真实 Issue | PR 模板要求 `Closes #N`；`issue-link` 检查 Issue 存在、打开且不是 PR | 必需状态检查 `issue-link` 未通过则不能合并 |
 | 先建分支再工作 | `pre-commit` 与 `pre-merge-commit` 拒绝在 `main` 或分离头指针上提交；[AGENTS.md](../AGENTS.md) 要求改文件前切分支 | `main` 不接受任何直接推送；所有内容必须从分支经 PR 进入 |
-| 必要门禁必须通过 | 本地 `pre-commit` 运行仓库自检；GitHub Actions 运行 `repo-check` 与 `issue-link` | 规则集将两个检查列为必需，要求分支与最新 `main` 同步；不设绕过主体 |
+| 必要门禁必须通过 | 本地 `pre-commit` 运行仓库自检；GitHub Actions 运行 `repo-check`、`issue-link` 与 `quality`（`pnpm check`：lint、format:check、typecheck、test、build） | 规则集将 `repo-check` 与 `issue-link` 列为必需，要求分支与最新 `main` 同步；`quality` 已在 CI 运行，待维护者按治理流程提升为必需检查；不设绕过主体 |
 
 远端规则集与必需检查是权威；本地钩子只是提前反馈。`git commit --no-verify`、`git push --force`、`gh pr merge --admin` 或修改检查脚本以掩盖失败都属于违规，不是例外。
 
@@ -20,6 +20,7 @@
 - **规则集名称**：`main-governance`；目标为分支，仅覆盖 `refs/heads/main`；执行状态为 `active`；绕过主体为空，管理员同样受约束。
 - **合并前置条件**：必须存在 Pull Request；必需批准数为 0（不强制额外人工批准，作者可在门禁通过后合并）；不强制 CODEOWNERS。
 - **必需状态检查**：`repo-check`（工作流 `Repository check`）与 `issue-link`（工作流 `PR policy`）；必须对最新 `main` 通过，即分支需要先同步基线。
+- **质量工作流**：`quality`（工作流 `Quality`）执行 `pnpm install --frozen-lockfile` 与 `pnpm run check`（仓库自检、lint、format:check、typecheck、test、build）。它已在 CI 运行并作为当前阶段的合并前质量要求，但尚未写入 `required_status_checks`；维护者完成规则集变更前，不应把它视为 GitHub 的强制合并条件。
 - **历史与保护**：要求线性历史；禁止删除 `main`；禁止非快进（强推）更新。
 - **合并方式**：规则集的 Pull Request 规则（`allowed_merge_methods`）与仓库设置均仅允许 Squash merge，不允许 Merge commit 或 Rebase merge；PR 合并后自动删除分支。
 - 规则集与仓库设置无法通过 Git 版本化。修改它们必须先有 Issue 和已合并的 PR 记录理由，再由仓库管理员通过 GitHub 界面或 API 执行；不得添加绕过主体或临时关闭必需检查。

@@ -15,8 +15,8 @@
 
 - 阅读 [README](README.md) 的文档导航，至少读完与本次改动相关的设计文档；AI 代理先读 [AGENTS.md](AGENTS.md)。
 - 运行环境：Node.js 24.x、pnpm 11.x、Git；美术与音频贡献还需安装 Git LFS（克隆后执行一次 `git lfs install`）。
-- 克隆后执行一次 `pnpm run setup:git`（或 `pnpm install` 触发 `prepare`），把本仓库的 `core.hooksPath` 指向 `.githooks`；用 `git config --get core.hooksPath` 应输出 `.githooks`。钩子会拒绝在 `main` 上提交、在提交前运行仓库自检、拒绝直接推送 `main`。
-- 依赖与完整脚本将在 M1 落地；当前 `pnpm-lock.yaml` 尚无依赖。本地门禁是 `pnpm run check:repo`，CI 还会运行 `issue-link`。
+- 克隆后执行 `pnpm install`（安装锁定依赖，并触发 `prepare` 把本仓库的 `core.hooksPath` 指向 `.githooks`）；也可手动运行 `pnpm run setup:git`。用 `git config --get core.hooksPath` 应输出 `.githooks`。钩子会拒绝在 `main` 上提交、在提交前运行仓库自检、拒绝直接推送 `main`。
+- 依赖与最小脚本已落地：`pnpm dev` 启动本地页面，`pnpm check` 顺序运行仓库自检、`lint`、`format:check`、`typecheck`、`test` 与 `build`；`pnpm-lock.yaml` 必须与 `package.json` 同步提交。
 
 ## 2. Issue、分支、提交与合并
 
@@ -78,14 +78,15 @@ Refs: #12
 
 | 时点 | 检查 | 合并要求 |
 | --- | --- | --- |
-| 当前 | `repo-check`（`pnpm run check:repo`） | 必需状态检查；本地 `pre-commit` 同步运行 |
-| 当前 | `issue-link`（PR policy 工作流） | 必需状态检查；PR 必须关联真实、打开、非 PR 的本仓库 Issue |
-| M1 起 | `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build` | 必需的 CI 状态检查，本地执行相同命令 |
-| UI / 渲染改动 | 浏览器测试与 50% / 100% / 200% 截图或录屏 | 附在 PR 中；M1 接入 Playwright，视觉回归在 M4 前补齐 |
+| 当前 | `repo-check`（`pnpm run check:repo`） | 远端必需状态检查；本地 `pre-commit` 同步运行 |
+| 当前 | `issue-link`（PR policy 工作流） | 远端必需状态检查；PR 必须关联真实、打开、非 PR 的本仓库 Issue |
+| 当前（已落地） | `quality`：`pnpm check`（仓库自检、lint、format:check、typecheck、test、build） | CI 必须全绿、本地 PR 前必须运行；当前尚未加入远端必需检查列表，待维护者按治理流程提升 |
+| 工具链 / 依赖改动 | `pnpm install --frozen-lockfile` 与 `pnpm check` | 提交锁文件；新增或变更依赖同步更新第三方声明 |
+| UI / 渲染改动 | 浏览器测试与 50% / 100% / 200% 截图或录屏 | 附在 PR 中；Playwright 在首个可交互切片接入，视觉回归在 M4 前补齐 |
 | 核心模拟改动 | 单元测试 + 黄金场景 | 同一初始状态、种子与命令序列必须得到相同哈希 |
 | 存档格式改动 | 兼容性测试与迁移说明 | 破坏兼容需提升版本并写 ADR/迁移步骤 |
 
-必需状态检查由 GitHub `main` 规则集强制执行，规则与核查命令见 [仓库治理](docs/GOVERNANCE.md)。测试不能调用真实网络、系统时间或未固定种子的随机数。缺陷修复必须先写出能复现问题的测试（纯文档或纯资源修复除外）。`--no-verify`、`--admin` 或删除/改弱检查都不是通过门禁的方式。
+远端必需状态检查由 GitHub `main` 规则集强制执行，规则与核查命令见 [仓库治理](docs/GOVERNANCE.md)；`quality` 工作流已在 CI 运行，但在维护者完成规则集变更前不构成 GitHub 的强制合并条件，因此审阅时同样不得跳过。测试不能调用真实网络、系统时间或未固定种子的随机数。缺陷修复必须先写出能复现问题的测试（纯文档或纯资源修复除外）。`--no-verify`、`--admin` 或删除、改弱检查都不是通过门禁的方式。
 
 ## 5. 代码与架构纪律
 
@@ -95,6 +96,8 @@ Refs: #12
 - 依赖从简。引入重量级库、改变渲染引擎、存档格式或模块边界，必须先写 ADR 并合并，再改代码。包管理器只使用 pnpm。
 - 文件与目录使用英文 kebab-case；类型用 PascalCase，函数与变量用 camelCase；数据 ID 使用英文 `snake_case` 且发布后不复用。玩家可见文本从第一行界面代码起就通过本地化表管理。
 - 文档默认用简体中文；代码、标识符与提交 type 用英文。注释解释原因与约束，不重复代码表面行为。
+- 内存、调度、寻路缓存与 AI 分层遵守 [ADR-0003](docs/adr/0003-runtime-memory-and-ai.md)：稳态热路径低分配、事件驱动唤醒、单位层任务队列与状态机、指挥官层效用评分（必要时行为树）、文本数据与调试优先。规则、数值与物流改动须有对应测试与设计注记。
+- Electron 外壳（打包阶段）只做薄适配：renderer 保持 `contextIsolation: true`、关闭 `nodeIntegration`；主进程与 preload 不承载规则，Web 与 Windows renderer 共用同一份前端构建产物；依赖版本以 `package.json` 与 `pnpm-lock.yaml` 为准。
 
 ## 6. 规则、内容与文档
 

@@ -1,6 +1,6 @@
 # ADR-0001：Web 优先的 TypeScript + PixiJS 技术基线
 
-- **状态**：Accepted（基线）
+- **状态**：Superseded by [ADR-0002](0002-tech-baseline.md)（历史基线，不再作为当前依据）
 - **日期**：2026-12-27
 - **决策范围**：实现语言、渲染与界面技术、构建与测试工具、首发平台
 - **关联**：[架构](../ARCHITECTURE.md)、[游戏概念](../GAME_CONCEPT.md)、[路线图](../ROADMAP.md)
