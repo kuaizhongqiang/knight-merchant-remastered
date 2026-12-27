@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const failures = [];
+
+const REQUIRED_FILES = [
+  'README.md',
+  'LICENSE',
+  'CONTRIBUTING.md',
+  'CHANGELOG.md',
+  'THIRD_PARTY_NOTICES.md',
+  'package.json',
+  '.nvmrc',
+  '.gitignore',
+  '.gitattributes',
+  '.editorconfig',
+  'docs/GAME_CONCEPT.md',
+  'docs/ROADMAP.md',
+  'docs/ARCHITECTURE.md',
+  'docs/ART_DIRECTION.md',
+  'docs/ASSET_POLICY.md',
+  'docs/adr/0001-tech-baseline.md',
+  'assets/manifest/README.md',
+  '.github/PULL_REQUEST_TEMPLATE.md',
+  '.github/workflows/repo-check.yml',
+  'scripts/check-repo.mjs',
+];
+
+const TEXT_EXTENSIONS = new Set([
+  '.md',
+  '.json',
+  '.mjs',
+  '.cjs',
+  '.js',
+  '.ts',
+  '.tsx',
+  '.jsx',
+  '.css',
+  '.html',
+  '.yml',
+  '.yaml',
+  '.txt',
+  '.toml',
+]);
+
+const TEXT_BASENAMES = new Set([
+  '.gitignore',
+  '.gitattributes',
+  '.editorconfig',
+  '.nvmrc',
+  'LICENSE',
+]);
+
+function isTextFile(file) {
+  const basename = file.split('/').pop() ?? '';
+  return TEXT_BASENAMES.has(basename) || TEXT_EXTENSIONS.has(extname(file).toLowerCase());
+}
+
+function normalizePath(file) {
+  return file.split(sep).join('/');
+}
+
+for (const file of REQUIRED_FILES) {
+  if (!existsSync(join(root, file))) {
+    failures.push(`缺少必需文件：${file}`);
+  }
+}
+
+let files = [];
+try {
+  const output = execFileSync(
+    'git',
+    ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+    { cwd: root, encoding: 'utf8' },
+  );
+  files = [...new Set(output.split('\0').filter(Boolean))];
+} catch (error) {
+  failures.push(
+    `无法列出仓库文件（需要 Git 与完整的 .git 目录）：${error instanceof Error ? error.message : String(error)}`,
+  );
+}
+
+let textFileCount = 0;
+let linkCount = 0;
+
+for (const file of files) {
+  const fullPath = join(root, file);
+  if (!existsSync(fullPath) || !statSync(fullPath).isFile()) {
+    continue;
+  }
+  if (!isTextFile(file)) {
+    continue;
+  }
+
+  let content;
+  try {
+    content = readFileSync(fullPath, 'utf8');
+  } catch (error) {
+    failures.push(`无法读取文本文件 ${file}：${error instanceof Error ? error.message : String(error)}`);
+    continue;
+  }
+  textFileCount += 1;
+
+  if (content.includes('\uFEFF')) {
+    failures.push(`${file}：包含 UTF-8 BOM`);
+  }
+  if (content.includes('\r')) {
+    failures.push(`${file}：使用了 CRLF/CR 换行，请改为 LF`);
+  }
+  if (content.length > 0 && !content.endsWith('\n')) {
+    failures.push(`${file}：文件末尾缺少换行`);
+  }
+  if (content.endsWith('\n\n')) {
+    failures.push(`${file}：文件末尾有多余空行`);
+  }
+
+  const lines = content.split('\n');
+  lines.forEach((line, index) => {
+    if (/[ \t]+$/.test(line)) {
+      failures.push(`${file}:${index + 1}：行尾有多余空白`);
+    }
+  });
+
+  if (extname(file).toLowerCase() !== '.md') {
+    continue;
+  }
+
+  const withoutFences = content
+    .replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm, '')
+    .replace(/^~~~[^\n]*\n[\s\S]*?^~~~[ \t]*$/gm, '');
+  const withoutInlineCode = withoutFences.replace(/`[^`\n]*`/g, '');
+  const linkPattern = /!?\[[^\]]*\]\(([^)\n]+)\)/g;
+  let match;
+  while ((match = linkPattern.exec(withoutInlineCode)) !== null) {
+    let target = match[1].trim();
+    if (target.startsWith('<') && target.endsWith('>')) {
+      target = target.slice(1, -1).trim();
+    } else {
+      const withTitle = target.match(/^(\S+)\s+["'(].*$/);
+      if (withTitle) {
+        target = withTitle[1];
+      }
+    }
+    if (!target || target.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(target)) {
+      continue;
+    }
+    if (target.startsWith('//')) {
+      continue;
+    }
+
+    const pathPart = target.split(/[?#]/)[0];
+    if (!pathPart) {
+      continue;
+    }
+
+    linkCount += 1;
+    let decoded = pathPart;
+    try {
+      decoded = decodeURIComponent(pathPart);
+    } catch {
+      failures.push(`${file}：链接路径无法解码 → ${pathPart}`);
+      continue;
+    }
+
+    const resolvedTarget = decoded.startsWith('/')
+      ? resolve(root, decoded.slice(1))
+      : resolve(dirname(fullPath), decoded);
+    const relativeTarget = normalizePath(relative(root, resolvedTarget));
+    if (relativeTarget === '..' || relativeTarget.startsWith('../')) {
+      failures.push(`${file}：本地链接指向仓库之外 → ${pathPart}`);
+      continue;
+    }
+    if (!existsSync(resolvedTarget)) {
+      failures.push(`${file}：本地链接目标不存在 → ${pathPart}`);
+    }
+  }
+}
+
+const packagePath = join(root, 'package.json');
+if (existsSync(packagePath)) {
+  try {
+    const pkg = JSON.parse(readFileSync(packagePath, 'utf8'));
+    if (pkg.private !== true) {
+      failures.push('package.json：private 必须为 true，避免误发布');
+    }
+    if (pkg.license !== 'MIT') {
+      failures.push('package.json：license 必须与 LICENSE 一致（MIT）');
+    }
+    if (pkg.type !== 'module') {
+      failures.push('package.json：type 必须为 module');
+    }
+  } catch (error) {
+    failures.push(`package.json：无法解析（${error instanceof Error ? error.message : String(error)}）`);
+  }
+}
+
+const licensePath = join(root, 'LICENSE');
+if (existsSync(licensePath) && !readFileSync(licensePath, 'utf8').startsWith('MIT License')) {
+  failures.push('LICENSE：文件开头不是 MIT License');
+}
+
+if (failures.length > 0) {
+  console.error(`仓库自检失败（${failures.length} 项）：`);
+  for (const failure of failures) {
+    console.error(`- ${failure}`);
+  }
+  process.exitCode = 1;
+} else {
+  console.log(`仓库自检通过：检查 ${files.length} 个文件，其中 ${textFileCount} 个文本文件；校验 ${linkCount} 个本地链接。`);
+}
