@@ -73,4 +73,5 @@ pnpm run reference:search -- attack target --limit 50 --context 2 --file wiki
 
 - [资料库索引](../README.md) · [资料条目模板](../_template.md) · [KaM Remake 项目总览](README.md)
 - [来源地图](source-map.md) · [快照与复核](snapshot.md) · [系统覆盖矩阵](coverage.md)
+- [原版手册（仅本地）](../original-manual.md)：从正版渠道取得手册后用 `pnpm run reference:manual -- --file <路径>` 导入 `.reference/manual/`，再用 `reference:search -- <关键词> --file manual` 检索
 - [设计文档体系](../../design/00-document-system.md) · [素材政策](../../ASSET_POLICY.md) · [贡献指南](../../../CONTRIBUTING.md)

@@ -38,6 +38,7 @@
 | [kam-remake/snapshot.md](kam-remake/snapshot.md) | 快照 commit、访问日期、复现命令与已核实事实 | 快照完成 |
 | [kam-remake/coverage.md](kam-remake/coverage.md) | 按系统列出整理状态、来源入口与目标文档 | 框架完成 |
 | [kam-remake/local-search.md](kam-remake/local-search.md) | 本地文档缓存（`.reference/`，含 PDF/DOCX 抽取文本）同步与离线检索命令、许可边界与快照更新 | 工具说明 |
+| [original-manual.md](original-manual.md) | 原版游戏手册的官方/正版渠道调研、本地导入（`reference:manual`）与版权边界；手册原文不入库 | 工具说明 + 调研 |
 | 各系统资料条目（待建） | 经济、建造、物流、人口/食物、军事、地图、脚本、AI 等 | 待整理，见覆盖矩阵 |
 | [_template.md](_template.md) | 资料条目模板 | 模板 |
 
@@ -57,6 +58,7 @@
 
 - 原始文件（KaM Remake 仓库 Docs 下的文本/PDF/DOCX 等与 Wiki Markdown）在许可与素材边界上不允许提交进本仓库；需要离线查阅时，用 `pnpm run reference:sync` 拉取到被 `.gitignore` 忽略的 `.reference/kam-remake/`（PDF/DOCX 另抽取纯文本到 `extracted/`），再用 `pnpm run reference:search -- <关键词>` 检索。
 - 同步范围、命令、快照更新与常见问题见 [本地资料缓存与离线检索](kam-remake/local-search.md)。从缓存提炼进文档时仍只写摘要、结论编号与来源锚点，不复制原文。
+- 原版游戏手册不进入本仓库；从正版渠道取得后可用 `pnpm run reference:manual -- --file <路径>` 导入 `.reference/manual/` 并离线检索，来源调研与边界见 [原版手册（仅本地）](original-manual.md)。
 
 ## 6. 相关文档
 
