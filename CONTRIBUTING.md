@@ -13,7 +13,7 @@
 
 ## 1. 开始之前
 
-- 阅读 [README](README.md) 的文档导航，至少读完与本次改动相关的设计文档；AI 代理先读 [AGENTS.md](AGENTS.md)。
+- 阅读 [README](README.md) 的文档导航，至少读完与本次改动相关的设计文档（规则、提案与待决项见 [设计文档索引](docs/design/README.md)）；AI 代理先读 [AGENTS.md](AGENTS.md)。
 - 运行环境：Node.js 24.x、pnpm 11.x、Git；美术与音频贡献还需安装 Git LFS（克隆后执行一次 `git lfs install`）。
 - 克隆后执行 `pnpm install`（安装锁定依赖，并触发 `prepare` 把本仓库的 `core.hooksPath` 指向 `.githooks`）；也可手动运行 `pnpm run setup:git`。用 `git config --get core.hooksPath` 应输出 `.githooks`。钩子会拒绝在 `main` 上提交、在提交前运行仓库自检、拒绝直接推送 `main`。
 - 依赖与最小脚本已落地：`pnpm dev` 启动本地页面，`pnpm check` 顺序运行仓库自检、`lint`、`format:check`、`typecheck`、`test` 与 `build`；`pnpm-lock.yaml` 必须与 `package.json` 同步提交。
@@ -95,6 +95,7 @@ Refs: #12
 - 内容数据化：建筑、配方、单位、关卡与平衡参数放在内容目录中，不写死在流程代码里；新增内容必须有校验与测试。
 - 依赖从简。引入重量级库、改变渲染引擎、存档格式或模块边界，必须先写 ADR 并合并，再改代码。包管理器只使用 pnpm。
 - 文件与目录使用英文 kebab-case；类型用 PascalCase，函数与变量用 camelCase；数据 ID 使用英文 `snake_case` 且发布后不复用。玩家可见文本从第一行界面代码起就通过本地化表管理。
+- 内容 ID 的 `命名空间:名称` 方案见 Proposed [ADR-0005](docs/adr/0005-content-namespace.md)；在其被接受并更新本指南前，现行 `snake_case` 规则继续有效，切换时须同步迁移代码、数据与存档。
 - 文档默认用简体中文；代码、标识符与提交 type 用英文。注释解释原因与约束，不重复代码表面行为。
 - 内存、调度、寻路缓存与 AI 分层遵守 [ADR-0003](docs/adr/0003-runtime-memory-and-ai.md)：稳态热路径低分配、事件驱动唤醒、单位层任务队列与状态机、指挥官层效用评分（必要时行为树）、文本数据与调试优先。规则、数值与物流改动须有对应测试与设计注记。
 - Electron 外壳（打包阶段）只做薄适配：renderer 保持 `contextIsolation: true`、关闭 `nodeIntegration`；主进程与 preload 不承载规则，Web 与 Windows renderer 共用同一份前端构建产物；依赖版本以 `package.json` 与 `pnpm-lock.yaml` 为准。
@@ -102,6 +103,7 @@ Refs: #12
 ## 6. 规则、内容与文档
 
 - 涉及公式、经济数值、战斗规则或玩家体验取舍的改动，先写清问题、可选方案、决策和验收场景；影响长期架构的写入 `docs/adr/`。
+- 设计文档必须用“已确认 / 草案提议 / 原作查证 / 待定”区分状态（见 [设计文档索引](docs/design/README.md)）；未确认的数值、机制与分期不得写成既定事实，确认后须回写设计文档与 CHANGELOG。
 - 已接受的 ADR 是历史记录，不回写结论；被取代时标为 `Superseded` 并链接新 ADR。
 - 用户可见的改动在 [CHANGELOG](CHANGELOG.md) 的 `Unreleased` 下追加条目；纯内部重构可省略。
 - 文档中的本地链接必须有效，由 `check:repo` 自动校验。

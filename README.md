@@ -10,8 +10,8 @@
 ## 当前状态
 
 - **阶段：M1 工程基座进行中**。技术路线已定稿，依赖与最小 Vite + React + TypeScript 页面已可运行；道路、搬运、生产等可玩切片尚未实现。
-- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试。
-- **尚无**：PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
+- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md) 与 Proposed [ADR-0004](docs/adr/0004-simulation-and-save.md)、[ADR-0005](docs/adr/0005-content-namespace.md)（规则草案与待决项）。
+- **尚无**：完整系统规格与数值平衡表（待补）、PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
 
 ## 我们想做成什么
 
@@ -47,6 +47,9 @@
 | [架构](docs/ARCHITECTURE.md) | 确定性模拟、渲染与 UI 分层、内存/AI 纪律、性能与测试预算 |
 | [技术基线 ADR](docs/adr/0002-tech-baseline.md) | TypeScript、PixiJS、React、Electron（Windows）与发布形态 |
 | [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
+| [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证与待决项 |
+| [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档与迁移草案（待评审） |
+| [内容命名空间 ADR（Proposed）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案草案（待评审） |
 | [美术方向](docs/ART_DIRECTION.md) | 视觉目标、等距规格、动画与 UI 风格 |
 | [素材政策](docs/ASSET_POLICY.md) | 版权红线、来源登记、AI 辅助与 Git LFS |
 | [第三方声明](THIRD_PARTY_NOTICES.md) | 随包第三方组件、字体与素材的许可证记录 |
@@ -57,7 +60,7 @@
 
 ## 参与开发
 
-1. 阅读 [贡献指南](CONTRIBUTING.md)、[仓库治理](docs/GOVERNANCE.md) 与 [素材政策](docs/ASSET_POLICY.md)。任何改动先创建或认领 Issue，再切工作分支；禁止在 `main` 上修改、提交或推送。
+1. 阅读 [贡献指南](CONTRIBUTING.md)、[仓库治理](docs/GOVERNANCE.md) 与 [素材政策](docs/ASSET_POLICY.md)；规则草案与待决项见 [设计文档索引](docs/design/README.md)。任何改动先创建或认领 Issue，再切工作分支；禁止在 `main` 上修改、提交或推送。
 2. 环境为 Node.js 24.x 与 pnpm 11.x。首次克隆执行 `git lfs install` 与 `pnpm install`（自动运行 `prepare` 启用本地钩子；也可以手动运行 `pnpm run setup:git`）。
 3. 本地命令：`pnpm dev` 启动 `http://127.0.0.1:5173`；`pnpm check` 顺序执行仓库自检、lint、format:check、typecheck、test 与 build；`pnpm build` 产物输出到 `dist/`。
 4. 门禁：`repo-check` 与 `issue-link` 是 `main` 规则集的必需检查；`quality` 工作流执行 `pnpm check`，PR 合并前必须全绿，当前尚未提升为远端必需检查。PR 正文必须写 `Closes #<issue>`，所有要求满足后仅允许 Squash 合并。
