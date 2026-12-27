@@ -23,7 +23,9 @@
     "check": "pnpm run check:repo && pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run build",
     "setup:git": "node scripts/setup-git.mjs",
     "prepare": "node scripts/setup-git.mjs",
-    "check:repo": "node scripts/check-repo.mjs"
+    "check:repo": "node scripts/check-repo.mjs",
+    "reference:sync": "node scripts/reference-sync.mjs",
+    "reference:search": "node scripts/reference-search.mjs"
   },
   "dependencies": {
     "pixi.js": "8.24.0",

@@ -105,6 +105,7 @@ Refs: #12
 - 涉及公式、经济数值、战斗规则或玩家体验取舍的改动，先写清问题、可选方案、决策和验收场景；影响长期架构的写入 `docs/adr/`。
 - 设计文档必须用“已确认 / 草案提议 / 原作查证 / 待定”区分状态（见 [设计文档索引](docs/design/README.md)）；未确认的数值、机制与分期不得写成既定事实，确认后须回写设计文档与 CHANGELOG。
 - 原版或社区重制的资料整理放在 `docs/reference/`，遵循 [原版资料库](docs/reference/README.md) 的来源锚点、快照与“原版继承 / KMR 改动 / 未知”标注；只做事实摘要并附引用，不复制第三方代码、Wiki 原文、数据表或素材。设计文档写作与模板见 [设计文档体系](docs/design/00-document-system.md)。
+- 检索原版资料可先用本地缓存：`pnpm run reference:sync` 同步 KaM Remake 文档文本与 Wiki 到被 gitignore 的 `.reference/`，`pnpm run reference:search -- <关键词>` 离线检索（见 [本地资料缓存与离线检索](docs/reference/kam-remake/local-search.md)）。缓存是第三方原文，不得复制进仓库或发布包。
 - 已接受的 ADR 是历史记录，不回写结论；被取代时标为 `Superseded` 并链接新 ADR。
 - 用户可见的改动在 [CHANGELOG](CHANGELOG.md) 的 `Unreleased` 下追加条目；纯内部重构可省略。
 - 文档中的本地链接必须有效，由 `check:repo` 自动校验。

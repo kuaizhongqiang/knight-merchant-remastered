@@ -47,6 +47,7 @@ const REQUIRED_FILES = [
   'docs/reference/kam-remake/source-map.md',
   'docs/reference/kam-remake/snapshot.md',
   'docs/reference/kam-remake/coverage.md',
+  'docs/reference/kam-remake/local-search.md',
   'docs/adr/0001-tech-baseline.md',
   'docs/adr/0002-tech-baseline.md',
   'docs/adr/0003-runtime-memory-and-ai.md',
@@ -60,6 +61,8 @@ const REQUIRED_FILES = [
   '.github/scripts/pr-policy.mjs',
   'scripts/setup-git.mjs',
   'scripts/check-repo.mjs',
+  'scripts/reference-sync.mjs',
+  'scripts/reference-search.mjs',
 ];
 
 const TEXT_EXTENSIONS = new Set([
@@ -240,6 +243,8 @@ if (existsSync(packagePath)) {
       'typecheck',
       'test',
       'check',
+      'reference:sync',
+      'reference:search',
     ];
     for (const scriptName of requiredScripts) {
       if (typeof pkg.scripts?.[scriptName] !== 'string' || pkg.scripts[scriptName].trim() === '') {

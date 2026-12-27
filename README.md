@@ -49,6 +49,7 @@
 | [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
 | [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证与待决项 |
 | [原版资料库](docs/reference/README.md) | 以 KaM Remake 仓库与 Wiki 为来源的项目总览、来源地图、快照、覆盖矩阵与引用规范（资料事实，不是我们的决定） |
+| [本地资料检索](docs/reference/kam-remake/local-search.md) | 把 KaM Remake 文档文本与 Wiki 同步到本地缓存并离线全文检索；原文不入库、不随包分发 |
 | [复刻设计文档体系](docs/design/00-document-system.md) | 资料事实与我们的设计如何分层、状态标记、从资料到决定的流程与系统规格模板 |
 | [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档与迁移草案（待评审） |
 | [内容命名空间 ADR（Proposed）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案草案（待评审） |
@@ -64,7 +65,7 @@
 
 1. 阅读 [贡献指南](CONTRIBUTING.md)、[仓库治理](docs/GOVERNANCE.md) 与 [素材政策](docs/ASSET_POLICY.md)；规则草案与待决项见 [设计文档索引](docs/design/README.md)。任何改动先创建或认领 Issue，再切工作分支；禁止在 `main` 上修改、提交或推送。
 2. 环境为 Node.js 24.x 与 pnpm 11.x。首次克隆执行 `git lfs install` 与 `pnpm install`（自动运行 `prepare` 启用本地钩子；也可以手动运行 `pnpm run setup:git`）。
-3. 本地命令：`pnpm dev` 启动 `http://127.0.0.1:5173`；`pnpm check` 顺序执行仓库自检、lint、format:check、typecheck、test 与 build；`pnpm build` 产物输出到 `dist/`。
+3. 本地命令：`pnpm dev` 启动 `http://127.0.0.1:5173`；`pnpm check` 顺序执行仓库自检、lint、format:check、typecheck、test 与 build；`pnpm build` 产物输出到 `dist/`；资料检索先用 `pnpm run reference:sync` 拉取 KaM Remake 文档文本到本地缓存，再用 `pnpm run reference:search -- <关键词>` 离线检索（见 [本地资料检索](docs/reference/kam-remake/local-search.md)）。
 4. 门禁：`repo-check` 与 `issue-link` 是 `main` 规则集的必需检查；`quality` 工作流执行 `pnpm check`，PR 合并前必须全绿，当前尚未提升为远端必需检查。PR 正文必须写 `Closes #<issue>`，所有要求满足后仅允许 Squash 合并。
 5. Electron 外壳、Playwright 浏览器测试、美术与音频资产以及可玩垂直切片按 [路线图](docs/ROADMAP.md) 推进。
 
