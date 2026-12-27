@@ -50,6 +50,7 @@ git -C <临时目录>/kam_remake rev-parse HEAD
 
 - 2026-12-27 拉取时 `sparse-checkout set src Docs` 因源码与文档数量多、网络较慢耗时较长；也可以按需用 GitHub 网页按文件读取。
 - 拉取后只把结论、文件路径与链接写进仓库；不把第三方源码、Wiki 文本、地图或素材复制进仓库，`.gitignore` 不作依赖。
+- 也可以使用本地缓存脚本：`pnpm run reference:sync` 会把仓库文档文本与 Wiki Markdown 同步到 `.reference/kam-remake/`（已被 gitignore），`pnpm run reference:search -- <关键词>` 可离线检索；详见 [本地资料缓存与离线检索](local-search.md)。原始文本不入库，也不随包分发。
 
 ## 5. 引用锚点模板
 
@@ -63,6 +64,7 @@ git -C <临时目录>/kam_remake rev-parse HEAD
 | 日期 | 事项 | 结果 |
 | --- | --- | --- |
 | 2026-12-27 | 拉取仓库与 Wiki 快照；核对 README、`Docs/Readme/technical.md`、`LICENSE.txt`、Wiki Home / Controls / AI / Glossary / Campaigns / MissionScriptsStatic / MissionScriptsDynamic / Mission-Editing / Modding-graphics / House-unlocking-order / Dynamic-Mapping-Tutorial；查询 `src/` 主要目录文件列表 | 记录于本页事实表；未实机验证，未逐系统整理 |
+| 2026-12-27 | 新增本地资料缓存与离线检索工具并实际同步：仓库文档文本 33 个、Wiki 38 页，跳过 12 个二进制/非文本文档；重复同步 0 个变化 | 缓存位于 `.reference/kam-remake/`（不进版本库），哈希与来源记录在其 `manifest.json`；未改变本页事实结论 |
 
 ## 7. 相关文档
 

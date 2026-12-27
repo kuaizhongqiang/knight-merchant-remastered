@@ -33,6 +33,9 @@ saves/
 tmp/
 *.local
 
+# Local third-party reference corpus (not distributed; see docs/reference/kam-remake/local-search.md)
+.reference/
+
 # Secrets and machine-specific environment
 .env
 .env.*

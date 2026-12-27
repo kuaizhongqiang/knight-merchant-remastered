@@ -52,6 +52,7 @@ src/ + tests/ + docs/adr/   实现、测试与已接受的 ADR
 
 1. **先 Issue 后分支**：在 Issue 写清系统、问题、范围与验收标准（见 [贡献指南](../../CONTRIBUTING.md) 第 3 节）；从最新 `main` 创建工作分支，不直接改 `main`。
 2. **整理资料条目**：在 [覆盖矩阵](../reference/kam-remake/coverage.md) 找到或新增该系统条目；用 [资料条目模板](../reference/_template.md) 写 `docs/reference/kam-remake/<领域>-<主题>.md`，每条结论带编号、来源锚点、可信度与“原版继承/KMR 改动/未知”；缺口单列。
+   - 查阅原文可先用本地缓存：`pnpm run reference:sync` 拉取文档文本与 Wiki 到被忽略的 `.reference/kam-remake/`，再用 `pnpm run reference:search -- <关键词>` 离线检索（见 [本地资料缓存与离线检索](../reference/kam-remake/local-search.md)）。引用进文档时只写摘要与来源锚点，不复制原文。
 3. **写对照表**：在系统规格中逐项列出“KMR/原版做法 → 证据锚点 → 我们保留/修改/不做 → 理由 → 影响支柱与里程碑 → 状态”。这一步只列选项与证据，不替维护者决定。
 4. **维护者拍板**：确认的写成“已确认（维护者）”，未定的保留“待定”；影响架构、存档、公共契约、技术路线或素材红线的，先按 [AGENTS.md](../../AGENTS.md) 写 ADR 并等待决定。
 5. **写系统规格**：用 [_template-system-spec.md](_template-system-spec.md) 写 `docs/design/systems/<slug>.md`；实现前把规则映射到测试场景/黄金场景，并标明哪些是原型验证项。

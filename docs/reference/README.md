@@ -1,6 +1,6 @@
 # 原版资料库（KaM Remake）
 
-> 状态：框架 v0.1 · 2026-12-27
+> 状态：框架 v0.2 · 2026-12-27
 > 来源快照：KaM Remake 仓库 `master@5a192b5`、Wiki `b6302ab`（2026-12-27 访问，详见 [快照与复核](kam-remake/snapshot.md)）。
 > 上位约束：[素材政策](../ASSET_POLICY.md)、[贡献指南](../../CONTRIBUTING.md) 第 6、7 节、[设计文档索引](../design/README.md)。
 
@@ -37,6 +37,7 @@
 | [kam-remake/source-map.md](kam-remake/source-map.md) | 仓库 Docs、Wiki 页面与关键源码目录/文件的地图 | 框架完成 |
 | [kam-remake/snapshot.md](kam-remake/snapshot.md) | 快照 commit、访问日期、复现命令与已核实事实 | 快照完成 |
 | [kam-remake/coverage.md](kam-remake/coverage.md) | 按系统列出整理状态、来源入口与目标文档 | 框架完成 |
+| [kam-remake/local-search.md](kam-remake/local-search.md) | 本地文本缓存（`.reference/`）同步与离线检索命令、许可边界与快照更新 | 工具说明 |
 | 各系统资料条目（待建） | 经济、建造、物流、人口/食物、军事、地图、脚本、AI 等 | 待整理，见覆盖矩阵 |
 | [_template.md](_template.md) | 资料条目模板 | 模板 |
 
@@ -52,7 +53,12 @@
 - **数字与公式**必须能回溯到具体文件、行或页面；不能回溯的只写“线索”，不得作为平衡依据。
 - **更新快照**时先在 snapshot.md 记录新 commit 与日期，再更新条目锚点；未复核的旧条目保留旧快照标注。
 
-## 5. 相关文档
+## 5. 本地全文与检索
+
+- 原始文本（KaM Remake 仓库 Docs 文本与 Wiki Markdown）许可与素材边界不允许提交进本仓库；需要离线查阅时，用 `pnpm run reference:sync` 拉取到被 `.gitignore` 忽略的 `.reference/kam-remake/`，再用 `pnpm run reference:search -- <关键词>` 检索。
+- 同步范围、命令、快照更新与常见问题见 [本地资料缓存与离线检索](kam-remake/local-search.md)。从缓存提炼进文档时仍只写摘要、结论编号与来源锚点，不复制原文。
+
+## 6. 相关文档
 
 - [设计文档体系与写作规范](../design/00-document-system.md)
 - [设计文档索引](../design/README.md)

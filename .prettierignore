@@ -9,4 +9,5 @@ docs/
 scripts/
 .github/
 .githooks/
+.reference/
 *.md
