@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
+if [ "$branch" = "main" ] || [ -z "$branch" ]; then
+  echo "ERROR: 禁止在 main 或分离头指针上创建合并提交。" >&2
+  echo "请在 Issue 工作分支上开发，并通过 GitHub PR 的 Squash 合并进入 main。" >&2
+  exit 1
+fi

@@ -1,0 +1,51 @@
+# 资产清单
+
+这是所有进入仓库或发布包的素材与第三方内容的准入登记处。规则见 [素材政策](../../docs/ASSET_POLICY.md)。**没有登记与证据的素材不得合入主分支。**
+
+## 当前状态
+
+仓库基线阶段（M0）**尚未登记任何美术、音频或字体资产**。本目录先建立登记格式，M1 引入首批临时占位或正式素材时创建 `assets.json` 并逐条登记。
+
+## 文件约定
+
+```text
+assets/manifest/
+  README.md          # 本说明
+  assets.json        # 资产条目数组；M1 创建
+  licenses/          # 许可证全文、署名文本与脱敏凭证摘要
+  prompts/           # AI 辅助素材的提示词与参数记录（如适用）
+```
+
+`assets.json` 的顶层为对象，包含 `schema_version`（从 1 开始）与 `assets` 数组；每个条目至少要有 [素材政策](../../docs/ASSET_POLICY.md) 第 3 节列出的字段。ID 使用英文 `kebab-case`，在仓库内唯一且不复用；路径相对仓库根目录。
+
+示例条目（尚未对应真实文件，仅说明字段）：
+
+```json
+{
+  "id": "building-bakery-base",
+  "title": "面包房基础外观（风格样张）",
+  "kind": "image",
+  "source_path": "assets/source/buildings/bakery-base.psd",
+  "runtime_paths": ["assets/runtime/buildings/bakery-base.png"],
+  "author": "项目美术组",
+  "origin": "原创，按 docs/ART_DIRECTION.md 绘制",
+  "license": "Project-Owned (MIT)",
+  "license_evidence": "assets/manifest/licenses/README.md",
+  "acquired_at": "2026-12-27",
+  "modifications": "无",
+  "ai_assisted": false,
+  "ai_log": null,
+  "status": "approved"
+}
+```
+
+> 真正的许可证字段必须写 SPDX 标识或准确的自定义许可名称；如果作品由项目原创并采用 MIT，请使用明确表述并在 `licenses/` 留下贡献记录。不要照抄示例中的日期与状态来“占位通过”。
+
+## 审核流程
+
+1. 贡献者在 PR 中新增条目，写清来源、许可证、证据路径、修改记录与 AI 使用情况。
+2. 维护者核对许可证原文与发行方式的兼容性；任何一项存疑即拒绝或要求替换。
+3. 合入时确认 `source_path` 与 `runtime_paths` 均真实存在，大文件已进入 Git LFS，许可证与署名文本随仓库保存。
+4. 资产停用或替换时更新 `status`（`deprecated`）并保留历史条目与证据，不静默删除。
+
+M1 起，`tools/` 下的内容/资产校验器将逐步接管路径存在性、ID 唯一性与图集引用的自动检查；自动化不能替代人工核对许可证原文。

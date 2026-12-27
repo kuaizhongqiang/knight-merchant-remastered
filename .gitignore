@@ -1,0 +1,50 @@
+# Dependencies and package-manager output
+node_modules/
+.pnpm-store/
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
+
+# Build, test and tool caches
+dist/
+dist-ssr/
+build/
+out/
+.vite/
+.cache/
+.turbo/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Local runtime data and logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+saves/
+tmp/
+*.local
+
+# Secrets and machine-specific environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+desktop.ini

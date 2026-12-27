@@ -1,0 +1,54 @@
+name: 缺陷报告
+description: 报告可复现的缺陷或回归问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请搜索已有 Issue，并确认内容不包含密钥、账号或隐私信息。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？你期望发生什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 开始新游戏或读取存档……
+        2. ……
+        3. 观察到……
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: 版本或提交号
+      placeholder: 例如 v0.1.0 或 abc1234
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: 操作系统、浏览器及版本、分辨率与缩放
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 日志、截图、种子或最小存档
+      description: 涉及模拟确定性时，请附地图/关卡、种子与命令序列；贴图可直接拖入。
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issue，且内容不包含密钥或隐私信息
+          required: true
