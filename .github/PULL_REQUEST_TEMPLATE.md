@@ -14,7 +14,8 @@ Closes #
 
 - [ ] PR 正文包含 `Closes #N`，关联本仓库真实、打开、非 PR 的 Issue（`issue-link` 必需检查）
 - [ ] `pnpm run check:repo` 通过（`repo-check` 必需检查）
-- [ ] 适用的 lint / typecheck / test / build / e2e 已运行，并在下方写明命令与结果（未运行项说明原因）
+- [ ] `pnpm check` 通过（`quality` 工作流：仓库自检、lint、format:check、typecheck、test、build）
+- [ ] 适用的 e2e / 浏览器测试等已运行，并在下方写明命令与结果（未运行项说明原因）
 - [ ] 行为变更包含对应测试；规则、数值或物流改动包含单元测试与黄金场景/设计注记
 - [ ] UI、渲染或美术变更附 50% / 100% / 200% 截图或录屏
 - [ ] 性能敏感改动附修改前后的基准数据（如适用）
