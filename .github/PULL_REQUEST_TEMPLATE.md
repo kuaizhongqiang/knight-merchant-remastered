@@ -2,14 +2,18 @@
 
 <!-- 说明问题、方案与范围；一个 PR 只做一件逻辑上的事。 -->
 
-## 关联
+## 关联 Issue（必需）
 
-- Issue / 路线图条目：
+Closes #
+
+<!-- 必须保留 Closes #<issue> 形式，并指向本仓库真实、打开、非 PR 的 Issue；否则 issue-link 必需检查会阻止合并。仅写 Refs #N 不算。 -->
+
 - 破坏性变更或迁移说明（如适用）：
 
 ## 验证
 
-- [ ] `pnpm run check:repo` 通过
+- [ ] PR 正文包含 `Closes #N`，关联本仓库真实、打开、非 PR 的 Issue（`issue-link` 必需检查）
+- [ ] `pnpm run check:repo` 通过（`repo-check` 必需检查）
 - [ ] 适用的 lint / typecheck / test / build / e2e 已运行，并在下方写明命令与结果（未运行项说明原因）
 - [ ] 行为变更包含对应测试；规则、数值或物流改动包含单元测试与黄金场景/设计注记
 - [ ] UI、渲染或美术变更附 50% / 100% / 200% 截图或录屏
@@ -34,6 +38,7 @@
 
 ## 自查
 
-- [ ] 已阅读 [贡献指南](../CONTRIBUTING.md) 与 [素材政策](../docs/ASSET_POLICY.md)
+- [ ] 先有 Issue 再创建并切换到工作分支，未在 `main` 上修改或提交
+- [ ] 已阅读 [贡献指南](../CONTRIBUTING.md)、[仓库治理](../docs/GOVERNANCE.md) 与 [素材政策](../docs/ASSET_POLICY.md)
 - [ ] 完整 diff 已自查，无密钥、生成物、无关格式改动或遗漏文件
 - [ ] 本 PR 保持单一目的，范围外工作已拆分并留有记录

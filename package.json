@@ -11,6 +11,8 @@
     "pnpm": ">=11.0.0 <12"
   },
   "scripts": {
+    "setup:git": "node scripts/setup-git.mjs",
+    "prepare": "node scripts/setup-git.mjs",
     "check:repo": "node scripts/check-repo.mjs"
   }
 }

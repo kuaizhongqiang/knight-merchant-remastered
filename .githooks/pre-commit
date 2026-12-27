@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || true)"
+if [ "$branch" = "main" ]; then
+  echo "ERROR: 禁止在 main 上直接提交。" >&2
+  echo "请先关联 Issue，再从最新 main 创建工作分支后提交；所有改动必须经 PR 合并。" >&2
+  exit 1
+fi
+if [ -z "$branch" ]; then
+  echo "ERROR: 当前处于分离头指针状态，禁止提交。请先切到基于最新 main 的工作分支。" >&2
+  exit 1
+fi
+
+if [ -f scripts/check-repo.mjs ]; then
+  node scripts/check-repo.mjs
+else
+  echo "ERROR: 未找到 scripts/check-repo.mjs，无法运行仓库自检。" >&2
+  exit 1
+fi

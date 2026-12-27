@@ -1,19 +1,30 @@
 # 贡献指南
 
-本文件是仓库协作的硬约束，与 [游戏概念](docs/GAME_CONCEPT.md)、[架构](docs/ARCHITECTURE.md)、[素材政策](docs/ASSET_POLICY.md) 配套使用。**素材红线与质量门禁没有例外**；流程类要求可由维护者在具体 PR 中说明理由后放宽，但必须留下记录。
+本文件是仓库协作的硬约束，与 [游戏概念](docs/GAME_CONCEPT.md)、[架构](docs/ARCHITECTURE.md)、[素材政策](docs/ASSET_POLICY.md) 配套使用；AI 代理还必须遵守 [AGENTS.md](AGENTS.md)，执行机制与核查方式见 [仓库治理](docs/GOVERNANCE.md)。**以下四条硬规则、素材红线与必需门禁没有例外，也不能用 `--no-verify`、管理员权限或改写检查来绕过。**
+
+## 0. 四条硬规则
+
+1. **只通过 PR + 合并进入 `main`**：禁止在 `main` 上直接提交、直接推送、强推或删除分支；所有改动先进入工作分支，由 PR 合并（统一 Squash）。
+2. **PR 必须关联真实 Issue**：PR 正文必须包含 `Closes #<issue>`、`Fixes #<issue>` 或 `Resolves #<issue>`，且引用的 Issue 存在、处于打开状态、不是另一个 PR；`issue-link` 必需检查负责验证，缺失或无效即不能合并。
+3. **先建分支再工作**：先创建或认领 Issue，再从最新 `main` 创建工作分支，之后才能编辑、生成或提交文件；禁止在 `main` 上修改任何文件。本地 Git 钩子拒绝在 `main` 上提交和向 `main` 推送，GitHub 规则集拒绝所有直接推送。
+4. **必要门禁必须通过**：仓库自检 `repo-check` 与 PR 关联检查 `issue-link` 是当前必需状态检查；M1 起还要通过 lint、类型检查、单元/黄金场景测试、构建与浏览器测试。远端保护要求分支最新、线性历史与 Squash 合并，管理员同样受约束。
+
+规则由本地钩子、GitHub Actions 与 `main` 规则集三层执行；本地钩子只是提前反馈，远端保护与必需检查才是权威。任何绕过（`git commit --no-verify`、`git push --force`、`gh pr merge --admin`、改弱断言等）都视为违规。
 
 ## 1. 开始之前
 
-- 阅读 [README](README.md) 的文档导航，至少读完与本次改动相关的设计文档。
+- 阅读 [README](README.md) 的文档导航，至少读完与本次改动相关的设计文档；AI 代理先读 [AGENTS.md](AGENTS.md)。
 - 运行环境：Node.js 24.x、pnpm 11.x、Git；美术与音频贡献还需安装 Git LFS（克隆后执行一次 `git lfs install`）。
-- 依赖与完整脚本将在 M1 落地；当前 `pnpm-lock.yaml` 尚无依赖。目前唯一可运行的门禁是 `pnpm run check:repo`，它不依赖第三方包。
+- 克隆后执行一次 `pnpm run setup:git`（或 `pnpm install` 触发 `prepare`），把本仓库的 `core.hooksPath` 指向 `.githooks`；用 `git config --get core.hooksPath` 应输出 `.githooks`。钩子会拒绝在 `main` 上提交、在提交前运行仓库自检、拒绝直接推送 `main`。
+- 依赖与完整脚本将在 M1 落地；当前 `pnpm-lock.yaml` 尚无依赖。本地门禁是 `pnpm run check:repo`，CI 还会运行 `issue-link`。
 
-## 2. 分支、提交与合并
+## 2. Issue、分支、提交与合并
 
-- `main` 始终可发布。M0 基线提交之后，所有改动通过短生命周期分支和 PR 合入；维护者也不直接推送 `main`。紧急修复走同样的 PR 流程。
-- 分支命名使用 `<type>/<kebab-case-slug>`，例如 `feat/road-network`、`fix/serf-cargo-duplication`、`docs/roadmap-m1`、`chore/pnpm-workspace`。
-- 合并方式统一为 **Squash merge**，保持 `main` 线性；合并后删除分支。合并前先同步最新 `main` 并解决冲突。
-- 提交遵循 [Conventional Commits](https://www.conventionalcommits.org/)：
+- **先 Issue，后分支**：任何改动（包括文档、配置、素材与依赖升级）先有本仓库 Issue，写清问题、范围与验收标准；再从最新 `main` 创建短分支。没有 Issue 的 PR 会被 `issue-link` 检查拒绝。
+- **禁止在 `main` 上工作**：创建并切换到工作分支后才允许修改文件；分支命名推荐 `<type>/<issue-number>-<kebab-case-slug>`，例如 `feat/12-road-network`、`chore/1-repo-workflow-gates`。分支只服务一个目标，合并后删除。
+- **提交与推送**：在分支上按 Conventional Commits 提交并推送到 `origin`；禁止直接推送 `main`、强推 `main` 或删除 `main`。本地 `pre-push` 钩子会拦截向 `main` 的推送。
+- **PR 必须关联 Issue**：PR 正文必须保留 `Closes #<issue>`（或 `Fixes` / `Resolves`），且关联 Issue 真实存在、处于打开状态、不是另一个 PR。不得用 `Refs #N` 代替关闭关键字；如果 PR 描述更新，`issue-link` 会重新检查。
+- **提交信息**遵循 [Conventional Commits](https://www.conventionalcommits.org/)：
 
 ```text
 <type>(<scope>): <summary>
@@ -40,6 +51,7 @@
 - `type` 与 `scope` 用英文小写；`scope` 可选，推荐使用 `economy`、`combat`、`render`、`ui`、`assets`、`repo` 等稳定词。摘要用中文或英文均可，使用祈使语气、不加句号，建议不超过 72 个字符。
 - 破坏性变更在 type 后加 `!`，并在脚注写 `BREAKING CHANGE:`。
 - 一个提交只做一件逻辑上的事，并保证单独可以构建、测试和回滚。格式化、重命名与行为改动不要混在同一提交。
+- **合并方式**：只允许 Squash merge，保持 `main` 线性；合并前必须所有必需检查通过、分支同步最新 `main`；合并后删除分支。维护者同样走完整流程。
 - 不提交密钥、`.env`、日志、依赖目录、构建产物、本地存档或非 pnpm 锁文件。`pnpm-lock.yaml` 必须随依赖变更提交。
 
 示例：
@@ -56,22 +68,24 @@ Refs: #12
 
 ## 3. 一次改动的流程
 
-1. 先有 Issue 或路线图条目，写清问题、范围与验收标准。
-2. 从最新 `main` 切出短分支，小步实现并频繁本地验证。
-3. 自查完整 diff，填写 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md) 中的检查项；测试、截图与素材来源都属于变更内容。
-4. 所有适用门禁通过、至少一次人工审阅后 Squash 合并。小团队允许作者自审，但检查项不能跳过。
+1. 创建或认领本仓库 Issue，写清问题、范围与验收标准；PR 正文最终用 `Closes #N` 关联它。
+2. 确认工作区与 `main` 同步后，从最新 `main` 切出工作分支。若当前在 `main` 上，禁止修改、格式化或生成任何文件。
+3. 在分支上小步实现并频繁验证，按 Conventional Commits 提交。
+4. 推送分支并创建 PR，填写 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)；正文必须包含 `Closes #N`，并附验证、截图与素材来源（如适用）。
+5. 等待 `repo-check`、`issue-link` 及所有适用门禁通过，保持分支最新；完成审阅（小团队允许作者自审）后 Squash 合并并删除分支。
 
 ## 4. 质量门禁
 
-| 时点 | 检查 | 要求 |
+| 时点 | 检查 | 合并要求 |
 | --- | --- | --- |
-| 当前 | `pnpm run check:repo` | 必须通过；GitHub Actions 同步执行 |
-| M1 起 | `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build` | 必须通过，CI 与本地一致 |
-| UI / 渲染改动 | 浏览器测试与截图/录屏 | 附在 PR 中；视觉回归由 M4 前补齐 |
+| 当前 | `repo-check`（`pnpm run check:repo`） | 必需状态检查；本地 `pre-commit` 同步运行 |
+| 当前 | `issue-link`（PR policy 工作流） | 必需状态检查；PR 必须关联真实、打开、非 PR 的本仓库 Issue |
+| M1 起 | `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build` | 必需的 CI 状态检查，本地执行相同命令 |
+| UI / 渲染改动 | 浏览器测试与 50% / 100% / 200% 截图或录屏 | 附在 PR 中；M1 接入 Playwright，视觉回归在 M4 前补齐 |
 | 核心模拟改动 | 单元测试 + 黄金场景 | 同一初始状态、种子与命令序列必须得到相同哈希 |
 | 存档格式改动 | 兼容性测试与迁移说明 | 破坏兼容需提升版本并写 ADR/迁移步骤 |
 
-测试不能调用真实网络、系统时间或未固定种子的随机数。缺陷修复必须先写出能复现问题的测试（纯文档或纯资源修复除外）。
+必需状态检查由 GitHub `main` 规则集强制执行，规则与核查命令见 [仓库治理](docs/GOVERNANCE.md)。测试不能调用真实网络、系统时间或未固定种子的随机数。缺陷修复必须先写出能复现问题的测试（纯文档或纯资源修复除外）。`--no-verify`、`--admin` 或删除/改弱检查都不是通过门禁的方式。
 
 ## 5. 代码与架构纪律
 

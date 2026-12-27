@@ -9,8 +9,8 @@
 
 ## 当前状态
 
-- **阶段：M0 仓库基线**。可玩版本尚未开始，本次提交先统一方向、纪律与验收方式。
-- **已有**：项目定位与玩法基线、仓库规范、技术选型 ADR、路线图、美术方向与素材政策、本地与 GitHub Actions 自检、无依赖的 pnpm 锁文件。
+- **阶段：M0 仓库基线**。可玩版本尚未开始；已统一方向、纪律、验收方式与强制 PR 流程。
+- **已有**：项目定位与技术基线、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、路线图、美术方向与素材政策、本地与 GitHub Actions 质量门禁、无依赖的 pnpm 锁文件。
 - **尚无**：第三方依赖、运行时代码、美术与音频资产。工具链与首批代码在 M1 落地，见 [路线图](docs/ROADMAP.md)。
 
 ## 我们想做成什么
@@ -49,15 +49,17 @@
 | [美术方向](docs/ART_DIRECTION.md) | 视觉目标、等距规格、动画与 UI 风格 |
 | [素材政策](docs/ASSET_POLICY.md) | 版权红线、来源登记、AI 辅助与 Git LFS |
 | [第三方声明](THIRD_PARTY_NOTICES.md) | 随包第三方组件、字体与素材的许可证记录 |
-| [贡献指南](CONTRIBUTING.md) | 分支、提交、PR、质量门禁与完成定义 |
+| [贡献指南](CONTRIBUTING.md) | 四条硬规则、Issue/分支/PR 流程、质量门禁与完成定义 |
+| [仓库治理](docs/GOVERNANCE.md) | 本地钩子、PR 关联 Issue 检查、main 规则集与核查命令 |
+| [AI 代理规则](AGENTS.md) | 智能编码代理的分支、PR、门禁与报告义务 |
 | [更新日志](CHANGELOG.md) | 用户可见与工程重要变更 |
 
 ## 参与开发
 
-1. 阅读 [贡献指南](CONTRIBUTING.md) 与 [素材政策](docs/ASSET_POLICY.md)。
-2. 克隆后执行一次 `git lfs install`（美术、音频与字体由 Git LFS 管理）。
-3. 当前可运行的自检：`pnpm run check:repo`（或 `node scripts/check-repo.mjs`），它会检查目录、文件格式、本地链接和包元数据，不需要先安装依赖。
-4. M0 之后的改动统一走短分支 + PR + Squash 合并；`main` 不接收直接推送。构建、测试与联调命令将在 M1 写入本文件。
+1. 阅读 [贡献指南](CONTRIBUTING.md)、[仓库治理](docs/GOVERNANCE.md) 与 [素材政策](docs/ASSET_POLICY.md)。任何改动先创建或认领 Issue，再切工作分支；禁止在 `main` 上修改、提交或推送。
+2. 首次克隆执行 `git lfs install` 与 `pnpm run setup:git`，启用 Git LFS 与本地钩子（提交前自检、拒绝在 `main` 上提交与推送）。
+3. 当前门禁：`pnpm run check:repo`（本地与 CI 的 `repo-check`）以及 CI 的 `issue-link`。PR 正文必须写 `Closes #<issue>`，所有必需检查通过后仅允许 Squash 合并；`main` 由 GitHub 规则集保护。
+4. 构建、测试与联调命令将在 M1 写入本文件。
 
 ## 许可与声明
 

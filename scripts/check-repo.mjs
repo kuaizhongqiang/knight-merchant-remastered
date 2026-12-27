@@ -10,6 +10,7 @@ const failures = [];
 const REQUIRED_FILES = [
   'README.md',
   'LICENSE',
+  'AGENTS.md',
   'CONTRIBUTING.md',
   'CHANGELOG.md',
   'THIRD_PARTY_NOTICES.md',
@@ -18,15 +19,22 @@ const REQUIRED_FILES = [
   '.gitignore',
   '.gitattributes',
   '.editorconfig',
+  '.githooks/pre-commit',
+  '.githooks/pre-merge-commit',
+  '.githooks/pre-push',
   'docs/GAME_CONCEPT.md',
   'docs/ROADMAP.md',
   'docs/ARCHITECTURE.md',
   'docs/ART_DIRECTION.md',
   'docs/ASSET_POLICY.md',
+  'docs/GOVERNANCE.md',
   'docs/adr/0001-tech-baseline.md',
   'assets/manifest/README.md',
   '.github/PULL_REQUEST_TEMPLATE.md',
   '.github/workflows/repo-check.yml',
+  '.github/workflows/pr-policy.yml',
+  '.github/scripts/pr-policy.mjs',
+  'scripts/setup-git.mjs',
   'scripts/check-repo.mjs',
 ];
 
@@ -53,6 +61,9 @@ const TEXT_BASENAMES = new Set([
   '.editorconfig',
   '.nvmrc',
   'LICENSE',
+  'pre-commit',
+  'pre-merge-commit',
+  'pre-push',
 ]);
 
 function isTextFile(file) {
@@ -192,6 +203,11 @@ if (existsSync(packagePath)) {
     }
     if (pkg.type !== 'module') {
       failures.push('package.json：type 必须为 module');
+    }
+    for (const scriptName of ['check:repo', 'setup:git', 'prepare']) {
+      if (typeof pkg.scripts?.[scriptName] !== 'string' || pkg.scripts[scriptName].trim() === '') {
+        failures.push(`package.json：缺少必需脚本 ${scriptName}`);
+      }
     }
   } catch (error) {
     failures.push(`package.json：无法解析（${error instanceof Error ? error.message : String(error)}）`);

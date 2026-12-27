@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      echo "ERROR: 禁止直接推送 main（$local_ref -> $remote_ref）。" >&2
+      echo "请推送 Issue 工作分支，并通过带 Closes #N 的 PR 合并。" >&2
+      status=1
+      ;;
+  esac
+done
+
+exit "$status"
