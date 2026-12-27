@@ -1,26 +1,30 @@
 #!/usr/bin/env node
-// 在本地 KaM Remake 资料缓存（.reference/kam-remake/）中离线按行检索。
+// 在本地参考资料缓存（.reference/）中离线按行检索：KaM Remake 文档、Wiki、抽取文本与原版手册。
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, extname, join, resolve } from 'node:path';
+import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const CACHE_DIR = join(ROOT, '.reference', 'kam-remake');
-const SOURCE_DIRS = ['repo', 'extracted', 'wiki'];
+const SEARCH_DIRS = [
+  join(ROOT, '.reference', 'kam-remake', 'repo'),
+  join(ROOT, '.reference', 'kam-remake', 'extracted'),
+  join(ROOT, '.reference', 'kam-remake', 'wiki'),
+  join(ROOT, '.reference', 'manual'),
+];
 const TEXT_EXTENSIONS = new Set(['.md', '.txt', '.script', '.xml', '.graphml', '.yml', '.yaml', '.json', '.csv']);
 
 const USAGE = `用法：pnpm run reference:search -- <关键词> [关键词...] [选项]
 
-在本地 KaM Remake 参考资料缓存中离线按行检索（不联网；包含 Wiki、仓库文档与 extracted/ 下由 PDF/DOCX 抽取的文本）。多个关键词需同时出现在同一行（AND，默认不区分大小写）。
+在本地参考资料缓存中离线按行检索（不联网；包含 KaM Remake 的 Wiki、仓库文档、extracted/ 抽取文本，以及 .reference/manual/ 下的原版手册）。多个关键词需同时出现在同一行（AND，默认不区分大小写）。
 
 选项：
   --limit <N>        最多显示的匹配数（默认 30）
   --context <N>      每条匹配显示前后 N 行上下文（默认 0）
-  --file <子串>      只搜索相对路径包含该子串的文件（如 wiki、Controls）
+  --file <子串>      只搜索相对路径包含该子串的文件（如 wiki、extracted、manual）
   --case-sensitive   区分大小写
   -h, --help         显示本帮助
 
-首次使用或缓存为空时先运行：pnpm run reference:sync`;
+首次使用先运行：pnpm run reference:sync；导入原版手册用：pnpm run reference:manual -- --file <手册路径>`;
 
 function parseArgs(argv) {
   const options = { terms: [], limit: 30, context: 0, fileFilter: '', caseSensitive: false, help: false };
@@ -103,9 +107,9 @@ function main() {
     process.exitCode = 1;
     return;
   }
-  const hasCache = SOURCE_DIRS.some((dir) => existsSync(join(CACHE_DIR, dir)));
+  const hasCache = SEARCH_DIRS.some((dir) => existsSync(dir));
   if (!hasCache) {
-    console.error(`本地资料缓存不存在：${CACHE_DIR}\n请先运行：pnpm run reference:sync`);
+    console.error('本地资料缓存不存在：.reference/\n请先运行：pnpm run reference:sync（或 pnpm run reference:manual -- --file <手册路径>）');
     process.exitCode = 1;
     return;
   }
@@ -118,9 +122,9 @@ function main() {
   let scannedFiles = 0;
   let scannedLines = 0;
 
-  for (const sourceDir of SOURCE_DIRS) {
-    for (const file of walkFiles(join(CACHE_DIR, sourceDir))) {
-      const relativePath = `.reference/kam-remake/${sourceDir}/${file.slice(join(CACHE_DIR, sourceDir).length + 1).split('\\').join('/')}`;
+  for (const searchDir of SEARCH_DIRS) {
+    for (const file of walkFiles(searchDir)) {
+      const relativePath = relative(ROOT, file).split(sep).join('/');
       if (fileFilter && !relativePath.toLowerCase().includes(fileFilter) && !file.toLowerCase().includes(fileFilter)) {
         continue;
       }

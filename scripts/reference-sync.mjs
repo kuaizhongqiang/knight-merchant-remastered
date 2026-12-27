@@ -8,10 +8,10 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXTRACTABLE_EXTENSIONS, describeError, extractDocumentText } from './reference-extract-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_DIR = join(ROOT, '.reference', 'kam-remake');
-const PYTHON_HELPER = join(ROOT, 'scripts', 'reference-extract.py');
 const REPO = 'reyandme/kam_remake';
 const REPO_URL = `https://github.com/${REPO}`;
 const WIKI_URL = `${REPO_URL}/wiki`;
@@ -21,7 +21,6 @@ const PINNED_REPO_COMMIT = '5a192b5209f3181124339f1975215dc79fb28948';
 const PINNED_WIKI_COMMIT = 'b6302ab3ecdd0d885145442c2c90acdad364be96';
 const USER_AGENT = 'knight-merchant-reference-sync';
 const TEXT_EXTENSIONS = new Set(['.md', '.txt', '.script', '.xml', '.graphml', '.yml', '.yaml', '.json', '.csv']);
-const EXTRACTABLE_EXTENSIONS = new Set(['.pdf', '.docx']);
 const REPO_DOC_FILES = new Set([
   'README.md',
   'LICENSE.txt',
@@ -90,14 +89,6 @@ function hashText(text) {
 
 function hashBuffer(buffer) {
   return createHash('sha256').update(buffer).digest('hex');
-}
-
-function describeError(error) {
-  if (error instanceof Error) {
-    const stderr = typeof error.stderr === 'string' ? error.stderr.trim().split(/\r?\n/)[0] : '';
-    return stderr || error.message.split(/\r?\n/)[0];
-  }
-  return String(error);
 }
 
 async function fetchWithRetry(url, options = {}, tries = 3) {
@@ -300,7 +291,7 @@ async function syncExtractedTexts({ files, force, priorManifest }) {
       if (stalePath.startsWith(CACHE_DIR + sep)) await rm(stalePath, { force: true });
     }
     try {
-      const { text, method } = await extractBinaryText(sourcePath, ext);
+      const { text, method } = extractDocumentText(sourcePath, ext);
       await mkdir(dirname(extractedPath), { recursive: true });
       await writeFile(extractedPath, text, 'utf8');
       file.extracted = {
@@ -318,40 +309,6 @@ async function syncExtractedTexts({ files, force, priorManifest }) {
     }
   }
   return { extracted, reused, failures };
-}
-
-async function extractBinaryText(filePath, ext) {
-  const attempts = [];
-  const run = (command, args) =>
-    execFileSync(command, args, {
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-      env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-  const pythonCommands = process.env.PYTHON ? [process.env.PYTHON] : ['python', 'py'];
-  for (const python of pythonCommands) {
-    try {
-      const text = run(python, [PYTHON_HELPER, ext === '.pdf' ? 'pdf' : 'docx', filePath]);
-      if (!text.trim()) throw new Error('抽取结果为空');
-      return { text, method: `${python} + scripts/reference-extract.py` };
-    } catch (error) {
-      attempts.push(`${python}: ${describeError(error)}`);
-    }
-  }
-  try {
-    if (ext === '.pdf') {
-      const text = run('pdftotext', ['-layout', filePath, '-']);
-      if (!text.trim()) throw new Error('抽取结果为空');
-      return { text, method: 'pdftotext' };
-    }
-    const text = run('pandoc', ['-t', 'plain', filePath]);
-    if (!text.trim()) throw new Error('抽取结果为空');
-    return { text, method: 'pandoc' };
-  } catch (error) {
-    attempts.push(`${ext === '.pdf' ? 'pdftotext' : 'pandoc'}: ${describeError(error)}`);
-  }
-  throw new Error(attempts.join('；'));
 }
 
 async function syncWiki({ commit, force, priorManifest }) {

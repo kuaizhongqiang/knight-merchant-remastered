@@ -48,6 +48,7 @@ const REQUIRED_FILES = [
   'docs/reference/kam-remake/snapshot.md',
   'docs/reference/kam-remake/coverage.md',
   'docs/reference/kam-remake/local-search.md',
+  'docs/reference/original-manual.md',
   'docs/adr/0001-tech-baseline.md',
   'docs/adr/0002-tech-baseline.md',
   'docs/adr/0003-runtime-memory-and-ai.md',
@@ -64,6 +65,8 @@ const REQUIRED_FILES = [
   'scripts/reference-sync.mjs',
   'scripts/reference-search.mjs',
   'scripts/reference-extract.py',
+  'scripts/reference-manual.mjs',
+  'scripts/reference-extract-lib.mjs',
 ];
 
 const TEXT_EXTENSIONS = new Set([
@@ -246,6 +249,7 @@ if (existsSync(packagePath)) {
       'check',
       'reference:sync',
       'reference:search',
+      'reference:manual',
     ];
     for (const scriptName of requiredScripts) {
       if (typeof pkg.scripts?.[scriptName] !== 'string' || pkg.scripts[scriptName].trim() === '') {

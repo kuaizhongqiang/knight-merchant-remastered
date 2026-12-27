@@ -25,7 +25,8 @@
     "prepare": "node scripts/setup-git.mjs",
     "check:repo": "node scripts/check-repo.mjs",
     "reference:sync": "node scripts/reference-sync.mjs",
-    "reference:search": "node scripts/reference-search.mjs"
+    "reference:search": "node scripts/reference-search.mjs",
+    "reference:manual": "node scripts/reference-manual.mjs"
   },
   "dependencies": {
     "pixi.js": "8.24.0",
