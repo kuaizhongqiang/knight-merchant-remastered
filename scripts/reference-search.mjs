@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_DIR = join(ROOT, '.reference', 'kam-remake');
-const SOURCE_DIRS = ['repo', 'wiki'];
+const SOURCE_DIRS = ['repo', 'extracted', 'wiki'];
 const TEXT_EXTENSIONS = new Set(['.md', '.txt', '.script', '.xml', '.graphml', '.yml', '.yaml', '.json', '.csv']);
 
 const USAGE = `用法：pnpm run reference:search -- <关键词> [关键词...] [选项]
 
-在本地 KaM Remake 参考资料缓存中离线按行检索（不联网）。多个关键词需同时出现在同一行（AND，默认不区分大小写）。
+在本地 KaM Remake 参考资料缓存中离线按行检索（不联网；包含 Wiki、仓库文档与 extracted/ 下由 PDF/DOCX 抽取的文本）。多个关键词需同时出现在同一行（AND，默认不区分大小写）。
 
 选项：
   --limit <N>        最多显示的匹配数（默认 30）

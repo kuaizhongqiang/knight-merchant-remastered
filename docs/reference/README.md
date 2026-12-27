@@ -37,7 +37,7 @@
 | [kam-remake/source-map.md](kam-remake/source-map.md) | 仓库 Docs、Wiki 页面与关键源码目录/文件的地图 | 框架完成 |
 | [kam-remake/snapshot.md](kam-remake/snapshot.md) | 快照 commit、访问日期、复现命令与已核实事实 | 快照完成 |
 | [kam-remake/coverage.md](kam-remake/coverage.md) | 按系统列出整理状态、来源入口与目标文档 | 框架完成 |
-| [kam-remake/local-search.md](kam-remake/local-search.md) | 本地文本缓存（`.reference/`）同步与离线检索命令、许可边界与快照更新 | 工具说明 |
+| [kam-remake/local-search.md](kam-remake/local-search.md) | 本地文档缓存（`.reference/`，含 PDF/DOCX 抽取文本）同步与离线检索命令、许可边界与快照更新 | 工具说明 |
 | 各系统资料条目（待建） | 经济、建造、物流、人口/食物、军事、地图、脚本、AI 等 | 待整理，见覆盖矩阵 |
 | [_template.md](_template.md) | 资料条目模板 | 模板 |
 
@@ -55,7 +55,7 @@
 
 ## 5. 本地全文与检索
 
-- 原始文本（KaM Remake 仓库 Docs 文本与 Wiki Markdown）许可与素材边界不允许提交进本仓库；需要离线查阅时，用 `pnpm run reference:sync` 拉取到被 `.gitignore` 忽略的 `.reference/kam-remake/`，再用 `pnpm run reference:search -- <关键词>` 检索。
+- 原始文件（KaM Remake 仓库 Docs 下的文本/PDF/DOCX 等与 Wiki Markdown）在许可与素材边界上不允许提交进本仓库；需要离线查阅时，用 `pnpm run reference:sync` 拉取到被 `.gitignore` 忽略的 `.reference/kam-remake/`（PDF/DOCX 另抽取纯文本到 `extracted/`），再用 `pnpm run reference:search -- <关键词>` 检索。
 - 同步范围、命令、快照更新与常见问题见 [本地资料缓存与离线检索](kam-remake/local-search.md)。从缓存提炼进文档时仍只写摘要、结论编号与来源锚点，不复制原文。
 
 ## 6. 相关文档

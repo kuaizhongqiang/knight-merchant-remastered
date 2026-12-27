@@ -49,7 +49,7 @@
 | [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
 | [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证与待决项 |
 | [原版资料库](docs/reference/README.md) | 以 KaM Remake 仓库与 Wiki 为来源的项目总览、来源地图、快照、覆盖矩阵与引用规范（资料事实，不是我们的决定） |
-| [本地资料检索](docs/reference/kam-remake/local-search.md) | 把 KaM Remake 文档文本与 Wiki 同步到本地缓存并离线全文检索；原文不入库、不随包分发 |
+| [本地资料检索](docs/reference/kam-remake/local-search.md) | 把 KaM Remake 文档（含 PDF/DOCX 抽取文本）与 Wiki 同步到本地缓存并离线全文检索；原文不入库、不随包分发 |
 | [复刻设计文档体系](docs/design/00-document-system.md) | 资料事实与我们的设计如何分层、状态标记、从资料到决定的流程与系统规格模板 |
 | [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档与迁移草案（待评审） |
 | [内容命名空间 ADR（Proposed）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案草案（待评审） |

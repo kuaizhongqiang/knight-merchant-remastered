@@ -11,7 +11,7 @@
 | [Docs/Readme/getting-started_eng.md](https://github.com/reyandme/kam_remake/blob/5a192b5209f3181124339f1975215dc79fb28948/Docs/Readme/getting-started_eng.md)（及 ger / pol / rus） | 玩家入门、安装、功能说明 | 玩家侧功能与操作认知 | 仅登记，待读 |
 | [Docs/Readme/technical.md](https://github.com/reyandme/kam_remake/blob/5a192b5209f3181124339f1975215dc79fb28948/Docs/Readme/technical.md) | 技术栈、对原版资源的依赖、贡献入口、专用服务器说明 | 项目技术概览与合规提醒 | 已浏览 |
 | Docs/Readme/how-to-generate-readme-as-HTML.md、Readme_{eng,ger,pol,rus}.html、readme.css、Readme/Readme/metadata_*.yml | README 的 HTML 生成说明与产物 | 文档流水线 | 低价值（仅登记） |
-| [Docs/Dynamic Mapping Tutorial/](https://github.com/reyandme/kam_remake/tree/5a192b5209f3181124339f1975215dc79fb28948/Docs/Dynamic%20Mapping%20Tutorial) | instruction.pdf / instruction.docx、mapper.script、maputils.script、样例地图与脚本 | KMR 动态地图/变体任务的脚本用法 | 仅登记，待读（只作抽象理解） |
+| [Docs/Dynamic Mapping Tutorial/](https://github.com/reyandme/kam_remake/tree/5a192b5209f3181124339f1975215dc79fb28948/Docs/Dynamic%20Mapping%20Tutorial) | instruction.pdf（3 页）/ instruction.docx、mapper.script、maputils.script、样例地图与脚本 | KMR 动态地图/变体任务的脚本用法 | instruction.pdf 文本已浏览（3 页）并纳入本地缓存；样例地图/脚本只作抽象理解 |
 | [Docs/ScriptingPlugins/](https://github.com/reyandme/kam_remake/tree/5a192b5209f3181124339f1975215dc79fb28948/Docs/ScriptingPlugins) | Notepad++ 语法定义、VS Code 片段、ScriptsLib/consts.script | 脚本编辑辅助与常量 | 仅登记，待读 |
 | [Docs/Misc/](https://github.com/reyandme/kam_remake/tree/5a192b5209f3181124339f1975215dc79fb28948/Docs/Misc) | Interpolater 图形制作流程说明、构建流程图（graphml + png） | 资产与构建背景 | 仅登记 |
 | 根目录 `Changelog.txt`、`Changelog (r6720-r8999, needs pruning).txt` | 版本变更记录 | 判断“KMR 改动 / 原版继承”的一手线索 | 仅登记，待查 |

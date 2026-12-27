@@ -7,7 +7,8 @@
 
 为了让原版资料（当前以 KaM Remake 仓库与 Wiki 为准）不必每次联网查找，本项目提供本地缓存与离线检索：
 
-- 把 KaM Remake 的**文档文本**下载到 `.reference/kam-remake/`，可直接用编辑器或 `rg` 查看；
+- 把 KaM Remake 的**文档**（含 `Docs/` 下的 PDF/DOCX 等文件）下载到 `.reference/kam-remake/`，可直接用编辑器或 `rg` 查看；
+- 把 PDF/DOCX 抽取为纯文本放到 `.reference/kam-remake/extracted/`，纳入离线检索（截图/图片不做 OCR）；
 - 提供 `pnpm run reference:search` 命令，离线按行检索并显示 `文件:行号` 与上下文；
 - 从本地资料提炼进文档时，仍按 [资料库索引](../README.md) 写摘要、结论编号与来源锚点，不直接搬原文。
 
@@ -33,18 +34,20 @@ pnpm run reference:search -- attack target --limit 50 --context 2 --file wiki
 - 检索选项：`--limit <N>`（最多显示条数，默认 30）、`--context <N>`（前后上下文行数，默认 0）、`--file <子串>`（按相对路径过滤，如 `wiki`、`Controls`）、`--case-sensitive`（区分大小写）。
 - 关键词用英文更容易命中：Wiki 与仓库 `Docs/` 以英文为主（少量俄语副本），中文主要出现在我们自己的摘要里。
 - 可选环境变量 `GITHUB_TOKEN`：GitHub API 未认证限流时设置后可提高额度；脚本在 API 不可用时会回退到 `raw.githubusercontent.com`。
+- 文本抽取依赖（按需、可选）：PDF 用本机 Python 的 PyMuPDF（`import fitz`）或 `pdftotext`；DOCX 用 `python-docx` 或 `pandoc`；可用环境变量 `PYTHON` 指定解释器。缺少工具时只下载原文件并给出警告，不影响同步；嵌入的截图/图片不做 OCR。
 - 检索完全离线（只读本地文件）；只有同步（首次、`--force`、`--update`）需要联网。
 
 ## 4. 同步范围与快照
 
 | 来源 | 固定快照 | 内容 | 缓存位置 | 许可 |
 | --- | --- | --- | --- | --- |
-| KaM Remake 仓库 `reyandme/kam_remake` | `master@5a192b5` | `README.md`、`LICENSE.txt`、`Changelog*.txt`、`KaM_Remake_Settings_ini_readme.txt`、`Modding graphics/Readme.txt`、`Docs/` 与 `.ai/` 下的文本（`.md/.txt/.script/.xml/.graphml/.yml/.yaml/.json/.csv`），共 33 个文件 | `.reference/kam-remake/repo/`（保持原相对路径） | AGPL-3.0 |
+| KaM Remake 仓库 `reyandme/kam_remake` | `master@5a192b5` | `README.md`、`LICENSE.txt`、`Changelog*.txt`、`KaM_Remake_Settings_ini_readme.txt`、`Modding graphics/Readme.txt`、`Docs/` 下的**全部文件**与 `.ai/` 下的文本，共 50 个：33 个可检索文本（`.md/.txt/.script/.xml/.graphml/.yml/.yaml/.json/.csv`）+ 17 个其他文件（PDF/DOCX/ZIP/MAP/DAT/PNG 等 12 个二进制、4 个生成的 HTML、1 个 CSS） | `.reference/kam-remake/repo/`（保持原相对路径） | AGPL-3.0 |
 | KaM Remake Wiki `kam_remake.wiki` | `b6302ab` | 全部 Markdown，共 38 页（含 `_Sidebar.md` 与俄语副本） | `.reference/kam-remake/wiki/` | 未见单独许可声明；仅本地研究 |
-| 不下载 | — | 源码（`src/`、`Utils/` 等）、美术、音频、地图，以及 `Docs/` 内的 PDF/DOCX/ZIP/MAP/DAT/PNG 等 12 个二进制或非文本文档 | 记录在 `manifest.json` 的 `skipped` | — |
+| PDF/DOCX 抽取文本 | 来自上面的 `instruction.pdf`（3 页）与 `instruction.docx` | 抽取为纯文本后共 2 个文件，可被 `reference:search` 检索 | `.reference/kam-remake/extracted/<原相对路径>.txt` | 派生自 AGPL-3.0 文档；仅本地研究 |
+| 不下载 | — | 源码（`src/`、`Utils/` 等）、美术、音频与 `Docs/` 之外的素材；缓存中的图片/截图不做 OCR | `manifest.json` 的 `files` 记录已下载内容、`extractionFailures` 记录抽取失败 | — |
 
-- 每次同步生成 `.reference/kam-remake/manifest.json`（快照、文件字节数、sha256、来源链接、跳过清单）与 `README.md`（缓存说明与文件清单）。
-- 再次运行会跳过未变文件（按快照、Git blob 与本地文件哈希校验）；`--force` 强制重下。
+- 每次同步生成 `.reference/kam-remake/manifest.json`（快照、文件字节数、sha256、来源链接、抽取记录与抽取失败记录）与 `README.md`（缓存说明与文件清单）。
+- 再次运行会跳过未变文件（按快照、Git blob 与本地文件哈希校验），抽取文本按二进制源文件哈希复用；`--force` 强制重下并重抽取；源文件变化时会删除旧抽取文本并重新抽取。
 - `--update` 只更新本地缓存；**不会**自动修改本仓库的 [快照与复核](snapshot.md)，需要人工复核并回写锚点。
 
 ## 5. 快照更新与复核流程
@@ -61,6 +64,8 @@ pnpm run reference:search -- attack target --limit 50 --context 2 --file wiki
 - **提示“本地资料缓存不存在”**：先运行 `pnpm run reference:sync`。
 - **检索不到中文关键词**：Wiki 与仓库 Docs 以英文为主，请改用英文关键词（如 `school`、`attack`、`food`、`stone`）。
 - **GitHub API 限流**：设置 `GITHUB_TOKEN` 环境变量后重跑，或等限流重置；脚本会在 API 不可用时回退到 `raw.githubusercontent.com`（较慢但可行）。
+- **PDF/DOCX 没有抽取文本**：安装本机 Python 与 PyMuPDF / python-docx（或 `pdftotext` / `pandoc`）后重跑 `pnpm run reference:sync -- --force`；也可查看 `.reference/kam-remake/manifest.json` 的 `extractionFailures`。嵌入图片/截图不做 OCR。
+- **PDF 含什么**：仓库目前只有 `Docs/Dynamic Mapping Tutorial/instruction.pdf`（3 页，Grayter 的动态地图/变体任务教程）与同名 DOCX；没有 1998 原版游戏手册 PDF。如需原版手册，须另找合法来源并先解决许可问题。
 - **想找源码或数值表**：当前缓存不含源码与数据表；按 [来源地图](source-map.md) 的 `KMR-SRC` 入口在线核对或另行本地研究，不要把源码或数据表复制进仓库。
 - **无网络时**：已有缓存的情况下 `reference:search` 可正常离线使用；首次同步与 `--update` 需要联网。
 

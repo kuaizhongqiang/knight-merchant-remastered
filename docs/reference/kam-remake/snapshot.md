@@ -26,6 +26,8 @@
 | `KMR-OVR-009` | 动态任务脚本写在 `Maps\<map>\<map>.script`，为 PascalScript；通过 Events / States / Actions / Utils 与游戏交互；任务加载时校验；tick 事件每秒 10 次 | [Wiki MissionScriptsDynamic@b6302ab](https://github.com/reyandme/kam_remake/wiki/MissionScriptsDynamic) | 未知（KMR 的脚本系统，未核实 1998 原版是否有同等能力） | B |
 | `KMR-OVR-010` | 图形模组通过修改 `Modding graphics` 目录下的 PNG、偏移与掩码文件替换图形；HD 动画暂无公开文档 | [Wiki Modding-graphics@b6302ab](https://github.com/reyandme/kam_remake/wiki/Modding-graphics) | 未知 | B |
 | `KMR-OVR-011` | 源码按领域分目录（`src/` 下含 `ai`、`game`、`hands`、`houses`、`units`、`mission`、`scripting`、`terrain`、`pathfinding`、`net`、`res`、`gui`、`maped`、`render`、`settings` 等）；仓库 `.ai/rules/project-layout.md` 说明游戏会话、全局实例与源码布局 | 仓库目录列表@5a192b5；[.ai/rules/project-layout.md@5a192b5](https://github.com/reyandme/kam_remake/blob/5a192b5209f3181124339f1975215dc79fb28948/.ai/rules/project-layout.md) | 未知 | A |
+| `KMR-OVR-012` | KaM Remake 仓库（`master@5a192b5`）里的 PDF/Office 文档只有 `Docs/Dynamic Mapping Tutorial/instruction.pdf`（3 页）与同目录的 `instruction.docx`；没有 1998 原版游戏手册 PDF | 仓库目录列表@5a192b5；PDF 文本抽取（本地 `.reference/kam-remake/extracted/Docs/Dynamic Mapping Tutorial/instruction.pdf.txt`） | 未知（教程属社区内容） | A |
+| `KMR-OVR-013` | `instruction.pdf` 是 Grayter 的动态地图/变体任务教程：用 CampaignData 记录跨任务选择、用 mapper.script 解析地图日志、以 MapTilesArraySetS 合并地图、处理过场与 OnTick 坐标，并用 `{$I maputils.script}` 复用代码；部分代码以嵌入图片/截图呈现 | PDF 文本抽取（3 页，本地缓存；截图未做 OCR） | 未知 | B |
 
 ## 3. 本次明确未核实（不得当作事实）
 
@@ -50,7 +52,7 @@ git -C <临时目录>/kam_remake rev-parse HEAD
 
 - 2026-12-27 拉取时 `sparse-checkout set src Docs` 因源码与文档数量多、网络较慢耗时较长；也可以按需用 GitHub 网页按文件读取。
 - 拉取后只把结论、文件路径与链接写进仓库；不把第三方源码、Wiki 文本、地图或素材复制进仓库，`.gitignore` 不作依赖。
-- 也可以使用本地缓存脚本：`pnpm run reference:sync` 会把仓库文档文本与 Wiki Markdown 同步到 `.reference/kam-remake/`（已被 gitignore），`pnpm run reference:search -- <关键词>` 可离线检索；详见 [本地资料缓存与离线检索](local-search.md)。原始文本不入库，也不随包分发。
+- 也可以使用本地缓存脚本：`pnpm run reference:sync` 会把 `Docs/` 下全部文档（含 PDF/DOCX/ZIP/MAP/DAT/PNG 等）与 Wiki Markdown 同步到 `.reference/kam-remake/`（已被 gitignore），并将 PDF/DOCX 抽取为 `extracted/` 下的纯文本；`pnpm run reference:search -- <关键词>` 可离线检索。详见 [本地资料缓存与离线检索](local-search.md)。原始文件与抽取文本都不入库，也不随包分发。
 
 ## 5. 引用锚点模板
 
@@ -65,6 +67,7 @@ git -C <临时目录>/kam_remake rev-parse HEAD
 | --- | --- | --- |
 | 2026-12-27 | 拉取仓库与 Wiki 快照；核对 README、`Docs/Readme/technical.md`、`LICENSE.txt`、Wiki Home / Controls / AI / Glossary / Campaigns / MissionScriptsStatic / MissionScriptsDynamic / Mission-Editing / Modding-graphics / House-unlocking-order / Dynamic-Mapping-Tutorial；查询 `src/` 主要目录文件列表 | 记录于本页事实表；未实机验证，未逐系统整理 |
 | 2026-12-27 | 新增本地资料缓存与离线检索工具并实际同步：仓库文档文本 33 个、Wiki 38 页，跳过 12 个二进制/非文本文档；重复同步 0 个变化 | 缓存位于 `.reference/kam-remake/`（不进版本库），哈希与来源记录在其 `manifest.json`；未改变本页事实结论 |
+| 2026-12-27 | 扩展本地缓存：仓库 `Docs/` 下全部文件（仓库文档共 50 个：33 文本 + 17 其他，含 PDF/DOCX/ZIP/MAP/DAT/PNG/HTML/CSS）与 Wiki 38 页；PDF/DOCX 抽取文本 2 个；带 `GITHUB_TOKEN` 重跑增量同步 | 0 个文件变化、2 个抽取文本复用；缓存位于 `.reference/kam-remake/`（不进版本库），新增 `KMR-OVR-012`、`KMR-OVR-013` |
 
 ## 7. 相关文档
 

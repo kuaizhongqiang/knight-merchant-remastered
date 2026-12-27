@@ -20,7 +20,8 @@
 - 新增 [Proposed ADR-0004（确定性与存档）](docs/adr/0004-simulation-and-save.md) 与 [Proposed ADR-0005（内容命名空间）](docs/adr/0005-content-namespace.md)；编号由交接文档的 0002/0003 顺延，状态保持 Proposed。
 - 新增 [原版资料库](docs/reference/README.md) 与 KaM Remake 资料框架：资料库索引与引用规范、项目总览、仓库 Docs / Wiki / 源码目录来源地图、固定快照（仓库 `5a192b5`、Wiki `b6302ab`）与系统覆盖矩阵；只做事实摘要与链接引用，不复制 KaM Remake 的代码、Wiki 原文、数据表或素材。
 - 新增 [复刻设计文档体系与写作规范](docs/design/00-document-system.md)、[系统规格模板](docs/design/_template-system-spec.md) 与 [资料条目模板](docs/reference/_template.md)：明确“资料事实 vs 我们的设计”分层、状态标记、从资料到决定的流程与追溯方式。
-- 新增本地资料库缓存与离线检索：`pnpm run reference:sync` 按固定快照（仓库 `5a192b5`、Wiki `b6302ab`）把 KaM Remake 文档文本（33 个）与 Wiki Markdown（38 页）下载到被 gitignore 的 `.reference/kam-remake/` 并生成哈希清单；`pnpm run reference:search -- <关键词>` 离线按行检索，支持 `--limit`、`--context`、`--file`、`--case-sensitive`。原始文本不提交、不随包分发，用法与许可边界见 [本地资料缓存与离线检索](docs/reference/kam-remake/local-search.md)。
+- 新增本地资料库缓存与离线检索：`pnpm run reference:sync` 按固定快照（仓库 `5a192b5`、Wiki `b6302ab`）把 KaM Remake 的 `Docs/` 下全部文档（仓库文档 50 个，含 PDF/DOCX/ZIP/MAP/DAT/PNG 等 12 个二进制与 4 个 HTML、1 个 CSS）与 Wiki Markdown（38 页）下载到被 gitignore 的 `.reference/kam-remake/` 并生成哈希清单；`pnpm run reference:search -- <关键词>` 离线按行检索，支持 `--limit`、`--context`、`--file`、`--case-sensitive`。原始文件不提交、不随包分发，用法与许可边界见 [本地资料缓存与离线检索](docs/reference/kam-remake/local-search.md)。
+- 本地缓存支持 PDF/DOCX 文本抽取：新增 `scripts/reference-extract.py`，把 `instruction.pdf`（3 页动态地图教程）与 `instruction.docx` 抽取为 `extracted/` 下可检索纯文本并纳入 `reference:search`（本机可选 PyMuPDF / python-docx 或 pdftotext / pandoc；缺失时警告并保留原文件）；抽取文本按源文件哈希复用，原文与抽取文本均不入库、不随包分发。
 
 ### Changed
 

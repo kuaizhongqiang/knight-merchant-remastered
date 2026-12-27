@@ -63,6 +63,7 @@ const REQUIRED_FILES = [
   'scripts/check-repo.mjs',
   'scripts/reference-sync.mjs',
   'scripts/reference-search.mjs',
+  'scripts/reference-extract.py',
 ];
 
 const TEXT_EXTENSIONS = new Set([
