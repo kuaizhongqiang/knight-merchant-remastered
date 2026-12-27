@@ -1,7 +1,7 @@
 # 工程架构（基线）
 
 > 状态：基线 v0.2 · 2026-12-27
-> 本文定义代码落地后必须遵守的长期边界。当前技术基线见 [ADR-0002](adr/0002-tech-baseline.md)，内存、调度与 AI 行为约束见 [ADR-0003](adr/0003-runtime-memory-and-ai.md)。依赖与最小工具链已落地，版本与命令以 `package.json` 为准。
+> 本文定义代码落地后必须遵守的长期边界。当前技术基线见 [ADR-0002](adr/0002-tech-baseline.md)，内存、调度与 AI 行为约束见 [ADR-0003](adr/0003-runtime-memory-and-ai.md)。依赖与最小工具链已落地，版本与命令以 `package.json` 为准。设计讨论与待决项见 [设计文档索引](design/README.md)。
 
 ## 目标与约束
 
@@ -100,6 +100,8 @@ docs/              # 产品、设计、ADR 与规范
 - 存档格式变更必须提升 schema 版本并提供迁移函数与“旧档 → 新档”回归样本；迁移逻辑属于 `core` 或独立版本化模块。
 - 内容 ID（建筑、货物、配方、单位、关卡）发布后不复用、不静默改义；删除或改义必须有迁移策略。
 - 存档哈希只覆盖权威状态（不含渲染/界面状态），用于黄金场景与存读档一致性测试。
+- 内容命名空间方案见 [Proposed ADR-0005](adr/0005-content-namespace.md)：运行时与存档的 ID 拟统一为 `命名空间:名称`（内置内容使用 `base:` 前缀），模组按各自命名空间扩展；在 ADR 被接受前，现行 `snake_case` ID 规范继续有效。
+- 模组与编辑器方向已确认（见 [模组设计](design/02-modding.md)）：内容注册表与校验需要为命名空间、只增不覆盖与数据/素材边界预留位置；但模组只含数据与素材、不运行代码、M1 地基、M2 内部地图编辑器与 v1.0 之后开放仍是草案，需经确认与 ADR 评审后实施。
 
 ## 性能预算（初始目标，M1/M2 实测校准）
 
@@ -145,3 +147,5 @@ docs/              # 产品、设计、ADR 与规范
 - [ADR-0001：Web 优先的 TypeScript + PixiJS 技术基线](adr/0001-tech-baseline.md) — Superseded by ADR-0002，保留历史依据
 - [ADR-0002：TypeScript 技术路线与 Web + Windows（Electron）基线](adr/0002-tech-baseline.md) — 当前生效
 - [ADR-0003：低分配运行时与可观察 AI 行为基线](adr/0003-runtime-memory-and-ai.md) — 当前生效
+- [ADR-0004：确定性与存档（Proposed）](adr/0004-simulation-and-save.md) — 草案提议，尚未接受
+- [ADR-0005：内容命名空间（Proposed）](adr/0005-content-namespace.md) — 草案提议，尚未接受
