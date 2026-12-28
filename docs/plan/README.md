@@ -1,7 +1,7 @@
 # 实时开发计划总览
 
-> 状态：实时跟踪 · 版本：v0.3 · 更新：2026-12-28
-> 关联：Issue `#19`、Issue `#22`、Issue `#49` · 权威依据：[路线图](../ROADMAP.md)、[游戏概念](../GAME_CONCEPT.md)、[架构](../ARCHITECTURE.md)
+> 状态：实时跟踪 · 版本：v0.4 · 更新：2026-12-28
+> 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 权威依据：[路线图](../ROADMAP.md)、[游戏概念](../GAME_CONCEPT.md)、[架构](../ARCHITECTURE.md)
 > 更新规则：每个相关 PR 同步状态、证据与阻塞；仅记录已核实事实，未查证写“未知/待验证”，不预填未实测数值。
 
 本目录是三阶段路线的**执行与状态层**，与静态基线文档分工：[ROADMAP](../ROADMAP.md) 定方向与退出标准，本目录与 [系统规格](../design/systems/) 记录工作包、规则状态、资产状态、验收证据和开放问题。
@@ -10,19 +10,19 @@
 
 | 阶段 / 层 | 当前状态 | 阻塞或待拍板 | 备注 | 责任入口 | 更新日期 | 关联 PR/Issue |
 | --- | --- | --- | --- | --- | --- | --- |
-| 策划阶段 | 进行中 | Q-17a、Q-18～Q-26、Q-15a、Q-15b、P-1~P-6 文档与数值核验 | 前置基线已完成；D-01~D-05 决策已拍板；规则类待拍板统一见开放问题清单 | [策划阶段清单](01-planning-phase.md) | 2026-12-28 | `#19`、`#22`、`#49` |
+| 策划阶段 | 进行中 | Q-20a（金币链拓扑）、P-4 数值与 CON-Q1/MOV-Q1/POP-Q1/MIL-Q1/ECO-Q1 局部待定、ADR-0006/0007/0008 待 Accepted | 前置基线已完成；D-01~D-05 决策已拍板；Q-06～Q-10、Q-15a/b、Q-17b、Q-18～Q-21、Q-23～Q-25 已由 Issue `#51` 拍板；Q-17a/Q-22/Q-26 方向已拍板、待对应 ADR Accepted；Q-11～Q-14 待验证 | [策划阶段清单](01-planning-phase.md) | 2026-12-28 | `#19`、`#22`、`#49`、`#51` |
 | B0 工程与规范底座 | 已落地 | 无 | 随 PR 增量维护 | [首版工作包](02-first-release.md) | 2026-12-28 | `#15`、`#22` |
-| B1 权威模拟底座 | 未开始 | Q-17a（M1-02/M1-03/M1-05）、Q-26（M1-01/M1-05）、Q-22（仅阻塞 M1-06） | 仅 20 Hz 时钟常量与单测；ADR-0004 已接受；作弊开关与 HandId 契约待拍板 | [simulation-core](../design/systems/simulation-core.md) | 2026-12-28 | `#22`、`#49` |
-| B2 内容与扩展预留 | 未开始 | Q-19（ID 字符集细则） | 仅 `assets/manifest` 实体；ADR-0005 已接受，按 `base:` 规则实现 | [content-registry](../design/systems/content-registry.md) | 2026-12-28 | `#22`、`#49` |
-| B3 世界与表现底座 | 未开始 | Q-15a（仅阻塞 M2-05） | 默认键位与缩放初值已定（[UX_CONTROLS](../UX_CONTROLS.md)），待试玩微调；M2-04 仅渲染冒烟 | [UX_CONTROLS](../UX_CONTROLS.md) | 2026-12-28 | `#22`、`#49` |
-| S1 地形与路网 | 未开始 | Q-23（修路模型/成本/施工中道路，阻塞 M3-02） | 道路仅横竖 4 向、斜向阶梯式已确认；窄路降效归 S4a（M3-06），每格 1 单位与侧身拥堵归 S4b（M4-04） | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) | 2026-12-28 | `#22`、`#49` |
-| S2 建筑与施工 | 未开始 | CON-Q1（M3-04 断言）、Q-08（解锁顺序待拍板）、Q-23（道路施工归属 M3-02/M3-06） | 基础单位/搬运/建筑工最小任务与窄路降效归 S4a（M3-06 先行）；M3 串行顺序见首版工作包 | [construction](../design/systems/construction.md) | 2026-12-28 | `#22`、`#49` |
-| S3 货物与生产链 | 未开始 | Q-18（生产周期与数值核验）、Q-20（金币链/模型）、ECO-Q1（采集数值，P-4） | 首版最小数值表按原版搬用或拍板结果填入；采集链与生产链按 M4-01/M4-06 分工 | [economy-production](../design/systems/economy-production.md) | 2026-12-28 | `#22`、`#49` |
-| S4 单位与物流 | 未开始 | Q-12、Q-14（运输规则与数值节奏待试玩验证）、Q-24（饥饿任务抢占）、MOV-Q1（M3-06 初始人口，P-4） | S4a 前置 B1–B3/M2（不前置 S1 全层），窄路降效在 M3-06 最小实现；S4b 前置 S3、S4a，含每格 1 单位/侧身拥堵（M4-04） | [units-movement](../design/systems/units-movement.md) | 2026-12-28 | `#22`、`#49` |
-| S5 人口、招募与食物 | 未开始 | Q-18（数值核验）、Q-20（金币来源）、Q-21（兵源转化）、Q-24（饱食适用对象/抢占）、Q-25（食堂供餐链）、POP-Q1（转岗/初始人数，P-4） | 草案数值已确认，待试玩验证；金币链、兵源转化、进食对象与供餐等待拍板 | [population-food](../design/systems/population-food.md) | 2026-12-28 | `#22`、`#49` |
-| S6 军事与战斗 | 未开始 | Q-18（军事细则核验）、Q-21（兵源转化）、MIL-Q1（兵种/装备/训练比例，P-4） | 学堂平民+装备转化兵源为候选方案，待 Q-21 拍板 | [military-combat](../design/systems/military-combat.md) | 2026-12-28 | `#22`、`#49` |
-| 官方修改器页面 | 未开始 | Q-17a（命令通道前置）、Q-17b（呼出键位、锁定语义、1 tick 是否消耗材料） | 功能范围已确认；作弊开关语义待 Q-17a 拍板 | [cheat-console](../design/systems/cheat-console.md) | 2026-12-28 | `#22`、`#49` |
-| P 对战模式 / 任务模式 | 未开始 | 对战地图与任务内容规格待锁定（P-5）；Q-20、Q-21、Q-23 | M6 并行、不阻塞 M7；M6 全部验收通过阻塞 M8-05 发布验收 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) | 2026-12-28 | `#22`、`#49` |
+| B1 权威模拟底座 | 未开始 | ADR-0006（Q-17a，M1-02/M1-03/M1-05）、ADR-0008（Q-26，M1-01/M1-05）、ADR-0007（Q-22，仅阻塞 M1-06）待 Accepted | 仅 20 Hz 时钟常量与单测；ADR-0004 已接受；作弊开关与 HandId 契约方向已拍板（Issue `#51`），待 ADR Accepted 后生效 | [simulation-core](../design/systems/simulation-core.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| B2 内容与扩展预留 | 未开始 | Q-19 剩余细则待 M0-02 定稿（长度上限、其他保留字、命名空间所有权/冲突登记） | 仅 `assets/manifest` 实体；ADR-0005 已接受，Q-19=A 明确合法字符严格 `[a-z][a-z0-9_]*`，按 `base:` 规则实现 | [content-registry](../design/systems/content-registry.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| B3 世界与表现底座 | 未开始 | 无 | 默认键位与缩放初值已定（[UX_CONTROLS](../UX_CONTROLS.md)，Q-09=A，待试玩微调）；Q-15a=A 本地化结构已定；Q-15b=A 分项按 M8-01/M8-02/M8-03 时点锁定；M2-04 仅渲染冒烟 | [UX_CONTROLS](../UX_CONTROLS.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| S1 地形与路网 | 未开始 | 修路成本/耗时原版核验（Q-23=A；查不到按 Q-07/Q-18 降级） | 道路仅横竖 4 向、斜向阶梯式已确认；Q-23=A 工人施工：规划→施工中→完工，建筑工/修路任务现场推进，完工后才并入可通行道路图与连通分量；窄路降效归 S4a（M3-06），每格 1 单位与侧身拥堵归 S4b（M4-04） | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| S2 建筑与施工 | 未开始 | CON-Q1（M3-04 断言，P-4 初值） | 解锁顺序按 Q-08=B 暂用 KMR 房屋解锁顺序占位并标『KMR 事实，非原版』，待一手核验替换；Q-23=A 道路施工归属 M3-02/M3-06；基础单位/搬运/建筑工最小任务与窄路降效归 S4a（M3-06 先行）；M3 串行顺序见首版工作包 | [construction](../design/systems/construction.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| S3 货物与生产链 | 未开始 | Q-20a（金币链拓扑：金矿→金币一步链 vs 金矿→铸币→金币两步链）、ECO-Q1（采集数值，P-4） | 金币按 Q-20=C 为普通货物写入 `goods.ts`，占仓库 500 容量、逐件搬运、招募从所属仓库扣金币货物，不设阵营金币账户；Q-07=A 未确认数值由 P-4 原创补齐并标来源；Q-18=A 降级矩阵已生效；采集链与生产链按 M4-01/M4-06 分工 | [economy-production](../design/systems/economy-production.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| S4 单位与物流 | 未开始 | Q-12、Q-14（运输规则与数值节奏待试玩验证）、MOV-Q1（M3-06 初始人口，P-4） | S4a 前置 B1–B3/M2（不前置 S1 全层），窄路降效在 M3-06 最小实现；Q-24=A 所有受控人形单位需进食（阈值 1/4），达阈值完成当前原子取放后离岗；S4b 前置 S3、S4a，含每格 1 单位/侧身拥堵（M4-04） | [units-movement](../design/systems/units-movement.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| S5 人口、招募与食物 | 未开始 | Q-20a（金币链拓扑影响招募金币货物来源）、Q-12、Q-14（供餐节奏待试玩验证）、POP-Q1（转岗/初始人数，P-4） | Q-21=A 兵营消耗平民+装备训练士兵（装备训练完成时绑定单位）；Q-24=A 阈值 1/4、饱食上限 20 分钟、归零死亡；Q-25=A 食堂库存与补货、军队送粮、有限等待返岗与停工子原因；金币按 Q-20=C 普通货物 | [population-food](../design/systems/population-food.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| S6 军事与战斗 | 未开始 | MIL-Q1（装备/训练比例与成本周期，P-4）、原版军事细则合法核验 | Q-10 已关闭：兵种/军事数据照搬原版（合法核验，不复制专有数据文件），AI 研究原代码提炼规则后重写、不照搬代码/数值；Q-21=A 兵营已进首版，M5-03 首次登记 `buildings.ts` | [military-combat](../design/systems/military-combat.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| 官方修改器页面 | 未开始 | ADR-0006（Q-17a）待 Accepted | Q-17b=A 已拍板：F10 呼出（可重绑定）、右侧独立可关闭面板、锁定=下限、1 tick 完成仍结算材料与成本、各本地模式默认关闭且开关入存档；Q-17a=A 方向（双条件放行等）待 ADR-0006 Accepted | [cheat-console](../design/systems/cheat-console.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| P 对战模式 / 任务模式 | 未开始 | 对战地图与任务内容规格待锁定（P-5）；Q-20a（金币链拓扑）；ADR-0008（Q-26）待 Accepted | M6 并行、不阻塞 M7；M6 全部验收通过阻塞 M8-05 发布验收 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) | 2026-12-28 | `#22`、`#49`、`#51` |
 | 发布形态 | 未开始 | M6 全部验收通过（M8-05 前置）、名称与商标初步检索（M0-03）、发布前终检 | 名称初步检索前移至 M0-03；M8-05 前需完成 M6 | [首版工作包](02-first-release.md) | 2026-12-28 | `#22`、`#49` |
 | 后续开发 | 未开始 | 各项启动前写 Issue 与 ADR | 仅候选池 | [后续开发候选池](03-follow-up.md) | 2026-12-28 | `#22` |
 
