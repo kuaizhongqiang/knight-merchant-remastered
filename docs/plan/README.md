@@ -48,6 +48,7 @@
 **验证与开放问题**
 - [verification-matrix.md](verification-matrix.md) — 逐层验收矩阵与证据状态
 - [open-questions.md](open-questions.md) — 未知、待验证与待拍板清单
+ - [decisions.md](decisions.md) — 已拍板决策记录（从开放问题清单移出的已解决项）
 
 ## 维护纪律
 
@@ -55,7 +56,7 @@
 2. 计划条目先有 Issue 再进入实现；范围变化先改 Issue 或写 ADR，再回写本目录与 [路线图](../ROADMAP.md)。
 3. 原作/KMR 事实只带来源锚点写入 [原版资料库](../reference/README.md)（`KMR-*`）；原版一手/实机记录用 `ORIG-*` 写入 `docs/reference/original/`；本目录引用条目编号，不复制 KMR 代码、数据表或素材。
 4. 验收证据必须指向真实测试命令、报告或截图；未运行的检查不得标为通过；`pnpm run check:repo` 只校验格式与本地链接，不替代人工语义评审。
-5. 全局 Q 编号只在 [open-questions.md](open-questions.md) 定义与改状态；系统规格只引用，不重定义。
+5. 全局 Q 编号在 [open-questions.md](open-questions.md)（未决）与 [decisions.md](decisions.md)（已拍板归档）定义与改状态；系统规格只引用，不重定义。
 6. 已接受的 ADR 不回写；实现细则写入系统规格或新 ADR 提案。
 7. 看板阻塞列必须与 [open-questions.md](open-questions.md) 中未解决且阻塞该层的项一致；已解决项不得出现在阻塞列。系统规格 §12 只使用带系统前缀的局部编号，不重定义全局 Q 状态。
 
