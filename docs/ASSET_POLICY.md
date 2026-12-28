@@ -51,8 +51,9 @@
 | `modifications` | 对原素材的修改摘要；未修改写“无” |
 | `ai_assisted` | 是否使用生成式 AI；是则附提示词记录路径与人工修改说明 |
 | `status` | `planned` / `approved` / `deprecated`；无证据不得标 `approved` |
+| `stage` | `status: planned` 时必填：`placeholder`（临时占位）或 `sample`（待评审样张）；`approved` 条目可省略；用于 release 构建过滤出只含 `approved` 的资产清单 |
 
-清单与文件必须一一对应；删除、替换资产时同步更新状态并保留旧许可证证据，不能直接抹掉历史。
+清单与文件必须一一对应：`assets.json` 只登记文件实际存在于仓库的条目（含已登记的临时占位与待评审样张），未产出文件的纯计划只留在 [资产清单计划](plan/assets-inventory.md)；删除、替换资产时同步更新状态并保留旧许可证证据，不能直接抹掉历史。
 
 ## 4. 目录、格式与 Git LFS
 

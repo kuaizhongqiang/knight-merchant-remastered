@@ -1,6 +1,6 @@
 # 工程架构（基线）
 
-> 状态：基线 v0.2 · 2026-12-27
+> 状态：基线 v0.3 · 2026-12-28
 > 本文定义代码落地后必须遵守的长期边界。当前技术基线见 [ADR-0002](adr/0002-tech-baseline.md)，内存、调度与 AI 行为约束见 [ADR-0003](adr/0003-runtime-memory-and-ai.md)。依赖与最小工具链已落地，版本与命令以 `package.json` 为准。设计讨论与待决项见 [设计文档索引](design/README.md)。
 
 ## 目标与约束
@@ -24,7 +24,7 @@
 | `src/ui/` | React DOM HUD 与菜单：展示查询结果并派发命令；含官方修改器页面（提交可作弊命令） | `contracts`、React | 计算公式、直接读写世界状态、复写核心规则 |
 | `src/app/` | 组合根：加载内容、创建世界、固定步长循环、输入/音频/存储适配、连接渲染与 UI | 全部 `src/` 模块的公开入口 | 承载领域规则 |
 | `electron/`（打包阶段） | Electron 主进程与 preload：窗口生命周期、文件系统与更新等薄适配 | Node/Electron API、只读契约与构建产物 | 领域规则、直接改写世界状态、在 renderer 开启 Node 集成 |
-| `tools/` | 内容校验、地图/资产管线、基准与诊断脚本 | `contracts`、`content`、Node API | 被运行时代码导入 |
+| `tools/` | 内容校验、地图/资产管线、基准与诊断脚本、本地 ESLint 规则 | `contracts`、`content`、Node API（若 Q-22 拍板允许，可经 core 公开入口依赖 `core`，需按新 ADR 更新本行） | 被运行时代码导入 |
 
 依赖必须无环，方向如下：
 
@@ -39,7 +39,7 @@ contracts  ◀──  content
   tools ─▶ contracts / content
 ```
 
-要点：`core` 接收调用方传入的、已校验的内容包（由 `app` 从 `content` 组装），不直接导入具体内容；`render` 与 `ui` 只认 `contracts` 中的只读视图类型；跨层对象不可共享可变引用，输出快照或显式命令。随着代码落地，用 ESLint 的依赖边界规则机械化这些约束。打包阶段新增的 `electron/` 只做薄适配，不进入 `core/` 或直接读写世界状态；Web 与 Electron 的 renderer 共用同一份前端构建产物。
+要点：`core` 接收调用方传入的、已校验的内容包（由 `app` 从 `content` 组装），不直接导入具体内容；`render` 与 `ui` 只认 `contracts` 中的只读视图类型；跨层对象不可共享可变引用，输出快照或显式命令。随着代码落地，M1-01 以本地轻量 ESLint 插件规则（`tools/eslint-rules/`）实现依赖白名单，并用 `no-restricted-globals`/`no-restricted-properties` 或等价规则约束 `src/core` 禁 DOM、系统时钟与 `Math.random`。`tools/*.mjs` 执行 TS 源码统一采用 `allowImportingTsExtensions` + `erasableSyntaxOnly` + 相对 import 写 `.ts` 后缀的方案 A（见 [首版工作包](plan/02-first-release.md) 约定）；不引入额外 TS 运行器。打包阶段新增的 `electron/` 只做薄适配，不进入 `core/` 或直接读写世界状态；Web 与 Electron 的 renderer 共用同一份前端构建产物。
 
 ## 计划目录
 
@@ -70,7 +70,7 @@ docs/              # 产品、设计、ADR 与规范
 ## 模拟循环与确定性
 
 - **固定步长**：逻辑模拟以 20 Hz（每 tick 50 ms）推进，可在基准后通过 ADR 调整。暂停与 1×/2×/4× 只改变每帧执行的 tick 数与是否推进，不改变单个 tick 的规则。
-- **命令队列**：输入、UI 与 AI 只提交命令，命令进入下一 tick；核心先校验再执行，非法命令产生拒绝事件而不是抛异常或修改状态。**可作弊例外（2026-12-28 确认）**：标记为可作弊的命令在校验阶段被放行并照常进入队列执行，不产生拒绝事件；官方修改器页面通过该通道工作（见 [ADR-0004 第 13 条](adr/0004-simulation-and-save.md) 与 [官方修改器页面规格](design/systems/cheat-console.md)）。
+- **命令队列**：输入、UI 与 AI 只提交命令，命令进入下一 tick；核心先校验再执行，非法命令产生拒绝事件而不是抛异常或修改状态。**可作弊例外（ADR-0004 第 13 条，Accepted）**：非法命令默认拒绝并产生拒绝事件；若命令标记为“可作弊”或作弊模式已启用，则放行并照常进入队列、在 tick 边界执行，不产生拒绝事件；官方修改器页面通过该通道工作。总开关、开关切换命令权限、校验时机与残留队列命令等新语义待 Q-17a 拍板，任何修订 ADR-0004 第 13 条的新 ADR 须经维护者 Accept 后生效（见 [官方修改器页面规格](design/systems/cheat-console.md) 与 [开放问题](plan/open-questions.md)）。
 - **显式顺序**：同一 tick 内系统按固定顺序运行，例如命令校验 → 道路/施工 → 生产 → 物流调度 → 移动 → 战斗 → 胜负/统计。实体遍历按稳定 ID 排序，不依赖 Map/对象插入顺序或指针地址。
 - **随机性**：所有随机数来自状态内的显式种子 PRNG，随机状态随存档保存；禁止 `Math.random`、系统时间、网络与未受控的并发。
 - **数值确定性**：经济、库存、计数器与持续时间以整数最小单位或定点数结算；规则中不使用可能因平台实现而漂移的浮点超越函数。渲染插值可以安全使用浮点数，但不能回写模拟状态。
@@ -130,7 +130,7 @@ docs/              # 产品、设计、ADR 与规范
 | 浏览器测试 | 真实 Chromium 中的关键流程 | 能开始游戏、修一条路、建一栋房、看到搬运、存读档并继续；核心 UI 可操作 |
 | 视觉回归（首版发布前补齐） | 典型分辨率与缩放下的关键画面 | 截图差异阈值内；字体/图层不遮挡 |
 
-单元测试与测试基础设施已以 Vitest 落地，当前包含 20 Hz 模拟时钟测试；Playwright 浏览器测试作为 M2-00 前置接入（先于 M2-03～M2-05，首个可交互切片定义为 M2 完成），`pnpm check` 在 `build` 之后执行 e2e，CI 安装 Chromium 并运行。测试不得依赖公网、真实时间、随机种子或用户本机路径。CI 与本地统一使用 `pnpm check`，门禁规则详见 [贡献指南](../CONTRIBUTING.md)。
+单元测试与测试基础设施已以 Vitest 落地，当前包含 20 Hz 模拟时钟测试；Playwright 浏览器测试作为 M2-00 前置接入（先于 M2-03～M2-05，首个可交互切片定义为 M2 完成），`pnpm check` 在 `build` 之后执行 e2e，CI 安装 Chromium 并运行；需要真实二进制（e2e/预览/打包）的 CI job 开启 Git LFS 拉取。黄金场景显式声明启用系统子集，预期哈希变更须附首个偏离 tick/原因与评审确认（见 [测试与基准基线](TEST_AND_BENCHMARK.md) §2）。测试不得依赖公网、真实时间、随机种子或用户本机路径。CI 与本地统一使用 `pnpm check`，门禁规则详见 [贡献指南](../CONTRIBUTING.md)。
 
 ## 安全与稳健性
 

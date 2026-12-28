@@ -40,15 +40,16 @@
 | [kam-remake/local-search.md](kam-remake/local-search.md) | 本地文档缓存（`.reference/`，含 PDF/DOCX 抽取文本）同步与离线检索命令、许可边界与快照更新 | 工具说明 |
 | [original-manual.md](original-manual.md) | 原版游戏手册的官方/正版渠道调研、本地导入（`reference:manual`）与版权边界；手册原文不入库 | 工具说明 + 调研 |
 | 各系统资料条目（待建） | 经济、建造、物流、人口/食物、军事、地图、脚本、AI 等 | 待整理，见覆盖矩阵 |
-| [_template.md](_template.md) | 资料条目模板 | 模板 |
+| [_template.md](_template.md) | KMR/ORIG 通用资料条目模板（含来源绑定条件字段） | 模板 |
 
 ## 4. 条目规范
 
 - **文件名**：`<领域>-<主题>.md`（如 `economy-buildings.md`），KMR 条目放在 `docs/reference/kam-remake/`；文首写状态、来源等级与快照。
 - **结论编号**：KMR 资料条目的每条事实给编号 `KMR-<领域缩写>-<序号>`（例如 `KMR-LOG-001`），设计文档引用编号并链接到条目。
-- **原版一手资料与实机记录（2026-12-28 按审查意见 R-03 增补，Q-18）**：
+- **原版一手资料与实机记录（2026-12-28 增补；执行规则与降级矩阵归 Q-18 待拍板）**：
   - 独立编号 `ORIG-<领域缩写>-<序号>`，存放 `docs/reference/original/`（与 `docs/reference/kam-remake/` 物理分开；目录随首批条目创建）；与 KMR 条目字段关联但物理隔离。
   - 可入库证据为原创文字与自绘记录表（版本号、语言版本、补丁号、日期、观测条件、计时读数、观测者），必要时附自绘示意图；不将游戏截图入库。
+  - 两类条目统一使用通用模板 [_template.md](_template.md)：KMR 条目填快照 commit 与 A/B/C 等级；ORIG 条目填手册语言/版次/补丁号、本地文件 sha256、页码，或实机版本/语言/补丁号、观测日期与场次 ID，不硬套 KMR 固定字段。
   - 锚点格式：原版手册 `ORIG-MANUAL:<页码>@<日期>`；实机记录 `ORIG-PLAY:<日期>/<场次>`。
   - 无法合法核验时按 [策划阶段清单](../plan/01-planning-phase.md) §3.1 降级矩阵给出降级结论，不把猜测写成原版事实。
 - **来源锚点**（KMR）：

@@ -30,13 +30,13 @@
 | 12 | 模组、图形与内容管线 | 图形替换流程、地图/战役制作、脚本插件、翻译与文本、资源导出工具 | Wiki: Modding-graphics、Campaigns、Dynamic Mapping Tutorial；docs: Modding graphics/Readme.txt、ScriptingPlugins、Dynamic Mapping Tutorial；src: `res/KM_ResExporter.pas`、`res/KM_Saves.pas`、`maped/`；Utils/ 工具 | `docs/design/systems/modding-pipeline.md` | P2 | 未开始 |
 | 13 | 技术架构与方法（仅经验参考） | 确定性边界、同步/回放、性能与内存、寻路/导航网格、UI 控件、日志与调试 | Wiki: ProjectCompilation、Analyzing-desynchronizations-between-players；src 布局；`.ai/rules/`；根目录 Changelog / Todo | 记录到 `docs/design/systems/tech-lessons.md`（若需要） | P2 | 未开始 |
 
-## 3. 第一批建议（首版所需：覆盖矩阵第 1–7 项与第 9 项标准 AI）
+## 3. 第一批建议（首版所需：覆盖矩阵第 1–10 项；第 11–13 项仅 P2 对照）
 
 1. **经济与生产链**：先取建筑/货物清单、成本、库存上限与配方（`src/res` + `src/houses` + `src/common/KM_Defaults.pas`），为首版开发 S3 的“原木→木板、小麦→面粉→面包”与采集/金币链提供对照。
 2. **道路与物流**：`hands/KM_HandLogistics.pas`、`KM_WareDistribution.pas` 与 `pathfinding/KM_PathFindingRoad.pas`，重点弄清搬运工分配、货物预留与道路效率；与我们的“每格 1 单位、4 向道路、道路狭窄降效”草案逐项对照。
 3. **建造与解锁**：建筑占地/入口/道路连通、材料运送与施工、解锁链；注意 Wiki 的解锁顺序为 KMR 改动。
 4. **人口、招募与食物**：招募流程、队列、饱食时长、饿死、食堂/旅店与军队口粮；与 [游戏规则草案](../../design/01-game-design.md) 中的草案数字对照，差异必须标注。
-5. **单位与移动、军事与战斗、地图与地形、标准难度 AI**：按本表第 5–7、9 项整理资料条目；无可用资料时在对应规格写明「无可用资料，属于原创设计」并附 KMR 对照（见 [策划阶段清单](../../plan/01-planning-phase.md) P-1）。
+5. **单位与移动、军事与战斗、地图与地形、任务与脚本、标准难度 AI、界面与操作**：按本表第 5–10 项整理资料条目（第 8 项任务与脚本、第 10 项界面与操作不得跳过；有资料则逐条留锚点，无可用资料时在对应规格写明「无可用资料，属于原创设计」并附 KMR 对照，见 [策划阶段清单](../../plan/01-planning-phase.md) P-1）。
 
 ## 4. 相关文档
 
