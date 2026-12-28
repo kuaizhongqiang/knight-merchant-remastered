@@ -1,0 +1,527 @@
+/*
+ * 骑士与商人：复刻版 — 设计 token 唯一来源（Issue #54 / #55）
+ *
+ * 固定 1920×1080 画布：原版 800×600 界面约 1.8× 的高清复现。
+ * 左侧控制栏 360px + 右侧世界区 1560×1080；不做响应式/4K/主题变体。
+ * 只有本文件允许出现原始颜色值（hex/rgb/hsl/rgba）与字体族字面量。
+ * 其余 CSS / HTML / TSX 必须使用 var(--km-*）。
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ============================================================
+   * 1. Canvas & 1920×1080 layout sizes
+   * ============================================================ */
+  --km-canvas-width: 1920px;
+  --km-canvas-height: 1080px;
+  --km-sidebar-width: 360px;
+  --km-world-width: 1560px;
+  --km-sidebar-pad-x: 16px;
+  --km-sidebar-pad-y: 16px;
+  --km-sidebar-border-width: 14px;
+  --km-sidebar-content-width: 314px;
+  --km-minimap-frame-height: 312px;
+  --km-minimap-frame-pad: 13px;
+  --km-minimap-size: 282px;
+  --km-crest-height: 154px;
+  --km-menu-row-height: 64px;
+  --km-menu-gap: 6px;
+  --km-command-size: 82px;
+  --km-command-gap: 8px;
+  --km-hint-tab-width: 36px;
+  --km-hint-tab-height: 112px;
+  --km-paper-panel-height: 248px;
+  --km-paper-tab-width: 54px;
+  --km-paper-tab-height: 58px;
+  --km-card-width: 176px;
+  --km-card-height: 182px;
+  --km-main-menu-button-width: 420px;
+  --km-main-menu-button-height: 60px;
+  --km-main-menu-gap: 10px;
+  --km-goods-cell-size: 68px;
+  --km-goods-gap: 6px;
+  --km-building-cell-size: 58px;
+  --km-building-gap: 5px;
+  --km-button-height: 44px;
+  --km-button-height-sm: 34px;
+  --km-button-pad-x: 20px;
+  --km-input-height: 40px;
+  --km-focus-ring-width: 3px;
+  --km-focus-ring-offset: 2px;
+  --km-scrollbar-width: 12px;
+  --km-bar-height: 24px;
+  --km-bar-height-sm: 16px;
+  --km-modal-width-sm: 480px;
+  --km-modal-width-md: 640px;
+  --km-modal-width-lg: 880px;
+  --km-cheat-panel-width: 420px;
+  --km-world-alert-height: 56px;
+  --km-dialog-pad: 24px;
+
+  --km-icon-size-xs: 14px;
+  --km-icon-size-sm: 18px;
+  --km-icon-size-md: 24px;
+  --km-icon-size-lg: 32px;
+  --km-icon-size-xl: 44px;
+  --km-icon-size-2xl: 64px;
+
+  /* ============================================================
+   * 2. Sizing scale: spacing, radius, border, opacity
+   * ============================================================ */
+  --km-space-0: 0px;
+  --km-space-1: 4px;
+  --km-space-2: 8px;
+  --km-space-3: 12px;
+  --km-space-4: 16px;
+  --km-space-5: 20px;
+  --km-space-6: 24px;
+  --km-space-7: 28px;
+  --km-space-8: 32px;
+  --km-space-10: 40px;
+  --km-space-12: 48px;
+  --km-space-16: 64px;
+
+  --km-radius-none: 0px;
+  --km-radius-xs: 2px;
+  --km-radius-sm: 4px;
+  --km-radius-md: 6px;
+  --km-radius-pill: 999px;
+  --km-radius-round: 50%;
+
+  --km-border-width-1: 1px;
+  --km-border-width-2: 2px;
+  --km-border-width-3: 3px;
+  --km-border-width-4: 4px;
+  --km-border-width-6: 6px;
+
+  --km-opacity-disabled: 0.45;
+  --km-opacity-muted: 0.72;
+
+  /* ============================================================
+   * 3. Palette — ART_DIRECTION base + original UI observation
+   * ============================================================ */
+  /* ART_DIRECTION 基线色 */
+  --km-parchment: #e8d5a8;
+  --km-ink: #2b241b;
+  --km-olive: #6f7a42;
+  --km-wheat: #c9a24b;
+  --km-terracotta: #9a5b3a;
+  --km-slate: #5b6b73;
+  --km-linen: #ede4d0;
+
+  /* 做旧木板（原版截图近似色 #82653C ~ #5F3C18 的扩展） */
+  --km-wood-deep: #1b120b;
+  --km-wood-dark: #332315;
+  --km-wood-base: #563c25;
+  --km-wood-mid: #745435;
+  --km-wood-light: #987146;
+  --km-wood-highlight: #bf955f;
+  --km-wood-grain-light: rgba(255, 224, 168, 0.08);
+  --km-wood-grain-dark: rgba(12, 7, 3, 0.36);
+  --km-wood-seam: rgba(12, 7, 3, 0.78);
+  --km-wood-sheen: rgba(255, 214, 150, 0.06);
+  --km-wood-shadow: rgba(0, 0, 0, 0.55);
+
+  /* 石质浮雕按钮（截图近似 #BCB7A2） */
+  --km-stone-highlight: #f4eedb;
+  --km-stone-light: #d9d2bc;
+  --km-stone-base: #b6af9b;
+  --km-stone-mid: #999280;
+  --km-stone-dark: #706a5b;
+  --km-stone-deep: #48433a;
+  --km-stone-ink: #353029;
+
+  /* 羊皮纸 */
+  --km-paper-highlight: #f4e7c9;
+  --km-paper-light: #e7d3a9;
+  --km-paper-base: #d3ba8c;
+  --km-paper-mid: #b99b6d;
+  --km-paper-dark: #8f7049;
+  --km-paper-deep: #6a5033;
+  --km-paper-edge: #4a3621;
+
+  /* 文字 */
+  --km-cream-strong: #fff6e2;
+  --km-cream: #f1e4c8;
+  --km-cream-soft: #d8c7a5;
+  --km-cream-muted: #c9b896;
+  --km-gold-bright: #ffe28a;
+  --km-gold: #ecd06c;
+  --km-gold-deep: #b8953d;
+  --km-gold-shadow: #6e531a;
+
+  /* 状态色（状态与队伍色分离） */
+  --km-green-bright: #79dc6a;
+  --km-green: #44aa3d;
+  --km-green-dark: #2a6e27;
+  --km-green-deep: #153a14;
+  --km-red-bright: #ff8b6c;
+  --km-red: #d24c33;
+  --km-red-dark: #8d2c1d;
+  --km-red-deep: #45140d;
+  --km-amber: #e3a23c;
+  --km-amber-dark: #87561a;
+  --km-blue: #7ca7c4;
+  --km-blue-dark: #38556d;
+  --km-blue-deep: #1c2d3b;
+
+  /* 队伍色 */
+  --km-team-red: #a63c32;
+  --km-team-blue: #3f5e8a;
+  --km-team-green: #4e7c45;
+  --km-team-gold: #b58b2f;
+
+  /* 通用 */
+  --km-black: #000000;
+  --km-white: #ffffff;
+  --km-transparent: transparent;
+  --km-scrim: rgba(10, 6, 3, 0.72);
+  --km-scrim-soft: rgba(10, 6, 3, 0.4);
+  --km-focus: #ffe28a;
+  --km-focus-shadow: rgba(255, 226, 138, 0.55);
+  --km-line-light: rgba(255, 238, 200, 0.14);
+  --km-line-dark: rgba(20, 12, 6, 0.85);
+  --km-shadow-color: rgba(0, 0, 0, 0.5);
+  --km-highlight-overlay: rgba(255, 245, 220, 0.2);
+  --km-highlight-overlay-strong: rgba(255, 245, 220, 0.34);
+  --km-shade-overlay: rgba(0, 0, 0, 0.36);
+  --km-shade-overlay-soft: rgba(0, 0, 0, 0.22);
+
+  /* 应用与 Mockup 壳层 */
+  --km-color-bg: #17110b;
+  --km-mockup-bg: #100d0a;
+  --km-mockup-chrome-bg: #1b1611;
+  --km-mockup-text: #e8dfcf;
+  --km-mockup-muted: #a89c86;
+  --km-mockup-border: #3a3025;
+
+  /* 世界场景占位（自绘，仅用于 Mockup；最终场景另立资产） */
+  --km-world-grass-light: #8a9553;
+  --km-world-grass: #65763c;
+  --km-world-grass-dark: #435329;
+  --km-world-earth: #8e744d;
+  --km-world-earth-light: #b39569;
+  --km-world-earth-dark: #5b4529;
+  --km-world-water: #5f8384;
+  --km-world-water-dark: #3e5b5e;
+  --km-world-road: #b3a181;
+  --km-world-road-dark: #847255;
+  --km-world-roof: #a35f3b;
+  --km-world-roof-dark: #703e27;
+  --km-world-timber: #6c4b2e;
+  --km-world-stone: #9c9682;
+  --km-world-stone-dark: #666252;
+  --km-world-plaster: #d8caa7;
+  --km-world-plaster-dark: #a8976f;
+  --km-world-foliage: #3e5a2f;
+  --km-world-foliage-light: #5d7a41;
+
+  /* ============================================================
+   * 4. Semantic aliases
+   * ============================================================ */
+  --km-color-surface: var(--km-wood-base);
+  --km-color-surface-raised: var(--km-wood-mid);
+  --km-color-surface-sunken: var(--km-wood-deep);
+  --km-color-panel: var(--km-wood-dark);
+  --km-color-paper: var(--km-paper-base);
+  --km-color-text: var(--km-cream);
+  --km-color-text-strong: var(--km-cream-strong);
+  --km-color-text-muted: var(--km-cream-muted);
+  --km-color-title: var(--km-gold);
+  --km-color-text-on-paper: var(--km-ink);
+  --km-color-border: var(--km-wood-deep);
+  --km-color-border-soft: rgba(255, 230, 180, 0.16);
+  --km-color-accent: var(--km-gold);
+  --km-color-focus: var(--km-focus);
+  --km-color-success: var(--km-green);
+  --km-color-warning: var(--km-amber);
+  --km-color-danger: var(--km-red);
+  --km-color-info: var(--km-blue);
+  --km-color-team-1: var(--km-team-red);
+  --km-color-team-2: var(--km-team-blue);
+  --km-color-team-3: var(--km-team-green);
+  --km-color-team-4: var(--km-team-gold);
+
+  /* ============================================================
+   * 5. Typography
+   * ============================================================ */
+  --km-font-family-title: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --km-font-family-body:
+    'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  --km-font-family-number: 'Noto Serif SC', 'Songti SC', 'Times New Roman', Georgia, serif;
+
+  --km-font-weight-regular: 400;
+  --km-font-weight-medium: 600;
+  --km-font-weight-bold: 700;
+  --km-font-weight-black: 900;
+
+  --km-font-size-xs: 13px;
+  --km-font-size-sm: 15px;
+  --km-font-size-base: 17px;
+  --km-font-size-md: 19px;
+  --km-font-size-lg: 22px;
+  --km-font-size-xl: 26px;
+  --km-font-size-2xl: 32px;
+  --km-font-size-3xl: 40px;
+  --km-font-size-crest: 36px;
+  --km-font-size-display: 64px;
+
+  --km-line-height-tight: 1.2;
+  --km-line-height-normal: 1.45;
+  --km-line-height-relaxed: 1.7;
+
+  --km-letter-spacing-tight: -0.01em;
+  --km-letter-spacing-normal: 0;
+  --km-letter-spacing-wide: 0.08em;
+  --km-letter-spacing-wider: 0.16em;
+
+  /* ============================================================
+   * 6. Materials: gradients (wood / stone / parchment / metal)
+   * ============================================================ */
+  --km-gradient-wood:
+    repeating-linear-gradient(
+      0deg,
+      var(--km-transparent) 0 22px,
+      var(--km-wood-grain-dark) 22px 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--km-wood-grain-light) 0 2px,
+      var(--km-transparent) 2px 74px
+    ),
+    linear-gradient(
+      180deg,
+      var(--km-wood-mid) 0%,
+      var(--km-wood-base) 55%,
+      var(--km-wood-dark) 100%
+    );
+  --km-gradient-wood-dark:
+    repeating-linear-gradient(
+      0deg,
+      var(--km-transparent) 0 18px,
+      var(--km-wood-grain-dark) 18px 20px
+    ),
+    repeating-linear-gradient(90deg, var(--km-wood-sheen) 0 2px, var(--km-transparent) 2px 66px),
+    linear-gradient(
+      180deg,
+      var(--km-wood-base) 0%,
+      var(--km-wood-dark) 62%,
+      var(--km-wood-deep) 100%
+    );
+  --km-gradient-wood-vertical:
+    repeating-linear-gradient(
+      90deg,
+      var(--km-transparent) 0 26px,
+      var(--km-wood-grain-dark) 26px 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--km-wood-grain-light) 0 2px,
+      var(--km-transparent) 2px 92px
+    ),
+    linear-gradient(90deg, var(--km-wood-base) 0%, var(--km-wood-mid) 48%, var(--km-wood-dark) 100%);
+  --km-gradient-stone: linear-gradient(
+    145deg,
+    var(--km-stone-highlight) 0%,
+    var(--km-stone-base) 42%,
+    var(--km-stone-dark) 100%
+  );
+  --km-gradient-stone-hover: linear-gradient(
+    145deg,
+    var(--km-white) 0%,
+    var(--km-stone-highlight) 24%,
+    var(--km-stone-base) 62%,
+    var(--km-stone-dark) 100%
+  );
+  --km-gradient-stone-pressed: linear-gradient(
+    145deg,
+    var(--km-stone-dark) 0%,
+    var(--km-stone-mid) 56%,
+    var(--km-stone-base) 100%
+  );
+  --km-gradient-stone-dark: linear-gradient(
+    145deg,
+    var(--km-stone-dark) 0%,
+    var(--km-stone-deep) 100%
+  );
+  --km-gradient-button: linear-gradient(180deg, var(--km-stone-dark) 0%, var(--km-stone-deep) 100%);
+  --km-gradient-button-pressed: linear-gradient(
+    180deg,
+    var(--km-stone-deep) 0%,
+    var(--km-stone-ink) 100%
+  );
+  --km-gradient-paper:
+    radial-gradient(ellipse at 28% 18%, rgba(255, 245, 220, 0.5), transparent 56%),
+    radial-gradient(ellipse at 82% 88%, rgba(106, 80, 51, 0.28), transparent 62%),
+    linear-gradient(
+      160deg,
+      var(--km-paper-light) 0%,
+      var(--km-paper-base) 55%,
+      var(--km-paper-mid) 100%
+    );
+  --km-gradient-paper-scroll: linear-gradient(
+    90deg,
+    var(--km-paper-dark) 0%,
+    var(--km-paper-mid) 4%,
+    var(--km-paper-light) 13%,
+    var(--km-paper-base) 42%,
+    var(--km-paper-light) 72%,
+    var(--km-paper-base) 88%,
+    var(--km-paper-dark) 96%,
+    var(--km-paper-deep) 100%
+  );
+  --km-gradient-paper-panel: linear-gradient(
+    180deg,
+    var(--km-paper-highlight) 0%,
+    var(--km-paper-light) 14%,
+    var(--km-paper-base) 58%,
+    var(--km-paper-mid) 100%
+  );
+  --km-gradient-paper-note: linear-gradient(
+    170deg,
+    var(--km-paper-light) 0%,
+    var(--km-paper-base) 70%,
+    var(--km-paper-mid) 100%
+  );
+  --km-gradient-gold-title: linear-gradient(
+    180deg,
+    var(--km-gold-bright) 0%,
+    var(--km-gold) 48%,
+    var(--km-gold-deep) 100%
+  );
+  --km-gradient-gold-rule: linear-gradient(
+    90deg,
+    var(--km-transparent) 0%,
+    var(--km-gold-deep) 18%,
+    var(--km-gold) 50%,
+    var(--km-gold-deep) 82%,
+    var(--km-transparent) 100%
+  );
+  --km-gradient-bar-good: linear-gradient(
+    180deg,
+    var(--km-green-bright) 0%,
+    var(--km-green) 44%,
+    var(--km-green-dark) 100%
+  );
+  --km-gradient-bar-warning: linear-gradient(
+    180deg,
+    var(--km-gold-bright) 0%,
+    var(--km-amber) 48%,
+    var(--km-amber-dark) 100%
+  );
+  --km-gradient-bar-danger: linear-gradient(
+    180deg,
+    var(--km-red-bright) 0%,
+    var(--km-red) 50%,
+    var(--km-red-dark) 100%
+  );
+  --km-gradient-bar-trough: linear-gradient(
+    180deg,
+    var(--km-wood-deep) 0%,
+    var(--km-wood-dark) 60%,
+    var(--km-wood-base) 100%
+  );
+  --km-gradient-carved-border: repeating-linear-gradient(
+    180deg,
+    var(--km-wood-deep) 0 12px,
+    var(--km-wood-dark) 12px 18px,
+    var(--km-wood-deep) 18px 22px,
+    var(--km-stone-dark) 22px 24px
+  );
+  --km-gradient-brass: linear-gradient(
+    180deg,
+    var(--km-gold-bright) 0%,
+    var(--km-wheat) 45%,
+    var(--km-gold-shadow) 100%
+  );
+  --km-gradient-alert: linear-gradient(
+    180deg,
+    var(--km-wood-base) 0%,
+    var(--km-wood-dark) 52%,
+    var(--km-wood-deep) 100%
+  );
+  --km-gradient-cheat-panel: linear-gradient(
+    180deg,
+    var(--km-wood-dark) 0%,
+    var(--km-wood-deep) 100%
+  );
+  --km-gradient-world:
+    radial-gradient(ellipse at 18% 16%, rgba(213, 194, 140, 0.14), transparent 46%),
+    radial-gradient(ellipse at 78% 20%, rgba(164, 167, 104, 0.22), transparent 44%),
+    radial-gradient(ellipse at 50% 86%, rgba(72, 92, 46, 0.6), transparent 62%),
+    linear-gradient(
+      180deg,
+      var(--km-world-grass-dark),
+      var(--km-world-grass) 52%,
+      var(--km-world-grass-light)
+    );
+  --km-gradient-world-grid:
+    repeating-linear-gradient(30deg, rgba(255, 244, 214, 0.07) 0 2px, transparent 2px 56px),
+    repeating-linear-gradient(150deg, rgba(255, 244, 214, 0.07) 0 2px, transparent 2px 56px);
+
+  /* ============================================================
+   * 7. Borders, shadows, bevels
+   * ============================================================ */
+  --km-border-wood: var(--km-border-width-2) solid var(--km-wood-deep);
+  --km-border-wood-soft: var(--km-border-width-1) solid var(--km-color-border-soft);
+  --km-border-stone: var(--km-border-width-2) solid var(--km-stone-deep);
+  --km-border-paper: var(--km-border-width-2) solid var(--km-paper-edge);
+  --km-border-gold: var(--km-border-width-2) solid var(--km-gold-deep);
+  --km-border-button: var(--km-border-width-2) solid var(--km-stone-deep);
+
+  --km-shadow-text: 0 2px 0 var(--km-wood-deep), 0 3px 6px var(--km-wood-shadow);
+  --km-shadow-text-soft: 0 1px 2px var(--km-wood-shadow);
+  --km-shadow-text-title:
+    0 3px 0 var(--km-wood-deep), 2px 0 0 var(--km-wood-deep), -2px 0 0 var(--km-wood-deep),
+    0 -2px 0 var(--km-wood-deep), 0 5px 8px var(--km-wood-shadow);
+  --km-shadow-panel:
+    inset 0 1px 0 var(--km-wood-grain-light), inset 0 -3px 0 var(--km-shadow-color),
+    0 6px 14px var(--km-wood-shadow);
+  --km-shadow-panel-deep:
+    inset 0 0 0 2px var(--km-wood-deep), inset 0 0 24px rgba(10, 6, 3, 0.55),
+    0 6px 14px var(--km-wood-shadow);
+  --km-shadow-stone:
+    inset 2px 2px 0 var(--km-highlight-overlay), inset -2px -2px 0 rgba(0, 0, 0, 0.38),
+    0 3px 0 var(--km-stone-deep), 0 5px 8px rgba(0, 0, 0, 0.35);
+  --km-shadow-stone-inset:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.45), inset -2px -2px 0 rgba(255, 255, 255, 0.12);
+  --km-shadow-focus:
+    0 0 0 var(--km-focus-ring-width) var(--km-focus), 0 0 0 5px var(--km-wood-deep);
+  --km-shadow-paper:
+    0 10px 26px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 245, 220, 0.35),
+    inset 0 -12px 24px rgba(74, 54, 33, 0.28);
+  --km-shadow-paper-panel:
+    0 -10px 28px rgba(0, 0, 0, 0.4), inset 0 2px 0 var(--km-paper-highlight),
+    inset 0 -10px 20px rgba(74, 54, 33, 0.25);
+  --km-shadow-inset-slot:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 245, 220, 0.08);
+  --km-shadow-scroll: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(74, 54, 33, 0.3);
+  --km-shadow-paper-note: 0 3px 8px rgba(0, 0, 0, 0.42);
+  --km-shadow-sidebar-inset:
+    inset 0 0 0 var(--km-border-width-2) var(--km-wood-deep), inset 0 0 40px var(--km-shadow-color);
+  --km-shadow-crest:
+    inset 0 0 0 var(--km-border-width-2) var(--km-wood-grain-light),
+    inset 0 0 28px var(--km-shadow-color), var(--km-shadow-panel);
+  --km-shadow-selected-glow:
+    inset 0 0 0 var(--km-border-width-2) var(--km-gold), 0 0 10px var(--km-focus-shadow);
+
+  /* ============================================================
+   * 8. Layers & motion
+   * ============================================================ */
+  --km-z-world: 0;
+  --km-z-sidebar: 10;
+  --km-z-paper-panel: 20;
+  --km-z-hint: 25;
+  --km-z-alert: 30;
+  --km-z-cheat: 35;
+  --km-z-modal-backdrop: 40;
+  --km-z-modal: 50;
+  --km-z-toast: 60;
+  --km-z-tooltip: 70;
+
+  --km-duration-fast: 120ms;
+  --km-duration-base: 160ms;
+  --km-duration-slow: 260ms;
+  --km-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

@@ -34,6 +34,11 @@
 - 按第二轮计划审查意见（#23 / 跟踪 Issue `#49`）修订计划、13 份系统规格、上位基线与资料模板：规则类问题（Q-17a、Q-18～Q-26）统一记入 `open-questions.md` 待维护者拍板，不再把审查建议当已确认；落地已确认的工程/范围口径（M3 单向拓扑与 S1/S4a/S4b 归属、M2-02 最小内容集与内容 ID 首次登记表、M2-04 仅渲染冒烟、资产 `status`+`stage` 与发布过滤、资料模板兼容 ORIG、黄金场景系统子集与基线哈希变更规则、本地 ESLint 规则与 core 纯度机检、tools TS 执行方案 A、M0-05 前置并接入 `check:repo`、M8 发布验收前置 M6 全部验收通过）。
 - 按审查意见 R-01..R-20 修订实时计划、系统规格与工程基线文档：M0 验收改为人工评审清单与退出对照表并补 M0-05 文档一致性脚本计划；补 D-03 适用范围与数值优先级、原版核验 `ORIG-*` 编号与降级矩阵、hand 阵营模型、采集/金币/兵源链路；修正 S2/S3/S4 依赖环（S4a/S4b 与 M3-06 基础单位/搬运/建筑工）与 M6/M7 前置、关键路径；拆分 Q-17a/Q-17b 与 Q-15a/Q-15b 并关闭 Q-16；Playwright 与占位资产校验前移为 M2-00、本地化表前移至 M2-05、Electron 编译/CI/名称预检补全；统一资产状态映射、覆盖矩阵路径与 13 份系统规格计数及状态口径（`docs/design/systems/` 现为 13 份，原 12 份 + 官方修改器页面规格）。
 
+- 新增界面风格基线（`docs/design/05-ui-style-baseline.md`）与设计系统/token 规范（`docs/design/06-ui-design-system.md`）：固定 1920×1080 画布（原版 800×600 约 1.8× 高清复现），明确原版侧栏结构、界面/状态矩阵、材质/配色/排版、对比度与原创边界（Issue #53/#54）。
+- 新增共享样式底座 `src/styles/token.css`、`base.css`、`components.css`、`app.css`、`index.css`；现有工程起始页迁移到统一 token 与共享 CSS，并新增 `tests/unit/style-tokens.test.ts` 守卫（锁定 1920×1080 画布，禁止 token 之外的颜色/字体硬编码）（Issue #54–#57）。
+- 新增 `mockups/` 界面 Mockup 基座（固定 1920×1080 画框、状态切换、截图模式、自绘场景占位）与页面：组件样张、游戏内 HUD、建造/施工/生产、仓库/物流/招募/军队、流程页面、官方修改器与通用浮层；通过 `pnpm dev` 的 `/mockups/` 访问，工程与 Mockup 共用同一份 token 与组件样式（Issue #56/#58–#63）。
+- 新增自绘 SVG 图标雪碧图占位 `mockups/shared/icons.svg`，按素材政策登记为 `planned` / `placeholder`（`assets/manifest/assets.json` 与提示词记录）。
+
 ### Changed
 
 - 更新 README、架构、路线图、游戏概念、治理与贡献指南，反映 M1 工程基座和实际门禁命令；`pnpm run check:repo` 自检覆盖新配置、ADR 与脚本。

@@ -1,4 +1,24 @@
 {
   "schema_version": 1,
-  "assets": []
+  "assets": [
+    {
+      "id": "ui-mockup-icon-sprite",
+      "title": "界面 Mockup 共享自绘图标雪碧图（原创占位）",
+      "kind": "ui",
+      "source_path": "mockups/shared/icons.svg",
+      "runtime_paths": [
+        "mockups/shared/icons.svg"
+      ],
+      "author": "knight-merchant-remastered 项目（AI 辅助起草，PR 人工审阅）",
+      "origin": "原创，按 docs/ART_DIRECTION.md 与 docs/design/05-ui-style-baseline.md 自绘；仅用于界面 Mockup 占位",
+      "license": "MIT",
+      "license_evidence": "LICENSE",
+      "acquired_at": "2026-12-28",
+      "modifications": "无",
+      "ai_assisted": true,
+      "ai_log": "assets/manifest/prompts/ui-mockup-icon-sprite.md",
+      "status": "planned",
+      "stage": "placeholder"
+    }
+  ]
 }
