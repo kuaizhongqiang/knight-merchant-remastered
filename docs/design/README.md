@@ -30,7 +30,7 @@
 | [ADR-0004：确定性与存档（Proposed）](../adr/0004-simulation-and-save.md) | 固定步长、确定性、快照与迁移草案 |
 | [ADR-0005：内容命名空间（Proposed）](../adr/0005-content-namespace.md) | 运行时与存档使用 `命名空间:名称` ID 草案 |
 | [游戏概念](../GAME_CONCEPT.md) | 体验支柱、复刻边界与首版范围 |
-| [路线图](../ROADMAP.md) | M1/M2 范围变化与待确认标注 |
+| [路线图](../ROADMAP.md) | 策划阶段 / 首版开发 / 后续开发范围、底座分层、美术工序与待确认标注 |
 | [架构](../ARCHITECTURE.md) | 内容注册表、存档与分层约束 |
 | [素材政策](../ASSET_POLICY.md) | 素材红线与照搬原作数值的政策冲突 |
 

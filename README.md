@@ -9,9 +9,9 @@
 
 ## 当前状态
 
-- **阶段：M1 工程基座进行中**。技术路线已定稿，依赖与最小 Vite + React + TypeScript 页面已可运行；道路、搬运、生产等可玩切片尚未实现。
-- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md) 与 Proposed [ADR-0004](docs/adr/0004-simulation-and-save.md)、[ADR-0005](docs/adr/0005-content-namespace.md)（规则草案与待决项）；另有以 KaM Remake 为来源的 [原版资料库](docs/reference/README.md) 与 [设计文档体系](docs/design/00-document-system.md) 框架（只做了总览、来源地图与模板，系统资料与规格待补）。
-- **尚无**：完整系统规格与数值平衡表（待补）、PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
+- **阶段：策划阶段（决策冻结 + 规格齐全）**。项目按策划阶段 / 首版开发 / 后续开发三阶段推进；仓库基线、技术路线与工具链已落地，道路、搬运、生产等可玩切片尚未实现。
+- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md) 与 Proposed [ADR-0004](docs/adr/0004-simulation-and-save.md)、[ADR-0005](docs/adr/0005-content-namespace.md)（规则草案与待决项）；另有 [交互与操作基线](docs/UX_CONTROLS.md)、[音频方向](docs/AUDIO_DIRECTION.md)、[测试与基准基线](docs/TEST_AND_BENCHMARK.md)、命名与本地化基线，以及以 KaM Remake 为来源的 [原版资料库](docs/reference/README.md) 与 [设计文档体系](docs/design/00-document-system.md) 框架（系统资料与规格待补）。
+- **尚无**：P0 系统规格与最小数值表（待补）、PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
 
 ## 我们想做成什么
 
@@ -28,7 +28,7 @@
 | 方面 | 选择 |
 | --- | --- |
 | 语言 | TypeScript 6.0，严格模式，ESM |
-| 渲染 | PixiJS 8.24（依赖已锁定；首个场景在 M1 接入，WebGL2 为验收入口） |
+| 渲染 | PixiJS 8.24（依赖已锁定；首个场景在首版开发的 L2 世界与表现底座接入，WebGL2 为验收入口） |
 | 界面 | React 19.3 + ReactDOM（仅负责 DOM HUD 与菜单，不承载规则） |
 | Windows 外壳 | Electron（决策已定；外壳、签名与打包在垂直切片稳定后接入） |
 | 构建与包管理 | Vite 8.4 + pnpm 11，Node.js 24 LTS |
@@ -43,7 +43,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [游戏概念](docs/GAME_CONCEPT.md) | 原作是什么、哪些体验必须保留、首版范围与版权边界 |
-| [路线图](docs/ROADMAP.md) | M0–M4 里程碑、退出标准与当前下一步 |
+| [路线图](docs/ROADMAP.md) | 策划阶段 / 首版开发 / 后续开发三阶段、底座分层、美术工序、退出标准与当前下一步 |
 | [架构](docs/ARCHITECTURE.md) | 确定性模拟、渲染与 UI 分层、内存/AI 纪律、性能与测试预算 |
 | [技术基线 ADR](docs/adr/0002-tech-baseline.md) | TypeScript、PixiJS、React、Electron（Windows）与发布形态 |
 | [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
@@ -71,7 +71,7 @@
 2. 环境为 Node.js 24.x 与 pnpm 11.x。首次克隆执行 `git lfs install` 与 `pnpm install`（自动运行 `prepare` 启用本地钩子；也可以手动运行 `pnpm run setup:git`）。
 3. 本地命令：`pnpm dev` 启动 `http://127.0.0.1:5173`；`pnpm check` 顺序执行仓库自检、lint、format:check、typecheck、test 与 build；`pnpm build` 产物输出到 `dist/`；资料检索先用 `pnpm run reference:sync` 拉取 KaM Remake 文档文本到本地缓存，再用 `pnpm run reference:search -- <关键词>` 离线检索（见 [本地资料检索](docs/reference/kam-remake/local-search.md)）。
 4. 门禁：`repo-check` 与 `issue-link` 是 `main` 规则集的必需检查；`quality` 工作流执行 `pnpm check`，PR 合并前必须全绿，当前尚未提升为远端必需检查。PR 正文必须写 `Closes #<issue>`，所有要求满足后仅允许 Squash 合并。
-5. Electron 外壳、Playwright 浏览器测试、美术与音频资产以及可玩垂直切片按 [路线图](docs/ROADMAP.md) 推进。
+5. Electron 外壳、Playwright 浏览器测试、美术与音频资产以及首版两种可玩形式按 [路线图](docs/ROADMAP.md) 推进。
 
 ## 许可与声明
 

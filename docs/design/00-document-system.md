@@ -24,7 +24,7 @@ src/ + tests/ + docs/adr/   实现、测试与已接受的 ADR
 
 | 层 | 位置 | 回答的问题 | 变更方式 |
 | --- | --- | --- | --- |
-| 产品约束 | [GAME_CONCEPT.md](../GAME_CONCEPT.md)、[ROADMAP.md](../ROADMAP.md) | 做什么、不做什么、里程碑与退出标准 | 维护者确认；同步 ADR / 设计索引 |
+| 产品约束 | [GAME_CONCEPT.md](../GAME_CONCEPT.md)、[ROADMAP.md](../ROADMAP.md) | 做什么、不做什么、三阶段与退出标准 | 维护者确认；同步 ADR / 设计索引 |
 | 架构决策 | [docs/adr/](../adr/0002-tech-baseline.md) | 长期技术、架构、存档、公共契约、素材等决策 | 新 ADR 提案与评审；已接受的不回写 |
 | 设计索引与交接 | [README.md](README.md)、[01-game-design.md](01-game-design.md)、[02-modding.md](02-modding.md)、[03-original-reference.md](03-original-reference.md)、[04-naming-i18n.md](04-naming-i18n.md) | 当前规则、命名/本地化、草案与缺口总览 | 随设计确认回写 |
 | 文档体系与模板 | 本文、[_template-system-spec.md](_template-system-spec.md) | 文档怎么写、怎么追溯 | 维护者同意；框架变更写 CHANGELOG |
@@ -53,7 +53,7 @@ src/ + tests/ + docs/adr/   实现、测试与已接受的 ADR
 1. **先 Issue 后分支**：在 Issue 写清系统、问题、范围与验收标准（见 [贡献指南](../../CONTRIBUTING.md) 第 3 节）；从最新 `main` 创建工作分支，不直接改 `main`。
 2. **整理资料条目**：在 [覆盖矩阵](../reference/kam-remake/coverage.md) 找到或新增该系统条目；用 [资料条目模板](../reference/_template.md) 写 `docs/reference/kam-remake/<领域>-<主题>.md`，每条结论带编号、来源锚点、可信度与“原版继承/KMR 改动/未知”；缺口单列。
    - 查阅原文可先用本地缓存：`pnpm run reference:sync` 拉取文档文本与 Wiki 到被忽略的 `.reference/kam-remake/`，再用 `pnpm run reference:search -- <关键词>` 离线检索（见 [本地资料缓存与离线检索](../reference/kam-remake/local-search.md)）。引用进文档时只写摘要与来源锚点，不复制原文。
-3. **写对照表**：在系统规格中逐项列出“KMR/原版做法 → 证据锚点 → 我们保留/修改/不做 → 理由 → 影响支柱与里程碑 → 状态”。这一步只列选项与证据，不替维护者决定。
+3. **写对照表**：在系统规格中逐项列出“KMR/原版做法 → 证据锚点 → 我们保留/修改/不做 → 理由 → 影响支柱与阶段/层 → 状态”。这一步只列选项与证据，不替维护者决定。
 4. **维护者拍板**：确认的写成“已确认（维护者）”，未定的保留“待定”；影响架构、存档、公共契约、技术路线或素材红线的，先按 [AGENTS.md](../../AGENTS.md) 写 ADR 并等待决定。
 5. **写系统规格**：用 [_template-system-spec.md](_template-system-spec.md) 写 `docs/design/systems/<slug>.md`；实现前把规则映射到测试场景/黄金场景，并标明哪些是原型验证项。
 6. **同步与收尾**：更新 [设计文档索引](README.md)、覆盖矩阵状态（如资料已整理完）、路线图/素材政策/CHANGELOG（如涉及）；PR 正文写 `Closes #N`；运行 `pnpm check` 后再提交。
