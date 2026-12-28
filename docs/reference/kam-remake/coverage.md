@@ -32,7 +32,7 @@
 
 ## 3. 第一批建议（P0）
 
-1. **经济与生产链**：先取建筑/货物清单、成本、库存上限与配方（`src/res` + `src/houses` + `src/common/KM_Defaults.pas`），为首版开发 L3 的“原木→木板、小麦→面粉→面包”提供对照。
+1. **经济与生产链**：先取建筑/货物清单、成本、库存上限与配方（`src/res` + `src/houses` + `src/common/KM_Defaults.pas`），为首版开发 S3 的“原木→木板、小麦→面粉→面包”提供对照。
 2. **道路与物流**：`hands/KM_HandLogistics.pas`、`KM_WareDistribution.pas` 与 `pathfinding/KM_PathFindingRoad.pas`，重点弄清搬运工分配、货物预留与道路效率；与我们的“每格 1 单位、4 向道路、道路狭窄降效”草案逐项对照。
 3. **建造与解锁**：建筑占地/入口/道路连通、材料运送与施工、解锁链；注意 Wiki 的解锁顺序为 KMR 改动。
 4. **人口、招募与食物**：招募流程、队列、饱食时长、饿死、食堂/旅店与军队口粮；与 [游戏规则草案](../../design/01-game-design.md) 中的草案数字对照，差异必须标注。

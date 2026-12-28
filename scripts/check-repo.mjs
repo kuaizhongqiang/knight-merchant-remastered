@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   BASELINE_DOCS,
   DESIGN_INDEX_DOCS,
+  PLAN_INDEX_DOCS,
   ROOT_INDEX_DOCS,
   validateBaselineDoc,
   validateIndexLinks,
@@ -66,6 +67,27 @@ const REQUIRED_FILES = [
   'docs/AUDIO_DIRECTION.md',
   'docs/TEST_AND_BENCHMARK.md',
   'docs/design/04-naming-i18n.md',
+  'docs/plan/README.md',
+  'docs/plan/01-planning-phase.md',
+  'docs/plan/02-first-release.md',
+  'docs/plan/03-follow-up.md',
+  'docs/plan/assets-inventory.md',
+  'docs/plan/art-pipeline.md',
+  'docs/plan/verification-matrix.md',
+  'docs/plan/open-questions.md',
+  'docs/design/systems/simulation-core.md',
+  'docs/design/systems/content-registry.md',
+  'docs/design/systems/map-terrain.md',
+  'docs/design/systems/roads-logistics.md',
+  'docs/design/systems/construction.md',
+  'docs/design/systems/economy-production.md',
+  'docs/design/systems/units-movement.md',
+  'docs/design/systems/population-food.md',
+  'docs/design/systems/military-combat.md',
+  'docs/design/systems/ai-standard.md',
+  'docs/design/systems/versus-mode.md',
+  'docs/design/systems/mission-mode.md',
+  'docs/design/systems/cheat-console.md',
   'assets/manifest/README.md',
   'assets/manifest/assets.json',
   'assets/manifest/licenses/README.md',
@@ -312,6 +334,17 @@ if (existsSync(designIndexPath)) {
       readFileSync(designIndexPath, 'utf8'),
       DESIGN_INDEX_DOCS,
       'docs/design/README.md',
+    ),
+  );
+}
+
+const planIndexPath = join(root, 'docs/plan/README.md');
+if (existsSync(planIndexPath)) {
+  failures.push(
+    ...validateIndexLinks(
+      readFileSync(planIndexPath, 'utf8'),
+      PLAN_INDEX_DOCS,
+      'docs/plan/README.md',
     ),
   );
 }

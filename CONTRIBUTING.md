@@ -95,7 +95,7 @@ Refs: #12
 - 内容数据化：建筑、配方、单位、关卡与平衡参数放在内容目录中，不写死在流程代码里；新增内容必须有校验与测试。
 - 依赖从简。引入重量级库、改变渲染引擎、存档格式或模块边界，必须先写 ADR 并合并，再改代码。包管理器只使用 pnpm。
 - 文件与目录使用英文 kebab-case；类型用 PascalCase，函数与变量用 camelCase；数据 ID 使用英文 `snake_case` 且发布后不复用。玩家可见文本从第一行界面代码起就通过本地化表管理。
-- 内容 ID 的 `命名空间:名称` 方案见 Proposed [ADR-0005](docs/adr/0005-content-namespace.md)；在其被接受并更新本指南前，现行 `snake_case` 规则继续有效，切换时须同步迁移代码、数据与存档。
+- 内容 ID 的 `命名空间:名称` 方案见已接受的 [ADR-0005](docs/adr/0005-content-namespace.md)（2026-12-28）；按该决定更新本指南前，现行 `snake_case` 规则继续有效，切换时须同步迁移代码、数据与存档。
 - 文档默认用简体中文；代码、标识符与提交 type 用英文。注释解释原因与约束，不重复代码表面行为。
 - 内存、调度、寻路缓存与 AI 分层遵守 [ADR-0003](docs/adr/0003-runtime-memory-and-ai.md)：稳态热路径低分配、事件驱动唤醒、单位层任务队列与状态机、指挥官层效用评分（必要时行为树）、文本数据与调试优先。规则、数值与物流改动须有对应测试与设计注记。
 - Electron 外壳（打包阶段）只做薄适配：renderer 保持 `contextIsolation: true`、关闭 `nodeIntegration`；主进程与 preload 不承载规则，Web 与 Windows renderer 共用同一份前端构建产物；依赖版本以 `package.json` 与 `pnpm-lock.yaml` 为准。

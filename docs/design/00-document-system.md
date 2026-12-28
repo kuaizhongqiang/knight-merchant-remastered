@@ -104,13 +104,14 @@ docs/
     00-document-system.md        # 本文
     01-game-design.md ...        # 交接整理（已有）
     _template-system-spec.md     # 系统规格模板
-    systems/                     # 后续：我们的系统规格（待建，不先放空目录）
+    systems/                     # 12 份系统规格（B1/B2、S1–S6、P 层，实时更新）
+  plan/                          # 实时执行与状态文档（总览、阶段清单、工作包、资产、验收、开放问题）
   GAME_CONCEPT.md / ROADMAP.md / ARCHITECTURE.md / ART_DIRECTION.md / UX_CONTROLS.md
   AUDIO_DIRECTION.md / TEST_AND_BENCHMARK.md / ASSET_POLICY.md / GOVERNANCE.md / adr/
 ```
 
 - 不搬移现有顶层文档；本框架只新增 `docs/reference/` 与 `docs/design/` 下的体系文件与后续系统文档。
-- 不用空目录占位：`systems/` 与资料条目在第一批内容开始写时再创建，并同步 [设计文档索引](README.md) 与 [覆盖矩阵](../reference/kam-remake/coverage.md)。
+- 不用空目录占位：`systems/` 已在首版系统规格建立时创建；原版资料条目仍在本地查证后按批次创建，并同步 [设计文档索引](README.md) 与 [覆盖矩阵](../reference/kam-remake/coverage.md)。
 - 命名：目录与文件名用小写英文 kebab-case（`systems/economy-production.md`）；标题、正文与状态默认简体中文；交叉链接使用相对路径。
 
 ## 8. 写作约定
@@ -126,4 +127,4 @@ docs/
 - [设计文档索引](README.md) · [系统规格模板](_template-system-spec.md)
 - [原版资料库](../reference/README.md) · [资料条目模板](../reference/_template.md) · [覆盖矩阵](../reference/kam-remake/coverage.md) · [快照](../reference/kam-remake/snapshot.md)
 - [游戏规则与机制设计（交接整理）](01-game-design.md) · [模组与编辑器](02-modding.md) · [原作参考与查证](03-original-reference.md)
-- [ADR-0002 技术基线](../adr/0002-tech-baseline.md) · [ADR-0003 运行时与 AI](../adr/0003-runtime-memory-and-ai.md) · [ADR-0004（Proposed）](../adr/0004-simulation-and-save.md) · [ADR-0005（Proposed）](../adr/0005-content-namespace.md)
+- [ADR-0002 技术基线](../adr/0002-tech-baseline.md) · [ADR-0003 运行时与 AI](../adr/0003-runtime-memory-and-ai.md) · [ADR-0004（Accepted）](../adr/0004-simulation-and-save.md) · [ADR-0005（Accepted）](../adr/0005-content-namespace.md)

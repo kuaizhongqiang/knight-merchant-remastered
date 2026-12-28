@@ -22,13 +22,14 @@
 | --- | --- |
 | [00-document-system.md](00-document-system.md) | 我们的设计文档体系：分层、状态、从资料到决定的流程与写作规范 |
 | [04-naming-i18n.md](04-naming-i18n.md) | 现行 ID 规范、核心术语表与本地化基线（含 ADR-0005 过渡约定） |
+| [systems/](systems/simulation-core.md) | 13 份系统规格（B1/B2、S1–S6、P 层与官方修改器页面），按 [路线图](../ROADMAP.md) 分层与[覆盖矩阵](../reference/kam-remake/coverage.md) 建立，状态随开发更新 |
 | [_template-system-spec.md](_template-system-spec.md) | 后续系统规格模板（含原版对照与开放问题） |
 | [原版资料库](../reference/README.md) | KaM Remake 仓库与 Wiki 的来源地图、快照、覆盖矩阵与资料条目规范 |
 | [01-game-design.md](01-game-design.md) | 已确认规则、体验支柱、机制草案、范围与待决项 |
 | [02-modding.md](02-modding.md) | 未来模组方向、编辑器边界与分期草案 |
 | [03-original-reference.md](03-original-reference.md) | 原作公开资料查证、未验证事项与来源缺口 |
-| [ADR-0004：确定性与存档（Proposed）](../adr/0004-simulation-and-save.md) | 固定步长、确定性、快照与迁移草案 |
-| [ADR-0005：内容命名空间（Proposed）](../adr/0005-content-namespace.md) | 运行时与存档使用 `命名空间:名称` ID 草案 |
+| [ADR-0004：确定性与存档（Accepted）](../adr/0004-simulation-and-save.md) | 固定步长、确定性、快照与迁移草案 |
+| [ADR-0005：内容命名空间（Accepted）](../adr/0005-content-namespace.md) | 运行时与存档使用 `命名空间:名称` ID（2026-12-28 接受） |
 | [游戏概念](../GAME_CONCEPT.md) | 体验支柱、复刻边界与首版范围 |
 | [路线图](../ROADMAP.md) | 策划阶段 / 首版开发 / 后续开发范围、底座分层、美术工序与待确认标注 |
 | [架构](../ARCHITECTURE.md) | 内容注册表、存档与分层约束 |

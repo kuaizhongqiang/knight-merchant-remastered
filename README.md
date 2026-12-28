@@ -10,7 +10,7 @@
 ## 当前状态
 
 - **阶段：策划阶段（决策冻结 + 规格齐全）**。项目按策划阶段 / 首版开发 / 后续开发三阶段推进；仓库基线、技术路线与工具链已落地，道路、搬运、生产等可玩切片尚未实现。
-- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md) 与 Proposed [ADR-0004](docs/adr/0004-simulation-and-save.md)、[ADR-0005](docs/adr/0005-content-namespace.md)（规则草案与待决项）；另有 [交互与操作基线](docs/UX_CONTROLS.md)、[音频方向](docs/AUDIO_DIRECTION.md)、[测试与基准基线](docs/TEST_AND_BENCHMARK.md)、命名与本地化基线，以及以 KaM Remake 为来源的 [原版资料库](docs/reference/README.md) 与 [设计文档体系](docs/design/00-document-system.md) 框架（系统资料与规格待补）。
+- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003 / ADR-0004 / ADR-0005）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md)（已接受 ADR-0004 确定性与存档、ADR-0005 内容命名空间）；另有 [实时开发计划](docs/plan/README.md)、[交互与操作基线](docs/UX_CONTROLS.md)、[音频方向](docs/AUDIO_DIRECTION.md)、[测试与基准基线](docs/TEST_AND_BENCHMARK.md)、命名与本地化基线，以及以 KaM Remake 为来源的 [原版资料库](docs/reference/README.md) 与 [设计文档体系](docs/design/00-document-system.md) 框架（系统资料与数值待查证）。
 - **尚无**：P0 系统规格与最小数值表（待补）、PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
 
 ## 我们想做成什么
@@ -28,7 +28,7 @@
 | 方面 | 选择 |
 | --- | --- |
 | 语言 | TypeScript 6.0，严格模式，ESM |
-| 渲染 | PixiJS 8.24（依赖已锁定；首个场景在首版开发的 L2 世界与表现底座接入，WebGL2 为验收入口） |
+| 渲染 | PixiJS 8.24（依赖已锁定；首个场景在首版开发的 B3 世界与表现底座接入，WebGL2 为验收入口） |
 | 界面 | React 19.3 + ReactDOM（仅负责 DOM HUD 与菜单，不承载规则） |
 | Windows 外壳 | Electron（决策已定；外壳、签名与打包在垂直切片稳定后接入） |
 | 构建与包管理 | Vite 8.4 + pnpm 11，Node.js 24 LTS |
@@ -47,13 +47,14 @@
 | [架构](docs/ARCHITECTURE.md) | 确定性模拟、渲染与 UI 分层、内存/AI 纪律、性能与测试预算 |
 | [技术基线 ADR](docs/adr/0002-tech-baseline.md) | TypeScript、PixiJS、React、Electron（Windows）与发布形态 |
 | [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
-| [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证与待决项 |
+| [实时开发计划](docs/plan/README.md) | 三阶段执行与状态看板、逐层工作包、资产清单、验收矩阵与开放问题 |
+| [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证、待决项与系统规格入口 |
 | [原版资料库](docs/reference/README.md) | 以 KaM Remake 仓库与 Wiki 为来源的项目总览、来源地图、快照、覆盖矩阵与引用规范（资料事实，不是我们的决定） |
 | [本地资料检索](docs/reference/kam-remake/local-search.md) | 把 KaM Remake 文档（含 PDF/DOCX 抽取文本）与 Wiki 同步到本地缓存并离线全文检索；原文不入库、不随包分发 |
 | [原版手册（仅本地）](docs/reference/original-manual.md) | 原版手册的官方/正版渠道调研与 `reference:manual` 本地导入；手册原文不入库、不随包分发 |
 | [复刻设计文档体系](docs/design/00-document-system.md) | 资料事实与我们的设计如何分层、状态标记、从资料到决定的流程与系统规格模板 |
-| [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档与迁移草案（待评审） |
-| [内容命名空间 ADR（Proposed）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案草案（待评审） |
+| [确定性与存档 ADR（Accepted）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档、可作弊命令与迁移规则（2026-12-28 接受） |
+| [内容命名空间 ADR（Accepted）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案（2026-12-28 接受） |
 | [美术方向](docs/ART_DIRECTION.md) | 视觉目标、等距规格、动画与 UI 风格 |
 | [交互与操作基线](docs/UX_CONTROLS.md) | 键鼠语义、HUD 信息层级、告警可读性与原版/KMR 操作对照 |
 | [音频方向](docs/AUDIO_DIRECTION.md) | 音频体验目标、分类、技术规格与准入规则 |
