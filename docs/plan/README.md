@@ -58,5 +58,6 @@
 
 ## 相关文档
 
+- [计划审查意见（2026-12-28，非执行基线）](review-2026-12-28.md)
 - [路线图](../ROADMAP.md) · [设计文档体系](../design/00-document-system.md) · [设计文档索引](../design/README.md)
 - [测试与基准基线](../TEST_AND_BENCHMARK.md) · [素材政策](../ASSET_POLICY.md) · [资产清单](../../assets/manifest/README.md)
