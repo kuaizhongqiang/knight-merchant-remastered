@@ -23,6 +23,8 @@
 - 新增本地资料库缓存与离线检索：`pnpm run reference:sync` 按固定快照（仓库 `5a192b5`、Wiki `b6302ab`）把 KaM Remake 的 `Docs/` 下全部文档（仓库文档 50 个，含 PDF/DOCX/ZIP/MAP/DAT/PNG 等 12 个二进制与 4 个 HTML、1 个 CSS）与 Wiki Markdown（38 页）下载到被 gitignore 的 `.reference/kam-remake/` 并生成哈希清单；`pnpm run reference:search -- <关键词>` 离线按行检索，支持 `--limit`、`--context`、`--file`、`--case-sensitive`。原始文件不提交、不随包分发，用法与许可边界见 [本地资料缓存与离线检索](docs/reference/kam-remake/local-search.md)。
 - 本地缓存支持 PDF/DOCX 文本抽取：新增 `scripts/reference-extract.py`，把 `instruction.pdf`（3 页动态地图教程）与 `instruction.docx` 抽取为 `extracted/` 下可检索纯文本并纳入 `reference:search`（本机可选 PyMuPDF / python-docx 或 pdftotext / pandoc；缺失时警告并保留原文件）；抽取文本按源文件哈希复用，原文与抽取文本均不入库、不随包分发。
 - 新增原版手册本地缓存（仅本机、不入库）：`pnpm run reference:manual -- --file <路径>` 或 `--url <http(s) URL>` 把合法持有的手册复制/下载到 `.reference/manual/` 并抽取 PDF/DOCX 文本，记录 sha256、来源与提取结果；`reference:search -- <关键词> --file manual` 可离线检索。官方/正版渠道调研（GOG 购买版本含 69 页 Manual 附加项；Steam、TopWare 官网未发现手册下载；社区站不作默认来源）与使用边界见 [原版手册（仅本地）](docs/reference/original-manual.md)。
+- 补齐未明确列明的工程基线文档：[命名、术语与本地化基线](docs/design/04-naming-i18n.md)、[交互与操作基线](docs/UX_CONTROLS.md)、[测试与基准基线](docs/TEST_AND_BENCHMARK.md)、[音频方向](docs/AUDIO_DIRECTION.md)，以及资产登记实体 `assets/manifest/assets.json`、`licenses/`、`prompts/`；契约类规则定稿，数值、键位与基准测量值留空待实测，原作/KMR 对照均带来源锚点并标注未实机验证。
+- `pnpm run check:repo` 增加轻量语义校验：检查基线文档的状态标记、正文结构与未填写占位符，校验 `assets.json` 的 schema 与索引导航同步，并新增对应通过/失败路径单元测试。
 
 ### Changed
 
