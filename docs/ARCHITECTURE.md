@@ -1,7 +1,7 @@
 # 工程架构（基线）
 
-> 状态：基线 v0.3 · 2026-12-28
-> 本文定义代码落地后必须遵守的长期边界。当前技术基线见 [ADR-0002](adr/0002-tech-baseline.md)，内存、调度与 AI 行为约束见 [ADR-0003](adr/0003-runtime-memory-and-ai.md)。依赖与最小工具链已落地，版本与命令以 `package.json` 为准。设计讨论与待决项见 [设计文档索引](design/README.md)。
+> 状态：基线 v0.5 · 2026-12-28
+> 本文定义代码落地后必须遵守的长期边界。当前技术基线见 [ADR-0002](adr/0002-tech-baseline.md)，内存、调度与 AI 行为约束见 [ADR-0003](adr/0003-runtime-memory-and-ai.md)。依赖与最小工具链已落地，版本与命令以 `package.json` 为准。设计讨论与待决项见 [设计文档索引](design/README.md)。[ADR-0006](adr/0006-cheat-command-mode.md)、[ADR-0007](adr/0007-tools-dependency.md)、[ADR-0008](adr/0008-hand-faction-contract.md) 已于 2026-12-28 接受（Issue `#51`），作弊开关、`tools/` 依赖与 hand 阵营契约按下文执行。
 
 ## 目标与约束
 
@@ -24,7 +24,7 @@
 | `src/ui/` | React DOM HUD 与菜单：展示查询结果并派发命令；含官方修改器页面（提交可作弊命令） | `contracts`、React | 计算公式、直接读写世界状态、复写核心规则 |
 | `src/app/` | 组合根：加载内容、创建世界、固定步长循环、输入/音频/存储适配、连接渲染与 UI | 全部 `src/` 模块的公开入口 | 承载领域规则 |
 | `electron/`（打包阶段） | Electron 主进程与 preload：窗口生命周期、文件系统与更新等薄适配 | Node/Electron API、只读契约与构建产物 | 领域规则、直接改写世界状态、在 renderer 开启 Node 集成 |
-| `tools/` | 内容校验、地图/资产管线、基准与诊断脚本、本地 ESLint 规则 | `contracts`、`content`、Node API（若 Q-22 拍板允许，可经 core 公开入口依赖 `core`，需按新 ADR 更新本行） | 被运行时代码导入 |
+| `tools/` | 内容校验、地图/资产管线、基准与诊断脚本、本地 ESLint 规则 | `contracts`、`content`、`core` 公开入口（仅基准、校验与诊断脚本；不得导入 `core` 内部私有模块）、Node API（[ADR-0007（Accepted）](adr/0007-tools-dependency.md)） | 依赖 `render`/`ui`/`app`、被运行时代码导入 |
 
 依赖必须无环，方向如下：
 
@@ -36,10 +36,10 @@ contracts  ◀──  content
    ├────────  ui ──────▶ React
    │
   app ──▶ core / content / render / ui / contracts
-  tools ─▶ contracts / content
+  tools ─▶ contracts / content / core（公开入口）
 ```
 
-要点：`core` 接收调用方传入的、已校验的内容包（由 `app` 从 `content` 组装），不直接导入具体内容；`render` 与 `ui` 只认 `contracts` 中的只读视图类型；跨层对象不可共享可变引用，输出快照或显式命令。随着代码落地，M1-01 以本地轻量 ESLint 插件规则（`tools/eslint-rules/`）实现依赖白名单，并用 `no-restricted-globals`/`no-restricted-properties` 或等价规则约束 `src/core` 禁 DOM、系统时钟与 `Math.random`。`tools/*.mjs` 执行 TS 源码统一采用 `allowImportingTsExtensions` + `erasableSyntaxOnly` + 相对 import 写 `.ts` 后缀的方案 A（见 [首版工作包](plan/02-first-release.md) 约定）；不引入额外 TS 运行器。打包阶段新增的 `electron/` 只做薄适配，不进入 `core/` 或直接读写世界状态；Web 与 Electron 的 renderer 共用同一份前端构建产物。
+要点：`core` 接收调用方传入的、已校验的内容包（由 `app` 从 `content` 组装），不直接导入具体内容；`render` 与 `ui` 只认 `contracts` 中的只读视图类型；跨层对象不可共享可变引用，输出快照或显式命令。随着代码落地，M1-01 以本地轻量 ESLint 插件规则（`tools/eslint-rules/`）实现依赖白名单，并用 `no-restricted-globals`/`no-restricted-properties` 或等价规则约束 `src/core` 禁 DOM、系统时钟与 `Math.random`。`tools/` 依赖 `core` 公开入口按 [ADR-0007（Accepted）](adr/0007-tools-dependency.md) 执行（不得依赖 `render`/`ui`/`app`，不得导入 `core` 内部私有模块）；M1-01 的 ESLint 依赖白名单为 `tools` 放行 `contracts`/`content`/`core` 公开入口与 Node API。`tools/*.mjs` 执行 TS 源码统一采用 `allowImportingTsExtensions` + `erasableSyntaxOnly` + 相对 import 写 `.ts` 后缀的方案 A（见 [首版工作包](plan/02-first-release.md) 约定）；不引入额外 TS 运行器。打包阶段新增的 `electron/` 只做薄适配，不进入 `core/` 或直接读写世界状态；Web 与 Electron 的 renderer 共用同一份前端构建产物。
 
 ## 计划目录
 
@@ -67,10 +67,12 @@ docs/              # 产品、设计、ADR 与规范
 
 目录随交付逐步创建，不用空目录占位。任何跨模块搬移或新增顶层模块都需要 ADR。
 
+本地化目录为 `src/content/i18n/zh-CN.ts`（Q-15a=A，Issue `#51`）：导出类型化嵌套对象（`as const`），键为点号分层、各段 snake_case（如 `ui.hud.stock_label`、`alert.no_road`）；静态 import 编译打包，无运行时 fetch/异步回退；`tests/unit/i18n.test.ts` 校验键完整与无硬编码字符串。
+
 ## 模拟循环与确定性
 
 - **固定步长**：逻辑模拟以 20 Hz（每 tick 50 ms）推进，可在基准后通过 ADR 调整。暂停与 1×/2×/4× 只改变每帧执行的 tick 数与是否推进，不改变单个 tick 的规则。
-- **命令队列**：输入、UI 与 AI 只提交命令，命令进入下一 tick；核心先校验再执行，非法命令产生拒绝事件而不是抛异常或修改状态。**可作弊例外（ADR-0004 第 13 条，Accepted）**：非法命令默认拒绝并产生拒绝事件；若命令标记为“可作弊”或作弊模式已启用，则放行并照常进入队列、在 tick 边界执行，不产生拒绝事件；官方修改器页面通过该通道工作。总开关、开关切换命令权限、校验时机与残留队列命令等新语义待 Q-17a 拍板，任何修订 ADR-0004 第 13 条的新 ADR 须经维护者 Accept 后生效（见 [官方修改器页面规格](design/systems/cheat-console.md) 与 [开放问题](plan/open-questions.md)）。
+- **命令队列**：输入、UI 与 AI 只提交命令，命令进入下一 tick；核心先校验再执行，非法命令产生拒绝事件而不是抛异常或修改状态。**可作弊命令与总开关（[ADR-0006（Accepted，2026-12-28，Issue `#51`）](adr/0006-cheat-command-mode.md)，修订 ADR-0004 第 13 条）**：只有「命令带可作弊标记且作弊总开关开启」才放行；普通非法命令始终拒绝并产生拒绝事件；总开关为 `core` 权威状态、默认关闭、经独立的非作弊系统命令切换并限定授权方，每次切换产生事件；可作弊标记为命令类型级静态白名单并经发送方 `HandId` 权限校验（首版仅本地玩家手可发送修改器命令）；所有命令统一下一 tick 执行前按当时权威状态校验，关闭/切换后残留可作弊命令按执行时权威状态判定、不满足双条件则拒绝并记事件；可作弊命令照常入队并在 tick 边界执行，开关状态入存档、状态哈希与回放，执行结果、拒绝与开关切换记审计事件。官方修改器页面通过该通道工作（见 [官方修改器页面规格](design/systems/cheat-console.md)）。
 - **显式顺序**：同一 tick 内系统按固定顺序运行，例如命令校验 → 道路/施工 → 生产 → 物流调度 → 移动 → 战斗 → 胜负/统计。实体遍历按稳定 ID 排序，不依赖 Map/对象插入顺序或指针地址。
 - **随机性**：所有随机数来自状态内的显式种子 PRNG，随机状态随存档保存；禁止 `Math.random`、系统时间、网络与未受控的并发。
 - **数值确定性**：经济、库存、计数器与持续时间以整数最小单位或定点数结算；规则中不使用可能因平台实现而漂移的浮点超越函数。渲染插值可以安全使用浮点数，但不能回写模拟状态。
@@ -95,7 +97,7 @@ docs/              # 产品、设计、ADR 与规范
 
 ## 存档与内容版本
 
-存档是可序列化的纯数据，至少包含：存档 schema 版本、内容版本、地图 ID、种子、tick、全部模拟状态、运输/生产设置与 RNG 状态。不得保存闭包、类实例、渲染对象或 DOM 引用。
+存档是可序列化的纯数据，至少包含：存档 schema 版本、内容版本、地图 ID、种子、tick、全部模拟状态、运输/生产设置与 RNG 状态；按 [ADR-0008（Accepted）](adr/0008-hand-faction-contract.md) 纳入阵营表与各阵营库存/`handId` 归属，按 [ADR-0006（Accepted）](adr/0006-cheat-command-mode.md) 纳入作弊开关状态。不得保存闭包、类实例、渲染对象或 DOM 引用。
 
 - 存档格式变更必须提升 schema 版本并提供迁移函数与“旧档 → 新档”回归样本；迁移逻辑属于 `core` 或独立版本化模块。
 - 内容 ID（建筑、货物、配方、单位、关卡）发布后不复用、不静默改义；删除或改义必须有迁移策略。
@@ -149,3 +151,6 @@ docs/              # 产品、设计、ADR 与规范
 - [ADR-0003：低分配运行时与可观察 AI 行为基线](adr/0003-runtime-memory-and-ai.md) — 当前生效
 - [ADR-0004：确定性与存档（Accepted）](adr/0004-simulation-and-save.md) — 2026-12-28 已接受生效
 - [ADR-0005：内容命名空间（Accepted）](adr/0005-content-namespace.md) — 2026-12-28 已接受生效
+- [ADR-0006：可作弊命令通道与作弊总开关语义（Accepted）](adr/0006-cheat-command-mode.md) — 2026-12-28 已接受生效，修订 ADR-0004 第 13 条
+- [ADR-0007：工具脚本依赖边界（Accepted）](adr/0007-tools-dependency.md) — 2026-12-28 已接受生效，修订本文件分层依赖表 `tools/` 行
+- [ADR-0008：hand 阵营模型公共契约（Accepted）](adr/0008-hand-faction-contract.md) — 2026-12-28 已接受生效
