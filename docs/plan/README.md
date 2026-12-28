@@ -30,7 +30,7 @@
 
 **计划与状态追踪**
 - [01-planning-phase.md](01-planning-phase.md) — 策划阶段任务清单与退出核对
-- [02-first-release.md](02-first-release.md) — 首版开发逐层工作包
+- [02-first-release.md](02-first-release.md) — 首版开发里程碑方案（M0–M8）与逐层工作包
 - [03-follow-up.md](03-follow-up.md) — 后续开发候选池
 
 **系统规格（`docs/design/systems/`，沿用[系统规格模板](../design/_template-system-spec.md)）**

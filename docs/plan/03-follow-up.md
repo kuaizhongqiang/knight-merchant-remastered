@@ -22,4 +22,4 @@
 
 ## 相关文档
 
-- [计划总览](README.md) · [首版工作包](02-first-release.md) · [模组设计](../design/02-modding.md) · [路线图](../ROADMAP.md)
+- [计划总览](README.md) · [首版里程碑方案](02-first-release.md) · [模组设计](../design/02-modding.md) · [路线图](../ROADMAP.md)

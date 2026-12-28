@@ -44,7 +44,7 @@
 - [ ] P-1 ~ P-6 完成，每条规则有状态、依据与验收方式；未验证数值不写成平衡结论；按原版搬用原则完成合法实机/一手资料核验。
 - [ ] 原版未查证规则标“未知”，第三方原文仅留在被 gitignore 的本地缓存。
 - [ ] `pnpm check` 全绿；资产与许可登记无缺口。
-- [ ] 核对完成后，在 [README](README.md) 将策划阶段标为 `已落地` 并启动 [02-first-release](02-first-release.md) 的 B0/B1。
+- [ ] 核对完成后，在 [README](README.md) 将策划阶段标为 `已落地` 并启动 [02-first-release](02-first-release.md) 的 M1/M2。
 
 ## 5. 下一步动作
 
@@ -54,4 +54,4 @@
 
 ## 相关文档
 
-- [ROADMAP](../ROADMAP.md) · [设计文档索引](../design/README.md) · [首版工作包](02-first-release.md) · [开放问题清单](open-questions.md)
+- [ROADMAP](../ROADMAP.md) · [设计文档索引](../design/README.md) · [首版里程碑方案](02-first-release.md) · [开放问题清单](open-questions.md)

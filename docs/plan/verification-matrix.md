@@ -17,7 +17,7 @@
 
 | 层 | 验收项 | 测试层级 | 状态 | 证据入口 |
 | --- | --- | --- | --- | --- |
-| B0 | 全新克隆一次安装并运行 `pnpm check` | 工程检查 | 已落地（增量维护） | [首版工作包](02-first-release.md) W-B0 |
+| B0 | 全新克隆一次安装并运行 `pnpm check` | 工程检查 | 已落地（增量维护） | [首版里程碑方案](02-first-release.md) M1 |
 | B1 | 同初始状态、种子、命令序列得到同状态哈希；存读档继续与不中断一致 | 单元 + 黄金场景 + 存读档一致性 | 未运行 | [simulation-core](../design/systems/simulation-core.md) |
 | B2 | 本体内容、对战地图与任务数据经注册表加载并校验；引用完整性 | 单元 + 内容校验 | 未运行 | [content-registry](../design/systems/content-registry.md) |
 | B3 | 1080p 平移缩放、拾取准确、HUD 节流、资产来源登记 | 浏览器冒烟 + 基准 | 未运行 | [UX_CONTROLS](../UX_CONTROLS.md) |
@@ -46,4 +46,4 @@
 
 ## 相关文档
 
-- [测试与基准基线](../TEST_AND_BENCHMARK.md) · [首版工作包](02-first-release.md) · [计划总览](README.md) · [路线图](../ROADMAP.md)
+- [测试与基准基线](../TEST_AND_BENCHMARK.md) · [首版里程碑方案](02-first-release.md) · [计划总览](README.md) · [路线图](../ROADMAP.md)
