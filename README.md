@@ -47,7 +47,8 @@
 | [架构](docs/ARCHITECTURE.md) | 确定性模拟、渲染与 UI 分层、内存/AI 纪律、性能与测试预算 |
 | [技术基线 ADR](docs/adr/0002-tech-baseline.md) | TypeScript、PixiJS、React、Electron（Windows）与发布形态 |
 | [运行时与 AI 行为 ADR](docs/adr/0003-runtime-memory-and-ai.md) | 低分配调度、寻路缓存、AI 分层、可观察优先与编辑策略 |
-| [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证与待决项 |
+| [实时开发计划](docs/plan/README.md) | 三阶段执行与状态看板、逐层工作包、资产清单、验收矩阵与开放问题 |
+| [设计文档索引](docs/design/README.md) | 已确认规则、机制草案、模组提纲、原作查证、待决项与系统规格入口 |
 | [原版资料库](docs/reference/README.md) | 以 KaM Remake 仓库与 Wiki 为来源的项目总览、来源地图、快照、覆盖矩阵与引用规范（资料事实，不是我们的决定） |
 | [本地资料检索](docs/reference/kam-remake/local-search.md) | 把 KaM Remake 文档（含 PDF/DOCX 抽取文本）与 Wiki 同步到本地缓存并离线全文检索；原文不入库、不随包分发 |
 | [原版手册（仅本地）](docs/reference/original-manual.md) | 原版手册的官方/正版渠道调研与 `reference:manual` 本地导入；手册原文不入库、不随包分发 |

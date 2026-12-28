@@ -25,6 +25,7 @@
 - 新增原版手册本地缓存（仅本机、不入库）：`pnpm run reference:manual -- --file <路径>` 或 `--url <http(s) URL>` 把合法持有的手册复制/下载到 `.reference/manual/` 并抽取 PDF/DOCX 文本，记录 sha256、来源与提取结果；`reference:search -- <关键词> --file manual` 可离线检索。官方/正版渠道调研（GOG 购买版本含 69 页 Manual 附加项；Steam、TopWare 官网未发现手册下载；社区站不作默认来源）与使用边界见 [原版手册（仅本地）](docs/reference/original-manual.md)。
 - 补齐未明确列明的工程基线文档：[命名、术语与本地化基线](docs/design/04-naming-i18n.md)、[交互与操作基线](docs/UX_CONTROLS.md)、[测试与基准基线](docs/TEST_AND_BENCHMARK.md)、[音频方向](docs/AUDIO_DIRECTION.md)，以及资产登记实体 `assets/manifest/assets.json`、`licenses/`、`prompts/`；契约类规则定稿，数值、键位与基准测量值留空待实测，原作/KMR 对照均带来源锚点并标注未实机验证。
 - `pnpm run check:repo` 增加轻量语义校验：检查基线文档的状态标记、正文结构与未填写占位符，校验 `assets.json` 的 schema 与索引导航同步，并新增对应通过/失败路径单元测试。
+- 新增 4 组共 20 份实时计划文档（`docs/plan/` 8 份、`docs/design/systems/` 12 份）：三阶段执行与状态看板、策划阶段清单、首版逐层工作包、后续开发候选池、资产清单与工序手册、验收矩阵、开放问题清单，以及对应路线图 B1/B2、S1–S6、P 层的系统规格（四份设计注记并入对应规格）；同步文档索引、设计文档体系规划目录与 `check-repo` 必需文件/语义检查。所有涉及原作/KMR 的对照均带来源锚点并标注未实机验证，数值与键位留空待查证或拍板。
 
 ### Changed
 

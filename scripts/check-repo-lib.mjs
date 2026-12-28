@@ -5,15 +5,58 @@ export const BASELINE_DOCS = [
   'docs/AUDIO_DIRECTION.md',
   'assets/manifest/licenses/README.md',
   'assets/manifest/prompts/README.md',
+  'docs/plan/README.md',
+  'docs/plan/01-planning-phase.md',
+  'docs/plan/02-first-release.md',
+  'docs/plan/03-follow-up.md',
+  'docs/plan/assets-inventory.md',
+  'docs/plan/art-pipeline.md',
+  'docs/plan/verification-matrix.md',
+  'docs/plan/open-questions.md',
+  'docs/design/systems/simulation-core.md',
+  'docs/design/systems/content-registry.md',
+  'docs/design/systems/map-terrain.md',
+  'docs/design/systems/roads-logistics.md',
+  'docs/design/systems/construction.md',
+  'docs/design/systems/economy-production.md',
+  'docs/design/systems/units-movement.md',
+  'docs/design/systems/population-food.md',
+  'docs/design/systems/military-combat.md',
+  'docs/design/systems/ai-standard.md',
+  'docs/design/systems/versus-mode.md',
+  'docs/design/systems/mission-mode.md',
 ];
 
 export const ROOT_INDEX_DOCS = [
   'docs/UX_CONTROLS.md',
   'docs/TEST_AND_BENCHMARK.md',
   'docs/AUDIO_DIRECTION.md',
+  'docs/plan/README.md',
 ];
 
-export const DESIGN_INDEX_DOCS = ['04-naming-i18n.md'];
+export const DESIGN_INDEX_DOCS = ['04-naming-i18n.md', 'systems/simulation-core.md'];
+
+export const PLAN_INDEX_DOCS = [
+  '01-planning-phase.md',
+  '02-first-release.md',
+  '03-follow-up.md',
+  'assets-inventory.md',
+  'art-pipeline.md',
+  'verification-matrix.md',
+  'open-questions.md',
+  '../design/systems/simulation-core.md',
+  '../design/systems/content-registry.md',
+  '../design/systems/map-terrain.md',
+  '../design/systems/roads-logistics.md',
+  '../design/systems/construction.md',
+  '../design/systems/economy-production.md',
+  '../design/systems/units-movement.md',
+  '../design/systems/population-food.md',
+  '../design/systems/military-combat.md',
+  '../design/systems/ai-standard.md',
+  '../design/systems/versus-mode.md',
+  '../design/systems/mission-mode.md',
+];
 
 const PLACEHOLDER_PATTERN = /\{\{[^}]+\}\}|（待填）|<待|TODO|TBD/;
 
