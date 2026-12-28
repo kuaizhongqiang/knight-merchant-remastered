@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-策划阶段的前置基线**尚未登记任何美术、音频或字体资产**。本目录已建立登记实体（`assets.json` 空清单、`licenses/` 与 `prompts/` 说明），首版开发引入首批临时占位或正式素材时逐条登记。
+策划阶段的前置基线**尚未登记任何美术、音频或字体资产**。本目录已建立登记实体（`assets.json` 空清单、`licenses/` 与 `prompts/` 说明），首版开发引入首批临时占位或正式素材时逐条登记。`assets.json` 只登记文件已实际存在于仓库的条目（含已登记的临时占位与待评审样张）；尚未产出文件的纯计划只保留在 [资产清单计划](../../docs/plan/assets-inventory.md)。
 
 ## 文件约定
 
@@ -16,7 +16,7 @@ assets/manifest/
   prompts/           # AI 辅助素材的提示词与参数记录（如适用）
 ```
 
-`assets.json` 的顶层为对象，包含 `schema_version`（从 1 开始）与 `assets` 数组；每个条目至少要有 [素材政策](../../docs/ASSET_POLICY.md) 第 3 节列出的字段。ID 使用英文 `kebab-case`，在仓库内唯一且不复用；路径相对仓库根目录。
+`assets.json` 的顶层为对象，包含 `schema_version`（从 1 开始）与 `assets` 数组；每个条目至少要有 [素材政策](../../docs/ASSET_POLICY.md) 第 3 节列出的字段。ID 使用英文 `kebab-case`，在仓库内唯一且不复用；路径相对仓库根目录。`status: planned` 条目必须带 `stage: placeholder`（临时占位）或 `stage: sample`（待评审样张）；`status: approved` 仅用于走完 [美术工序](../../docs/plan/art-pipeline.md) 的正式资产；`status: deprecated` 保留历史证据。`source_path` 与 `runtime_paths` 对所有登记条目都必须真实存在（包括占位）。
 
 示例条目（尚未对应真实文件，仅说明字段）：
 
@@ -39,13 +39,13 @@ assets/manifest/
 }
 ```
 
-> 真正的许可证字段必须写 SPDX 标识或准确的自定义许可名称；如果作品由项目原创并采用 MIT，请使用明确表述并在 `licenses/` 留下贡献记录。不要照抄示例中的日期与状态来“占位通过”。
+> 真正的许可证字段必须写 SPDX 标识或准确的自定义许可名称；如果作品由项目原创并采用 MIT，请使用明确表述并在 `licenses/` 留下贡献记录。不要照抄示例中的日期与状态来“占位通过”。示例为 `approved` 条目，故省略 `stage`；若示例状态改为 `planned`，必须同时填写 `stage: "placeholder"` 或 `stage: "sample"`。
 
 ## 审核流程
 
 1. 贡献者在 PR 中新增条目，写清来源、许可证、证据路径、修改记录与 AI 使用情况。
 2. 维护者核对许可证原文与发行方式的兼容性；任何一项存疑即拒绝或要求替换。
-3. 合入时确认 `source_path` 与 `runtime_paths` 均真实存在，大文件已进入 Git LFS，许可证与署名文本随仓库保存。
+3. 合入时确认 `source_path` 与 `runtime_paths` 均真实存在（`planned` 条目也不得例外），大文件已进入 Git LFS，许可证与署名文本随仓库保存。
 4. 资产停用或替换时更新 `status`（`deprecated`）并保留历史条目与证据，不静默删除。
 
-首版开发起，`tools/` 下的内容/资产校验器将逐步接管路径存在性、ID 唯一性与图集引用的自动检查；自动化不能替代人工核对许可证原文。
+首版开发起，`tools/` 下的内容/资产校验器将逐步接管路径存在性、ID 唯一性与图集引用的自动检查：基础字段/路径/许可证/`status`+`stage` 校验在 M2-00（首个占位入库前）落地，图集元数据与替换专项校验在 M8-01 补齐。M2-04 的 `tools/select-runtime-assets.mjs` 生成只含 `approved` 的运行时资产清单供发布构建过滤；M8-05 的 `tools/verify-release.mjs` 检查构建产物不含非 `approved` 资产与 Git LFS 指针文件。自动化不能替代人工核对许可证原文。
