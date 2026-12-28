@@ -30,9 +30,9 @@
 | [03-original-reference.md](03-original-reference.md) | 原作公开资料查证、未验证事项与来源缺口 |
 | [ADR-0004：确定性与存档（Accepted）](../adr/0004-simulation-and-save.md) | 固定步长、确定性、快照与迁移草案 |
 | [ADR-0005：内容命名空间（Accepted）](../adr/0005-content-namespace.md) | 运行时与存档使用 `命名空间:名称` ID（2026-12-28 接受） |
-| [ADR-0006：可作弊命令通道与作弊总开关语义（Proposed）](../adr/0006-cheat-command-mode.md) | 按 Issue `#51` 方向 A 起草：双条件放行、总开关、开关切换命令与残留队列；待接受 |
-| [ADR-0007：工具脚本依赖边界（Proposed）](../adr/0007-tools-dependency.md) | 按 Issue `#51` 方向 A 起草：允许 `tools/` 依赖 `core` 公开入口；待接受 |
-| [ADR-0008：hand 阵营模型公共契约（Proposed）](../adr/0008-hand-faction-contract.md) | 按 Issue `#51` 方向 A 起草：阵营表、`HandId` 归属、命令权限与存档字段；待接受 |
+| [ADR-0006：可作弊命令通道与作弊总开关语义（Accepted）](../adr/0006-cheat-command-mode.md) | 双条件放行、总开关、开关切换命令与残留队列；修订 ADR-0004 第 13 条（2026-12-28 接受，Issue `#51`） |
+| [ADR-0007：工具脚本依赖边界（Accepted）](../adr/0007-tools-dependency.md) | 允许 `tools/` 依赖 `core` 公开入口（2026-12-28 接受，Issue `#51`） |
+| [ADR-0008：hand 阵营模型公共契约（Accepted）](../adr/0008-hand-faction-contract.md) | 阵营表、`HandId` 归属、命令权限与存档字段（2026-12-28 接受，Issue `#51`） |
 | [游戏概念](../GAME_CONCEPT.md) | 体验支柱、复刻边界与首版范围 |
 | [路线图](../ROADMAP.md) | 策划阶段 / 首版开发 / 后续开发范围、底座分层、美术工序与待确认标注 |
 | [架构](../ARCHITECTURE.md) | 内容注册表、存档与分层约束 |

@@ -1,6 +1,6 @@
 # 策划阶段任务清单与退出核对
 
-> 状态：实时跟踪 · 版本：v0.4 · 更新：2026-12-28
+> 状态：实时跟踪 · 版本：v0.5 · 更新：2026-12-28
 > 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 阶段：策划阶段（当前） · 权威依据：[路线图](../ROADMAP.md)、[设计文档体系](../design/00-document-system.md)
 > 退出口径：决策冻结 + 规格齐全，使首版开发 M1（B1）开工无阻塞；B0 已在策划阶段落地并持续维护。
 
@@ -18,21 +18,21 @@
 
 | 编号 | 决策项 | 状态 | 阻塞 | 依据与记录入口 |
 | --- | --- | --- | --- | --- |
-| D-01 | [ADR-0004](../adr/0004-simulation-and-save.md) 确定性与存档 | 已解决（2026-12-28 接受全部提案内容，含第 13 条「可作弊」；实现细节在 M0-02 写入系统规格或新 ADR 提案） | ADR-0006（Q-17a 方向已拍板，待 Accepted） | ADR、[simulation-core](../design/systems/simulation-core.md)、[cheat-console](../design/systems/cheat-console.md)、[开放问题](open-questions.md) |
+| D-01 | [ADR-0004](../adr/0004-simulation-and-save.md) 确定性与存档 | 已解决（2026-12-28 接受全部提案内容，含第 13 条「可作弊」；[ADR-0006](../adr/0006-cheat-command-mode.md) 于 2026-12-28 Accepted 修订第 13 条；实现细节在 M0-02 写入系统规格） | 无 | ADR、[simulation-core](../design/systems/simulation-core.md)、[cheat-console](../design/systems/cheat-console.md)、[开放问题](open-questions.md) |
 | D-02 | [ADR-0005](../adr/0005-content-namespace.md) 内容命名空间 | 已解决（2026-12-28 接受；Q-19=A 已明确合法字符与改写规则，长度上限等剩余细则在 M0-02 定稿） | Q-19 剩余细则（M0-02 定稿） | ADR-0005、[content-registry](../design/systems/content-registry.md)、[开放问题](open-questions.md) |
 | D-03 | 照搬原作还是修改玩法规则与数值 | 已解决（2026-12-28：首版开发采用原版搬用；合法核验、不复制专有数据文件；适用范围与优先级见 §2.1；Q-18=A 降级矩阵已生效） | 原版数值合法核验（查不到按 §3.1 降级） | [游戏规则草案](../design/01-game-design.md) §1、[素材政策](../ASSET_POLICY.md) §6、本文件 §2.1 |
 | D-04 | 核心草案数值（招募、饱食、进食地点、道路效率、仓库/库存上限、拥堵） | 已解决（2026-12-28 确认；道路仅横竖 4 向、斜向阶梯式；Q-24=A 将饱食触发阈值改为 1/4；仍待原型与试玩验证） | 无 | [economy-production](../design/systems/economy-production.md)、[population-food](../design/systems/population-food.md)、[roads-logistics](../design/systems/roads-logistics.md)、[游戏规则草案](../design/01-game-design.md) §3 |
-| D-05 | 官方修改器页面与可作弊命令（仓库增减/锁定、1 tick 完成生产与建造） | 已解决（2026-12-28 确认功能范围；界面与确定性细则见 Q-17a/Q-17b，Q-17a/Q-17b 已于 Issue `#51` 拍板） | ADR-0006（Q-17a 方向待 Accepted） | [cheat-console](../design/systems/cheat-console.md)、[UX_CONTROLS](../UX_CONTROLS.md)、[开放问题](open-questions.md) |
+| D-05 | 官方修改器页面与可作弊命令（仓库增减/锁定、1 tick 完成生产与建造） | 已解决（2026-12-28 确认功能范围；界面与确定性细则见 Q-17a/Q-17b，Q-17a/Q-17b 已于 Issue `#51` 拍板，Q-17a 经 [ADR-0006](../adr/0006-cheat-command-mode.md) Accepted） | 无 | [cheat-console](../design/systems/cheat-console.md)、[UX_CONTROLS](../UX_CONTROLS.md)、[开放问题](open-questions.md) |
 
 ### 2.1 D-03 原版搬用适用范围与数值优先级（2026-12-28 维护者确认）
 
 | 类别 | 范围 | 优先级与处理 |
 | --- | --- | --- |
 | ① 维护者特批偏离原版 | 道路仅横竖 4 向连接、斜向阶梯式（不采用原作查证中的斜向直接连接） | 明确标「修改：偏离原版」，从「原版搬用」字面范围排除；不因原版核验而回退 |
-| ② 数值类参数 | 招募价、队列上限、饱食上限与阈值（阈值 1/4，Q-24=A 覆盖 Q-05 的 1/3）、仓库容量、单次搬运量、迎面侧身代价、生产周期与配方数值、建造成本、解锁顺序；修路成本/耗时（Q-23=A 已纳入，按原版合法核验，查不到按 Q-07/Q-18 降级） | 原版合法核验值优先（Q-07=A）；未核验时保留已确认草案值并标「修改：原创近似（待核验）」，其余未确认数值由 P-4 以原创设计补齐并标来源，后续查到原版值按评审替换；[首版里程碑方案](02-first-release.md) 工作包正文中的数字只是当前草案快照，M0-01 锁定后必须在同一 PR 同步回写 |
+| ② 数值类参数 | 招募价、队列上限、饱食上限与阈值（阈值 1/4，Q-24=A 覆盖 Q-05 的 1/3）、仓库容量、单次搬运量、迎面侧身代价、生产周期与配方数值（含 Q-20a=A 金币链中间产物命名/数值与配方耗时）、建造成本、解锁顺序；修路成本/耗时（Q-23=A 已纳入，按原版合法核验，查不到按 Q-07/Q-18 降级） | 原版合法核验值优先（Q-07=A）；未核验时保留已确认草案值并标「修改：原创近似（待核验）」，其余未确认数值由 P-4 以原创设计补齐并标来源，后续查到原版值按评审替换；[首版里程碑方案](02-first-release.md) 工作包正文中的数字只是当前草案快照，M0-01 锁定后必须在同一 PR 同步回写 |
 | ③ 原创设计参数 | 标准难度 AI 攻击参数与数值、战斗公式、内容 ID 与注册表结构、UI 键位初值（非原版复刻） | 属原创设计，不属于「原版搬用」；按原型、对局测试与试玩验证并标来源 |
 
-Issue `#51` 已裁定 Q-06～Q-10、Q-15a/Q-15b、Q-17a/Q-17b、Q-18～Q-26：Q-17a/Q-22/Q-26 为已拍板方向，分别待 ADR-0006/0007/0008 Accepted 后生效；其余已生效结论见 [open-questions.md](open-questions.md) 决策记录。仍待拍板仅 Q-20a（金币链拓扑），待验证 Q-11～Q-14，统一见 [开放问题](open-questions.md)。
+Issue `#51` 已裁定 Q-06～Q-10、Q-15a/Q-15b、Q-17a/Q-17b、Q-18～Q-26（含 Q-20a）：相关规则均已生效；其中 Q-17a/Q-22/Q-26 分别由 [ADR-0006](../adr/0006-cheat-command-mode.md)、[ADR-0007](../adr/0007-tools-dependency.md)、[ADR-0008](../adr/0008-hand-faction-contract.md) 于 2026-12-28 Accepted 并生效。金币来源链按 Q-20a=A 两步链「金矿资源点 → 金矿（采集产出中间产物货物）→ 铸币厂 → 金币货物」；中间产物与金币均登记进 `goods.ts`/`recipes.ts` 并逐件搬运入库，金币仍按 Q-20=C 为普通货物、占仓库 500 容量、招募从所属仓库扣金币货物；中间产物命名/数值、配方耗时等由 P-4 锁定。当前无待拍板 Q 项，待验证 Q-11～Q-14 见 [开放问题](open-questions.md)。
 
 ## 3. 资料查证与规格产出
 
@@ -57,31 +57,31 @@ Issue `#51` 已裁定 Q-06～Q-10、Q-15a/Q-15b、Q-17a/Q-17b、Q-18～Q-26：Q-
 | 序号 | 产出 | 对应覆盖矩阵 | 状态 | 备注 | 入口 |
 | --- | --- | --- | --- | --- | --- |
 | P-1 | 首版全部系统规格所需资料条目清单：覆盖矩阵第 1–10 项（含第 8 项任务与脚本、第 10 项界面与操作；第 11–13 项仅 P2 对照，不建资料条目）；无可用资料的条目须在规格中明确写「无可用资料，属于原创设计」并附 KMR 对照 | 覆盖矩阵第 1–10 项（排除第 11–13 项） | 未开始 | 不同时跳过任何有来源或有首版依赖的条目 | [覆盖矩阵](../reference/kam-remake/coverage.md) |
-| P-2 | 四份首版开发设计注记（并入系统规格，不另建文件）：模拟 tick/命令/事件与确定性（含 Q-26=A hand 阵营模型与 Q-17a=A 作弊开关语义，二者待 ADR-0008/ADR-0006 Accepted 后生效）、道路/入口与货物预留（含库存扣减/在途/预留不变量）、施工/生产任务状态机（含建筑工任务与预留接口）、存档结构与数据 ID 规则 | 对应系统规格 | 未开始 | 写入规格，不修改 Accepted ADR；Q-17a/Q-26 相关规则在 ADR Accepted 前只写已拍板方向（Issue `#51`）并标待生效 | [simulation-core](../design/systems/simulation-core.md)、[roads-logistics](../design/systems/roads-logistics.md)、[construction](../design/systems/construction.md)、[content-registry](../design/systems/content-registry.md) |
+| P-2 | 四份首版开发设计注记（并入系统规格，不另建文件）：模拟 tick/命令/事件与确定性（含 Q-26=A hand 阵营模型（[ADR-0008](../adr/0008-hand-faction-contract.md) Accepted）与 Q-17a=A 作弊开关语义（[ADR-0006](../adr/0006-cheat-command-mode.md) Accepted））、道路/入口与货物预留（含库存扣减/在途/预留不变量）、施工/生产任务状态机（含建筑工任务与预留接口）、存档结构与数据 ID 规则 | 对应系统规格 | 未开始 | 写入规格，不修改 Accepted ADR；Q-17a/Q-26 已随 ADR-0006/ADR-0008 Accepted 生效，按 ADR 落实现细节 | [simulation-core](../design/systems/simulation-core.md)、[roads-logistics](../design/systems/roads-logistics.md)、[construction](../design/systems/construction.md)、[content-registry](../design/systems/content-registry.md) |
 | P-3 | 13 份系统规格（状态按逐节标注；状态清扫：Accepted ADR 条款只进 §3.1、§3.2 状态列仅 `草案提议`、§12 只用带系统前缀的局部编号、全局 Q 编号只在 [开放问题](open-questions.md) 定义与改状态；「已确认机制」与「数值待实机/试玩验证」并存时写「机制已确认、数值待验证」，不得把已确认机制写成待确认，也不得把已定初始默认值写成待定） | 对应 S1–S6、P 与官方修改器 | 进行中 | 骨架已建，内容待查证 | [系统规格目录](README.md) |
-| P-4 | 首版最小数值表与职业/兵种数据（标来源与验证状态；含岗位与初始人口、建造成本与取消返还初值；金币按 Q-20=C 作为普通货物、来源链拓扑待 Q-20a；兵源转化按 Q-21=A 由兵营消耗平民+装备训练士兵；比例/成本/训练周期由本项锁定；含采集链） | S2/S4a（岗位与初始人口）、S3、S5、S6 | 未开始 | M0-01 负责产出初值与数据快照；含伐木/采石/农田/矿藏采集、金币来源（拓扑待 Q-20a）、兵源转化数值及 CON-Q1/MOV-Q1/POP-Q1/MIL-Q1/ECO-Q1 的断言初值或待拍板记录；饱食阈值 1/4 | [economy-production](../design/systems/economy-production.md)、[population-food](../design/systems/population-food.md)、[military-combat](../design/systems/military-combat.md) |
-| P-5 | 首版内容规格：1 张对战地图 + 标准难度 AI、1 个任务、教学（含学堂招募与修路步骤） | P 层 | 未开始 | 含采集、金币（Q-20=C 普通货物，拓扑按 Q-20a）、兵源转化（Q-21=A）与战争迷雾（Q-06=B） | [versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) |
+| P-4 | 首版最小数值表与职业/兵种数据（标来源与验证状态；含岗位与初始人口、建造成本与取消返还初值；金币按 Q-20=C 作为普通货物，来源链按 Q-20a=A 两步链「金矿资源点 → 金矿产出中间产物货物 → 铸币厂 → 金币货物」，中间产物命名/数值、配方耗时等由本项锁定；兵源转化按 Q-21=A 由兵营消耗平民+装备训练士兵；比例/成本/训练周期由本项锁定；含采集链） | S2/S4a（岗位与初始人口）、S3、S5、S6 | 未开始 | M0-01 负责产出初值与数据快照；含伐木/采石/农田/矿藏采集、金币两步链来源（金矿→中间产物→铸币厂→金币；中间产物与金币货物/配方均入 `goods.ts`/`recipes.ts`）、兵源转化数值及 CON-Q1/MOV-Q1/POP-Q1/MIL-Q1/ECO-Q1 的断言初值或待拍板记录；饱食阈值 1/4 | [economy-production](../design/systems/economy-production.md)、[population-food](../design/systems/population-food.md)、[military-combat](../design/systems/military-combat.md) |
+| P-5 | 首版内容规格：1 张对战地图 + 标准难度 AI、1 个任务、教学（含学堂招募与修路步骤） | P 层 | 未开始 | 含采集、金币（Q-20=C 普通货物；Q-20a=A 两步链：金矿资源点→金矿产出中间产物→铸币厂→金币）、兵源转化（Q-21=A）与战争迷雾（Q-06=B） | [versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) |
 | P-6 | 美术资产分族逐件清单与必经工序确认（含占位与 `assets.json` 状态映射） | 美术分族 | 进行中 | 清单骨架已建，逐件待定 | [assets-inventory](assets-inventory.md)、[art-pipeline](art-pipeline.md) |
 
 ## 4. 退出标准核对
 
 > 验收口径（按审查意见 R-01）：`pnpm run check:repo` 只校验状态行、二级标题、占位符正则与本地链接存在性，不校验语义；本节以人工评审清单与退出对照表为准，每项由维护者记录评审人、日期、验收对象与结果。
 
-- [x] D-01 ~ D-05 已全部由维护者拍板并回写（2026-12-28）：ADR-0004 接受（含可作弊）、ADR-0005 接受、原版搬用、道路 4 向阶梯式、草案数值确认、官方修改器页面。
-- [ ] ADR-0004/0005 的实现细节（序列化格式、哈希算法、迁移清单、可作弊记录规则）写入系统规格设计注记或新 ADR 提案（不修改 Accepted ADR 正文），并完成人工评审记录；Q-17a/Q-22/Q-26 方向已拍板（Issue `#51`），分别待 ADR-0006/0007/0008 被维护者 Accepted 后关闭；Q-19 拍板结论已记录。
+- [x] D-01 ~ D-05 已全部由维护者拍板并回写（2026-12-28）：ADR-0004 接受（含可作弊）、ADR-0005 接受、原版搬用、道路 4 向阶梯式、草案数值确认、官方修改器页面；ADR-0006/0007/0008 同日接受并生效。
+- [ ] ADR-0004/0005 的实现细节（序列化格式、哈希算法、迁移清单、可作弊记录规则）写入系统规格设计注记或新 ADR 提案（不修改 Accepted ADR 正文），并完成人工评审记录；Q-17a/Q-22/Q-26 已由 [ADR-0006](../adr/0006-cheat-command-mode.md)、[ADR-0007](../adr/0007-tools-dependency.md)、[ADR-0008](../adr/0008-hand-faction-contract.md) 于 2026-12-28 Accepted 并生效（关闭）；Q-19 拍板结论已记录。
 - [ ] P-1 ~ P-6 完成；每条规则有状态、依据与验收方式；未验证数值不写成平衡结论；按 Q-18=A 已生效的 §3.1 降级矩阵完成原版合法核验或逐项记录降级结论。
 - [ ] 原版未查证规则标「未知」，第三方原文仅留在被 gitignore 的本地缓存；原版一手/实机记录使用 `ORIG-*` 编号与 `docs/reference/original/` 目录。
 - [ ] 覆盖矩阵目标路径与真实文件一致；13 份系统规格 §3.2 无「已确认」条目、全局 Q 编号无跨文件冲突；Q-16 已闭环。
-- [ ] 首版内容规格（含采集链、金币货物模型与 Q-20a 拓扑、兵源转化、Q-06=B 战争迷雾、名称与商标初步检索）已由维护者确认并回写。
+- [ ] 首版内容规格（含采集链、金币两步链（Q-20a=A：金矿资源点→金矿产出中间产物货物→铸币厂→金币货物）、兵源转化、Q-06=B 战争迷雾、名称与商标初步检索）已由维护者确认并回写。
 - [ ] 人工退出对照表完成（评审人、日期、验收对象与结果）；`pnpm check` 全绿（仅证明格式、链接与门禁，不替代语义评审）；M0-05 文档一致性脚本已接入 `check:repo` 并通过。
 - [ ] 核对完成后，在 [README](README.md) 将策划阶段标为 `已落地` 并启动 [02-first-release](02-first-release.md) 的 M1（B1）；B0 已在策划阶段落地并持续维护。
 
 ## 5. 下一步动作
 
 1. 合法实机对照或一手资料核验，修正 [游戏概念](../GAME_CONCEPT.md) 中的待验证假设，并按 §2.1 原版搬用原则与 Q-18=A 已生效降级矩阵锁定数值或记录降级结论（Q-07=A：未核验值保留草案并标「修改：原创近似（待核验）」）。
-2. 按 M0-02 细化 ADR-0004/0005 的实现细节并写入系统规格（不修改 Accepted ADR 正文）；Q-17a/Q-22/Q-26 已拍板方向（Issue `#51`），按程序提出 ADR-0006（修订 ADR-0004 第 13 条）、ADR-0007（`tools/` 依赖边界）、ADR-0008（hand 阵营模型）并等待维护者 Accepted，接受前不进入实现；Q-19 按已拍板规则在 M0-02 定稿剩余细则；Q-17b 无需新 ADR，按拍板结论实现。
+2. 按 M0-02 细化 ADR-0004/0005 的实现细节并写入系统规格（不修改 Accepted ADR 正文）；Q-17a/Q-22/Q-26 已分别由 [ADR-0006](../adr/0006-cheat-command-mode.md)（修订 ADR-0004 第 13 条）、[ADR-0007](../adr/0007-tools-dependency.md)（`tools/` 依赖边界）、[ADR-0008](../adr/0008-hand-faction-contract.md)（hand 阵营模型）于 2026-12-28 Accepted 并生效，直接按已接受 ADR 写入系统规格与实现；Q-19 按已拍板规则在 M0-02 定稿剩余细则；Q-17b 无需新 ADR，按拍板结论实现。
 3. 按 P-1 建立首批资料条目（含第 1–10 项），逐步填充 13 份系统规格并完成状态清扫。
-4. 按 M0-03 锁定首版内容、经济链（采集/金币/兵源）、修路模型、饱食与供餐规则、初始键位与美术范围，并完成名称与商标初步检索；上述规则类结论已由 Issue `#51` 拍板（Q-20=C、Q-21=A、Q-23=A、Q-24=A、Q-25=A），按结论锁定；仅金币来源链拓扑待 Q-20a 拍板后再锁定，Q-17a/Q-22/Q-26 相关待 ADR Accepted。
+4. 按 M0-03 锁定首版内容、经济链（采集/金币/兵源）、修路模型、饱食与供餐规则、初始键位与美术范围，并完成名称与商标初步检索；上述规则类结论已由 Issue `#51` 拍板（Q-20=C、Q-20a=A、Q-21=A、Q-23=A、Q-24=A、Q-25=A），按结论锁定；金币来源链按 Q-20a=A 两步链（金矿资源点→金矿产出中间产物货物→铸币厂→金币货物）锁定；Q-17a/Q-22/Q-26 已随 ADR-0006/0007/0008 Accepted 生效。
 
 ## 相关文档
 

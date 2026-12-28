@@ -1,9 +1,10 @@
 # 逐层验收矩阵与证据状态
 
-> 状态：实时跟踪 · 版本：v0.4 · 更新：2026-12-28
+> 状态：实时跟踪 · 版本：v0.5 · 更新：2026-12-28
 > 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 口径依据：[测试与基准基线](../TEST_AND_BENCHMARK.md)、[架构](../ARCHITECTURE.md)、[路线图](../ROADMAP.md)
 > 规则：每条证据必须指向真实命令、测试文件、报告或截图；未运行的检查标 `未运行`，不得标为通过；证据记录最近验证日期与实测值，不使用永不过期的下界写法。
 > 2026-12-28 第三轮修订（Issue `#51`）：按 Q-06/Q-10/Q-15a/Q-15b/Q-17a/Q-17b/Q-20/Q-21/Q-23/Q-24/Q-25 裁决同步验收口径。
+> 2026-12-28 第四轮修订（Issue `#51`）：ADR-0006/0007/0008 已接受（2026-12-28）并生效，同步 B1 阵营/作弊开关、官方修改器与 S3 金币两步链验收口径。
 
 ## 1. 全局门禁
 
@@ -20,18 +21,18 @@
 | 层 | 验收项 | 测试层级 | 状态 | 证据入口 |
 | --- | --- | --- | --- | --- |
 | B0 | 全新克隆一次安装并运行 `pnpm check` | 工程检查 | 已落地（增量维护） | [scripts/check-repo.mjs](../../scripts/check-repo.mjs) 必需文件清单、[package.json](../../package.json)、[CHANGELOG](../../CHANGELOG.md) 基线记录（PR #20，`97b7938`） |
-| B1 | 同初始状态、种子、命令序列得到同状态哈希；存读档继续与不中断一致 | 单元 + 黄金场景 + 存读档一致性 | 未运行 | [simulation-core](../design/systems/simulation-core.md) |
+| B1 | 同初始状态、种子、命令序列得到同状态哈希（含阵营表/`HandId` 归属与作弊开关状态，ADR-0008/ADR-0006 Accepted，Issue `#51`）；存读档继续与不中断一致 | 单元 + 黄金场景 + 存读档一致性 | 未运行 | [simulation-core](../design/systems/simulation-core.md) |
 | B2 | 本体内容、对战地图与任务数据经注册表加载并校验；引用完整性 | 单元 + 内容校验 | 未运行 | [content-registry](../design/systems/content-registry.md) |
 | B3 | 1080p 平移缩放、拾取准确、HUD 节流、资产来源登记 | 浏览器冒烟 + 基准 | 未运行 | [UX_CONTROLS](../UX_CONTROLS.md) |
 | S1 | 道路连通/断路可辨（4 向连接与斜向阶梯式、自动拼接；Q-23=A 工人施工：规划→施工中→完工，完工后才并入可通行道路图与连通分量）；窄路效率差异归 S4a（M3-06），不在 S1 验收 | 单元 + 浏览器冒烟 | 未运行 | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) |
 | S2 | 材料送达才施工（含 M3-06 基础单位/搬运/建筑工）；取消/返还确定；材料守恒；M3 内按 M3-01→02→03→05→04→06 单向顺序验证 | 单元 + 不变量/属性测试 | 未运行 | [construction](../design/systems/construction.md) |
-| S3 | 原料/道路中断即停工、恢复即继续；无负库存、无凭空增减；含采集与生产链（金币按 Q-20=C 为普通货物入链，来源链拓扑按 Q-20a 拍板后补验）；S3 不验收吃饭，停工原因保持缺料/缺工/断路/满仓不启用食物原因（Q-25=A，Issue `#51`） | 单元 + 黄金场景 + 不变量 | 未运行 | [economy-production](../design/systems/economy-production.md) |
+| S3 | 原料/道路中断即停工、恢复即继续；无负库存、无凭空增减；含采集与生产链（金币按 Q-20=C 为普通货物，来源链按 Q-20a=A 两步链：金矿资源点→金矿（采集产出中间产物货物）→铸币厂→金币货物；中间产物与金币均登记进 `goods.ts`/`recipes.ts` 并逐件搬运入仓，中间产物命名/数值与配方耗时待 P-4，Issue `#51`）；S3 不验收吃饭，停工原因保持缺料/缺工/断路/满仓不启用食物原因（Q-25=A，Issue `#51`） | 单元 + 黄金场景 + 不变量 | 未运行 | [economy-production](../design/systems/economy-production.md) |
 | S4 | S4a（M3-06）：基础移动/寻路、搬运/建筑工最小任务、窄路效率差异可观察；S4b（M4-04）：每格 1 单位、侧身 10 tick、可改道、拥堵深化；无瞬移、无负库存、货物守恒；队列有界与拒绝事件 | 单元 + 不变量/属性测试 | 未运行 | [units-movement](../design/systems/units-movement.md) |
 | S5 | 金币招募人形单位缺食饿死；食物约束人口；Q-24=A：所有受控人形单位（含开局预置搬运工/建筑工、学堂招募平民及转岗、在训人员与士兵）均需进食，饱食低于 1/4 触发进食、达阈值先完成当前原子取放事务后离岗，建筑停工显示「缺工（用餐）」（Issue `#51`）；Q-25=A：食堂库存/容量与普通搬运补货、军队送粮（`meal.ts`）、食堂无食物有限等待后返岗、M5-02 扩展「缺食物/缺粮」「缺工（用餐）」纳入 S5（M5-02）验证（Issue `#51`） | 单元 + 黄金场景 | 未运行 | [population-food](../design/systems/population-food.md) |
 | S6 | 经济转军队（Q-21=A：兵营以学堂平民 + 装备训练士兵，装备训练完成时绑定到具体单位）、战损反馈生产；固定种子战斗回放；军事数据与规则按 Q-10 合法核验/研究原版代码提炼后重写（原版细则事实仍待核验，Issue `#51`） | 单元 + 黄金场景 | 未运行 | [military-combat](../design/systems/military-combat.md) |
 | P-对战 | 标准难度 AI 在测试对局中存在真实胜利可能；胜负/存读档/重开不绕过规则；战争迷雾下 AI 仅依据可见信息决策（Q-06=B，Issue `#51`） | 黄金场景 + 浏览器冒烟 | 未运行 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md) |
 | P-任务 | 玩家可通关、无软锁、失败可理解；教学引导可用 | 黄金场景 + 浏览器冒烟 | 未运行 | [mission-mode](../design/systems/mission-mode.md) |
-| 官方修改器 | 可呼出页面（F10，可重绑定）；仓库数量增/减/锁定（锁定=下限）；1 tick 完成生产与建造仍按配方/施工规则结算材料与成本（只跳过计时）；Q-17a=A 双条件放行（命令带可作弊标记且总开关开启），普通非法命令始终拒绝；默认关闭，开关状态入存档（Q-17a 待新 ADR-0006 修订 ADR-0004 第 13 条并 Accepted 后生效；Q-17b 已拍板，Issue `#51`） | 单元 + 黄金场景 + 浏览器冒烟 | 未运行 | [cheat-console](../design/systems/cheat-console.md) |
+| 官方修改器 | 可呼出页面（F10，可重绑定）；仓库数量增/减/锁定（锁定=下限）；1 tick 完成生产与建造仍按配方/施工规则结算材料与成本（只跳过计时）；Q-17a=A 按 [ADR-0006（Accepted）](../adr/0006-cheat-command-mode.md)（修订 ADR-0004 第 13 条，2026-12-28 生效）执行：双条件放行（仅「命令带可作弊标记且总开关开启」放行），普通非法命令始终拒绝；总开关默认关闭、授权切换、执行前按当时权威状态校验、残留队列拒绝并记事件；开关状态入存档/状态哈希/回放；Q-17b 已拍板（Issue `#51`） | 单元 + 黄金场景 + 浏览器冒烟 | 未运行 | [cheat-console](../design/systems/cheat-console.md) |
 | 本地化（Q-15a=A） | 文案集中在 `src/content/i18n/zh-CN.ts`（类型化嵌套对象 `as const`，点号分层 + snake_case 键）；静态 import 编译打包、无运行时 fetch/异步回退；`tests/unit/i18n.test.ts` 校验键完整与无硬编码字符串（Issue `#51`） | 单元 + 仓库检查 | 未运行 | [命名与本地化基线](../design/04-naming-i18n.md)、[UX_CONTROLS](../UX_CONTROLS.md) |
 | W-ART | 50%/100%/200% 组合场景可读性评审；来源与许可证登记齐全 | 可读性评审 + 清单核对 | 未运行 | [art-pipeline](art-pipeline.md)、[assets-inventory](assets-inventory.md) |
 | 性能 | 1080p 60 fps；20 Hz 单 tick p95、内存、长稳与分配采样达标 | 基准报告 | 未运行 | [测试与基准基线](../TEST_AND_BENCHMARK.md) 模板 |

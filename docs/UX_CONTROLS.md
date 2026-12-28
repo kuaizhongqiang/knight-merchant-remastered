@@ -1,7 +1,7 @@
 # 交互与操作基线
 
-> 状态：基线草案 · 版本：v0.3 · 日期：2026-12-28
-> 关联：Issue `#15`、Issue `#49`、Issue `#51` · 上位约束：[游戏概念](GAME_CONCEPT.md)、[架构](ARCHITECTURE.md)、[美术方向](ART_DIRECTION.md)、[路线图](ROADMAP.md)
+> 状态：基线草案 · 版本：v0.4 · 日期：2026-12-28
+> 关联：Issue `#15`、Issue `#49`、Issue `#51` · 关联 ADR：[ADR-0006（Accepted）](adr/0006-cheat-command-mode.md) · 上位约束：[游戏概念](GAME_CONCEPT.md)、[架构](ARCHITECTURE.md)、[美术方向](ART_DIRECTION.md)、[路线图](ROADMAP.md)
 > 资料锚点：`KMR-WIKI:Controls@b6302ab`（KaM Remake 默认操作资料，未实机验证，不等于 1998 原版；见 [快照与复核](reference/kam-remake/snapshot.md)）
 
 本文定义玩家与游戏交互的契约，与 [美术方向](ART_DIRECTION.md) 分工：美术方向管视觉、色板、光照与图标语言，本文管操作语义、信息层级、反馈与键鼠行为。初始默认键位已定（见 §6，初值供实现与测试断言，试玩后允许微调；Q-09=A 已拍板采用本文初始默认键位与 [命名、术语与本地化基线](design/04-naming-i18n.md) 术语表，均为原创设计，标「待试玩微调」，原版键位/术语保持未知，键位可重绑定，Issue `#51`）；未列入 §6 的扩展/战术键位在其对应规格定稿，不直接照搬 KMR 键表。
@@ -40,7 +40,7 @@
 | 呼出方式 | `F10` 呼出/关闭右侧独立调试面板，不照搬 KMR 的 F11；可在键位设置重绑定 | 已确认（Issue `#51`，Q-17b=A） |
 | 仓库数量 | 直接查看并修改仓库货物数量：可增加、可减少、可锁定；锁定=下限（正常消耗不得低于锁定值，入仓可增加，仅修改器命令可直接改） | 已确认（Issue `#51`，Q-17b=A） |
 | 一 tick 完成 | 可将生产与建造在 1 个 tick 内完成；仍按配方/施工规则结算材料与成本，只跳过计时 | 已确认（Issue `#51`，Q-17b=A） |
-| 生效通道 | 通过“可作弊”命令通道进入命令队列执行；Q-17a 已拍板双条件放行方向（Issue `#51`），待新 ADR-0006 Accepted 后生效 | 已确认（[ADR-0004](adr/0004-simulation-and-save.md) 第 13 条现行；新方向待 ADR） |
+| 生效通道 | 通过“可作弊”命令通道进入命令队列执行；按 [ADR-0006](adr/0006-cheat-command-mode.md)（Accepted 2026-12-28，修订 ADR-0004 第 13 条）双条件放行：命令带可作弊标记且总开关开启才放行，普通非法命令始终拒绝；总开关为 `core` 权威状态、默认关闭、经独立非作弊系统命令切换并限定授权方，状态入存档、状态哈希与回放 | 已确认（ADR-0006 Accepted；Issue `#51`） |
 | 默认状态与提示 | 首版各本地模式（对战 AI、任务）均可用但默认关闭；面板明确显示修改器启用状态；作弊开关状态入存档 | 已确认（Issue `#51`，Q-17b=A） |
 
 细则与验收见 [官方修改器页面规格](design/systems/cheat-console.md)。
@@ -85,6 +85,6 @@
 
 ## 9. 相关文档
 
-- [游戏概念](GAME_CONCEPT.md) · [架构](ARCHITECTURE.md) · [美术方向](ART_DIRECTION.md) · [路线图](ROADMAP.md)
+- [游戏概念](GAME_CONCEPT.md) · [架构](ARCHITECTURE.md) · [美术方向](ART_DIRECTION.md) · [路线图](ROADMAP.md) · [ADR-0006（Accepted）](adr/0006-cheat-command-mode.md)
 - [测试与基准基线](TEST_AND_BENCHMARK.md) · [命名、术语与本地化基线](design/04-naming-i18n.md) · [官方修改器页面规格](design/systems/cheat-console.md)
 - [原版资料库](reference/README.md) · [快照与复核](reference/kam-remake/snapshot.md) · [系统覆盖矩阵](reference/kam-remake/coverage.md)
