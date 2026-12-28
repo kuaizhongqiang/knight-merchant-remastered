@@ -44,9 +44,14 @@
 
 ## 4. 条目规范
 
-- **文件名**：`<领域>-<主题>.md`（如 `economy-buildings.md`），放在 `docs/reference/kam-remake/`；文首写状态、来源等级与快照。
-- **结论编号**：资料条目的每条事实给编号 `KMR-<领域缩写>-<序号>`（例如 `KMR-LOG-001`），设计文档引用编号并链接到条目。
-- **来源锚点**：
+- **文件名**：`<领域>-<主题>.md`（如 `economy-buildings.md`），KMR 条目放在 `docs/reference/kam-remake/`；文首写状态、来源等级与快照。
+- **结论编号**：KMR 资料条目的每条事实给编号 `KMR-<领域缩写>-<序号>`（例如 `KMR-LOG-001`），设计文档引用编号并链接到条目。
+- **原版一手资料与实机记录（2026-12-28 按审查意见 R-03 增补，Q-18）**：
+  - 独立编号 `ORIG-<领域缩写>-<序号>`，存放 `docs/reference/original/`（与 `docs/reference/kam-remake/` 物理分开；目录随首批条目创建）；与 KMR 条目字段关联但物理隔离。
+  - 可入库证据为原创文字与自绘记录表（版本号、语言版本、补丁号、日期、观测条件、计时读数、观测者），必要时附自绘示意图；不将游戏截图入库。
+  - 锚点格式：原版手册 `ORIG-MANUAL:<页码>@<日期>`；实机记录 `ORIG-PLAY:<日期>/<场次>`。
+  - 无法合法核验时按 [策划阶段清单](../plan/01-planning-phase.md) §3.1 降级矩阵给出降级结论，不把猜测写成原版事实。
+- **来源锚点**（KMR）：
   - 源码：`KMR-SRC:src/houses/KM_Houses.pas@5a192b5`，链接用固定提交的 GitHub blob 地址，必要时带行号；
   - 仓库文档：`KMR-DOC:Docs/Readme/technical.md@5a192b5`；
   - Wiki：`KMR-WIKI:Controls@b6302ab`（Wiki 没有逐页版本链接，快照 commit 统一记在 [snapshot.md](kam-remake/snapshot.md)）。

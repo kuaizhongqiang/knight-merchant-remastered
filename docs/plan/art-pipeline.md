@@ -1,7 +1,7 @@
 # 美术与音频资产必经工序手册
 
-> 状态：实时跟踪 · 版本：v0.1 · 更新：2026-12-28
-> 关联：Issue `#19` · 上位规则：[美术方向](../ART_DIRECTION.md)、[素材政策](../ASSET_POLICY.md)、[音频方向](../AUDIO_DIRECTION.md)、[路线图](../ROADMAP.md)
+> 状态：实时跟踪 · 版本：v0.2 · 更新：2026-12-28
+> 关联：Issue `#19`、Issue `#22` · 上位规则：[美术方向](../ART_DIRECTION.md)、[素材政策](../ASSET_POLICY.md)、[音频方向](../AUDIO_DIRECTION.md)、[路线图](../ROADMAP.md)
 > 规则：任一资产未走完下列工序，不得标为 `approved`，不得进入首版发布包。
 
 ## 1. 工序清单
@@ -11,12 +11,12 @@
 | 1 | 参考与概念 | 时代与功能定位；只做原创草图，不对原作截图描图或重绘 | 概念说明、来源边界核查 |
 | 2 | 灰度/线稿样张 | 轮廓、比例、占地与可读性 | 与地形/UI 组合的灰度截图 |
 | 3 | 色彩与光照样张 | 统一色板、左上暖光/右下冷阴影、状态色不混队伍色 | 50% / 100% / 200% 组合场景截图 |
-| 4 | 分层源文件 | PSD/Krita/Aseprite 等分层源文件与原始录音进入 `assets/source/`（Git LFS） | 源文件路径与 `git lfs ls-files` |
+| 4 | 分层源文件 | PSD/Krita/Aseprite 等分层源文件与原始录音进入 `assets/source/`（Git LFS）；程序化纯色几何占位豁免分层源文件，`source_path` 指向生成脚本路径（见 [素材政策](../ASSET_POLICY.md) §3） | 源文件路径与 `git lfs ls-files`（占位为生成脚本路径） |
 | 5 | 导出 | 透明 PNG/高质量 WebP；音频待首个资产锁定格式 | `assets/runtime/` 导出路径与尺寸 |
 | 6 | 图集与元数据 | 图集与底部锚点、逻辑占地、入口点、阴影范围、安全留白登记 | 元数据文件与引擎内命中检查 |
-| 7 | 来源与许可证登记 | `assets/manifest/assets.json` 逐字段登记；许可证全文放 `licenses/`，AI 辅助提示词放 `prompts/` | `assets.json` 条目与证据路径 |
+| 7 | 来源与许可证登记 | `assets/manifest/assets.json` 逐字段登记；许可证全文放 `assets/manifest/licenses/`，AI 辅助提示词放 `assets/manifest/prompts/` | `assets.json` 条目与证据路径 |
 | 8 | 引擎接入 | 渲染层按稳定 ID 加载，精灵池/图集/剔除/深度排序符合 B3 预算 | PR 中的接入说明与运行结果 |
-| 9 | 可读性评审 | 50%/100%/200% 截图；建筑状态、道路连通、单位兵种与队伍在 50% 下可辨；正文对比度 WCAG AA | 评审清单勾选与截图 |
+| 9 | 可读性评审 | 50%/100%/200% 截图；建筑状态、道路连通、单位兵种与队伍在 50% 下可辨；正文对比度 WCAG AA（适用于 UI 与文本类资产） | 评审清单勾选与截图 |
 | 10 | 版本归档 | 资产替换时将旧条目置 `deprecated`，保留历史许可证证据 | `assets.json` 历史状态 |
 
 ## 2. 每族附加检查
@@ -37,11 +37,12 @@
 
 | 阶段 | 状态 | 说明 |
 | --- | --- | --- |
-| 临时占位 | 未开始 | 随 W-B3 启动，须同样登记来源 |
-| 首批正式样张 | 未开始 | 规则稳定后启动，通过评审后进入量产 |
+| 临时占位 | 未开始 | 随 B3 启动，须同样登记来源（`assets.json` `status: planned`，发布打包过滤排除；基础校验由 M2-00 的 `validate-assets.mjs` 覆盖） |
+| 首批正式样张 | 未开始 | 规则稳定后启动，通过评审后进入量产；评审通过时确定视觉回归阈值（Q-15b） |
 | 首版量产 | 未开始 | 逐件清单见 [assets-inventory](assets-inventory.md) |
 
 ## 相关文档
 
 - [资产逐件清单](assets-inventory.md) · [资产清单](../../assets/manifest/README.md) · [素材政策](../ASSET_POLICY.md)
 - [美术方向](../ART_DIRECTION.md) · [音频方向](../AUDIO_DIRECTION.md) · [验收矩阵](verification-matrix.md)
+- [计划审查意见（2026-12-28）](review-2026-12-28.md)

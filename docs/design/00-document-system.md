@@ -75,13 +75,15 @@ src/ + tests/ + docs/adr/   实现、测试与已接受的 ADR
 - “据原作”而没有出处或条目编号；
 - 把 KMR 的实现或数值写成“原版就是”；
 - 把草案写成已确认，或把“待定”藏在正文里不列出来；
+- 直接增补或改写已接受 ADR 的正文（实现细则写入系统规格或新 ADR 提案）；
+- 在系统规格 §12 重定义全局 Q 编号状态（全局 Q 编号只在 [开放问题清单](../plan/open-questions.md) 定义与改状态，局部问题用带系统前缀的编号）；
 - 复制 KaM Remake 的代码、Wiki 原文、数据表、脚本样例或任何素材；
 - 把未验证数字写成平衡结论。
 
 ## 6. 追溯与引用
 
-- **资料条目编号**：`KMR-<领域缩写>-<序号>`（如 `KMR-LOG-001`）。设计文档的对照表引用编号并链接到条目。
-- **来源锚点**：`KMR-SRC:<path>@<commit7>`、`KMR-DOC:<path>@<commit7>`、`KMR-WIKI:<Page>@<commit7>`；完整 commit 与复现方式见 [快照与复核](../reference/kam-remake/snapshot.md)。
+- **资料条目编号**：KMR 资料为 `KMR-<领域缩写>-<序号>`（如 `KMR-LOG-001`）；原版一手资料/实机记录为 `ORIG-<领域缩写>-<序号>`，存放 `docs/reference/original/`（与 `docs/reference/kam-remake/` 物理分开，规则见 [资料库索引](../reference/README.md) §4）。设计文档的对照表引用编号并链接到条目。
+- **来源锚点**：`KMR-SRC:<path>@<commit7>`、`KMR-DOC:<path>@<commit7>`、`KMR-WIKI:<Page>@<commit7>`；原版手册 `ORIG-MANUAL:<页码>@<日期>`、实机记录 `ORIG-PLAY:<日期>/<场次>`；完整 commit 与复现方式见 [快照与复核](../reference/kam-remake/snapshot.md)。
 - **追踪链**：Issue → 资料条目（0..n）→ 对照表/决策（系统规格）→ 实现（`src/`）+ 测试（`tests/`）+ ADR（如涉及架构）→ CHANGELOG / PR。
 - **链接**：仓库内用相对链接；外部链接优先固定到 commit 或 Wiki 页面（Wiki 无逐页版本，用条目头部的快照 commit 标注）。
 - **提交前**：`pnpm check` 会校验必需文件、格式与本地链接；远端必需检查为 `repo-check` 与 `issue-link`，`quality` 也必须全绿（见 [仓库治理](../GOVERNANCE.md)）。
@@ -104,7 +106,7 @@ docs/
     00-document-system.md        # 本文
     01-game-design.md ...        # 交接整理（已有）
     _template-system-spec.md     # 系统规格模板
-    systems/                     # 12 份系统规格（B1/B2、S1–S6、P 层，实时更新）
+    systems/                     # 13 份系统规格（B1/B2、S1–S6、P 层与官方修改器页面，实时更新）
   plan/                          # 实时执行与状态文档（总览、阶段清单、工作包、资产、验收、开放问题）
   GAME_CONCEPT.md / ROADMAP.md / ARCHITECTURE.md / ART_DIRECTION.md / UX_CONTROLS.md
   AUDIO_DIRECTION.md / TEST_AND_BENCHMARK.md / ASSET_POLICY.md / GOVERNANCE.md / adr/

@@ -10,8 +10,8 @@
 ## 当前状态
 
 - **阶段：策划阶段（决策冻结 + 规格齐全）**。项目按策划阶段 / 首版开发 / 后续开发三阶段推进；仓库基线、技术路线与工具链已落地，道路、搬运、生产等可玩切片尚未实现。
-- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003 / ADR-0004 / ADR-0005）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md)（已接受 ADR-0004 确定性与存档、ADR-0005 内容命名空间）；另有 [实时开发计划](docs/plan/README.md)、[交互与操作基线](docs/UX_CONTROLS.md)、[音频方向](docs/AUDIO_DIRECTION.md)、[测试与基准基线](docs/TEST_AND_BENCHMARK.md)、命名与本地化基线，以及以 KaM Remake 为来源的 [原版资料库](docs/reference/README.md) 与 [设计文档体系](docs/design/00-document-system.md) 框架（系统资料与数值待查证）。
-- **尚无**：P0 系统规格与最小数值表（待补）、PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
+- **已有**：项目定位与技术决策（ADR-0002 / ADR-0003 / ADR-0004 / ADR-0005）、仓库规范与治理规则、Issue → 分支 → PR → 门禁的强制流程、锁定的 pnpm 依赖、ESLint / Prettier / TypeScript / Vitest 质量门禁、可运行的起始页面与 20 Hz 模拟时钟测试，以及 [设计文档整理](docs/design/README.md)（已接受 ADR-0004 确定性与存档、ADR-0005 内容命名空间）；另有 [实时开发计划](docs/plan/README.md)（含 13 份系统规格骨架、验收矩阵与开放问题）、[交互与操作基线](docs/UX_CONTROLS.md)、[音频方向](docs/AUDIO_DIRECTION.md)、[测试与基准基线](docs/TEST_AND_BENCHMARK.md)、命名与本地化基线，以及以 KaM Remake 为来源的 [原版资料库](docs/reference/README.md) 与 [设计文档体系](docs/design/00-document-system.md) 框架（系统规格内容与数值待查证）。
+- **尚无**：最小数值表与资料条目（待补）、PixiJS 场景与模拟切片、Electron 外壳与 Windows 安装包、Playwright 浏览器测试、美术与音频资产。下一步见 [路线图](docs/ROADMAP.md)。
 
 ## 我们想做成什么
 
@@ -33,7 +33,7 @@
 | Windows 外壳 | Electron（决策已定；外壳、签名与打包在垂直切片稳定后接入） |
 | 构建与包管理 | Vite 8.4 + pnpm 11，Node.js 24 LTS |
 | 代码质量 | ESLint 10 + Prettier 3.10 |
-| 测试 | Vitest 5.1（已接入单元测试）；Playwright 在首个可交互切片后接入 |
+| 测试 | Vitest 5.1（已接入单元测试）；Playwright 作为 M2-00 前置接入（首个可交互切片为 M2） |
 | 发布验收入口 | Web（最新两个大版本 Chrome / Edge）与 Windows App；1920×1080 基线 |
 
 选型依据与 Rust、Phaser 4、Godot 4 C#、Unity 6、Tauri 的取舍见 [ADR-0002](docs/adr/0002-tech-baseline.md)；低分配运行时、调度与 AI 行为约束见 [ADR-0003](docs/adr/0003-runtime-memory-and-ai.md)。依赖已安装并锁定，Electron 外壳、Playwright 与最终美术按路线图接入。
