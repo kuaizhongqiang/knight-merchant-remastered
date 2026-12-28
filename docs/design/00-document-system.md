@@ -127,4 +127,4 @@ docs/
 - [设计文档索引](README.md) · [系统规格模板](_template-system-spec.md)
 - [原版资料库](../reference/README.md) · [资料条目模板](../reference/_template.md) · [覆盖矩阵](../reference/kam-remake/coverage.md) · [快照](../reference/kam-remake/snapshot.md)
 - [游戏规则与机制设计（交接整理）](01-game-design.md) · [模组与编辑器](02-modding.md) · [原作参考与查证](03-original-reference.md)
-- [ADR-0002 技术基线](../adr/0002-tech-baseline.md) · [ADR-0003 运行时与 AI](../adr/0003-runtime-memory-and-ai.md) · [ADR-0004（Proposed）](../adr/0004-simulation-and-save.md) · [ADR-0005（Accepted）](../adr/0005-content-namespace.md)
+- [ADR-0002 技术基线](../adr/0002-tech-baseline.md) · [ADR-0003 运行时与 AI](../adr/0003-runtime-memory-and-ai.md) · [ADR-0004（Accepted）](../adr/0004-simulation-and-save.md) · [ADR-0005（Accepted）](../adr/0005-content-namespace.md)

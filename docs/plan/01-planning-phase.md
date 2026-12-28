@@ -18,7 +18,7 @@
 
 | 编号 | 决策项 | 状态 | 阻塞 | 依据与记录入口 |
 | --- | --- | --- | --- | --- |
-| D-01 | [ADR-0004](../adr/0004-simulation-and-save.md) 确定性与存档 | 部分已解决（第 13 条「可作弊」已于 2026-12-28 确认；其余待拍板） | B1 存档格式、黄金场景哈希算法；可作弊细则 | ADR §1 / §3；可作弊见 [cheat-console](../design/systems/cheat-console.md) |
+| D-01 | [ADR-0004](../adr/0004-simulation-and-save.md) 确定性与存档 | 已解决（2026-12-28 接受全部提案内容，含第 13 条「可作弊」；实现细节在 B1 实现前细化） | 无决策阻塞；序列化/哈希/迁移与可作弊细则待实现前定稿 | ADR、[simulation-core](../design/systems/simulation-core.md)、[cheat-console](../design/systems/cheat-console.md) |
 | D-02 | [ADR-0005](../adr/0005-content-namespace.md) 内容命名空间 | 已解决（2026-12-28 接受；细则待 B2 实现前细化） | 无（旧 `snake_case` 实现前统一补 `base:`） | ADR-0005、[content-registry](../design/systems/content-registry.md) |
 | D-03 | 照搬原作还是修改玩法规则与数值 | 已解决（2026-12-28：首版开发采用原版搬用；合法核验、不复制专有数据文件） | S1–S6 数值按原版核验后填表 | [游戏规则草案](../design/01-game-design.md) §1、[素材政策](../ASSET_POLICY.md) §6 |
 | D-04 | 核心草案数值（招募、饱食、进食地点、道路效率、仓库/库存上限、拥堵） | 已解决（2026-12-28 确认；道路仅横竖 4 向、斜向阶梯式；仍待原型与试玩验证） | [economy-production](../design/systems/economy-production.md)、[population-food](../design/systems/population-food.md)、[roads-logistics](../design/systems/roads-logistics.md) | [游戏规则草案](../design/01-game-design.md) §3 |
@@ -39,8 +39,8 @@
 
 ## 4. 退出标准核对
 
-- [x] D-02 ~ D-05 已由维护者拍板并回写（2026-12-28）：ADR-0005 接受、原版搬用、道路 4 向阶梯式、草案数值确认、官方修改器页面与可作弊概念。
-- [ ] D-01（[ADR-0004](../adr/0004-simulation-and-save.md)）其余条款完成评审；可作弊细则（标记方式、存档/哈希记录）落定。
+- [x] D-01 ~ D-05 已全部由维护者拍板并回写（2026-12-28）：ADR-0004 接受（含可作弊）、ADR-0005 接受、原版搬用、道路 4 向阶梯式、草案数值确认、官方修改器页面。
+- [ ] ADR-0004/0005 的实现细节（序列化格式、哈希算法、迁移清单、可作弊存档/哈希记录）在 B1/B2 实现前细化并记录。
 - [ ] P-1 ~ P-6 完成，每条规则有状态、依据与验收方式；未验证数值不写成平衡结论；按原版搬用原则完成合法实机/一手资料核验。
 - [ ] 原版未查证规则标“未知”，第三方原文仅留在被 gitignore 的本地缓存。
 - [ ] `pnpm check` 全绿；资产与许可登记无缺口。
@@ -49,7 +49,7 @@
 ## 5. 下一步动作
 
 1. 合法实机对照或一手资料核验，修正 [游戏概念](../GAME_CONCEPT.md) 中的待验证假设，并按原版搬用原则锁定数值。
-2. 完成 ADR-0004 其余条款评审与可作弊细则，回写 ADR 与系统规格。
+2. 细化 ADR-0004/0005 的实现细节（序列化格式、哈希算法、迁移清单、可作弊细则），回写系统规格。
 3. 按 P-1 建立首批 P0 资料条目，逐步填充 13 份系统规格。
 
 ## 相关文档

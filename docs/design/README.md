@@ -28,7 +28,7 @@
 | [01-game-design.md](01-game-design.md) | 已确认规则、体验支柱、机制草案、范围与待决项 |
 | [02-modding.md](02-modding.md) | 未来模组方向、编辑器边界与分期草案 |
 | [03-original-reference.md](03-original-reference.md) | 原作公开资料查证、未验证事项与来源缺口 |
-| [ADR-0004：确定性与存档（Proposed）](../adr/0004-simulation-and-save.md) | 固定步长、确定性、快照与迁移草案 |
+| [ADR-0004：确定性与存档（Accepted）](../adr/0004-simulation-and-save.md) | 固定步长、确定性、快照与迁移草案 |
 | [ADR-0005：内容命名空间（Accepted）](../adr/0005-content-namespace.md) | 运行时与存档使用 `命名空间:名称` ID（2026-12-28 接受） |
 | [游戏概念](../GAME_CONCEPT.md) | 体验支柱、复刻边界与首版范围 |
 | [路线图](../ROADMAP.md) | 策划阶段 / 首版开发 / 后续开发范围、底座分层、美术工序与待确认标注 |

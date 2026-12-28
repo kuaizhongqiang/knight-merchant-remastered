@@ -1,7 +1,7 @@
 # 测试口径与性能基准基线
 
 > 状态：口径基线（数据待实测回填）· 版本：v0.1 · 日期：2026-12-28
-> 关联：Issue `#15` · 上位约束：[架构](ARCHITECTURE.md) 测试策略与性能预算、[Proposed ADR-0004](adr/0004-simulation-and-save.md)、[路线图](ROADMAP.md)
+> 关联：Issue `#15` · 上位约束：[架构](ARCHITECTURE.md) 测试策略与性能预算、[ADR-0004（Accepted）](adr/0004-simulation-and-save.md)、[路线图](ROADMAP.md)
 > 本地命令：`pnpm test`、`pnpm check`、`pnpm run check:repo`（见 [README](../README.md)）
 
 本文统一测试分层、黄金场景与状态哈希口径、不变量清单及基准报告模板。**未实测的数据一律留空并标“待实测”，不得编造机型、帧率或内存数字。**
@@ -26,7 +26,7 @@
 - **哈希范围**：仅覆盖权威模拟状态（世界状态、运输/生产设置与 RNG 状态），不包含渲染、动画与 UI 状态；哈希算法在 ADR-0004 接受后锁定，当前**待定**。
 - **断言内容**：关键事件序列、关键库存快照与最终状态哈希；失败时输出首个偏离 tick 与命令编号。
 - **存读档一致性**：在同一 tick 保存并读取后，用相同后续命令继续运行，其后续状态哈希与不中断运行一致。
-- **状态**：黄金场景与哈希口径已确认为目标；序列化格式、哈希算法与命令日志是否保存仍为 [ADR-0004](adr/0004-simulation-and-save.md) 的开放问题。
+- **状态**：黄金场景与哈希口径已确认为目标；[ADR-0004](adr/0004-simulation-and-save.md) 已于 2026-12-28 接受，序列化格式、哈希算法与命令日志是否保存作为实现细节在 B1 实现前细化。
 
 ## 3. 不变量清单
 
@@ -66,11 +66,11 @@
 
 ## 6. 待定与待验证
 
-- 状态哈希算法与黄金场景文件格式：随 ADR-0004 接受而定。
+- 状态哈希算法与黄金场景文件格式：ADR-0004 已接受，具体格式与算法在 B1 实现前细化。
 - Playwright 冒烟场景清单与截图基线：首个可交互切片后补充。
 - 基准脚本实现与自动报告输出：随核心模块增量落地。
 
 ## 7. 相关文档
 
-- [架构](ARCHITECTURE.md) · [美术方向](ART_DIRECTION.md) · [路线图](ROADMAP.md) · [Proposed ADR-0004](adr/0004-simulation-and-save.md)
+- [架构](ARCHITECTURE.md) · [美术方向](ART_DIRECTION.md) · [路线图](ROADMAP.md) · [ADR-0004（Accepted）](adr/0004-simulation-and-save.md)
 - [交互与操作基线](UX_CONTROLS.md) · [命名、术语与本地化基线](design/04-naming-i18n.md) · [README](../README.md)

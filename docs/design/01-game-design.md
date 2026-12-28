@@ -15,6 +15,7 @@
 7. **（2026-12-28）按“草案提议”确认招募、饱食、进食地点、搬运与仓库、拥堵五组草案数值（见第 3 节，仍需原型与试玩验证，不定为已平衡数据）。**
 8. **（2026-12-28）新增“可作弊”命令概念：非法命令若可作弊则放过执行（见 [ADR-0004](../adr/0004-simulation-and-save.md) 第 13 条）；提供官方修改器页面，可呼出并直接修改仓库数量（可增、可减、可锁定），可以 1 tick 完成生产与建造（见 [官方修改器页面规格](systems/cheat-console.md)）。**
 9. **（2026-12-28）接受 [ADR-0005](../adr/0005-content-namespace.md)：运行时与存档内容 ID 使用 `命名空间:名称`（内置 `base:`）。**
+10. **（2026-12-28）接受 [ADR-0004](../adr/0004-simulation-and-save.md) 全部提案内容（含可作弊条款）；序列化格式、哈希算法、迁移清单与可作弊细则在 B1/B2 实现前细化。**
 
 ## 2. 体验支柱新增（已同步 GAME_CONCEPT）
 
@@ -59,7 +60,7 @@
 
 - [模组与编辑器](02-modding.md)
 - [原作参考与查证](03-original-reference.md)
-- [ADR-0004：确定性与存档（Proposed）](../adr/0004-simulation-and-save.md)
+- [ADR-0004：确定性与存档（Accepted）](../adr/0004-simulation-and-save.md)
 - [ADR-0005：内容命名空间（Accepted）](../adr/0005-content-namespace.md)
 - [官方修改器页面规格](systems/cheat-console.md)
 - [游戏概念](../GAME_CONCEPT.md) · [路线图](../ROADMAP.md) · [架构](../ARCHITECTURE.md) · [素材政策](../ASSET_POLICY.md)

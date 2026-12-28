@@ -147,5 +147,5 @@ docs/              # 产品、设计、ADR 与规范
 - [ADR-0001：Web 优先的 TypeScript + PixiJS 技术基线](adr/0001-tech-baseline.md) — Superseded by ADR-0002，保留历史依据
 - [ADR-0002：TypeScript 技术路线与 Web + Windows（Electron）基线](adr/0002-tech-baseline.md) — 当前生效
 - [ADR-0003：低分配运行时与可观察 AI 行为基线](adr/0003-runtime-memory-and-ai.md) — 当前生效
-- [ADR-0004：确定性与存档（Proposed）](adr/0004-simulation-and-save.md) — 草案提议，尚未接受
+- [ADR-0004：确定性与存档（Accepted）](adr/0004-simulation-and-save.md) — 2026-12-28 已接受生效
 - [ADR-0005：内容命名空间（Accepted）](adr/0005-content-namespace.md) — 2026-12-28 已接受生效

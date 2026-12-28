@@ -1,7 +1,7 @@
 # 系统规格：官方修改器页面
 
 > 状态：草案骨架（部分规则已确认）· 版本：v0.1 · 更新：2026-12-28
-> 关联：Issue `#19` · 阶段/层：首版开发（B3 界面 + B1 命令通道 + S3/S2 规则交互） · 体验支柱：无（开发/调试与玩家自助修改） · 关联 ADR：[ADR-0004](../../adr/0004-simulation-and-save.md) 第 13 条
+> 关联：Issue `#19` · 阶段/层：首版开发（B3 界面 + B1 命令通道 + S3/S2 规则交互） · 体验支柱：无（开发/调试与玩家自助修改） · 关联 ADR：[ADR-0004（Accepted）](../../adr/0004-simulation-and-save.md) 第 13 条
 > 资料对照：[覆盖矩阵](../../reference/kam-remake/coverage.md) · 资料条目：`KMR-XXX-001`（待建）
 
 ## 1. 范围与非目标
@@ -97,4 +97,4 @@
 ## 相关文档
 
 - [设计文档索引](../README.md) · [设计文档体系](../00-document-system.md) · [计划总览](../../plan/README.md)
-- [ADR-0004（Proposed）](../../adr/0004-simulation-and-save.md) · [交互与操作基线](../../UX_CONTROLS.md) · [权威模拟核心](simulation-core.md) · [经济与生产链](economy-production.md) · [建造与施工](construction.md)
+- [ADR-0004（Accepted）](../../adr/0004-simulation-and-save.md) · [交互与操作基线](../../UX_CONTROLS.md) · [权威模拟核心](simulation-core.md) · [经济与生产链](economy-production.md) · [建造与施工](construction.md)

@@ -95,4 +95,4 @@
 
 > 说明：以上是公开资料的桌面研究，不是对原作的完整拆解，也不构成法律意见。策划阶段应安排合法实机对照，校准节奏、操作与数值认知。
 
-维护者已确认规则、机制草案、模组提纲与原作查证整理见 [设计文档索引](design/README.md)（含 [Proposed ADR-0004](adr/0004-simulation-and-save.md) 与已接受的 [ADR-0005](adr/0005-content-namespace.md)）。
+维护者已确认规则、机制草案、模组提纲与原作查证整理见 [设计文档索引](design/README.md)（已接受的 [ADR-0004](adr/0004-simulation-and-save.md) 与 [ADR-0005](adr/0005-content-namespace.md)）。

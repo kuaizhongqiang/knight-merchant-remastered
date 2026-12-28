@@ -10,9 +10,9 @@
 
 | 阶段 / 层 | 当前状态 | 阻塞或待拍板 | 责任入口 |
 | --- | --- | --- | --- |
-| 策划阶段 | 进行中（前置基线已完成；5 项决策已解决） | ADR-0004 其余条款待评审、可作弊细则、P-1/P-3/P-4 文档产出 | [策划阶段清单](01-planning-phase.md) |
+| 策划阶段 | 进行中（前置基线已完成；D-01~D-05 决策已全部拍板） | ADR-0004/0005 实现细节、P-1/P-3/P-4 文档与数值核验 | [策划阶段清单](01-planning-phase.md) |
 | B0 工程与规范底座 | 已落地（随 PR 增量维护） | 无 | [首版工作包](02-first-release.md) |
-| B1 权威模拟底座 | 未开始（仅 20 Hz 时钟常量与单测） | ADR-0004 整体待评审（可作弊概念已确认） | [simulation-core](../design/systems/simulation-core.md) |
+| B1 权威模拟底座 | 未开始（仅 20 Hz 时钟常量与单测） | 无决策阻塞（ADR-0004 已接受；序列化/哈希实现细节待细化） | [simulation-core](../design/systems/simulation-core.md) |
 | B2 内容与扩展预留 | 未开始（仅 `assets/manifest` 实体） | 无阻塞；ADR-0005 已接受，按 `base:` 规则实现 | [content-registry](../design/systems/content-registry.md) |
 | B3 世界与表现底座 | 未开始 | 键位与缩放值待定 | [UX_CONTROLS](../UX_CONTROLS.md) |
 | S1 地形与路网 | 未开始 | 无阻塞；道路仅横竖 4 向、斜向阶梯式已确认 | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) |
