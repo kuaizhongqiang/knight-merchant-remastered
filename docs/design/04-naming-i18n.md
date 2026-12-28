@@ -1,10 +1,10 @@
 # 命名、术语与本地化基线
 
-> 状态：现行基线 + 草案过渡约定 · 版本：v0.1 · 日期：2026-12-28
-> 关联：Issue `#15` · 上位约束：[设计文档体系](00-document-system.md)、[架构](../ARCHITECTURE.md)、[游戏概念](../GAME_CONCEPT.md)、[Proposed ADR-0005](../adr/0005-content-namespace.md)
+> 状态：现行基线 · 版本：v0.2 · 日期：2026-12-28
+> 关联：Issue `#15`、Issue `#19` · 上位约束：[设计文档体系](00-document-system.md)、[架构](../ARCHITECTURE.md)、[游戏概念](../GAME_CONCEPT.md)、[ADR-0005（Accepted）](../adr/0005-content-namespace.md)
 > 资料锚点：`KMR-WIKI:Glossary@b6302ab`（仅作对照，不等于 1998 原版结论；见 [快照与复核](../reference/kam-remake/snapshot.md)）
 
-本文定义当前生效的标识符与文案约定，以及 Proposed ADR-0005 被接受前后的过渡方式。涉及原作或 KaM Remake（KMR）的术语一律标为对照资料；未查到一手依据的写“未知”，不凭空推定。
+本文定义当前生效的标识符与文案约定。ADR-0005 已于 2026-12-28 接受，`命名空间:名称` 为生效规则；旧草案中的 `snake_case` ID 在实现前统一补齐 `base:` 前缀。涉及原作或 KaM Remake（KMR）的术语一律标为对照资料；未查到一手依据的写“未知”，不凭空推定。
 
 ## 1. 范围与非目标
 
@@ -15,9 +15,9 @@
 
 | 规则 | 约定 | 状态 | 依据与影响 |
 | --- | --- | --- | --- |
-| 当前生效格式 | 内容 ID 使用英文 `snake_case`，如 `bakery`、`wood_planks` | 已确认（现行） | [ADR-0005](../adr/0005-content-namespace.md) §8 与 [架构](../ARCHITECTURE.md) 存档与内容版本节；ADR 未接受前不得切换 |
-| 拟议目标格式 | 运行时与存档使用 `命名空间:名称`，内置内容用 `base:` 前缀 | 草案提议（未确认） | [Proposed ADR-0005](../adr/0005-content-namespace.md)；接受前不构成强制 |
-| 过渡约束 | 不得在同一份数据或存档中混用两套格式；接受 ADR 后按迁移方案统一切换 | 草案提议（未确认） | 避免 ID 兼容性断裂；迁移责任随 ADR-0004/0005 一并拍板 |
+| 生效格式 | 运行时、内容注册表与存档中的内容 ID 统一为 `命名空间:名称`，内置内容使用 `base:` 前缀（如 `base:bakery`） | 已确认（2026-12-28，ADR-0005 接受） | [ADR-0005](../adr/0005-content-namespace.md)、[架构](../ARCHITECTURE.md) |
+| 命名空间语法 | 命名空间与名称使用小写 snake_case（`[a-z][a-z0-9_]*`）；保留字与分隔细则在工具链实现前定稿 | 已确认（ADR-0005） | [ADR-0005](../adr/0005-content-namespace.md) 开放问题待细化 |
+| 过渡约束 | 不得在同一份数据或存档中混用两套格式；旧草案中缺前缀的 ID 在实现前统一补齐 `base:` | 已确认（2026-12-28） | 避免 ID 兼容性断裂；旧载荷迁移清单随 B2 实现补齐 |
 | 发布后稳定性 | 已发布 ID 不复用、不静默改义，删除或改义须有迁移策略 | 已确认（现行） | [架构](../ARCHITECTURE.md) 存档与内容版本节 |
 
 代码标识符（类型、函数、变量）与文件名遵循 TypeScript/仓库既有风格：类型与组件用 PascalCase，函数与变量用 camelCase，目录与文件名用小写英文 `kebab-case`（文档名参见 [设计文档体系](00-document-system.md) §7）。
@@ -54,10 +54,11 @@
 
 - 本地化文案表的实际文件路径、格式与校验方式：待 ADR 或工程实现前确认；不得先写死在 `src/ui/` 中。
 - 搬运工、建筑工等角色正式命名：待机制与美术方案确认后回写第 3 节。
-- Proposed ADR-0005 接受后的 `base:` 前缀与现有 `snake_case` 数据迁移清单：待 ADR 决定。
+- `base:` 前缀与现有 `snake_case` 数据/草案的迁移清单与工具自动补全行为：随 B2 实现补齐（ADR-0005 开放问题）。
+- 命名空间保留字、长度与跨模组依赖规则：随 B2 工具链实现前定稿。
 
 ## 6. 相关文档
 
 - [设计文档索引](README.md) · [设计文档体系](00-document-system.md) · [游戏规则与机制设计](01-game-design.md)
-- [Proposed ADR-0005](../adr/0005-content-namespace.md) · [架构](../ARCHITECTURE.md) · [素材政策](../ASSET_POLICY.md)
-- [原版资料库](../reference/README.md) · [快照与复核](../reference/kam-remake/snapshot.md)
+- [ADR-0005（Accepted）](../adr/0005-content-namespace.md) · [架构](../ARCHITECTURE.md) · [素材政策](../ASSET_POLICY.md)
+- [内容注册表与扩展预留规格](systems/content-registry.md) · [原版资料库](../reference/README.md) · [快照与复核](../reference/kam-remake/snapshot.md)

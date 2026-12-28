@@ -29,6 +29,7 @@
 | S6 | 经济转军队、战损反馈生产；固定种子战斗回放 | 单元 + 黄金场景 | 未运行 | [military-combat](../design/systems/military-combat.md) |
 | P-对战 | 标准难度 AI 在测试对局中存在真实胜利可能；胜负/存读档/重开不绕过规则 | 黄金场景 + 浏览器冒烟 | 未运行 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md) |
 | P-任务 | 玩家可通关、无软锁、失败可理解；教学引导可用 | 黄金场景 + 浏览器冒烟 | 未运行 | [mission-mode](../design/systems/mission-mode.md) |
+| 官方修改器 | 可呼出页面；仓库数量增/减/锁定；1 tick 完成生产与建造；可作弊命令放行而默认模式仍拒绝非法命令 | 单元 + 黄金场景 + 浏览器冒烟 | 未运行 | [cheat-console](../design/systems/cheat-console.md) |
 | W-ART | 50%/100%/200% 组合场景可读性评审；来源与许可证登记齐全 | 可读性评审 + 清单核对 | 未运行 | [art-pipeline](art-pipeline.md)、[assets-inventory](assets-inventory.md) |
 | 性能 | 1080p 60 fps；20 Hz 单 tick p95、内存、长稳与分配采样达标 | 基准报告 | 未运行 | [测试与基准基线](../TEST_AND_BENCHMARK.md) 模板 |
 | W-REL | Web 与 Windows 均可运行两种形式；名称与素材合规复核完成 | 发布验收 | 未运行 | [路线图](../ROADMAP.md) 发布形态 |

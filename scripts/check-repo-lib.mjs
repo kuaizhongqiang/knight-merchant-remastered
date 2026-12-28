@@ -25,6 +25,7 @@ export const BASELINE_DOCS = [
   'docs/design/systems/ai-standard.md',
   'docs/design/systems/versus-mode.md',
   'docs/design/systems/mission-mode.md',
+  'docs/design/systems/cheat-console.md',
 ];
 
 export const ROOT_INDEX_DOCS = [
@@ -56,6 +57,7 @@ export const PLAN_INDEX_DOCS = [
   '../design/systems/ai-standard.md',
   '../design/systems/versus-mode.md',
   '../design/systems/mission-mode.md',
+  '../design/systems/cheat-console.md',
 ];
 
 const PLACEHOLDER_PATTERN = /\{\{[^}]+\}\}|（待填）|<待|TODO|TBD/;

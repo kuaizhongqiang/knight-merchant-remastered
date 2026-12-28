@@ -87,6 +87,7 @@ const REQUIRED_FILES = [
   'docs/design/systems/ai-standard.md',
   'docs/design/systems/versus-mode.md',
   'docs/design/systems/mission-mode.md',
+  'docs/design/systems/cheat-console.md',
   'assets/manifest/README.md',
   'assets/manifest/assets.json',
   'assets/manifest/licenses/README.md',

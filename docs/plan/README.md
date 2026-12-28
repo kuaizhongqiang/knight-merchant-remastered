@@ -10,17 +10,18 @@
 
 | 阶段 / 层 | 当前状态 | 阻塞或待拍板 | 责任入口 |
 | --- | --- | --- | --- |
-| 策划阶段 | 进行中（前置基线已完成） | ADR-0004/0005、照搬或修改、核心草案数值 | [策划阶段清单](01-planning-phase.md) |
+| 策划阶段 | 进行中（前置基线已完成；5 项决策已解决） | ADR-0004 其余条款待评审、可作弊细则、P-1/P-3/P-4 文档产出 | [策划阶段清单](01-planning-phase.md) |
 | B0 工程与规范底座 | 已落地（随 PR 增量维护） | 无 | [首版工作包](02-first-release.md) |
-| B1 权威模拟底座 | 未开始（仅 20 Hz 时钟常量与单测） | ADR-0004 待评审 | [simulation-core](../design/systems/simulation-core.md) |
-| B2 内容与扩展预留 | 未开始（仅 `assets/manifest` 实体） | ADR-0005 待评审 | [content-registry](../design/systems/content-registry.md) |
+| B1 权威模拟底座 | 未开始（仅 20 Hz 时钟常量与单测） | ADR-0004 整体待评审（可作弊概念已确认） | [simulation-core](../design/systems/simulation-core.md) |
+| B2 内容与扩展预留 | 未开始（仅 `assets/manifest` 实体） | 无阻塞；ADR-0005 已接受，按 `base:` 规则实现 | [content-registry](../design/systems/content-registry.md) |
 | B3 世界与表现底座 | 未开始 | 键位与缩放值待定 | [UX_CONTROLS](../UX_CONTROLS.md) |
-| S1 地形与路网 | 未开始 | 4 向道路、拥堵细节待拍板 | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) |
-| S2 建筑与施工 | 未开始 | 解锁链与原版顺序未知 | [construction](../design/systems/construction.md) |
-| S3 货物与生产链 | 未开始 | 最小数值表待查证与验证 | [economy-production](../design/systems/economy-production.md) |
-| S4 单位与物流 | 未开始 | 拥堵与队列细则待定 | [units-movement](../design/systems/units-movement.md) |
-| S5 人口、招募与食物 | 未开始 | 饱食/学堂/用餐细则未确认 | [population-food](../design/systems/population-food.md) |
-| S6 军事与战斗 | 未开始 | 兵种与装备链数值未定 | [military-combat](../design/systems/military-combat.md) |
+| S1 地形与路网 | 未开始 | 无阻塞；道路仅横竖 4 向、斜向阶梯式已确认 | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) |
+| S2 建筑与施工 | 未开始 | 解锁链与原版数值待实机核对 | [construction](../design/systems/construction.md) |
+| S3 货物与生产链 | 未开始 | 最小数值表按原版搬用原则待实机核对 | [economy-production](../design/systems/economy-production.md) |
+| S4 单位与物流 | 未开始 | 拥堵与队列细则待实现前细化 | [units-movement](../design/systems/units-movement.md) |
+| S5 人口、招募与食物 | 未开始 | 草案数值已确认，待试玩验证 | [population-food](../design/systems/population-food.md) |
+| S6 军事与战斗 | 未开始 | 兵种与装备链数值待原版核对 | [military-combat](../design/systems/military-combat.md) |
+| 官方修改器页面 | 未开始（功能范围已确认） | 呼出键位、锁定语义与存档/哈希记录待定 | [cheat-console](../design/systems/cheat-console.md) |
 | P 对战模式 / 任务模式 | 未开始 | 对战地图与任务内容规格待锁定 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) |
 | 发布形态 | 未开始 | 名称与素材合规复核待发布前完成 | [首版工作包](02-first-release.md) |
 | 后续开发 | 未启动（仅候选池） | 各项启动前写 Issue 与 ADR | [后续开发候选池](03-follow-up.md) |
@@ -38,7 +39,7 @@
 - [construction.md](../design/systems/construction.md) · [economy-production.md](../design/systems/economy-production.md)
 - [units-movement.md](../design/systems/units-movement.md) · [population-food.md](../design/systems/population-food.md)
 - [military-combat.md](../design/systems/military-combat.md) · [ai-standard.md](../design/systems/ai-standard.md)
-- [versus-mode.md](../design/systems/versus-mode.md) · [mission-mode.md](../design/systems/mission-mode.md)
+- [versus-mode.md](../design/systems/versus-mode.md) · [mission-mode.md](../design/systems/mission-mode.md) · [cheat-console.md](../design/systems/cheat-console.md)
 
 **资产与制作执行**
 - [assets-inventory.md](assets-inventory.md) — 首版资产逐件清单与状态

@@ -19,6 +19,7 @@
 | W-S5 | 人口、招募与食物 | W-S3、W-S4、D-04 | 金币招募、学堂队列（待确认）、饱食与饿死、进食方式 | 人形单位缺食饿死可测，食物约束人口；[population-food](../design/systems/population-food.md) | 未开始 |
 | W-S6 | 军事与战斗 | W-S5、P-4 | 装备与军备链、训练、小队、阵型、士气、地形与确定性结算 | 经济转军队、战损反馈、固定种子回放；[military-combat](../design/systems/military-combat.md) | 未开始 |
 | W-P | 对战与任务模式 | W-S6、P-5 | 标准难度 AI + 1 张对战地图；1 个任务；胜负与重开、教学引导 | AI 有获胜可能；任务可通关无软锁；[ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) | 未开始 |
+| W-CHT | 官方修改器页面与可作弊命令 | W-B1、W-B3、W-S2/S3 | 可呼出修改器页面；仓库数量增/减/锁定；1 tick 完成生产与建造；可作弊命令校验放行 | 作弊操作经命令队列生效；默认模式非法命令仍拒绝；[cheat-console](../design/systems/cheat-console.md) | 未开始（功能范围已确认） |
 | W-ART | 美术分族与工序 | P-6、W-B3 | 占位 → 首批样张 → 首版量产；源文件、导出、图集与元数据、`assets/manifest` 登记、可读性评审 | 50%/100%/200% 组合场景截图通过评审；[assets-inventory](assets-inventory.md)、[art-pipeline](art-pipeline.md) | 未开始（占位待启动） |
 | W-REL | 发布形态与验收 | W-P、W-ART | Web 与 Electron Windows 薄适配、设置与键位、存读档与错误恢复、第三方声明、名称/素材合规复核 | 两种形式在 Web 与 Windows 均可完成；[verification-matrix](verification-matrix.md) | 未开始 |
 
@@ -30,8 +31,9 @@
 
 ## 当前阻塞
 
-- W-B1 等待 D-01（ADR-0004）；W-B2 等待 D-02（ADR-0005）。
-- W-S3/S5 等待 P-1、P-4 与 D-04 数值拍板；W-P 等待 P-5 内容规格。
+- W-B1 等待 ADR-0004 其余条款评审（可作弊概念已确认）；W-B2 已无决策阻塞（ADR-0005 于 2026-12-28 接受）。
+- W-S3/S5 等待 P-1、P-4 按原版搬用原则完成数值核验；W-P 等待 P-5 内容规格。
+- W-CHT 等待可作弊细则（标记方式、存档/哈希记录、锁定语义、是否消耗材料）与界面设计。
 - 详细未知项见 [open-questions](open-questions.md)。
 
 ## 相关文档

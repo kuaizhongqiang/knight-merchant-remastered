@@ -18,10 +18,11 @@
 
 | 编号 | 决策项 | 状态 | 阻塞 | 依据与记录入口 |
 | --- | --- | --- | --- | --- |
-| D-01 | [ADR-0004](../adr/0004-simulation-and-save.md) 确定性与存档 | 待拍板 | B1 存档格式、黄金场景哈希算法 | 开放问题见 ADR §3，结论写 ADR 状态与本表 |
-| D-02 | [ADR-0005](../adr/0005-content-namespace.md) 内容命名空间 | 待拍板 | B2 命名空间 ID 与旧 `snake_case` 迁移 | 开放问题见 ADR §3 |
-| D-03 | 照搬原作还是修改玩法规则与数值 | 待拍板 | S1–S6 数值口径；涉及 [素材政策](../ASSET_POLICY.md) 第 6 节红线 | 结论须维护者书面确认并修订政策（若照搬数值） |
-| D-04 | 核心草案数值（招募、饱食、道路效率、仓库/库存上限） | 待拍板 | [economy-production](../design/systems/economy-production.md)、[population-food](../design/systems/population-food.md)、[roads-logistics](../design/systems/roads-logistics.md) | [游戏规则草案](../design/01-game-design.md) §3；详见 [open-questions](open-questions.md) |
+| D-01 | [ADR-0004](../adr/0004-simulation-and-save.md) 确定性与存档 | 部分已解决（第 13 条「可作弊」已于 2026-12-28 确认；其余待拍板） | B1 存档格式、黄金场景哈希算法；可作弊细则 | ADR §1 / §3；可作弊见 [cheat-console](../design/systems/cheat-console.md) |
+| D-02 | [ADR-0005](../adr/0005-content-namespace.md) 内容命名空间 | 已解决（2026-12-28 接受；细则待 B2 实现前细化） | 无（旧 `snake_case` 实现前统一补 `base:`） | ADR-0005、[content-registry](../design/systems/content-registry.md) |
+| D-03 | 照搬原作还是修改玩法规则与数值 | 已解决（2026-12-28：首版开发采用原版搬用；合法核验、不复制专有数据文件） | S1–S6 数值按原版核验后填表 | [游戏规则草案](../design/01-game-design.md) §1、[素材政策](../ASSET_POLICY.md) §6 |
+| D-04 | 核心草案数值（招募、饱食、进食地点、道路效率、仓库/库存上限、拥堵） | 已解决（2026-12-28 确认；道路仅横竖 4 向、斜向阶梯式；仍待原型与试玩验证） | [economy-production](../design/systems/economy-production.md)、[population-food](../design/systems/population-food.md)、[roads-logistics](../design/systems/roads-logistics.md) | [游戏规则草案](../design/01-game-design.md) §3 |
+| D-05 | 官方修改器页面与可作弊命令（仓库增减/锁定、1 tick 完成生产与建造） | 已解决（2026-12-28 确认功能范围；界面与确定性细则待定） | B1/B3/S2/S3 的实现与验收 | [cheat-console](../design/systems/cheat-console.md)、[UX_CONTROLS](../UX_CONTROLS.md) |
 
 ## 3. 资料查证与规格产出
 
@@ -31,24 +32,25 @@
 | --- | --- | --- | --- | --- |
 | P-1 | P0 资料条目：经济与生产链、建造与解锁、道路与物流、人口/招募/食物 | 第 1–4 项（P0） | 未开始 | [覆盖矩阵](../reference/kam-remake/coverage.md) |
 | P-2 | 四份首版开发设计注记（并入系统规格，不另建文件） | 对应系统规格 | 未开始 | [simulation-core](../design/systems/simulation-core.md)、[roads-logistics](../design/systems/roads-logistics.md)、[construction](../design/systems/construction.md)、[content-registry](../design/systems/content-registry.md) |
-| P-3 | 12 份系统规格（状态按逐节标注） | 对应 S1–S6 与 P | 骨架已建，内容待查证 | [系统规格目录](README.md) |
+| P-3 | 13 份系统规格（状态按逐节标注） | 对应 S1–S6、P 与官方修改器 | 骨架已建，内容待查证 | [系统规格目录](README.md) |
 | P-4 | M1 最小数值表与职业/兵种数据（标来源与验证状态） | S3、S6 | 未开始 | [economy-production](../design/systems/economy-production.md)、[military-combat](../design/systems/military-combat.md) |
 | P-5 | 首版内容规格：1 张对战地图 + 标准难度 AI、1 个任务、教学（补入学堂招募） | P 层 | 未开始 | [versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) |
 | P-6 | 美术资产分族逐件清单与必经工序确认 | 美术分族 | 清单骨架已建，逐件待定 | [assets-inventory](assets-inventory.md)、[art-pipeline](art-pipeline.md) |
 
 ## 4. 退出标准核对
 
-- [ ] D-01 ~ D-04 已由维护者拍板，状态与依据回写 ADR、设计索引与 [open-questions](open-questions.md)。
-- [ ] P-1 ~ P-6 完成，每条规则有状态、依据与验收方式；未验证数值不写成平衡结论。
+- [x] D-02 ~ D-05 已由维护者拍板并回写（2026-12-28）：ADR-0005 接受、原版搬用、道路 4 向阶梯式、草案数值确认、官方修改器页面与可作弊概念。
+- [ ] D-01（[ADR-0004](../adr/0004-simulation-and-save.md)）其余条款完成评审；可作弊细则（标记方式、存档/哈希记录）落定。
+- [ ] P-1 ~ P-6 完成，每条规则有状态、依据与验收方式；未验证数值不写成平衡结论；按原版搬用原则完成合法实机/一手资料核验。
 - [ ] 原版未查证规则标“未知”，第三方原文仅留在被 gitignore 的本地缓存。
 - [ ] `pnpm check` 全绿；资产与许可登记无缺口。
 - [ ] 核对完成后，在 [README](README.md) 将策划阶段标为 `已落地` 并启动 [02-first-release](02-first-release.md) 的 B0/B1。
 
 ## 5. 下一步动作
 
-1. 合法实机对照或一手资料核验，修正 [游戏概念](../GAME_CONCEPT.md) 中的待验证假设。
-2. 评审 ADR-0004/0005 与 D-03/D-04，形成书面结论。
-3. 按 P-1 建立首批 P0 资料条目，逐步填充 12 份系统规格。
+1. 合法实机对照或一手资料核验，修正 [游戏概念](../GAME_CONCEPT.md) 中的待验证假设，并按原版搬用原则锁定数值。
+2. 完成 ADR-0004 其余条款评审与可作弊细则，回写 ADR 与系统规格。
+3. 按 P-1 建立首批 P0 资料条目，逐步填充 13 份系统规格。
 
 ## 相关文档
 

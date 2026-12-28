@@ -28,7 +28,7 @@
 | 方面 | 选择 |
 | --- | --- |
 | 语言 | TypeScript 6.0，严格模式，ESM |
-| 渲染 | PixiJS 8.24（依赖已锁定；首个场景在首版开发的 L2 世界与表现底座接入，WebGL2 为验收入口） |
+| 渲染 | PixiJS 8.24（依赖已锁定；首个场景在首版开发的 B3 世界与表现底座接入，WebGL2 为验收入口） |
 | 界面 | React 19.3 + ReactDOM（仅负责 DOM HUD 与菜单，不承载规则） |
 | Windows 外壳 | Electron（决策已定；外壳、签名与打包在垂直切片稳定后接入） |
 | 构建与包管理 | Vite 8.4 + pnpm 11，Node.js 24 LTS |
@@ -53,8 +53,8 @@
 | [本地资料检索](docs/reference/kam-remake/local-search.md) | 把 KaM Remake 文档（含 PDF/DOCX 抽取文本）与 Wiki 同步到本地缓存并离线全文检索；原文不入库、不随包分发 |
 | [原版手册（仅本地）](docs/reference/original-manual.md) | 原版手册的官方/正版渠道调研与 `reference:manual` 本地导入；手册原文不入库、不随包分发 |
 | [复刻设计文档体系](docs/design/00-document-system.md) | 资料事实与我们的设计如何分层、状态标记、从资料到决定的流程与系统规格模板 |
-| [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档与迁移草案（待评审） |
-| [内容命名空间 ADR（Proposed）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案草案（待评审） |
+| [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档、可作弊命令（已确认）与迁移草案（待评审） |
+| [内容命名空间 ADR（Accepted）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案（2026-12-28 接受） |
 | [美术方向](docs/ART_DIRECTION.md) | 视觉目标、等距规格、动画与 UI 风格 |
 | [交互与操作基线](docs/UX_CONTROLS.md) | 键鼠语义、HUD 信息层级、告警可读性与原版/KMR 操作对照 |
 | [音频方向](docs/AUDIO_DIRECTION.md) | 音频体验目标、分类、技术规格与准入规则 |
