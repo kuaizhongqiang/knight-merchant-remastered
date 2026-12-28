@@ -25,7 +25,7 @@ ADR-0001 在仓库初始化时把 TypeScript + PixiJS 8 + React 19 定为默认�
 4. **Web 发布**：Vite 静态构建作为 Web 版本；验收入口为桌面端最新两个大版本的 Chrome / Edge，1920×1080 为设计基线；移动端与 Safari 不在 v1 承诺范围内。
 5. **Windows 发布**：采用 **Electron** 作为 Windows 外壳，与 Web 共用同一份 TypeScript 核心、PixiJS 场景与 React 界面。主进程与 preload 只做窗口、生命周期、文件系统与更新等薄适配，不承载规则；保持 `contextIsolation`、关闭 renderer 的 `nodeIntegration`，跨进程只暴露最小 API。
    - Electron 外壳与打包工具在垂直切片稳定后的打包阶段接入（见 [路线图](../ROADMAP.md)）；本 ADR 与首批依赖不提前引入 Electron / electron-builder，避免在玩法未验证前承担安装包、签名与更新复杂度。
-6. **Rust 的位置**：v1 不引入 Rust。若 M1/M2 基准证明某个模拟热点（例如超大规模寻路）确实超出预算，再以新 ADR 评估只把该热点抽成 Rust → WASM 或原生模块，保留 TypeScript 前端、工具链与界面。
+6. **Rust 的位置**：v1 不引入 Rust。若首版开发 L2/L3 基准证明某个模拟热点（例如超大规模寻路）确实超出预算，再以新 ADR 评估只把该热点抽成 Rust → WASM 或原生模块，保留 TypeScript 前端、工具链与界面。
 7. **Tauri 的位置**：Tauri 2 的包体与内存优势有意义，但即使业务全部用 TypeScript，仍需 Rust 构建链与额外桌面适配；首版选择移动件更少的 Electron。只有安装包体积、启动或内存成为硬验收指标时才重新评估。
 8. **配套约束**：内存、调度、AI 分层与行为编辑方式按 [ADR-0003](0003-runtime-memory-and-ai.md) 执行；模块边界与依赖方向以 [架构](../ARCHITECTURE.md) 为准。
 
@@ -42,7 +42,7 @@ ADR-0001 在仓库初始化时把 TypeScript + PixiJS 8 + React 19 定为默认�
 | 方案 | 否决或暂缓原因 |
 | --- | --- |
 | Rust 为主（egui/eframe、Bevy，或 Rust 核心 + TS 前端） | 管理 UI 与工具生态弱、开发与编译反馈更慢；Rust 核心 + WASM + 原生双路径复杂度高，而当前规模用 TS 足够。保留为未来热点优化手段 |
-| Phaser 4 | 相对 PixiJS 提供更多游戏框架能力，Phaser 4.0 于 2026-04 发布并采用新渲染器；但本作的重 UI 仍需 React，核心仍要自研确定性模拟。若 M1 显示 PixiJS 底层胶水成本过高，可另写 ADR 评估迁移 |
+| Phaser 4 | 相对 PixiJS 提供更多游戏框架能力，Phaser 4.0 于 2026-04 发布并采用新渲染器；但本作的重 UI 仍需 React，核心仍要自研确定性模拟。若首版开发 L2 显示 PixiJS 底层胶水成本过高，可另写 ADR 评估迁移 |
 | Godot 4 + C# | 桌面引擎成熟、C# 现代；但 Godot 4 的 C# 项目当前不能导出 Web（官方 Web 导出文档），与 Web + Windows 同时发布冲突；重表格 UI 也不如 React 省力 |
 | Unity 6 + C# | 生态成熟，但对此 2D 经营项目偏重，编辑器/场景工作流与 CI 成本高；仅当团队已有强 Unity 积累时重新评估 |
 | Tauri 2 作为 Windows 壳 | 包体更小，但引入 Rust 工具链与额外适配；首版不纳入，待体积、启动或内存成为硬指标再评估 |
@@ -57,9 +57,9 @@ ADR-0001 在仓库初始化时把 TypeScript + PixiJS 8 + React 19 定为默认�
 
 **代价与约束**
 
-- PixiJS 不是完整游戏框架：循环、相机、输入、音频、资产加载与存档适配仍由项目自行实现，M1 必须投入这些基础工作。
+- PixiJS 不是完整游戏框架：循环、相机、输入、音频、资产加载与存档适配仍由项目自行实现，首版开发 L1/L2 必须投入这些基础工作。
 - Electron 会带来较大的安装包与内存占用，且需要 Windows 代码签名、更新与分发策略；这些在打包阶段验证，本 ADR 不宣称已解决。
-- 浏览器内存与主线程约束要求严格的低分配与调度纪律（ADR-0003），不能等 M4 再补。
+- 浏览器内存与主线程约束要求严格的低分配与调度纪律（ADR-0003），不能等到首版发布前再补。
 - 当前 Web/Windows 验收入口仍是桌面 Chromium 系；跨浏览器与移动端适配不在 v1 范围。
 
 ## 复审触发条件

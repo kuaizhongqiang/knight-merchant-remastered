@@ -89,7 +89,7 @@
 | `src/navmesh/` | `KM_NavMesh.pas`、`KM_NavMeshGenerator/PathFinding/Defences/Influences/ArmyPositioning/ArmyVectorField/FloodFill` 等 | AI 导航网格、防御布局与军队定位 | Wiki AI 提到 NavMesh 用于防御规划 |
 | `src/res/` | `KM_Resource.pas`、`KM_ResHouses/Units/Wares/Tileset/Texts/Fonts/Sound/Sprites/MapElements`、`KM_Saves.pas`、`KM_ResInterpolation.pas` | 内容定义（建筑/单位/货物/地形等）与存档资源 | 数据 ID、内容表的关键来源 |
 | `src/gui/`、`src/forms/`、`src/controls/` | `KM_InterfaceGame.pas`、`KM_InterfaceGamePlay.pas`、`KM_InterfaceMapEditor.pas`、`KM_InterfaceMainMenu.pas`、`KM_Viewport.pas`、`pages_*`；`KM_FormMain.pas`、`KM_FormLogistics.pas`；自绘控件库 | 界面、物流面板、输入与控件 | 只作交互对照，不移植实现 |
-| `src/maped/` | `KM_MapEditor.pas`、`KM_MapEditorHistory.pas`、`KM_MapEdTypes.pas` | 地图编辑器 | 我们 M2 内部地图编辑器草案的对照 |
+| `src/maped/` | `KM_MapEditor.pas`、`KM_MapEditorHistory.pas`、`KM_MapEdTypes.pas` | 地图编辑器 | 我们后续开发地图编辑器草案的对照（首版不实现） |
 | `src/minimap/` | `KM_Minimap.pas`、`KM_MinimapGame.pas`、`KM_MinimapMission.pas` | 小地图 | 界面参考 |
 | `src/render/` | `KM_Render.pas`、`KM_RenderPool.pas`、`KM_RenderTerrain.pas`、`KM_RenderUI.pas`、`KM_RenderDebug.pas`、`KM_RenderQuery.pas` 等 | 渲染与地形绘制 | 不移植，仅了解 |
 | `src/media/` | `KM_Audio.pas`、`KM_Sound.pas`、`KM_Music.pas`、`KM_ScriptSound.pas`、`KM_Video.pas`、`KM_VLC.pas` | 音频、音乐、视频 | 非规则，低优先级 |

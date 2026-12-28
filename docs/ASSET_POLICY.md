@@ -34,7 +34,7 @@
 
 ## 3. 资产登记清单
 
-从 M1 起，所有进入 `assets/runtime/`、`assets/source/`、`src/content/` 或 `public/` 的素材都必须在 [assets/manifest](../assets/manifest/README.md) 登记；文本与关卡数据至少记录作者与原创声明。每条资产至少包含：
+从首版开发起，所有进入 `assets/runtime/`、`assets/source/`、`src/content/` 或 `public/` 的素材都必须在 [assets/manifest](../assets/manifest/README.md) 登记；文本与关卡数据至少记录作者与原创声明。每条资产至少包含：
 
 | 字段 | 说明 |
 | --- | --- |

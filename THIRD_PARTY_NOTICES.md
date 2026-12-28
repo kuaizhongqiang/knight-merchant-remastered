@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-截至 2026-12-27（M1 工程基座），仓库包含以下直接第三方依赖，由 pnpm 锁文件固定版本；许可证以各安装包内的 LICENSE 文件为准。
+截至 2026-12-27（策划阶段的前置基线），仓库包含以下直接第三方依赖，由 pnpm 锁文件固定版本；许可证以各安装包内的 LICENSE 文件为准。
 
 ### 运行时依赖
 
@@ -35,7 +35,7 @@
 
 ### 传递依赖快照
 
-`pnpm licenses list` 在 2026-12-27 的完整安装树（含直接与传递依赖）许可分布为：MIT 146、Apache-2.0 15、ISC 10、BSD-2-Clause 5、BSD-3-Clause 4、BlueOak-1.0.0 2、MPL-2.0 2、CC-BY-4.0 1。其中 MPL-2.0 为 `lightningcss` 及其平台包（Vite 构建期使用，不随运行时包分发），CC-BY-4.0 为 `caniuse-lite` 浏览器数据。完整依赖与版本以 [pnpm-lock.yaml](pnpm-lock.yaml) 为准；M4 发布前执行完整许可证审计并随包附所需声明。本段是工程记录，不构成法律意见。
+`pnpm licenses list` 在 2026-12-27 的完整安装树（含直接与传递依赖）许可分布为：MIT 146、Apache-2.0 15、ISC 10、BSD-2-Clause 5、BSD-3-Clause 4、BlueOak-1.0.0 2、MPL-2.0 2、CC-BY-4.0 1。其中 MPL-2.0 为 `lightningcss` 及其平台包（Vite 构建期使用，不随运行时包分发），CC-BY-4.0 为 `caniuse-lite` 浏览器数据。完整依赖与版本以 [pnpm-lock.yaml](pnpm-lock.yaml) 为准；首版发布前执行完整许可证审计并随包附所需声明。本段是工程记录，不构成法律意见。
 
 Electron、electron-builder 与 Playwright 尚未加入依赖；引入时同步更新本文件。
 

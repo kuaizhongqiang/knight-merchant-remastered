@@ -31,6 +31,7 @@
 - 更新 README、架构、路线图、游戏概念、治理与贡献指南，反映 M1 工程基座和实际门禁命令；`pnpm run check:repo` 自检覆盖新配置、ADR 与脚本。
 - 补充直接第三方依赖及其许可证记录；Electron 外壳、electron-builder 与 Playwright 按路线图在后续阶段接入。
 - `GAME_CONCEPT.md` 新增两条体验支柱（每个居民都要吃饭、可扩展的模组与编辑底座）并写明模组方向；`ROADMAP.md` 将招募、饱食/饿死、拥堵与模组地基纳入 M1 范围，将内部地图编辑器（草案）纳入 M2，并对未确认细节标注草案。
+- 路线图全量重写为策划阶段 / 首版开发 / 后续开发三阶段，并统一全仓阶段口径；旧 M0–M4 到新三阶段的对应关系见 [路线图](docs/ROADMAP.md) 映射表，历史条目中的 M 编号仅作当时记录保留。
 - 同步 `ARCHITECTURE.md`、`ASSET_POLICY.md`、`CONTRIBUTING.md`、`README.md` 与仓库自检清单；记录“照搬原作数值与现行素材政策冲突”的未决事项，保留现行命名规则与素材红线。交接中的详细规格、数值平衡表、职业/兵种定义与 `base:` 前缀待补。
 - 更新 README 文档导航、设计索引、原作查证与贡献指南，纳入原版资料库与文档体系框架；仓库自检的必需文件清单同步新增的 8 个文档，系统资料条目与系统规格待按覆盖矩阵补充。
 - 新增 `.gitignore` / `.prettierignore` / ESLint 对 `.reference/` 的忽略，避免第三方原文进入版本库或仓库门禁扫描；`package.json` 增加 `reference:sync` 与 `reference:search`，仓库自检同步必需文件与脚本清单。
