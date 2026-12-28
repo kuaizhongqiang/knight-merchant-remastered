@@ -3,6 +3,14 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  BASELINE_DOCS,
+  DESIGN_INDEX_DOCS,
+  ROOT_INDEX_DOCS,
+  validateBaselineDoc,
+  validateIndexLinks,
+  validateManifestJson,
+} from './check-repo-lib.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -54,7 +62,14 @@ const REQUIRED_FILES = [
   'docs/adr/0003-runtime-memory-and-ai.md',
   'docs/adr/0004-simulation-and-save.md',
   'docs/adr/0005-content-namespace.md',
+  'docs/UX_CONTROLS.md',
+  'docs/AUDIO_DIRECTION.md',
+  'docs/TEST_AND_BENCHMARK.md',
+  'docs/design/04-naming-i18n.md',
   'assets/manifest/README.md',
+  'assets/manifest/assets.json',
+  'assets/manifest/licenses/README.md',
+  'assets/manifest/prompts/README.md',
   '.github/PULL_REQUEST_TEMPLATE.md',
   '.github/workflows/repo-check.yml',
   '.github/workflows/pr-policy.yml',
@@ -264,6 +279,41 @@ if (existsSync(packagePath)) {
 const licensePath = join(root, 'LICENSE');
 if (existsSync(licensePath) && !readFileSync(licensePath, 'utf8').startsWith('MIT License')) {
   failures.push('LICENSE：文件开头不是 MIT License');
+}
+
+for (const doc of BASELINE_DOCS) {
+  const fullPath = join(root, doc);
+  if (!existsSync(fullPath)) {
+    continue;
+  }
+  for (const problem of validateBaselineDoc(readFileSync(fullPath, 'utf8'))) {
+    failures.push(`${doc}：${problem}`);
+  }
+}
+
+const manifestPath = join(root, 'assets/manifest/assets.json');
+if (existsSync(manifestPath)) {
+  for (const problem of validateManifestJson(readFileSync(manifestPath, 'utf8'))) {
+    failures.push(problem);
+  }
+}
+
+const readmePath = join(root, 'README.md');
+if (existsSync(readmePath)) {
+  failures.push(
+    ...validateIndexLinks(readFileSync(readmePath, 'utf8'), ROOT_INDEX_DOCS, 'README.md'),
+  );
+}
+
+const designIndexPath = join(root, 'docs/design/README.md');
+if (existsSync(designIndexPath)) {
+  failures.push(
+    ...validateIndexLinks(
+      readFileSync(designIndexPath, 'utf8'),
+      DESIGN_INDEX_DOCS,
+      'docs/design/README.md',
+    ),
+  );
 }
 
 if (failures.length > 0) {

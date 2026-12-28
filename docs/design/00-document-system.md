@@ -26,11 +26,11 @@ src/ + tests/ + docs/adr/   实现、测试与已接受的 ADR
 | --- | --- | --- | --- |
 | 产品约束 | [GAME_CONCEPT.md](../GAME_CONCEPT.md)、[ROADMAP.md](../ROADMAP.md) | 做什么、不做什么、里程碑与退出标准 | 维护者确认；同步 ADR / 设计索引 |
 | 架构决策 | [docs/adr/](../adr/0002-tech-baseline.md) | 长期技术、架构、存档、公共契约、素材等决策 | 新 ADR 提案与评审；已接受的不回写 |
-| 设计索引与交接 | [README.md](README.md)、[01-game-design.md](01-game-design.md)、[02-modding.md](02-modding.md)、[03-original-reference.md](03-original-reference.md) | 当前规则、草案与缺口总览 | 随设计确认回写 |
+| 设计索引与交接 | [README.md](README.md)、[01-game-design.md](01-game-design.md)、[02-modding.md](02-modding.md)、[03-original-reference.md](03-original-reference.md)、[04-naming-i18n.md](04-naming-i18n.md) | 当前规则、命名/本地化、草案与缺口总览 | 随设计确认回写 |
 | 文档体系与模板 | 本文、[_template-system-spec.md](_template-system-spec.md) | 文档怎么写、怎么追溯 | 维护者同意；框架变更写 CHANGELOG |
 | 系统规格（下一批） | `docs/design/systems/<slug>.md` | 每个系统的完整规则、数据、流程、UI、验收 | 先草案，维护者确认后标“已确认” |
 | 原版资料库 | [docs/reference/](../reference/README.md) | 原版/社区重制的资料事实、来源、差异与缺口 | 带来源锚点与快照；每条标原版继承/KMR 改动/未知 |
-| 工程与其他规范 | [ARCHITECTURE.md](../ARCHITECTURE.md)、[ART_DIRECTION.md](../ART_DIRECTION.md)、[ASSET_POLICY.md](../ASSET_POLICY.md)、[GOVERNANCE.md](../GOVERNANCE.md) | 工程边界、美术、素材、流程 | 各自约定；改变技术路线/架构边界/存档/公共契约先写 ADR |
+| 工程与其他规范 | [ARCHITECTURE.md](../ARCHITECTURE.md)、[ART_DIRECTION.md](../ART_DIRECTION.md)、[UX_CONTROLS.md](../UX_CONTROLS.md)、[AUDIO_DIRECTION.md](../AUDIO_DIRECTION.md)、[TEST_AND_BENCHMARK.md](../TEST_AND_BENCHMARK.md)、[ASSET_POLICY.md](../ASSET_POLICY.md)、[GOVERNANCE.md](../GOVERNANCE.md) | 工程边界、美术、交互、音频、测试、素材、流程 | 各自约定；改变技术路线/架构边界/存档/公共契约先写 ADR |
 | 变更与讨论 | Issue、PR、[CHANGELOG.md](../../CHANGELOG.md) | 为什么改、改了什么、如何验收 | 每个 PR 关联打开的 Issue |
 
 ## 3. 状态标记（统一口径）
@@ -105,7 +105,8 @@ docs/
     01-game-design.md ...        # 交接整理（已有）
     _template-system-spec.md     # 系统规格模板
     systems/                     # 后续：我们的系统规格（待建，不先放空目录）
-  GAME_CONCEPT.md / ROADMAP.md / ARCHITECTURE.md / ART_DIRECTION.md / ASSET_POLICY.md / GOVERNANCE.md / adr/
+  GAME_CONCEPT.md / ROADMAP.md / ARCHITECTURE.md / ART_DIRECTION.md / UX_CONTROLS.md
+  AUDIO_DIRECTION.md / TEST_AND_BENCHMARK.md / ASSET_POLICY.md / GOVERNANCE.md / adr/
 ```
 
 - 不搬移现有顶层文档；本框架只新增 `docs/reference/` 与 `docs/design/` 下的体系文件与后续系统文档。

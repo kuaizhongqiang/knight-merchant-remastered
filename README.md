@@ -55,6 +55,9 @@
 | [确定性与存档 ADR（Proposed）](docs/adr/0004-simulation-and-save.md) | 确定性、快照存档与迁移草案（待评审） |
 | [内容命名空间 ADR（Proposed）](docs/adr/0005-content-namespace.md) | `命名空间:名称` 内容 ID 方案草案（待评审） |
 | [美术方向](docs/ART_DIRECTION.md) | 视觉目标、等距规格、动画与 UI 风格 |
+| [交互与操作基线](docs/UX_CONTROLS.md) | 键鼠语义、HUD 信息层级、告警可读性与原版/KMR 操作对照 |
+| [音频方向](docs/AUDIO_DIRECTION.md) | 音频体验目标、分类、技术规格与准入规则 |
+| [测试与基准基线](docs/TEST_AND_BENCHMARK.md) | 测试分层、黄金场景/状态哈希口径、不变量与基准报告模板 |
 | [素材政策](docs/ASSET_POLICY.md) | 版权红线、来源登记、AI 辅助与 Git LFS |
 | [第三方声明](THIRD_PARTY_NOTICES.md) | 随包第三方组件、字体与素材的许可证记录 |
 | [贡献指南](CONTRIBUTING.md) | 四条硬规则、Issue/分支/PR 流程、质量门禁与完成定义 |
