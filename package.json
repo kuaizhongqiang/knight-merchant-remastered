@@ -24,6 +24,7 @@
     "setup:git": "node scripts/setup-git.mjs",
     "prepare": "node scripts/setup-git.mjs",
     "check:repo": "node scripts/check-repo.mjs",
+    "bench:tick": "node tools/bench-tick.mjs",
     "reference:sync": "node scripts/reference-sync.mjs",
     "reference:search": "node scripts/reference-search.mjs",
     "reference:manual": "node scripts/reference-manual.mjs"

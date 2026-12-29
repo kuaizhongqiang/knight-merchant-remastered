@@ -63,6 +63,8 @@
 | 2026-12-29（M1-03，Issue `#68`） | `pnpm check` | 全绿：7 个测试文件 73 个用例通过（新增 `prng.test.ts` 5 项、`state-hash.test.ts` 3 项，覆盖同种子序列、状态复原、键序无关、RNG/阵营/作弊开关哈希变化）；lint、format:check、typecheck、build 通过 |
 | 2026-12-29（M1-04，Issue `#69`） | `pnpm check` | 全绿：9 个测试文件 81 个用例通过；`tests/golden/bootstrap.test.ts` 显式启用 `command_validation` 槽位，seed=20261229、tick=10 状态哈希 `8ce0fc213a80a050`；`simulation.test.ts` 覆盖槽位固定顺序、未注册跳过、排序稳定、快照冻结 |
 | 2026-12-29（M1-05，Issue `#70`） | `pnpm check` | 全绿：11 个测试文件 85 个用例通过；`tests/golden/save-load.test.ts` 从 tick 7 存读档后继续至 tick 20 与不中断运行逐 tick 哈希一致；`tests/unit/save.test.ts` 覆盖往返、非法输入恢复与 `tests/fixtures/saves/v0-sample.json` 迁移 |
+| 2026-12-29（M1-06，Issue `#71`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；场景 1000 单位、150 建筑、2000 道路、600 库存条目，预热 20 tick + 实测 200 tick；单 tick p50 2.100 ms、p95 3.558 ms、p99 5.008 ms（预算 ≤ 8 ms，通过）；堆增量 12695.1 KB；最终哈希 `8cba565cbf016d8d` |
+| 2026-12-29（M1-06，Issue `#71`） | `pnpm check` | 全绿：`check:repo` 检查 M1 必需文件清单（含 `tools/bench-tick.mjs`、黄金场景与迁移样本）；lint、format:check、typecheck、11 测试文件 85 用例、build 通过 |
 
 ## 相关文档
 
