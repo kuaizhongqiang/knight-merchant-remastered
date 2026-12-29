@@ -70,6 +70,7 @@
 | 2026-12-29（M2-02，Issue `#74`） | `pnpm check` + `node tools/validate-content.mjs` | 全绿：14 个单测文件 99 用例通过（新增 `content-pack.test.ts` 4 项）；Playwright 1 用例通过；内容包诊断输出 `contentVersion=base-0.1.0，条目 6，引用 3` |
 | 2026-12-29（M2-03，Issue `#75`） | `pnpm check` | 全绿：16 个单测文件 108 用例通过（新增 `iso.test.ts` 5 项、`camera.test.ts` 4 项）；Playwright 2 用例通过（新增 `iso-pick.spec.ts` 1080p 平移缩放与点选）；lint、format:check、typecheck、build 全通过 |
 | 2026-12-29（M2-04，Issue `#76`） | `pnpm check` + `pnpm run check:assets` | 全绿：19 个单测文件 117 用例通过（新增 `depth.test.ts` 3 项、`sprite-pool.test.ts` 3 项、`select-runtime-assets.test.ts` 3 项）；Playwright 3 用例通过（新增 `render-smoke.spec.ts`，仅功能与渲染冒烟、留存截图 artifact、不做像素基线）；资产清单 3 条 `planned/placeholder` 校验通过；生产构建虚拟清单只含 `approved` 条目 |
+| 2026-12-29（M2-05，Issue `#77`） | `pnpm check` | 全绿：23 个单测文件 130 用例通过（新增 `throttle.test.ts` 4 项、`input.test.ts` 3 项、`i18n.test.ts` 4 项、`bootstrap.test.ts` 2 项，覆盖键完整、snake_case、UI/app 零中文硬编码与命令同步拒绝）；Playwright 4 用例通过（新增 `hud-smoke.spec.ts`，暂停/调速、拒绝事件可读、存读档、无控制台错误）；CI 单 worker 串行运行 WebGL e2e；lint、format:check、typecheck、build 全通过 |
 
 ## 相关文档
 

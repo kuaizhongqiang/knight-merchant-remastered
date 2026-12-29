@@ -54,15 +54,15 @@ body::before {
 .shell {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 5vw, 56px);
+  gap: clamp(20px, 3vw, 36px);
   width: min(1080px, 100%);
   min-height: 100vh;
   margin: 0 auto;
-  padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 48px) 36px;
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 5vw, 48px) 36px;
 }
 
 .hero {
-  max-width: 780px;
+  max-width: 980px;
 }
 
 .eyebrow {
@@ -75,44 +75,210 @@ body::before {
 }
 
 h1 {
-  margin: 12px 0 20px;
+  margin: 10px 0 12px;
   color: #f6ecd4;
   font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
-  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 700;
-  line-height: 1.03;
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
 .lead {
-  max-width: 680px;
-  margin: 0;
+  margin: 0 0 20px;
   color: #d7cbb2;
-  font-size: clamp(1rem, 2.2vw, 1.18rem);
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
-.stack {
+.hud {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid rgba(232, 213, 168, 0.28);
+  border-radius: 12px;
+  background: rgba(14, 24, 17, 0.72);
+}
+
+.hud__row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 28px 0 0;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.hud__label {
+  color: #d2a95a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hud__value {
+  color: #f6ecd4;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+}
+
+.hud__hash {
+  color: #efe4cc;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.hud__badge {
+  padding: 3px 10px;
+  border: 1px solid rgba(232, 213, 168, 0.45);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.hud__speeds {
+  display: flex;
+  gap: 6px;
+}
+
+.hud__speed,
+.hud__button {
+  padding: 6px 12px;
+  border: 1px solid rgba(232, 213, 168, 0.35);
+  border-radius: 8px;
+  color: #f4ead2;
+  background: rgba(24, 33, 26, 0.9);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.hud__speed--active {
+  border-color: #d2a95a;
+  background: rgba(210, 169, 90, 0.24);
+}
+
+.hud__status {
+  color: #cfc4ae;
+  font-size: 0.82rem;
+}
+
+.hud__stock h2 {
+  margin: 0 0 6px;
+}
+
+.hud__stock ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.stack li {
-  padding: 7px 13px;
-  border: 1px solid rgba(232, 213, 168, 0.28);
-  border-radius: 999px;
-  color: #efe4cc;
-  font-size: 0.82rem;
-  background: rgba(14, 24, 17, 0.55);
+.hud__stock p {
+  margin: 0;
+  color: #cfc4ae;
+  font-size: 0.9rem;
+}
+
+.hud__alert-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hud__alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(232, 213, 168, 0.2);
+  border-left-width: 4px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.hud__alert--info {
+  border-left-color: #8fb7d8;
+}
+
+.hud__alert--warning {
+  border-left-color: #d2a95a;
+}
+
+.hud__alert--error {
+  border-left-color: #e07a68;
+}
+
+.hud__alert-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.hud__alert-severity {
+  color: #d2a95a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hud__alert-text {
+  color: #f4ead2;
+}
+
+.hud__alert-tick {
+  margin-left: auto;
+  color: #a99e88;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.hud__cheat {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(232, 213, 168, 0.2);
+}
+
+.hud__cheat h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.hud__cheat p {
+  margin: 0;
+  color: #cfc4ae;
+  font-size: 0.84rem;
+}
+
+.hud__cheat label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.hud__cheat input[type='text'],
+.hud__cheat input[type='number'] {
+  margin-left: 6px;
+  padding: 5px 8px;
+  border: 1px solid rgba(232, 213, 168, 0.35);
+  border-radius: 6px;
+  color: #f4ead2;
+  background: #101911;
+  font: inherit;
+}
+
+.hud__error {
+  color: #e07a68;
 }
 
 .preview {
-  margin-top: 28px;
+  margin-top: 18px;
   border: 1px solid rgba(232, 213, 168, 0.28);
   border-radius: 12px;
   overflow: hidden;
@@ -125,46 +291,6 @@ h1 {
   height: auto;
   aspect-ratio: 16 / 9;
   cursor: crosshair;
-}
-
-.status-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
-}
-
-.card {
-  min-height: 200px;
-  padding: 20px;
-  border: 1px solid rgba(232, 213, 168, 0.2);
-  border-radius: 16px;
-  background: linear-gradient(160deg, rgba(240, 228, 202, 0.1), rgba(240, 228, 202, 0.045));
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
-}
-
-.card:first-child {
-  border-color: rgba(210, 169, 90, 0.55);
-  background: linear-gradient(160deg, rgba(210, 169, 90, 0.2), rgba(240, 228, 202, 0.05));
-}
-
-.card__number {
-  color: #d2a95a;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-}
-
-.card h2 {
-  margin: 22px 0 10px;
-  color: #f5ecd8;
-  font-size: 1.08rem;
-}
-
-.card p {
-  margin: 0;
-  color: #cfc4ae;
-  font-size: 0.94rem;
-  line-height: 1.7;
 }
 
 .footer {
@@ -182,17 +308,4 @@ h1 {
 
 .footer__mark {
   color: #d2a95a;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card {
-    transition:
-      border-color 160ms ease,
-      transform 160ms ease;
-  }
-
-  .card:hover {
-    border-color: rgba(232, 213, 168, 0.42);
-    transform: translateY(-2px);
-  }
 }

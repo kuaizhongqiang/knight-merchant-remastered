@@ -6,6 +6,7 @@ import type { ContentPack } from './validate.ts';
 export * from './registry.ts';
 export * from './validate.ts';
 export { baseContentPack } from './pack.ts';
+export { getMessage, zhCN } from './i18n/zh-CN.ts';
 
 export function getContentPack(): ContentPack {
   return baseContentPack;
