@@ -1,4 +1,56 @@
 {
   "schema_version": 1,
-  "assets": []
+  "assets": [
+    {
+      "id": "placeholder-ground-tile",
+      "title": "等距草地地块占位（菱形几何，仅用于开发与渲染冒烟）",
+      "kind": "image",
+      "source_path": "assets/source/placeholder/generate-placeholders.mjs",
+      "runtime_paths": ["assets/runtime/placeholder/ground-tile.png"],
+      "author": "Knight Merchant Remastered 贡献者",
+      "origin": "原创程序化生成（assets/source/placeholder/generate-placeholders.mjs）",
+      "license": "MIT",
+      "license_evidence": "assets/manifest/licenses/project-original-placeholder.md",
+      "acquired_at": "2026-12-29",
+      "modifications": "无",
+      "ai_assisted": false,
+      "ai_log": null,
+      "status": "planned",
+      "stage": "placeholder"
+    },
+    {
+      "id": "placeholder-building",
+      "title": "建筑占位（纯色几何屋顶与主体，仅用于开发与渲染冒烟）",
+      "kind": "image",
+      "source_path": "assets/source/placeholder/generate-placeholders.mjs",
+      "runtime_paths": ["assets/runtime/placeholder/building.png"],
+      "author": "Knight Merchant Remastered 贡献者",
+      "origin": "原创程序化生成（assets/source/placeholder/generate-placeholders.mjs）",
+      "license": "MIT",
+      "license_evidence": "assets/manifest/licenses/project-original-placeholder.md",
+      "acquired_at": "2026-12-29",
+      "modifications": "无",
+      "ai_assisted": false,
+      "ai_log": null,
+      "status": "planned",
+      "stage": "placeholder"
+    },
+    {
+      "id": "placeholder-fog",
+      "title": "战争迷雾占位（斜线纹理，可见/已探索/未探索仅冒烟）",
+      "kind": "image",
+      "source_path": "assets/source/placeholder/generate-placeholders.mjs",
+      "runtime_paths": ["assets/runtime/placeholder/fog.png"],
+      "author": "Knight Merchant Remastered 贡献者",
+      "origin": "原创程序化生成（assets/source/placeholder/generate-placeholders.mjs）",
+      "license": "MIT",
+      "license_evidence": "assets/manifest/licenses/project-original-placeholder.md",
+      "acquired_at": "2026-12-29",
+      "modifications": "无",
+      "ai_assisted": false,
+      "ai_log": null,
+      "status": "planned",
+      "stage": "placeholder"
+    }
+  ]
 }

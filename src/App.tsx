@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
+import { runtimeAssets } from 'virtual:kmr-runtime-assets';
 import { SIMULATION_HZ, TICK_MS } from './core/index.ts';
 import {
   attachLayer,
+  BUILDING_ATLAS_ID,
+  createAtlasManifest,
   createCamera,
   createScene,
+  createSmokeFog,
+  createRenderer,
   DEFAULT_ISO,
+  loadAtlas,
   pan,
   pickTile,
+  renderFrame,
   resetZoom,
   tileToScreen,
   visibleBounds,
   zoomAt,
   type CameraState,
+  type RendererState,
 } from './render/index.ts';
 
 const stack = [
@@ -134,6 +142,70 @@ function IsoPreview() {
   );
 }
 
+function RenderPreview() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let disposed = false;
+    let renderer: RendererState | null = null;
+    const manifest = createAtlasManifest(runtimeAssets);
+
+    void loadAtlas(manifest)
+      .then((atlas) => {
+        if (disposed) return undefined;
+        return createRenderer({
+          canvas,
+          width: VIEW_WIDTH,
+          height: VIEW_HEIGHT,
+          atlas,
+        }).then((state) => {
+          if (disposed) {
+            state.app.destroy(true, { children: true });
+            return;
+          }
+          renderer = state;
+          const stats = renderFrame(state, {
+            camera: createCamera(),
+            fog: createSmokeFog(10, 8),
+            entities: [{ id: 'warehouse:0', tile: { x: 5, y: 4 }, atlasId: BUILDING_ATLAS_ID }],
+          });
+          canvas.dataset.renderer = 'pixi';
+          canvas.dataset.renderFrame = String(stats.frame);
+          canvas.dataset.spriteCount = String(stats.spriteCount);
+          canvas.dataset.fogLayer = stats.layers.includes('fog') ? 'fog' : 'missing';
+          canvas.dataset.fogVisible = String(stats.fogCells.visible);
+          canvas.dataset.fogExplored = String(stats.fogCells.explored);
+          canvas.dataset.fogUnexplored = String(stats.fogCells.unexplored);
+          canvas.dataset.sceneLayers = stats.layers.join(',');
+          canvas.dataset.atlasIds = [...atlas.textures.keys()].join(',');
+          canvas.dataset.assetMode = __KMR_RUNTIME_ASSET_MODE__;
+        });
+      })
+      .catch((error: unknown) => {
+        console.error('PixiJS 渲染管线初始化失败', error);
+      });
+
+    return () => {
+      disposed = true;
+      renderer?.app.destroy(true, { children: true });
+    };
+  }, []);
+
+  return (
+    <section className="preview" aria-label="PixiJS 渲染管线预览">
+      <canvas
+        ref={canvasRef}
+        id="pixi-view"
+        data-testid="pixi-view"
+        width={VIEW_WIDTH}
+        height={VIEW_HEIGHT}
+      />
+    </section>
+  );
+}
+
 export function App() {
   return (
     <main className="shell">
@@ -150,6 +222,7 @@ export function App() {
           ))}
         </ul>
         <IsoPreview />
+        <RenderPreview />
       </section>
 
       <section className="status-grid" aria-label="当前状态">

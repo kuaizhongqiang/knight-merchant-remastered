@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-策划阶段的前置基线**尚未登记任何美术、音频或字体资产**。本目录已建立登记实体（`assets.json` 空清单、`licenses/` 与 `prompts/` 说明），首版开发引入首批临时占位或正式素材时逐条登记。`assets.json` 只登记文件已实际存在于仓库的条目（含已登记的临时占位与待评审样张）；尚未产出文件的纯计划只保留在 [资产清单计划](../../docs/plan/assets-inventory.md)。
+首版开发已登记 M2-04 的 3 条**程序化原创临时占位**（`placeholder-ground-tile`、`placeholder-building`、`placeholder-fog`，均为 `status: planned`、`stage: placeholder`，由 `assets/source/placeholder/generate-placeholders.mjs` 确定性生成，许可记录见 `licenses/project-original-placeholder.md`），尚未登记任何正式美术、音频或字体资产。`assets.json` 只登记文件已实际存在于仓库的条目（含已登记的临时占位与待评审样张）；尚未产出文件的纯计划只保留在 [资产清单计划](../../docs/plan/assets-inventory.md)。
 
 ## 文件约定
 

@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/** M2-04: 运行时资产清单过滤（生产构建只选 approved；开发服务器可加载占位与样张）。 */
+import { readFileSync } from 'node:fs';
+import { basename, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+export const VIRTUAL_MODULE_ID = 'virtual:kmr-runtime-assets';
+export const RESOLVED_VIRTUAL_MODULE_ID = '\0virtual:kmr-runtime-assets';
+export const VALID_MODES = new Set(['production', 'development']);
+
+/** 规范化为 POSIX 相对路径，避免 Windows 分隔符影响比较。 */
+export function normalizePath(value) {
+  return String(value).replace(/\\/g, '/');
+}
+
+/** 生产构建排除所有非 approved 条目；开发模式允许 planned 的占位与样张，始终排除 deprecated。 */
+export function isRuntimeAssetAllowed(entry, mode) {
+  if (!VALID_MODES.has(mode)) {
+    throw new Error(`未知运行时资产模式：${String(mode)}`);
+  }
+  if (entry.status === 'approved') return true;
+  if (mode === 'development' && entry.status === 'planned') {
+    return entry.stage === 'placeholder' || entry.stage === 'sample';
+  }
+  return false;
+}
+
+export function selectRuntimeAssets(manifest, options = {}) {
+  const { mode = 'production' } = options;
+  if (!VALID_MODES.has(mode)) {
+    throw new Error(`未知运行时资产模式：${String(mode)}`);
+  }
+  const parsed = typeof manifest === 'string' ? JSON.parse(manifest) : manifest;
+  if (!parsed || !Array.isArray(parsed.assets)) {
+    throw new Error('assets.json：assets 必须为数组');
+  }
+  const sorted = [...parsed.assets].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const entries = [];
+  const excluded = [];
+  for (const entry of sorted) {
+    if (isRuntimeAssetAllowed(entry, mode)) {
+      entries.push({
+        id: entry.id,
+        status: entry.status,
+        stage: entry.stage ?? null,
+        paths: [...entry.runtime_paths].map(normalizePath),
+      });
+    } else {
+      excluded.push({
+        id: entry.id,
+        status: entry.status,
+        stage: entry.stage ?? null,
+        paths: [...entry.runtime_paths].map(normalizePath),
+      });
+    }
+  }
+  return { mode, entries, excluded };
+}
+
+export function selectRuntimeAssetsFile(root = process.cwd(), options = {}) {
+  const manifestPath = resolve(root, 'assets/manifest/assets.json');
+  return selectRuntimeAssets(readFileSync(manifestPath, 'utf8'), options);
+}
+
+/** 生成给打包器消费的虚拟模块代码。 */
+export function renderRuntimeAssetsModule(selection) {
+  const excluded = selection.mode === 'production' ? [] : selection.excluded;
+  return `export const runtimeAssets = ${JSON.stringify(selection.entries, null, 2)};\nexport const excludedRuntimeAssets = ${JSON.stringify(excluded, null, 2)};\n`;
+}
+
+/** Vite 插件：注入器皿化清单，并在生产构建拒绝任何非 approved 资产进入产物。 */
+export function runtimeAssetsPlugin(options = {}) {
+  const { root = process.cwd(), mode = 'production' } = options;
+  let selection = selectRuntimeAssetsFile(root, { mode });
+  const excludedPaths = new Set(selection.excluded.flatMap((entry) => entry.paths));
+  const excludedBasenames = new Set(
+    selection.excluded.flatMap((entry) => entry.paths.map((path) => basename(path))),
+  );
+  return {
+    name: 'kmr-runtime-assets',
+    config(_config, env) {
+      const effectiveMode =
+        env.command === 'build' ? 'production' : mode === 'development' ? 'development' : mode;
+      selection = selectRuntimeAssetsFile(root, { mode: effectiveMode });
+      excludedPaths.clear();
+      excludedBasenames.clear();
+      for (const entry of selection.excluded) {
+        for (const path of entry.paths) {
+          excludedPaths.add(path);
+          excludedBasenames.add(basename(path));
+        }
+      }
+      return {
+        define: {
+          __KMR_RUNTIME_ASSET_MODE__: JSON.stringify(effectiveMode),
+        },
+      };
+    },
+    resolveId(id) {
+      if (id === VIRTUAL_MODULE_ID) return RESOLVED_VIRTUAL_MODULE_ID;
+      if (selection.mode === 'production') {
+        const normalized = normalizePath(id);
+        if (excludedPaths.has(normalized) || excludedBasenames.has(basename(normalized))) {
+          throw new Error(`生产构建禁止引入非 approved 资产：${id}`);
+        }
+      }
+      return null;
+    },
+    load(id) {
+      if (id === RESOLVED_VIRTUAL_MODULE_ID) return renderRuntimeAssetsModule(selection);
+      return null;
+    },
+    generateBundle(_outputOptions, bundle) {
+      if (selection.mode !== 'production') return;
+      for (const fileName of Object.keys(bundle)) {
+        if (excludedBasenames.has(basename(fileName))) {
+          throw new Error(`生产产物包含非 approved 资产：${fileName}`);
+        }
+      }
+    },
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const mode = process.argv[2] === 'development' ? 'development' : 'production';
+  const selection = selectRuntimeAssetsFile(process.cwd(), { mode });
+  console.log(
+    `运行时资产清单（${mode}）：允许 ${selection.entries.length} 项，排除 ${selection.excluded.length} 项`,
+  );
+}
