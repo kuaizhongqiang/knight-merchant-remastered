@@ -6,3 +6,5 @@ export * from './state-hash.ts';
 export * from './systems/slots.ts';
 export * from './simulation.ts';
 export * from './snapshot.ts';
+export * from './save.ts';
+export * from './migrate.ts';
