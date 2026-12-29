@@ -13,6 +13,7 @@ export interface ContentReference {
   readonly from: ContentId;
   readonly family: ContentFamily;
   readonly to: ContentId;
+  readonly toFamily?: ContentFamily;
 }
 
 export interface ContentPack {
@@ -82,12 +83,13 @@ export function validateReferences(pack: ContentPack): string[] {
     if (!isValidContentId(reference.from) || familyById.get(reference.from) !== reference.family) {
       failures.push(`${label}.from：来源条目不存在或内容族不匹配 ${String(reference.from)}`);
     }
+    const expectedToFamily = reference.toFamily ?? reference.family;
     const targetFamily = familyById.get(reference.to);
     if (targetFamily === undefined) {
       failures.push(`${label}.to：未知引用 ${String(reference.to)}`);
-    } else if (targetFamily !== reference.family) {
+    } else if (targetFamily !== expectedToFamily) {
       failures.push(
-        `${label}.to：引用内容族不匹配 ${reference.to}（期望 ${reference.family}，实际 ${targetFamily}）`,
+        `${label}.to：引用内容族不匹配 ${reference.to}（期望 ${expectedToFamily}，实际 ${targetFamily}）`,
       );
     }
   });
