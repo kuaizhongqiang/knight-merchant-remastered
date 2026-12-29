@@ -30,6 +30,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 saves/
+!tests/fixtures/saves/
+!tests/fixtures/saves/*.json
 tmp/
 *.local
 
