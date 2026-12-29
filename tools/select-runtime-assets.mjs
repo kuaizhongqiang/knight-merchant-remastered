@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** M2-04: 运行时资产清单过滤（生产构建只选 approved；开发服务器可加载占位与样张）。 */
 import { readFileSync } from 'node:fs';
-import { basename, resolve, sep } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const VIRTUAL_MODULE_ID = 'virtual:kmr-runtime-assets';
@@ -10,7 +10,7 @@ export const VALID_MODES = new Set(['production', 'development']);
 
 /** 规范化为 POSIX 相对路径，避免 Windows 分隔符影响比较。 */
 export function normalizePath(value) {
-  return String(value).split(sep).join('/');
+  return String(value).replace(/\\/g, '/');
 }
 
 /** 生产构建排除所有非 approved 条目；开发模式允许 planned 的占位与样张，始终排除 deprecated。 */
