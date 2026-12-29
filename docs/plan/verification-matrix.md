@@ -68,6 +68,7 @@
 | 2026-12-29（M2-00，Issue `#72`） | `pnpm check` | 全绿：12 个单元测试文件 91 个用例通过（新增 `validate-assets.test.ts` 6 项）；`vite build` 通过；`playwright test` 1 用例通过（Chromium 1248，1920×1080）；`check:repo` 检查 140 个文件并校验 `assets.json` |
 | 2026-12-29（M2-01，Issue `#73`） | `pnpm check` + `node tools/validate-content.mjs` | 全绿：13 个单测文件 95 用例通过（新增 `content-registry.test.ts` 4 项）；Playwright 1 用例通过；内容包诊断输出 `contentVersion=base-0.1.0，条目 0，引用 0` |
 | 2026-12-29（M2-02，Issue `#74`） | `pnpm check` + `node tools/validate-content.mjs` | 全绿：14 个单测文件 99 用例通过（新增 `content-pack.test.ts` 4 项）；Playwright 1 用例通过；内容包诊断输出 `contentVersion=base-0.1.0，条目 6，引用 3` |
+| 2026-12-29（M2-03，Issue `#75`） | `pnpm check` | 全绿：16 个单测文件 108 用例通过（新增 `iso.test.ts` 5 项、`camera.test.ts` 4 项）；Playwright 2 用例通过（新增 `iso-pick.spec.ts` 1080p 平移缩放与点选）；lint、format:check、typecheck、build 全通过 |
 
 ## 相关文档
 

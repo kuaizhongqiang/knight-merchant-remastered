@@ -111,6 +111,22 @@ h1 {
   background: rgba(14, 24, 17, 0.55);
 }
 
+.preview {
+  margin-top: 28px;
+  border: 1px solid rgba(232, 213, 168, 0.28);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #18211a;
+}
+
+.preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  cursor: crosshair;
+}
+
 .status-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
