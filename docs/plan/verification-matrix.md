@@ -59,6 +59,7 @@
 | 2026-12-28（审查修订后） | `pnpm test` | 2 个测试文件、14 个用例通过 |
 | 2026-12-28（第二轮修订后，Issue `#49`） | `pnpm check` | 全绿：`check:repo` 检查 101 个文件（99 个文本文件、1370 个本地链接）；lint、format:check、typecheck 通过；2 个测试文件 14 个用例通过；`tsc --noEmit && vite build` 通过 |
 | 2026-12-29（M1-01，Issue `#66`） | `pnpm check` | 全绿：`check:repo` 检查 115 个文件（112 个文本文件、1548 个本地链接）；lint、format:check、typecheck、build 通过；4 个测试文件 50 个用例通过（含 `contracts.test.ts` 15 项、`eslint-boundaries.test.ts` 21 项） |
+| 2026-12-29（M1-02，Issue `#67`） | `pnpm check` | 全绿：5 个测试文件 65 个用例通过（`clock.test.ts` 12 项、`command-queue.test.ts` 8 项覆盖 ADR-0006 双条件/残留/审计与 ADR-0008 阵营权限）；lint、format:check、typecheck、build 通过 |
 
 ## 相关文档
 
