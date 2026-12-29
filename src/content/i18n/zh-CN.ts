@@ -1,0 +1,101 @@
+/** Q-15a=A：类型化嵌套 as const 文案表，静态 import 编译打包，无运行时 fetch。 */
+
+export const zhCN = {
+  ui: {
+    app: {
+      title: '骑士与商人：复刻版',
+      subtitle: '修路、搬运、生产、供给、练兵、征战。',
+      stack_item: '技术基线',
+      world_preview_label: '等距网格预览',
+      render_preview_label: 'PixiJS 渲染管线预览',
+      footer_note: '非官方复刻 · 全新素材 · 开发中',
+    },
+    hud: {
+      panel_label: '状态面板',
+      tick_label: '模拟 tick',
+      speed_label: '速度档',
+      hash_label: '状态哈希',
+      cheat_label: '修改器开关',
+      cheat_on: '已开启',
+      cheat_off: '已关闭',
+      stock_label: '库存',
+      stock_empty: '暂无库存条目',
+      pause_button: '暂停',
+      speed_1_button: '1×',
+      speed_2_button: '2×',
+      speed_4_button: '4×',
+      save_button: '保存进度',
+      load_button: '读取进度',
+      save_status_saved: '已保存',
+      save_status_loaded: '已读取',
+      save_status_missing: '没有可读存档',
+    },
+    cheat: {
+      panel_title: '官方修改器',
+      toggle_label: '启用修改器命令',
+      stock_good_label: '货物 ID',
+      stock_quantity_label: '数量',
+      apply_stock_button: '设置库存',
+      hint: '修改器默认关闭，仅本地玩家授权。',
+    },
+    control: {
+      pan: '方向键 / WASD 平移',
+      zoom: '滚轮缩放 0.75×–2×',
+      reset_zoom: 'Home 重置 100%',
+      select: '左键选择',
+      cancel: '右键 / Esc 取消',
+      pause: 'Space 暂停',
+      speed: '1 / 2 / 3 对应 1× / 2× / 4×',
+      cheat_panel: 'F10 修改器',
+    },
+    alert: {
+      icon_info: 'i',
+      icon_warning: '!',
+      icon_error: '×',
+      severity_info: '提示',
+      severity_warning: '警告',
+      severity_error: '错误',
+      empty: '当前没有告警',
+    },
+  },
+  alert: {
+    no_road: '道路未连通，建筑无法收到材料。',
+    no_stock: '库存不足，生产或服务已暂停。',
+    warehouse_full: '仓库已满，货物无法入仓。',
+    command_rejected: '命令被权威模拟拒绝，请检查权限与修改器开关。',
+    invalid_payload: '命令参数无效，请重新下达。',
+  },
+  content: {
+    building: {
+      warehouse: '仓库',
+    },
+    terrain: {
+      grass: '草地',
+      stone: '石地',
+      water: '水域',
+    },
+    good: {
+      wood: '木材',
+      stone: '石料',
+      bread: '面包',
+    },
+  },
+} as const;
+
+export type MessageCatalog = typeof zhCN;
+
+export type MessageKey =
+  | `ui.${keyof MessageCatalog['ui']}.${string}`
+  | `alert.${keyof MessageCatalog['alert'] & string}`
+  | `content.${keyof MessageCatalog['content']}.${string}`;
+
+/** 同步查表；缺失键返回键名本身以便定位，不做异步回退或运行时请求。 */
+export function getMessage(key: string): string {
+  const parts = key.split('.');
+  let node: unknown = zhCN;
+  for (const part of parts) {
+    if (node === null || typeof node !== 'object' || !(part in node)) return key;
+    node = (node as Record<string, unknown>)[part];
+  }
+  return typeof node === 'string' ? node : key;
+}
