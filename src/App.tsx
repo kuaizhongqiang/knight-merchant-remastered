@@ -1,4 +1,18 @@
+import { useEffect, useRef, useState } from 'react';
 import { SIMULATION_HZ, TICK_MS } from './core/index.ts';
+import {
+  attachLayer,
+  createCamera,
+  createScene,
+  DEFAULT_ISO,
+  pan,
+  pickTile,
+  resetZoom,
+  tileToScreen,
+  visibleBounds,
+  zoomAt,
+  type CameraState,
+} from './render/index.ts';
 
 const stack = [
   'TypeScript 6.0',
@@ -24,6 +38,102 @@ const statusItems = [
   },
 ];
 
+const VIEW_WIDTH = 960;
+const VIEW_HEIGHT = 540;
+const SCENE = attachLayer(createScene(), 'ground');
+
+function localPoint(canvas: HTMLCanvasElement, clientX: number, clientY: number) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * VIEW_WIDTH,
+    y: ((clientY - rect.top) / rect.height) * VIEW_HEIGHT,
+  };
+}
+
+function IsoPreview() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [camera, setCamera] = useState<CameraState>(createCamera);
+  const [selected, setSelected] = useState<string>('');
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) return;
+    context.clearRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+    context.fillStyle = '#18211a';
+    context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+    const bounds = visibleBounds(camera, VIEW_WIDTH, VIEW_HEIGHT);
+    context.strokeStyle = 'rgba(232, 213, 168, 0.45)';
+    context.lineWidth = 1;
+    for (let x = bounds.minX; x <= bounds.maxX; x += 1) {
+      for (let y = bounds.minY; y <= bounds.maxY; y += 1) {
+        const center = tileToScreen(x, y);
+        const cx = camera.x + center.x * camera.zoom;
+        const cy = camera.y + center.y * camera.zoom;
+        const hw = DEFAULT_ISO.halfWidth * camera.zoom;
+        const hh = DEFAULT_ISO.halfHeight * camera.zoom;
+        context.beginPath();
+        context.moveTo(cx, cy - hh);
+        context.lineTo(cx + hw, cy);
+        context.lineTo(cx, cy + hh);
+        context.lineTo(cx - hw, cy);
+        context.closePath();
+        if (selected === `${x},${y}`) {
+          context.fillStyle = 'rgba(210, 169, 90, 0.35)';
+          context.fill();
+        }
+        context.stroke();
+      }
+    }
+  }, [camera, selected]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const point = localPoint(canvas, event.clientX, event.clientY);
+      const factor = event.deltaY < 0 ? 1.2 : 1 / 1.2;
+      setCamera((current) => zoomAt(current, factor, point.x, point.y));
+    };
+    canvas.addEventListener('wheel', handleWheel, { passive: false });
+    return () => canvas.removeEventListener('wheel', handleWheel);
+  }, []);
+
+  return (
+    <section className="preview" aria-label="等距网格预览">
+      <canvas
+        ref={canvasRef}
+        id="iso-view"
+        data-testid="iso-view"
+        data-layers={SCENE.attached.join(',')}
+        data-zoom={camera.zoom}
+        data-camera-x={camera.x}
+        data-camera-y={camera.y}
+        data-selected-tile={selected}
+        width={VIEW_WIDTH}
+        height={VIEW_HEIGHT}
+        tabIndex={0}
+        onKeyDown={(event) => {
+          const step = 48;
+          if (event.key === 'ArrowLeft') setCamera((current) => pan(current, step, 0));
+          else if (event.key === 'ArrowRight') setCamera((current) => pan(current, -step, 0));
+          else if (event.key === 'ArrowUp') setCamera((current) => pan(current, 0, step));
+          else if (event.key === 'ArrowDown') setCamera((current) => pan(current, 0, -step));
+          else if (event.key === 'Home') setCamera((current) => resetZoom(current));
+          else return;
+          event.preventDefault();
+        }}
+        onClick={(event) => {
+          const point = localPoint(event.currentTarget, event.clientX, event.clientY);
+          const tile = pickTile(point.x, point.y, camera);
+          setSelected(`${tile.x},${tile.y}`);
+        }}
+      />
+    </section>
+  );
+}
+
 export function App() {
   return (
     <main className="shell">
@@ -39,6 +149,7 @@ export function App() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        <IsoPreview />
       </section>
 
       <section className="status-grid" aria-label="当前状态">
