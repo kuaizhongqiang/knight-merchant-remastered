@@ -13,7 +13,7 @@ export interface RuntimeAssetSelection {
 
 export function normalizePath(value: string): string;
 export function isRuntimeAssetAllowed(
-  entry: { status?: string; stage?: string },
+  entry: { status?: string; stage?: string; runtime_paths?: readonly string[] },
   mode: 'production' | 'development',
 ): boolean;
 export function selectRuntimeAssets(

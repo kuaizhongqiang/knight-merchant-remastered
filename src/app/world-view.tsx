@@ -49,11 +49,13 @@ export function IsoPreview({ translate }: WorldViewProps) {
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
     if (!canvas || !context) return;
+    const token = (name: string) =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     context.clearRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
-    context.fillStyle = '#18211a';
+    context.fillStyle = token('--km-hud-bg');
     context.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
     const bounds = visibleBounds(camera, VIEW_WIDTH, VIEW_HEIGHT);
-    context.strokeStyle = 'rgba(232, 213, 168, 0.45)';
+    context.strokeStyle = token('--km-hud-border-45');
     context.lineWidth = 1;
     for (let x = bounds.minX; x <= bounds.maxX; x += 1) {
       for (let y = bounds.minY; y <= bounds.maxY; y += 1) {
@@ -69,7 +71,7 @@ export function IsoPreview({ translate }: WorldViewProps) {
         context.lineTo(cx - hw, cy);
         context.closePath();
         if (selected === `${x},${y}`) {
-          context.fillStyle = 'rgba(210, 169, 90, 0.35)';
+          context.fillStyle = token('--km-hud-gold-select');
           context.fill();
         }
         context.stroke();

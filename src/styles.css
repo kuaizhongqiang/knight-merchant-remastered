@@ -1,8 +1,10 @@
+@import './styles/token.css';
+
 :root {
   color-scheme: dark;
-  font-family: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
-  color: #f4ead2;
-  background: #18211a;
+  font-family: var(--km-font-family-hud-body);
+  color: var(--km-hud-cream);
+  background: var(--km-hud-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -16,8 +18,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 82% 12%, rgba(201, 162, 75, 0.18), transparent 32rem),
-    radial-gradient(circle at 8% 88%, rgba(91, 107, 115, 0.22), transparent 30rem), #18211a;
+    radial-gradient(circle at 82% 12%, var(--km-hud-glow-gold), transparent 32rem),
+    radial-gradient(circle at 8% 88%, var(--km-hud-glow-slate), transparent 30rem), var(--km-hud-bg);
 }
 
 body::before {
@@ -28,23 +30,23 @@ body::before {
   background-image:
     linear-gradient(
       30deg,
-      rgba(232, 213, 168, 0.045) 12%,
+      var(--km-hud-hatch) 12%,
       transparent 12.5%,
       transparent 87%,
-      rgba(232, 213, 168, 0.045) 87.5%,
-      rgba(232, 213, 168, 0.045)
+      var(--km-hud-hatch) 87.5%,
+      var(--km-hud-hatch)
     ),
     linear-gradient(
       150deg,
-      rgba(232, 213, 168, 0.045) 12%,
+      var(--km-hud-hatch) 12%,
       transparent 12.5%,
       transparent 87%,
-      rgba(232, 213, 168, 0.045) 87.5%,
-      rgba(232, 213, 168, 0.045)
+      var(--km-hud-hatch) 87.5%,
+      var(--km-hud-hatch)
     );
   background-size: 88px 152px;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 78%);
+  mask-image: linear-gradient(to bottom, var(--km-hud-mask), transparent 78%);
 }
 
 #root {
@@ -67,7 +69,7 @@ body::before {
 
 .eyebrow {
   margin: 0;
-  color: #d2a95a;
+  color: var(--km-hud-gold);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -76,8 +78,8 @@ body::before {
 
 h1 {
   margin: 10px 0 12px;
-  color: #f6ecd4;
-  font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  color: var(--km-hud-cream-bright);
+  font-family: var(--km-font-family-hud-title);
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 700;
   line-height: 1.08;
@@ -86,7 +88,7 @@ h1 {
 
 .lead {
   margin: 0 0 20px;
-  color: #d7cbb2;
+  color: var(--km-hud-cream-soft);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -95,9 +97,9 @@ h1 {
   display: grid;
   gap: 12px;
   padding: 18px 20px;
-  border: 1px solid rgba(232, 213, 168, 0.28);
+  border: 1px solid var(--km-hud-border-28);
   border-radius: 12px;
-  background: rgba(14, 24, 17, 0.72);
+  background: var(--km-hud-surface);
 }
 
 .hud__row {
@@ -108,27 +110,27 @@ h1 {
 }
 
 .hud__label {
-  color: #d2a95a;
+  color: var(--km-hud-gold);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 
 .hud__value {
-  color: #f6ecd4;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--km-hud-cream-bright);
+  font-family: var(--km-font-family-hud-mono);
   font-size: 1rem;
 }
 
 .hud__hash {
-  color: #efe4cc;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--km-hud-gold-bright);
+  font-family: var(--km-font-family-hud-mono);
   font-size: 0.85rem;
 }
 
 .hud__badge {
   padding: 3px 10px;
-  border: 1px solid rgba(232, 213, 168, 0.45);
+  border: 1px solid var(--km-hud-border-45);
   border-radius: 999px;
   font-size: 0.8rem;
 }
@@ -141,22 +143,22 @@ h1 {
 .hud__speed,
 .hud__button {
   padding: 6px 12px;
-  border: 1px solid rgba(232, 213, 168, 0.35);
+  border: 1px solid var(--km-hud-border-35);
   border-radius: 8px;
-  color: #f4ead2;
-  background: rgba(24, 33, 26, 0.9);
+  color: var(--km-hud-cream);
+  background: var(--km-hud-surface-solid);
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
 }
 
 .hud__speed--active {
-  border-color: #d2a95a;
-  background: rgba(210, 169, 90, 0.24);
+  border-color: var(--km-hud-gold);
+  background: var(--km-hud-gold-soft);
 }
 
 .hud__status {
-  color: #cfc4ae;
+  color: var(--km-hud-cream-muted);
   font-size: 0.82rem;
 }
 
@@ -175,7 +177,7 @@ h1 {
 
 .hud__stock p {
   margin: 0;
-  color: #cfc4ae;
+  color: var(--km-hud-cream-muted);
   font-size: 0.9rem;
 }
 
@@ -192,22 +194,22 @@ h1 {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border: 1px solid rgba(232, 213, 168, 0.2);
+  border: 1px solid var(--km-hud-border-20);
   border-left-width: 4px;
   border-radius: 8px;
   font-size: 0.88rem;
 }
 
 .hud__alert--info {
-  border-left-color: #8fb7d8;
+  border-left-color: var(--km-hud-info);
 }
 
 .hud__alert--warning {
-  border-left-color: #d2a95a;
+  border-left-color: var(--km-hud-gold);
 }
 
 .hud__alert--error {
-  border-left-color: #e07a68;
+  border-left-color: var(--km-hud-error);
 }
 
 .hud__alert-icon {
@@ -221,19 +223,19 @@ h1 {
 }
 
 .hud__alert-severity {
-  color: #d2a95a;
+  color: var(--km-hud-gold);
   font-size: 0.78rem;
   font-weight: 700;
 }
 
 .hud__alert-text {
-  color: #f4ead2;
+  color: var(--km-hud-cream);
 }
 
 .hud__alert-tick {
   margin-left: auto;
-  color: #a99e88;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--km-hud-cream-dim);
+  font-family: var(--km-font-family-hud-mono);
   font-size: 0.75rem;
 }
 
@@ -241,7 +243,7 @@ h1 {
   display: grid;
   gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid rgba(232, 213, 168, 0.2);
+  border-top: 1px solid var(--km-hud-border-20);
 }
 
 .hud__cheat h2 {
@@ -251,7 +253,7 @@ h1 {
 
 .hud__cheat p {
   margin: 0;
-  color: #cfc4ae;
+  color: var(--km-hud-cream-muted);
   font-size: 0.84rem;
 }
 
@@ -266,23 +268,23 @@ h1 {
 .hud__cheat input[type='number'] {
   margin-left: 6px;
   padding: 5px 8px;
-  border: 1px solid rgba(232, 213, 168, 0.35);
+  border: 1px solid var(--km-hud-border-35);
   border-radius: 6px;
-  color: #f4ead2;
-  background: #101911;
+  color: var(--km-hud-cream);
+  background: var(--km-hud-input-bg);
   font: inherit;
 }
 
 .hud__error {
-  color: #e07a68;
+  color: var(--km-hud-error);
 }
 
 .preview {
   margin-top: 18px;
-  border: 1px solid rgba(232, 213, 168, 0.28);
+  border: 1px solid var(--km-hud-border-28);
   border-radius: 12px;
   overflow: hidden;
-  background: #18211a;
+  background: var(--km-hud-bg);
 }
 
 .preview canvas {
@@ -300,12 +302,12 @@ h1 {
   gap: 16px;
   margin-top: auto;
   padding-top: 24px;
-  border-top: 1px solid rgba(232, 213, 168, 0.16);
-  color: #a99e88;
+  border-top: 1px solid var(--km-hud-border-16);
+  color: var(--km-hud-cream-dim);
   font-size: 0.8rem;
   letter-spacing: 0.04em;
 }
 
 .footer__mark {
-  color: #d2a95a;
+  color: var(--km-hud-gold);
 }

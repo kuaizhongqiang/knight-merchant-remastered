@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>经典侧栏原型 · 界面 Mockup</title>
+    <link rel="stylesheet" href="/src/styles/token.css?direct" />
+    <link rel="stylesheet" href="/src/styles/base.css?direct" />
+    <link rel="stylesheet" href="/src/styles/components.css?direct" />
+    <link rel="stylesheet" href="/mockups/shared/mockup.css?direct" />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      #app {
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        transform-origin: 0 0;
+        color: var(--km-cream-strong);
+      }
+      #side {
+        zoom: 1.6;
+        width: 224px;
+        height: 675px;
+        box-sizing: border-box;
+        padding: 10px 22px;
+        background: var(--km-gradient-wood-dark);
+        border-right: 4px ridge var(--km-stone-mid);
+        font-size: 11px;
+        text-align: center;
+      }
+      svg.i {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+      }
+      #mini {
+        width: 176px;
+        height: 176px;
+        margin-left: 2px;
+        border: 2px inset var(--km-stone-mid);
+        background: var(--km-world-grass-dark);
+        display: block;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: var(--km-ink);
+        background: var(--km-gradient-stone);
+        border: 2px outset var(--km-stone-light);
+        padding: 0;
+        min-height: 30px;
+        display: grid;
+        place-items: center;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      svg.i {
+        display: inline-block;
+        margin: 0 auto;
+        vertical-align: middle;
+      }
+      button:active,
+      button.on {
+        border-style: inset;
+        outline: 1px solid var(--km-gold);
+      }
+      .row {
+        display: flex;
+        gap: 4px;
+        margin: 6px 0;
+        align-items: center;
+        justify-content: center;
+      }
+      .tabs button {
+        width: 42px;
+        height: 36px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 33px);
+        gap: 4px;
+        justify-content: center;
+      }
+      .grid button {
+        height: 33px;
+        position: relative;
+      }
+      .grid small {
+        position: absolute;
+        right: 1px;
+        bottom: 0;
+      }
+      h3 {
+        margin: 8px 0 4px;
+        font-size: 13px;
+        color: var(--km-gold);
+      }
+      .ware {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 5px 0;
+      }
+      .ware b {
+        letter-spacing: 2px;
+        color: var(--km-gold);
+      }
+      .bar {
+        height: 10px;
+        border: 1px solid var(--km-stone-mid);
+        flex: 1;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--km-world-foliage-light);
+      }
+      .wide {
+        width: 100%;
+        margin-top: 6px;
+      }
+      #world {
+        position: relative;
+        width: 1562px;
+        height: 1080px;
+      }
+      #msg {
+        position: absolute;
+        left: 8px;
+        bottom: 24px;
+        display: grid;
+        gap: 8px;
+      }
+      #msg button {
+        width: 48px;
+        height: 48px;
+      }
+      #note {
+        position: absolute;
+        left: 70px;
+        right: 240px;
+        bottom: 12px;
+        padding: 16px 24px;
+        font-size: 20px;
+        color: var(--km-ink);
+        background: var(--km-gradient-stone);
+      }
+      #hint {
+        position: absolute;
+        left: 12px;
+        top: 8px;
+        font-size: 18px;
+      }
+      g.h {
+        cursor: pointer;
+      }
+      #desc {
+        position: absolute;
+        left: 12px;
+        bottom: 6px;
+        left: 76px;
+        font-size: 20px;
+        text-shadow: 0 1px 2px var(--km-ink);
+      }
+      .ware-off,
+      button[data-a='block'].on {
+        box-shadow: inset 0 0 0 2px var(--km-world-roof);
+      }
+      button[data-a='block'].on::after {
+        content: '↪';
+        position: absolute;
+        top: 0;
+        right: 1px;
+        color: var(--km-world-roof-dark);
+      }
+      #pv {
+        pointer-events: none;
+      }
+      #app {
+        position: relative;
+      }
+      #front {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: var(--km-gradient-wood-dark);
+      }
+      #front h1 {
+        font-size: 72px;
+        color: var(--km-gold);
+      }
+      #front button {
+        width: 460px;
+        min-height: 62px;
+        font-size: 24px;
+      }
+      #cheat {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+        width: 300px;
+        padding: 12px;
+        background: var(--km-gradient-wood-dark);
+        border: 4px ridge var(--km-stone-mid);
+        font-size: 18px;
+        text-align: center;
+      }
+      .gear {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+      }
+      .gear span {
+        border: 2px solid transparent;
+        background: var(--km-wood-deep);
+      }
+      .gear b {
+        display: block;
+      }
+      .gear .need {
+        border-color: var(--km-gold);
+      }
+      .gear .lack {
+        border-color: var(--km-world-roof);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #cheat h3 {
+        font-size: 20px;
+      }
+      #cheat .ware button {
+        min-width: 34px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="side"></aside>
+      <main id="world">
+        <svg id="map" width="1562" height="1080"></svg>
+        <div id="hint"></div>
+        <div id="desc"></div>
+        <div id="msg"><button title="消息" data-a="msg">📜</button></div>
+        <div id="note" hidden>
+          面包房缺少面粉。<button data-a="goto">前往</button> <button data-a="msg">关闭</button>
+        </div>
+      </main>
+    </div>
+    <script>
+      const ic = (n) => `<svg class="i"><use href="/mockups/shared/icons.svg#icon-${n}"/></svg>`;
+      const btn = (a, n, t, c = '') =>
+        `<button data-a="${a}" title="${t}" class="${c}">${ic(n)}</button>`;
+      const ware = (n, t, c) =>
+        `<div class="ware">${ic(n)}<span>${t}</span><b>${'●'.repeat(c)}${'○'.repeat(5 - c)}</b></div>`;
+      let page = 'home',
+        tool = '',
+        queue = 1,
+        job = 0,
+        pick = null;
+      let mat = 0;
+      const jobs = [
+        ['搬运工', 'cart'],
+        ['建筑工', 'hammer'],
+        ['石匠', 'quarry'],
+        ['伐木工', 'axe'],
+        ['木匠', 'sawmill'],
+        ['农夫', 'wheat'],
+        ['面包师', 'bread'],
+        ['饲养员', 'barn'],
+        ['屠夫', 'inn'],
+        ['渔夫', 'hand'],
+        ['冶炼工', 'gold'],
+        ['铁匠', 'iron'],
+        ['矿工', 'mine'],
+        ['新兵', 'helm'],
+      ];
+      const builds = [
+        ['学堂', 'school'],
+        ['仓库', 'storehouse'],
+        ['食堂', 'inn'],
+        ['伐木场', 'woodcutter'],
+        ['锯木坊', 'sawmill'],
+        ['采石场', 'quarry'],
+        ['农场', 'barn'],
+        ['磨坊', 'mill'],
+        ['面包房', 'bakery'],
+        ['矿井', 'mine'],
+        ['铸币厂', 'gold'],
+        ['武器工坊', 'workshop'],
+        ['兵营', 'barracks'],
+        ['塔楼', 'tower'],
+        ['营帐', 'tent'],
+      ];
+      const house = (t, body) =>
+        `<h3>${t}</h3><div class="row">${btn('', 'cart', '接收货物')}${btn('', 'hammer', '修理')}${btn('', 'helm', '工人在岗')}<div class="bar"><i style="width:85%"></i></div></div>${body}`;
+      const pages = {
+        home: () => '',
+        build: () => {
+          const b = builds.find((x) => x[0] === tool);
+          return `<h3>${tool || '选择要建造的内容'}</h3><div class="row">${cost(tool)}</div><div class="row">${btn('t:道路', 'move', '道路', tool == '道路' ? 'on' : '')}${btn('t:耕地', 'wheat', '耕地', tool == '耕地' ? 'on' : '')}${btn('t:葡萄园', 'grapes', '葡萄园', tool == '葡萄园' ? 'on' : '')}${btn('t:拆除', 'close', '拆除', tool == '拆除' ? 'on' : '')}</div><div class="grid">${builds.map((x) => btn('t:' + x[0], x[1], x[0], tool == x[0] ? 'on' : '')).join('')}</div>`;
+        },
+        ratio: () =>
+          `<h3>物资分配</h3><div class="row">${[
+            ['iron', '铁'],
+            ['coal', '煤'],
+            ['log', '木材'],
+            ['wheat', '谷物'],
+          ]
+            .map((m, i) => btn('m:' + i, m[0], m[1], mat == i ? 'on' : ''))
+            .join('')}</div>${[
+            [
+              ['gold', '武器匠'],
+              ['sword', '盔甲匠'],
+            ],
+            [
+              ['iron', '铁匠铺'],
+              ['gold', '铸币厂'],
+              ['sword', '武器匠'],
+            ],
+            [
+              ['axe', '武器工坊'],
+              ['shield', '盔甲工坊'],
+            ],
+            [
+              ['mill', '磨坊'],
+              ['barn', '养猪场'],
+              ['cart', '马厩'],
+            ],
+          ][mat]
+            .map((x, i) => `<div data-a="pri">${ware(x[0], x[1], 5 - i)}</div>`)
+            .join('')}`,
+        stats: () =>
+          `<h3>统计</h3><div class="ware"><b>建筑</b><b>人员</b></div>${[
+            ['woodcutter', 2, 'axe', 2],
+            ['sawmill', 1, 'hammer', 1],
+            ['quarry', 2, 'helm', 2],
+            ['barn', 3, 'wheat', 3],
+            ['mill', 1, 'bread', 1],
+            ['school', 1, 'cart', 9],
+          ]
+            .map(
+              (x) =>
+                `<div class="ware">${ic(x[0])}<b>${x[1]}</b><span></span>${ic(x[2])}<b>${x[3]}</b></div>`,
+            )
+            .join('')}`,
+        menu: () =>
+          `<h3>选项</h3>${['读取游戏', '保存游戏', '退出任务'].map((t) => `<button class="wide">${t}</button>`).join('')}<button class="wide" data-a="set">设置</button><p>游戏时间 00:18:42</p>`,
+        set: () =>
+          `<h3>设置</h3>${['自动存档', '快速卷动'].map((t) => `<button class="wide" data-a="block">${t}</button>`).join('')}${['光标速度', '音效音量', '音乐音量'].map((t) => `<p>${t}<br><input type="range"></p>`).join('')}`,
+        army: () =>
+          `<h3>民兵小队 · 8 人</h3><div class="grid" style="grid-template-columns:repeat(3,52px)">${[
+            ['move', '行进（G）'],
+            ['hand', '停止（H）'],
+            ['swords', '进攻（F）'],
+            ['undo', '左转'],
+            ['group', '队形加宽'],
+            ['redo', '右转'],
+            ['flag', '冲锋'],
+            ['minus', '拆分队伍'],
+            ['plus', '合并队伍（V）'],
+            ['bread', '送粮'],
+          ]
+            .map((x) => btn('', x[0], x[1]))
+            .join('')}</div>`,
+        school: () =>
+          house(
+            '学堂',
+            `${ware('gold', '金币', 3)}<div class="row">${btn('cancel', 'close', '中止当前训练')}<div class="bar"><i style="width:${queue ? 40 : 0}%"></i></div></div><div class="row">${[0, 1, 2, 3, 4].map((i) => `<button style="width:32px" data-a="${i < queue ? 'cancel' : ''}" title="点击取消">${i < queue ? ic(jobs[job][1]) : ''}</button>`).join('')}</div><h3>${jobs[job][0]}</h3><div style="height:80px;padding-top:28px;zoom:1.5">${ic(jobs[job][1])}</div><div class="row">${btn('prev', 'arrow-left', '上一个（右键：第一个）')}${btn('next', 'arrow-right', '下一个（右键：最后一个）')}</div><button class="wide" data-a="train">训练</button>`,
+          ),
+        store: () =>
+          house(
+            '仓库',
+            `<div class="grid" style="grid-template-columns:repeat(5,32px)">${'log,plank,stone,wheat,flour,bread,coal,iron,gold,axe,sword,bow,grapes'
+              .split(',')
+              .map(
+                (n, i) =>
+                  `<button title="${n}：点击停止或恢复接收" data-a="block">${ic(n)}<small>${(i * 17 + 9) % 60}</small></button>`,
+              )
+              .join('')}</div>`,
+          ),
+        bakery: () =>
+          house(
+            '面包房',
+            `<p>需要</p>${ware('flour', '面粉', 0)}<p>产出</p>${ware('bread', '面包', 2)}`,
+          ),
+        unit: () =>
+          `<h3>搬运工</h3><div style="zoom:2.5">${ic('cart')}</div><div class="ware"><span>饱食</span><div class="bar"><i style="width:62%"></i></div></div><p>正在把面粉送往面包房</p><button class="wide">解散</button>`,
+      };
+      const titles = { build: '建造', ratio: '分配', stats: '统计', menu: '选项', set: '设置' };
+      function side() {
+        const s = document.getElementById('side');
+        s.innerHTML = `<svg id="mini" viewBox="0 0 176 176"><path d="M0 110L176 60" stroke="var(--km-world-road)" stroke-width="4" fill="none"/>${[
+          [50, 80],
+          [90, 70],
+          [120, 100],
+          [75, 120],
+        ]
+          .map(
+            (p) =>
+              `<rect x="${p[0]}" y="${p[1]}" width="8" height="8" fill="var(--km-world-roof)"/>`,
+          )
+          .join(
+            '',
+          )}<rect x="45" y="55" width="90" height="62" fill="none" stroke="var(--km-cream-strong)"/></svg><div class="row tabs">${titles[page] ? btn('home', 'undo', '返回') + `<h3 style="flex:1">${titles[page]}</h3>` : btn('build', 'hammer', '建造（F1）') + btn('ratio', 'scales', '物资分配（F2）') + btn('stats', 'ledger', '统计（F3）') + btn('menu', 'quill', '选项（F4）')}</div>${pages[page]()}`;
+        document.getElementById('hint').textContent =
+          tool && page == 'build' ? `正在放置：${tool}（右键或 Esc 取消）` : '';
+      }
+      function world() {
+        const P = (x, y) => [780 + (x - y) * 48, -60 + (x + y) * 24],
+          poly = (pts, f) => `<polygon points="${pts.join(' ')}" fill="var(--km-world-${f})"/>`;
+        const tile = (x, y, f) => poly([P(x, y), P(x + 1, y), P(x + 1, y + 1), P(x, y + 1)], f);
+        let o = '';
+        for (let x = -14; x < 42; x++)
+          for (let y = -28; y < 40; y++)
+            o += tile(
+              x,
+              y,
+              y > 18 && y < 22
+                ? 'water'
+                : x > 15 && x < 19 && y < 8
+                  ? 'earth-light'
+                  : y == 12 || (x == 12 && y > 5 && y < 12)
+                    ? 'road'
+                    : (x * 7 + y * 13) % 11
+                      ? 'grass'
+                      : 'grass-light',
+            );
+        [
+          ['school', 9, 9, '学堂'],
+          ['store', 13, 9, '仓库'],
+          ['bakery', 13, 13, '面包房'],
+          ['barracks', 9, 13, '兵营'],
+          ['inn', 17, 9, '食堂'],
+        ].forEach(([k, x, y, t]) => {
+          const [a, b, c, d] = [P(x, y), P(x + 2, y), P(x + 2, y + 2), P(x, y + 2)],
+            u = (p) => [p[0], p[1] - 44],
+            top = [(a[0] + c[0]) / 2, a[1] - 60];
+          o += `<g class="h" data-a="${k}"><title>${t}</title>${page == k ? `<polygon points="${[a, b, c, d].join(' ')}" fill="none" stroke="var(--km-gold)" stroke-width="6"/>` : ''}${poly([d, c, u(c), u(d)], 'plaster')}${poly([c, b, u(b), u(c)], 'plaster-dark')}${poly([u(d), u(c), top], 'roof')}${poly([u(c), u(b), top], 'roof-dark')}</g>`;
+        });
+        const q = P(11.5, 12.5);
+        o += `<g class="h" data-a="unit"><circle cx="${q[0]}" cy="${q[1] - 16}" r="10" fill="var(--km-world-plaster)"/><rect x="${q[0] - 8}" y="${q[1] - 8}" width="16" height="22" fill="var(--km-world-timber)"/></g>`;
+        document.getElementById('map').innerHTML = o;
+      }
+      function act(a) {
+        if (a?.startsWith('m:')) mat = +a.slice(2);
+        const n = document.getElementById('note');
+        if (a == 'msg') n.hidden = !n.hidden;
+        else if (a == 'goto') {
+          page = 'bakery';
+          n.hidden = true;
+        } else if (a.startsWith('t:')) tool = a.slice(2);
+        else if (a == 'prev') job = (job + jobs.length - 1) % jobs.length;
+        else if (a == 'next') job = (job + 1) % jobs.length;
+        else if (a == 'train') queue = Math.min(6, queue + 1);
+        else if (a == 'cancel') queue--;
+        else if (a && pages[a]) {
+          page = a;
+          tool = '';
+        }
+        side();
+        world();
+      }
+      addEventListener('click', (e) => {
+        const t = e.target.closest('[data-a]');
+        if (t) {
+          t.dataset.a == 'block' ? t.classList.toggle('on') : act(t.dataset.a);
+        }
+      });
+      const cancel = (e) => {
+        e.preventDefault();
+        if (tool) {
+          tool = '';
+          side();
+        } else act('home');
+      };
+      addEventListener('contextmenu', cancel);
+      addEventListener('keydown', (e) => e.key == 'Escape' && cancel(e));
+      const fit = () =>
+        (document.getElementById('app').style.transform =
+          `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`);
+      addEventListener('resize', fit);
+      fit();
+      side();
+      world();
+
+      const P = (x, y) => [780 + (x - y) * 48, -60 + (x + y) * 24];
+      addEventListener('mouseover', (e) => {
+        document.getElementById('desc').textContent =
+          e.target.closest('[title]')?.title ||
+          e.target.closest('g.h')?.querySelector('title')?.textContent ||
+          '';
+      });
+      document.getElementById('map').addEventListener('mousemove', (e) => {
+        const svg = e.currentTarget;
+        svg.querySelector('#pv')?.remove();
+        if (!tool || page !== 'build') return;
+        const r = svg.getBoundingClientRect(),
+          u = ((e.clientX - r.left) * 1562) / r.width - 780,
+          v = ((e.clientY - r.top) * 1080) / r.height + 60;
+        const x = Math.floor((u / 48 + v / 24) / 2),
+          y = Math.floor((v / 24 - u / 48) / 2),
+          n = ['道路', '耕地', '葡萄园', '拆除'].includes(tool) ? 1 : 2;
+        let bad = false;
+        for (let i = x; i < x + n; i++)
+          for (let j = y; j < y + n; j++)
+            if (
+              (j > 18 && j < 22) ||
+              (tool !== '拆除' &&
+                (j === 12 ||
+                  [
+                    [9, 9],
+                    [13, 9],
+                    [13, 13],
+                    [9, 13],
+                    [17, 9],
+                  ].some((h) => i >= h[0] && i < h[0] + 2 && j >= h[1] && j < h[1] + 2)))
+            )
+              bad = true;
+        const pts = [P(x, y), P(x + n, y), P(x + n, y + n), P(x, y + n)],
+          c = [(pts[0][0] + pts[2][0]) / 2, (pts[0][1] + pts[2][1]) / 2];
+        svg.insertAdjacentHTML(
+          'beforeend',
+          `<g id="pv"><polygon points="${pts.join(' ')}" fill="none" stroke="var(--km-world-${bad ? 'roof' : 'water'})" stroke-width="5"/>${bad ? `<path d="M${c[0] - 14} ${c[1] - 10}l28 20m0-20l-28 20" stroke="var(--km-world-roof)" stroke-width="6"/>` : ''}</g>`,
+        );
+      });
+      addEventListener(
+        'contextmenu',
+        (e) => {
+          const a = e.target.closest('[data-a]')?.dataset.a;
+          if (a === 'prev' || a === 'next') {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            job = a === 'prev' ? 0 : jobs.length - 1;
+            side();
+          }
+        },
+        true,
+      );
+      addEventListener('keydown', (e) => {
+        if (e.key === 'Delete') document.getElementById('note').hidden = true;
+      });
+      const army = () => {
+        const q = P(16, 14);
+        document
+          .getElementById('map')
+          .insertAdjacentHTML(
+            'beforeend',
+            `<g class="h" data-a="army"><title>民兵小队</title>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${q[0] + (i % 4) * 22}" y="${q[1] + (i > 3 ? 26 : 0)}" width="12" height="20" fill="var(--km-world-water-dark)"/>`).join('')}</g>`,
+          );
+      };
+      new MutationObserver(() => {
+        if (!document.querySelector('[data-a="army"] rect')) army();
+      }).observe(document.getElementById('map'), { childList: true });
+      army();
+
+      // 按原版手册补充：兵营、食堂、主菜单、单张地图、羊皮纸消息；F10 修改器按项目决定放右侧
+      const $ = (id) => document.getElementById(id);
+      const COST = {
+        学堂: [6, 5],
+        食堂: [6, 5],
+        兵营: [6, 6],
+        伐木场: [3, 2],
+        采石场: [3, 2],
+        矿井: [3, 2],
+        塔楼: [3, 2],
+        锯木坊: [4, 3],
+        农场: [4, 3],
+        磨坊: [4, 3],
+        面包房: [4, 3],
+        铸币厂: [4, 3],
+        铁匠铺: [4, 3],
+        武器工坊: [4, 3],
+        道路: [0, 1],
+      };
+      const cost = (n) =>
+        COST[n] ? `${ic('plank')}×${COST[n][0]} ${ic('stone')}×${COST[n][1]}` : '&nbsp;';
+      builds.splice(0, 2, builds[1], builds[0]);
+      builds[14] = ['铁匠铺', 'iron'];
+
+      const gear = {
+        斧: 6,
+        剑: 2,
+        弓: 4,
+        弩: 0,
+        长枪: 3,
+        长矛: 0,
+        皮甲: 5,
+        铁甲: 2,
+        木盾: 4,
+        铁盾: 1,
+        马: 0,
+      };
+      const units = [
+        ['民兵', '斧'],
+        ['斧兵', '皮甲 木盾 斧'],
+        ['剑士', '铁甲 铁盾 剑'],
+        ['弓手', '皮甲 弓'],
+        ['弩手', '铁甲 弩'],
+        ['枪兵', '皮甲 长枪'],
+        ['长矛兵', '铁甲 长矛'],
+        ['斥候', '皮甲 木盾 斧 马'],
+        ['骑士', '铁甲 铁盾 剑 马'],
+      ];
+      let unit = 0,
+        recruits = 3;
+      pages.barracks = () => {
+        const [n, need] = units[unit],
+          req = need.split(' '),
+          miss = req.filter((g) => !gear[g]).concat(recruits ? [] : ['新兵']);
+        return house(
+          '兵营',
+          `<div class="gear">${Object.entries(gear)
+            .map(
+              ([g, c]) =>
+                `<span class="${req.includes(g) ? (c ? 'need' : 'lack') : ''}">${g}<b>${c}</b></span>`,
+            )
+            .join(
+              '',
+            )}<span>新兵<b>${recruits}</b></span></div><h3>${n}</h3><div style="zoom:2">${ic('helm')}</div><div class="row">${btn('u:-1', 'arrow-left', '上一个兵种')}${btn('u:1', 'arrow-right', '下一个兵种')}</div><button class="wide" data-a="equip" ${miss.length ? 'disabled' : ''}>装备</button>${miss.length ? `<p>缺少：${miss.join('、')}</p>` : ''}`,
+        );
+      };
+      pages.inn = () =>
+        house(
+          '食堂',
+          `<p>存粮</p>${ware('bread', '面包', 4)}${ware('inn', '香肠', 1)}${ware('grapes', '葡萄酒', 2)}<p>正在用餐</p><div class="row">${ic('cart')}${ic('hammer')}</div>`,
+        );
+      const optionsPage = pages.menu;
+      pages.menu = () =>
+        optionsPage().replace('>退出任务', ' data-a="main">退出任务') +
+        '<button class="wide" data-a="block">音乐</button>';
+      const front = document.createElement('div');
+      front.id = 'front';
+      $('app').append(front);
+      const screens = {
+        main: `<h1>骑士与商人</h1>${[
+          ['start', '教学'],
+          ['start', '任务'],
+          ['maps', '单张地图'],
+          ['', '读取存档'],
+          ['', '设置'],
+          ['', '制作名单'],
+          ['', '退出游戏'],
+        ]
+          .map(([a, t]) => `<button data-a="${a}" ${a ? '' : 'disabled'}>${t}</button>`)
+          .join('')}`,
+        maps: `<h1>单张地图</h1>${[
+          ['河谷渡口', '96×96', 1],
+          ['北岭关隘', '128×128', 3],
+        ]
+          .map((m) => `<button data-a="start">${m[0]}　尺寸 ${m[1]} · 对手 ${m[2]}</button>`)
+          .join('')}<button data-a="main">返回</button>`,
+      };
+      const show = (k) => {
+        front.hidden = !k;
+        front.innerHTML = screens[k] || '';
+      };
+      let msgs = ['面包房缺少面粉。', '学堂缺少金币。'],
+        opened = -1;
+      const rolls = () => {
+        $('msg').innerHTML = msgs
+          .map((m, i) => `<button data-a="read:${i}" title="打开消息">📜</button>`)
+          .join('');
+        $('note').hidden = opened < 0;
+        if (opened >= 0)
+          $('note').innerHTML =
+            `${msgs[opened]} <button data-a="shut">关闭</button> <button data-a="burn">销毁</button>`;
+      };
+      const cheat = document.createElement('div');
+      cheat.id = 'cheat';
+      cheat.hidden = true;
+      $('world').append(cheat);
+      let enabled = false;
+      const stock = { 木板: 120, 石料: 80, 金币: 18, 面包: 24 },
+        locks = {};
+      const drawCheat = () => {
+        const off = enabled ? '' : 'disabled';
+        cheat.innerHTML = `<h3>官方修改器</h3><button class="wide" data-a="c:on">${enabled ? '已启用' : '未启用（点击启用）'}</button>${Object.entries(
+          stock,
+        )
+          .map(
+            ([k, v]) =>
+              `<div class="ware"><span>${k}</span><button data-a="c:-:${k}" ${off}>−</button><b>${v}</b><button data-a="c:+:${k}" ${off}>＋</button><button data-a="c:l:${k}" class="${locks[k] ? 'on' : ''}" ${off}>锁定</button></div>`,
+          )
+          .join(
+            '',
+          )}<button class="wide" ${off}>1 tick 完成生产</button><button class="wide" ${off}>1 tick 完成建造</button><button class="wide" data-a="cheat">关闭（F10）</button>`;
+      };
+      const baseAct = act;
+      act = (a) => {
+        if (['start', 'maps', 'main'].includes(a)) return show(a === 'start' ? null : a);
+        if (a === 'cheat') {
+          cheat.hidden = !cheat.hidden;
+          return drawCheat();
+        }
+        if (a.startsWith('c:')) {
+          const [, op, k] = a.split(':');
+          if (op === 'on') enabled = !enabled;
+          else if (op === 'l') locks[k] = locks[k] ? 0 : stock[k];
+          else stock[k] = op === '+' ? stock[k] + 10 : Math.max(locks[k] || 0, stock[k] - 10);
+          return drawCheat();
+        }
+        if (a.startsWith('read:')) {
+          opened = +a.slice(5);
+          return rolls();
+        }
+        if (a === 'shut' || a === 'burn') {
+          if (a === 'burn') msgs.splice(opened, 1);
+          opened = -1;
+          return rolls();
+        }
+        if (a.startsWith('u:')) unit = (unit + +a.slice(2) + units.length) % units.length;
+        if (a === 'equip') {
+          units[unit][1].split(' ').forEach((g) => gear[g]--);
+          recruits--;
+        }
+        baseAct(a);
+      };
+      addEventListener('keydown', (e) => {
+        if (e.key === 'F10') {
+          e.preventDefault();
+          act('cheat');
+        }
+        if (e.key === 'Delete' && opened >= 0) act('burn');
+      });
+      const MENU = { F1: 'build', F2: 'ratio', F3: 'stats', F4: 'menu' },
+        CMD = {
+          g: '行进：点选目的地',
+          f: '进攻：点选目标',
+          h: '部队已停止',
+          v: '合并：点选要并入的队伍',
+        };
+      addEventListener('keydown', (e) => {
+        if (!front.hidden) return;
+        if (MENU[e.key]) {
+          e.preventDefault();
+          act(MENU[e.key]);
+        } else if (page === 'army' && CMD[e.key.toLowerCase()])
+          $('hint').textContent = CMD[e.key.toLowerCase()];
+      });
+      rolls();
+      const state = new URLSearchParams(location.search).get('state');
+      show(state ? null : 'main');
+      if (state) act(state);
+    </script>
+  </body>
+</html>

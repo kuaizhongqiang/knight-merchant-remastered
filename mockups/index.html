@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100d0a" />
+    <title>界面 Mockup · 骑士与商人：复刻版</title>
+    <link rel="stylesheet" href="/src/styles/token.css?direct" />
+    <link rel="stylesheet" href="/src/styles/base.css?direct" />
+    <link rel="stylesheet" href="/src/styles/components.css?direct" />
+    <link rel="stylesheet" href="/mockups/shared/mockup.css?direct" />
+  </head>
+  <body class="mockup-index-body">
+    <main class="mockup-index">
+      <header class="mockup-index__header">
+        <p class="mockup-card__eyebrow">
+          UI MOCKUP · 1920×1080 固定画布 · 原版 800×600 约 1.8× 高清复现
+        </p>
+        <h1 class="mockup-index__title">骑士与商人：复刻版 · 界面 Mockup</h1>
+        <p class="mockup-index__subtitle">
+          工程与 Mockup 共用唯一的 <code>src/styles/token.css</code> 与共享样式。所有页面固定 1920px
+          宽（1920×1080），左侧栏 360px + 右侧世界区
+          1560×1080；不做响应式重排。界面文案、图标、徽记、场景均为原创占位，未使用任何原作截图、贴图、字标或字体。
+        </p>
+        <p class="mockup-index__subtitle">
+          入口：通过 <code>pnpm dev</code> 启动后访问
+          <code>/mockups/</code>。页面顶部可切换状态；<code>?capture=1</code> 进入 1920×1080
+          纯净截图模式（可加 <code>&amp;state=...</code> 指定状态）。设计依据见 仓库
+          <code>docs/design/05-ui-style-baseline.md</code>、<code>06-ui-design-system.md</code>。
+        </p>
+      </header>
+
+      <section class="mockup-index__grid" aria-label="Mockup 目录">
+        <a class="mockup-card" href="/mockups/classic/index.html">
+          <span class="mockup-card__eyebrow">UI-01 / #53 · 经典侧栏交互原型（已确认方向）</span>
+          <span class="mockup-card__title">经典侧栏原型（Classic）</span>
+          <span class="mockup-card__desc">
+            按原版手册与 2026-12-29
+            维护者决定确认的整合交互原型：主菜单/单张地图、等距世界、左侧栏原位面板（建造、分配、统计、学堂、兵营、仓库与工坊）、消息卷轴与
+            F10 官方修改器；底部羊皮纸仅用于消息。使用 <code>?state=</code> 指定初始状态。
+          </span>
+        </a>
+        <a class="mockup-card" href="/mockups/styleguide/index.html">
+          <span class="mockup-card__eyebrow">UI-04 / #56 · 共享组件</span>
+          <span class="mockup-card__title">组件样张（Styleguide）</span>
+          <span class="mockup-card__desc">
+            木/石/羊皮纸表面、石质按钮全状态、栏位、命令格、货物格、建筑格、职业卡、进度条、弹窗、提示与官方修改器组件。工程与
+            Mockup 共用的类名都在这里。
+          </span>
+        </a>
+        <a class="mockup-card" href="/mockups/hud/index.html">
+          <span class="mockup-card__eyebrow">UI-07 / #59 · 游戏内 HUD</span>
+          <span class="mockup-card__title">游戏内 HUD</span>
+          <span class="mockup-card__desc">
+            左侧固定控制栏（小地图、原创徽记、4 菜单按钮、上下文信息、3 列命令格、提示纸签）+
+            右侧世界占位；无选中、建筑运转/停工、工人、单位、暂停、告警与提示态。
+          </span>
+        </a>
+        <a class="mockup-card" href="/mockups/build-production/index.html">
+          <span class="mockup-card__eyebrow">UI-08 / #60 · 建造与生产</span>
+          <span class="mockup-card__title">建造、施工与生产面板</span>
+          <span class="mockup-card__desc">
+            侧栏原位建造菜单（分类标题、成本行、路/耕地/葡萄园/拆除、5
+            列建筑格与“?”锁定）、放置/修路预览（蓝框/白格/红叉）、工坊库存与 [-][+]
+            供应行、停工原因。
+          </span>
+        </a>
+        <a class="mockup-card" href="/mockups/management/index.html">
+          <span class="mockup-card__eyebrow">UI-09 / #61 · 经营面板</span>
+          <span class="mockup-card__title">仓库、物流、招募与军队</span>
+          <span class="mockup-card__desc">
+            仓库 4 列货物格与关闭交付角标、物资分配（铁/煤/木材/小麦 +
+            优先级行）、统计菜单、左侧栏原位学堂/兵营面板、军队编组。
+          </span>
+        </a>
+        <a class="mockup-card" href="/mockups/flows/index.html">
+          <span class="mockup-card__eyebrow">UI-10 / #62 · 流程页面</span>
+          <span class="mockup-card__title">主菜单、任务简报、结算与设置</span>
+          <span class="mockup-card__desc">
+            全屏做旧羊皮纸主菜单、地图 +
+            卷轴简报、场景插画式胜负结算、暂停/选项/设置/键位重绑定、存读档列表与教学提示。
+          </span>
+        </a>
+        <a class="mockup-card" href="/mockups/cheat-console/index.html">
+          <span class="mockup-card__eyebrow">UI-11 / #63 · 修改器与浮层</span>
+          <span class="mockup-card__title">官方修改器（F10）与通用浮层</span>
+          <span class="mockup-card__desc">
+            原版无对应界面的原创设计：右侧 F10 面板默认禁用/启用/锁定/拒绝反馈，以及
+            tooltip、toast、确认框、空状态、错误、加载与禁用态。
+          </span>
+        </a>
+        <a class="mockup-card" href="/">
+          <span class="mockup-card__eyebrow">ENGINEERING · 工程页面</span>
+          <span class="mockup-card__title">返回工程起始页</span>
+          <span class="mockup-card__desc">
+            现有工程起始页已迁移到同一份 token.css 与共享组件样式；后续 M2-05 HUD
+            实现直接复用这些类。
+          </span>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>

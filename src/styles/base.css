@@ -1,0 +1,148 @@
+/* Shared reset, typography, focus & reduced motion (Issue #55) */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--km-color-bg);
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--km-color-text);
+  font-family: var(--km-font-family-body);
+  font-size: var(--km-font-size-base);
+  line-height: var(--km-line-height-normal);
+  background: var(--km-color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--km-cream-strong);
+  font-family: var(--km-font-family-title);
+  font-weight: var(--km-font-weight-bold);
+  line-height: var(--km-line-height-tight);
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--km-gold);
+  text-decoration-thickness: var(--km-border-width-1);
+  text-underline-offset: var(--km-space-1);
+}
+
+a:hover {
+  color: var(--km-gold-bright);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+:focus-visible {
+  outline: var(--km-focus-ring-width) solid var(--km-color-focus);
+  outline-offset: var(--km-focus-ring-offset);
+  box-shadow: var(--km-shadow-focus);
+}
+
+::selection {
+  color: var(--km-wood-deep);
+  background: var(--km-gold-deep);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--km-wood-light) var(--km-wood-deep);
+}
+
+::-webkit-scrollbar {
+  width: var(--km-scrollbar-width);
+  height: var(--km-scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--km-wood-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--km-wood-light), var(--km-wood-mid));
+  border: var(--km-border-width-1) solid var(--km-wood-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--km-wood-highlight), var(--km-wood-light));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}

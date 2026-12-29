@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>组件样张 · 界面 Mockup</title>
+    <link rel="stylesheet" href="/src/styles/token.css?direct" />
+    <link rel="stylesheet" href="/src/styles/base.css?direct" />
+    <link rel="stylesheet" href="/src/styles/components.css?direct" />
+    <link rel="stylesheet" href="/mockups/shared/mockup.css?direct" />
+    <link rel="stylesheet" href="/mockups/styleguide/styleguide.css?direct" />
+  </head>
+  <body class="mockup-body">
+    <header class="mockup-chrome">
+      <a class="mockup-chrome__brand" href="/mockups/index.html">← 界面 Mockup</a>
+      <h1 class="mockup-chrome__title">共享组件样张（UI-04 / #56）</h1>
+      <div class="mockup-chrome__controls" data-mockup-state-controls></div>
+      <button class="mockup-chrome__link" type="button" data-mockup-capture>截图模式</button>
+    </header>
+
+    <main class="mockup-viewport">
+      <div class="mockup-stage">
+        <div class="mockup-frame" data-mockup-frame>
+          <!-- ============ FOUNDATIONS ============ -->
+          <section
+            class="mockup-state"
+            data-mockup-state="foundations"
+            data-mockup-label="基础：色板/文字/条"
+          >
+            <div class="mockup-screen sg-board">
+              <header class="sg-header">
+                <h2 class="sg-header__title">基础 · 色板、文字、状态条、图标</h2>
+                <span class="sg-header__meta">唯一来源 src/styles/token.css · 固定 1920×1080</span>
+              </header>
+              <div class="sg-grid">
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">材质色板 · 木 / 石 / 羊皮纸 / 金与状态</div>
+                    <div class="sg-swatches">
+                      <div class="sg-swatch sg-sw-wood-deep">wood-deep</div>
+                      <div class="sg-swatch sg-sw-wood-dark">wood-dark</div>
+                      <div class="sg-swatch sg-sw-wood-base">wood-base</div>
+                      <div class="sg-swatch sg-sw-wood-mid">wood-mid</div>
+                      <div class="sg-swatch sg-sw-wood-light">wood-light</div>
+                      <div class="sg-swatch sg-sw-wood-highlight">wood-highlight</div>
+                      <div class="sg-swatch sg-sw-stone-light">stone-light</div>
+                      <div class="sg-swatch sg-sw-stone-dark">stone-dark</div>
+                      <div class="sg-swatch sg-sw-paper-light">paper-light</div>
+                      <div class="sg-swatch sg-sw-paper-base">paper-base</div>
+                      <div class="sg-swatch sg-sw-paper-dark">paper-dark</div>
+                      <div class="sg-swatch sg-sw-paper-edge">paper-edge</div>
+                      <div class="sg-swatch sg-sw-gold">gold</div>
+                      <div class="sg-swatch sg-sw-green">green</div>
+                      <div class="sg-swatch sg-sw-red">red</div>
+                      <div class="sg-swatch sg-sw-amber">amber</div>
+                      <div class="sg-swatch sg-sw-blue">blue</div>
+                      <div class="sg-swatch sg-sw-stone-light">stone-light</div>
+                      <div class="sg-swatch sg-sw-paper-light">paper-light</div>
+                      <div class="sg-swatch sg-sw-wood-dark">wood-dark</div>
+                    </div>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">队伍色（与状态色分离）</div>
+                    <div class="sg-swatches">
+                      <div class="sg-swatch sg-sw-team-red">team-1</div>
+                      <div class="sg-swatch sg-sw-team-blue">team-2</div>
+                      <div class="sg-swatch sg-sw-team-green">team-3</div>
+                      <div class="sg-swatch sg-sw-team-gold">team-4</div>
+                    </div>
+                    <p class="sg-block__hint">
+                      状态必须同时用图标 +
+                      文字/形状表达，不只靠颜色；队伍色只用于旗帜、盾徽、衣领等阵营标识。
+                    </p>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">焦点环 / 减少动效</div>
+                    <div class="sg-row">
+                      <button class="ui-button sg-focus" type="button">焦点可见示例</button>
+                      <button class="ui-button ui-button--small" type="button">普通按钮</button>
+                    </div>
+                    <p class="sg-block__hint">
+                      :focus-visible 使用金色 3px outline + 暗影外圈；prefers-reduced-motion
+                      下动效时长被压制。
+                    </p>
+                  </div>
+                </div>
+
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">字体与文字层级</div>
+                    <p class="ui-heading ui-heading--gold ui-heading--xl">骑士与商人：复刻版</p>
+                    <p class="ui-heading ui-heading--gold ui-heading--lg">庄园与粮仓</p>
+                    <p class="ui-heading ui-heading--cream">选中建筑 · 面包房</p>
+                    <p class="ui-label">正文：修路、搬运、生产、供给、练兵、征战。</p>
+                    <p class="ui-label ui-label--muted">次级说明：仓库已满，搬运工暂停搬运。</p>
+                    <p class="ui-label ui-label--gold">金色标签 · 木板 ×24</p>
+                    <p class="ui-label ui-label--danger">危险/拒绝 · 通路已断开</p>
+                    <p class="ui-num ui-label">1,234 / 5,000 · 05:42</p>
+                    <div class="sg-row">
+                      <kbd class="ui-kbd">Space</kbd>
+                      <kbd class="ui-kbd">F10</kbd>
+                      <kbd class="ui-kbd">1</kbd>
+                      <kbd class="ui-kbd">Home</kbd>
+                      <span class="ui-label ui-label--sm">暂停 / 修改器 / 1× / 重置缩放</span>
+                    </div>
+                    <div class="ui-paper ui-paper--note">
+                      <p class="ui-label ui-label--on-paper">
+                        羊皮纸上的正文使用深墨色，不加金色描边。
+                      </p>
+                    </div>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">状态条与统计行</div>
+                    <div class="sg-col-tight">
+                      <div class="ui-stat-row">
+                        <span class="ui-stat-row__label">耐久 350 / 350</span>
+                        <span class="ui-stat-row__value">100%</span>
+                      </div>
+                      <div class="ui-bar">
+                        <span class="ui-bar__fill" style="width: 100%"></span
+                        ><span class="ui-bar__value">350 / 350</span>
+                      </div>
+                      <div class="ui-bar ui-bar--partial">
+                        <span class="ui-bar__fill" style="width: 42%"></span
+                        ><span class="ui-bar__value">148 / 350</span>
+                      </div>
+                      <div class="ui-bar ui-bar--danger">
+                        <span class="ui-bar__fill" style="width: 16%"></span
+                        ><span class="ui-bar__value">56 / 350</span>
+                      </div>
+                      <div class="ui-bar ui-bar--empty">
+                        <span class="ui-bar__fill"></span><span class="ui-bar__value">0 / 350</span>
+                      </div>
+                      <div class="sg-row">
+                        <span class="ui-badge">普通</span>
+                        <span class="ui-badge ui-badge--gold">金币 ×1</span>
+                        <span class="ui-badge ui-badge--success">已完成</span>
+                        <span class="ui-badge ui-badge--danger">被拒绝</span>
+                        <span class="ui-badge ui-badge--dark">草案</span>
+                      </div>
+                      <div class="sg-row">
+                        <span class="ui-status-chip ui-status-chip--good">运转中</span>
+                        <span class="ui-status-chip ui-status-chip--warning">缺木板</span>
+                        <span class="ui-status-chip ui-status-chip--danger">断路</span>
+                        <span class="ui-status-chip">无选中</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">自绘图标雪碧图（节选）</div>
+                    <div class="sg-icon-grid">
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-hammer"></use></svg
+                        >hammer
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-scales"></use></svg
+                        >scales
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-ledger"></use></svg
+                        >ledger
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-quill"></use></svg
+                        >quill
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-pointer"></use></svg
+                        >pointer
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-hand"></use></svg
+                        >hand
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-eye"></use></svg
+                        >eye
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-swords"></use></svg
+                        >swords
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-wheat"></use></svg
+                        >wheat
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-bread"></use></svg
+                        >bread
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-log"></use></svg
+                        >log
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-stone"></use></svg
+                        >stone
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-iron"></use></svg
+                        >iron
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-coal"></use></svg
+                        >coal
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-gold"></use></svg
+                        >gold
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-sword"></use></svg
+                        >sword
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-house"></use></svg
+                        >house
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-barn"></use></svg
+                        >barn
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-mill"></use></svg
+                        >mill
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-bakery"></use></svg
+                        >bakery
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-storehouse"></use></svg
+                        >storehouse
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-school"></use></svg
+                        >school
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-inn"></use></svg
+                        >inn
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-barracks"></use></svg
+                        >barracks
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-workshop"></use></svg
+                        >workshop
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-quarry"></use></svg
+                        >quarry
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-mine"></use></svg
+                        >mine
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-woodcutter"></use></svg
+                        >woodcutter
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-sawmill"></use></svg
+                        >sawmill
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-church"></use></svg
+                        >church
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-tower"></use></svg
+                        >tower
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-tent"></use></svg
+                        >tent
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-flag"></use></svg
+                        >flag
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-shield"></use></svg
+                        >shield
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-lock"></use></svg
+                        >lock
+                      </div>
+                      <div class="sg-icon-tile">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-warning"></use></svg
+                        >warning
+                      </div>
+                    </div>
+                    <p class="sg-block__hint">
+                      雪碧图共 60+ 自绘图标：mockups/shared/icons.svg，全部使用 currentColor /
+                      none，不含颜色字面量。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ CONTROLS ============ -->
+          <section
+            class="mockup-state"
+            data-mockup-state="controls"
+            data-mockup-label="控件：按钮/表单/列表"
+          >
+            <div class="mockup-screen sg-board">
+              <header class="sg-header">
+                <h2 class="sg-header__title">控件 · 按钮全状态、表单、步进器、列表</h2>
+                <span class="sg-header__meta"
+                  >木/石/羊皮纸语言 · 原版直角浮雕 · 无现代圆角卡片</span
+                >
+              </header>
+              <div class="sg-grid">
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">石质文字按钮（深石底 + 米白字）</div>
+                    <div class="sg-row">
+                      <button class="ui-button" type="button">默认</button>
+                      <button class="ui-button ui-button--primary" type="button">主要</button>
+                      <button class="ui-button ui-button--danger" type="button">危险</button>
+                      <button class="ui-button ui-button--ghost" type="button">幽灵</button>
+                      <button class="ui-button is-pressed" type="button">按下</button>
+                      <button class="ui-button" type="button" disabled>禁用</button>
+                    </div>
+                    <div class="sg-row">
+                      <button class="ui-button ui-button--small" type="button">小按钮</button>
+                      <button class="ui-button ui-button--large" type="button">大按钮</button>
+                      <button class="ui-button ui-button--icon" type="button" aria-label="关闭">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-close"></use>
+                        </svg>
+                      </button>
+                      <button class="ui-button sg-focus" type="button">焦点</button>
+                      <button class="ui-button ui-button--primary sg-focus" type="button">
+                        焦点 · 主要
+                      </button>
+                    </div>
+                    <div class="sg-row">
+                      <button class="ui-button--menu ui-button" type="button">新游戏</button>
+                      <button class="ui-button--menu ui-button" type="button" disabled>
+                        读取存档
+                      </button>
+                    </div>
+                    <p class="sg-block__hint">
+                      文字按钮使用深石渐变（cream 文字 ≥5:1）；主菜单按钮 420×60px。
+                    </p>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">石质菜单按钮（4 菜单行）</div>
+                    <div class="sg-menu-demo">
+                      <button class="ui-menu-button" type="button" aria-label="建造">
+                        <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-hammer"></use>
+                        </svg>
+                      </button>
+                      <button class="ui-menu-button" type="button" aria-label="物资分配">
+                        <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-scales"></use>
+                        </svg>
+                      </button>
+                      <button class="ui-menu-button" type="button" aria-label="统计">
+                        <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-ledger"></use>
+                        </svg>
+                      </button>
+                      <button
+                        class="ui-menu-button"
+                        type="button"
+                        aria-label="选项"
+                        aria-pressed="true"
+                      >
+                        <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-quill"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="sg-row">
+                      <button
+                        class="ui-menu-button is-disabled"
+                        type="button"
+                        aria-label="禁用菜单格"
+                      >
+                        <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-hammer"></use>
+                        </svg>
+                      </button>
+                      <span class="sg-caption"
+                        >默认：浅石浮雕 + 深石刻线图标；激活：金色内边框 +
+                        下沉；禁用：去饱和变暗。</span
+                      >
+                    </div>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">命令格（3 列）与工具格（4 格）</div>
+                    <div class="sg-row">
+                      <div class="ui-command-grid sg-command-demo">
+                        <button class="ui-command-button" type="button" aria-label="选择">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-pointer"></use>
+                          </svg>
+                        </button>
+                        <button class="ui-command-button" type="button" aria-label="交互">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-hand"></use>
+                          </svg>
+                        </button>
+                        <button class="ui-command-button" type="button" aria-label="查看">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-eye"></use>
+                          </svg>
+                        </button>
+                        <button class="ui-command-button" type="button" aria-label="停止">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-undo"></use>
+                          </svg>
+                        </button>
+                        <button
+                          class="ui-command-button is-selected"
+                          type="button"
+                          aria-label="攻击"
+                          aria-pressed="true"
+                        >
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-swords"></use>
+                          </svg>
+                        </button>
+                        <button class="ui-command-button" type="button" aria-label="巡逻" disabled>
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-redo"></use>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="ui-tool-strip sg-tool-demo">
+                      <button
+                        class="ui-tool-cell"
+                        type="button"
+                        aria-label="修路"
+                        aria-pressed="true"
+                      >
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-plank"></use>
+                        </svg>
+                      </button>
+                      <button class="ui-tool-cell" type="button" aria-label="耕地">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-wheat"></use>
+                        </svg>
+                      </button>
+                      <button class="ui-tool-cell" type="button" aria-label="葡萄园">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-grapes"></use>
+                        </svg>
+                      </button>
+                      <button
+                        class="ui-tool-cell ui-tool-cell--danger"
+                        type="button"
+                        aria-label="拆除"
+                      >
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-close"></use>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">表单控件</div>
+                    <div class="ui-field">
+                      <label class="ui-label ui-label--sm" for="sg-input">玩家名</label>
+                      <input class="ui-input" id="sg-input" type="text" value="国王的使者" />
+                    </div>
+                    <div class="ui-field">
+                      <label class="ui-label ui-label--sm" for="sg-invalid"
+                        >错误输入（不可读存档名）</label
+                      >
+                      <input
+                        class="ui-input sg-invalid"
+                        id="sg-invalid"
+                        type="text"
+                        value="???"
+                        aria-invalid="true"
+                      />
+                    </div>
+                    <div class="ui-field">
+                      <label class="ui-label ui-label--sm" for="sg-select">难度</label>
+                      <select class="ui-select" id="sg-select">
+                        <option>标准</option>
+                        <option>简单（占位）</option>
+                      </select>
+                    </div>
+                    <div class="sg-row">
+                      <label class="ui-checkbox"><input type="checkbox" checked />自动存档</label>
+                      <label class="ui-checkbox"><input type="checkbox" />快速滚动</label>
+                      <label class="ui-checkbox"><input type="checkbox" disabled />不可用</label>
+                    </div>
+                    <div class="sg-row">
+                      <label class="ui-radio"
+                        ><input type="radio" name="sg-radio" checked />音乐</label
+                      >
+                      <label class="ui-radio"><input type="radio" name="sg-radio" />音效</label>
+                      <label class="ui-toggle"
+                        ><input type="checkbox" checked /><span class="ui-toggle__track"
+                          ><span class="ui-toggle__thumb"></span></span
+                        >启用开关</label
+                      >
+                    </div>
+                    <label class="ui-label ui-label--sm" for="sg-slider">音量</label>
+                    <input
+                      class="ui-slider"
+                      id="sg-slider"
+                      type="range"
+                      min="0"
+                      max="100"
+                      value="62"
+                    />
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">步进器与步进行</div>
+                    <div class="sg-row">
+                      <div class="ui-stepper">
+                        <button class="ui-step-button" type="button" aria-label="减少">−</button
+                        ><span class="ui-step-value">0</span
+                        ><button class="ui-step-button" type="button" aria-label="增加">＋</button>
+                      </div>
+                      <div class="ui-stepper">
+                        <button class="ui-step-button" type="button" disabled aria-label="减少">
+                          −</button
+                        ><span class="ui-step-value">5</span
+                        ><button class="ui-step-button" type="button" disabled aria-label="增加">
+                          ＋
+                        </button>
+                      </div>
+                    </div>
+                    <div class="ui-step-row">
+                      <button class="ui-step-button" type="button" aria-label="减少手斧">−</button>
+                      <span class="ui-step-value">0</span>
+                      <button class="ui-step-button" type="button" aria-label="增加手斧">＋</button>
+                      <span class="ui-step-row__label">手斧</span>
+                    </div>
+                    <div class="ui-step-row">
+                      <button class="ui-step-button" type="button" aria-label="减少长矛">−</button>
+                      <span class="ui-step-value">2</span>
+                      <button class="ui-step-button" type="button" aria-label="增加长矛">＋</button>
+                      <span class="ui-step-row__label">长矛</span>
+                    </div>
+                    <div class="ui-step-row">
+                      <button class="ui-step-button" type="button" aria-label="减少长弓">−</button>
+                      <span class="ui-step-value">0</span>
+                      <button class="ui-step-button" type="button" aria-label="增加长弓">＋</button>
+                      <span class="ui-step-row__label">长弓</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">优先级行 / 列表行 / 页签</div>
+                    <div class="ui-list">
+                      <div class="ui-priority-row">
+                        <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-coal"></use>
+                        </svg>
+                        <span class="ui-priority-row__name">铁匠铺</span>
+                        <div class="ui-priority-row__meter">
+                          <span class="ui-priority-row__track"
+                            ><span
+                              class="ui-priority-row__track-fill"
+                              style="width: 80%"
+                            ></span></span
+                          ><span class="ui-priority-row__value">5</span>
+                        </div>
+                      </div>
+                      <div class="ui-priority-row">
+                        <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-coal"></use>
+                        </svg>
+                        <span class="ui-priority-row__name">金匠铺</span>
+                        <div class="ui-priority-row__meter">
+                          <span class="ui-priority-row__track"
+                            ><span
+                              class="ui-priority-row__track-fill"
+                              style="width: 48%"
+                            ></span></span
+                          ><span class="ui-priority-row__value">3</span>
+                        </div>
+                      </div>
+                      <div class="ui-priority-row">
+                        <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-coal"></use>
+                        </svg>
+                        <span class="ui-priority-row__name">武器工坊</span>
+                        <div class="ui-priority-row__meter">
+                          <span class="ui-priority-row__track"
+                            ><span
+                              class="ui-priority-row__track-fill"
+                              style="width: 64%"
+                            ></span></span
+                          ><span class="ui-priority-row__value">4</span>
+                        </div>
+                      </div>
+                      <div class="ui-list-row">
+                        <span class="ui-row"
+                          ><svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-storehouse"></use></svg
+                          >仓库</span
+                        ><span class="ui-num">3</span>
+                      </div>
+                      <div class="ui-list-row ui-list-row--paper">
+                        <span>已有存档 · 任务 1</span><span class="ui-num">05:42</span>
+                      </div>
+                    </div>
+                    <div class="sg-row">
+                      <span class="ui-paper-tab"
+                        ><svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-house"></use></svg
+                      ></span>
+                      <span class="ui-paper-tab"
+                        ><svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-barn"></use></svg
+                      ></span>
+                      <span class="ui-paper-tab"
+                        ><svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-mill"></use></svg
+                      ></span>
+                      <span class="ui-paper-tab is-selected"
+                        ><svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-school"></use></svg
+                      ></span>
+                    </div>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">小件：肖像卷轴、单位摘要、兵员点、信息行</div>
+                    <div class="ui-unit-summary">
+                      <div class="ui-portrait-scroll">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-axe"></use>
+                        </svg>
+                        <div class="ui-portrait-scroll__pips">
+                          <span class="ui-portrait-scroll__pip"></span
+                          ><span class="ui-portrait-scroll__pip"></span
+                          ><span class="ui-portrait-scroll__pip"></span>
+                        </div>
+                      </div>
+                      <div class="ui-unit-summary__body">
+                        <p class="ui-heading ui-heading--gold">建筑工</p>
+                        <div class="ui-label ui-label--sm">耐力</div>
+                        <div class="ui-bar ui-bar--sm ui-bar--partial">
+                          <span class="ui-bar__fill" style="width: 60%"></span>
+                        </div>
+                        <div class="ui-troop-pips">
+                          <span class="ui-troop-pip"></span><span class="ui-troop-pip"></span
+                          ><span class="ui-troop-pip"></span
+                          ><span class="ui-troop-pip ui-troop-pip--dead"></span
+                          ><span class="ui-troop-pip ui-troop-pip--dead"></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ui-info-line">
+                      <span class="ui-info-line__item"
+                        ><svg class="ui-icon ui-icon--xs" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-lock"></use></svg
+                        >已锁定</span
+                      >
+                      <span class="ui-info-line__item"
+                        ><svg class="ui-icon ui-icon--xs" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-warning"></use></svg
+                        >缺木板</span
+                      >
+                      <span class="ui-info-line__item"
+                        ><svg class="ui-icon ui-icon--xs" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-check"></use></svg
+                        >通路完好</span
+                      >
+                    </div>
+                    <div class="ui-divider"></div>
+                    <div class="ui-rule">居中分隔标题</div>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">纸卷 / 纸签 / 木牌</div>
+                    <div class="sg-row">
+                      <div class="ui-panel ui-panel--pad">
+                        <span class="ui-heading ui-heading--gold">木牌面板</span>
+                        <p class="ui-label ui-label--sm">深棕木板 + 黑色缝线 + 内嵌阴影。</p>
+                      </div>
+                      <div class="ui-paper ui-paper--note">
+                        <span class="ui-label ui-label--on-paper">羊皮纸便签</span>
+                      </div>
+                    </div>
+                    <div class="ui-paper ui-paper--scroll">
+                      <p class="ui-label ui-label--on-paper">卷轴简报：目标、提示与继续按钮。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ SURFACES ============ -->
+          <section
+            class="mockup-state"
+            data-mockup-state="surfaces"
+            data-mockup-label="表面：侧栏与组合件"
+          >
+            <div class="mockup-screen sg-surfaces">
+              <aside class="ui-sidebar" aria-label="侧栏组合示例">
+                <div class="ui-sidebar__minimap ui-scroll-frame">
+                  <div class="ui-scroll-frame__map">
+                    <svg viewBox="0 0 282 282" width="282" height="282" aria-hidden="true">
+                      <path
+                        d="M10 200 C40 150 70 170 100 120 C130 80 170 90 200 50 C230 70 250 40 272 20 L282 282 L0 282 L0 230 Z"
+                        fill="var(--km-world-grass)"
+                        opacity="0.8"
+                      ></path>
+                      <path
+                        d="M40 40 C70 60 60 100 100 110 C140 120 150 160 190 150"
+                        fill="none"
+                        stroke="var(--km-world-road)"
+                        stroke-width="6"
+                      ></path>
+                      <rect
+                        x="88"
+                        y="96"
+                        width="60"
+                        height="42"
+                        fill="none"
+                        stroke="var(--km-cream-strong)"
+                        stroke-width="2"
+                      ></rect>
+                      <circle cx="140" cy="130" r="4" fill="var(--km-team-red)"></circle>
+                      <circle cx="160" cy="140" r="4" fill="var(--km-team-blue)"></circle>
+                      <circle cx="200" cy="80" r="4" fill="var(--km-gold)"></circle>
+                    </svg>
+                  </div>
+                </div>
+                <div class="ui-sidebar__crest ui-crest">
+                  <svg class="ui-crest__emblem" aria-hidden="true">
+                    <use href="/mockups/shared/icons.svg#icon-helm"></use>
+                  </svg>
+                  <span class="ui-crest__title">骑士与商人</span>
+                  <span class="ui-crest__subtitle">复刻版 · 原创占位徽记</span>
+                </div>
+                <div class="ui-sidebar__menu">
+                  <button class="ui-menu-button" type="button" aria-label="建造">
+                    <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                      <use href="/mockups/shared/icons.svg#icon-hammer"></use>
+                    </svg>
+                  </button>
+                  <button class="ui-menu-button" type="button" aria-label="物资分配">
+                    <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                      <use href="/mockups/shared/icons.svg#icon-scales"></use>
+                    </svg>
+                  </button>
+                  <button class="ui-menu-button" type="button" aria-label="统计">
+                    <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                      <use href="/mockups/shared/icons.svg#icon-ledger"></use>
+                    </svg>
+                  </button>
+                  <button class="ui-menu-button" type="button" aria-label="选项">
+                    <svg class="ui-icon ui-icon--lg" aria-hidden="true">
+                      <use href="/mockups/shared/icons.svg#icon-quill"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div class="ui-sidebar__context">
+                  <p class="ui-heading ui-heading--gold ui-heading--center">仓库</p>
+                  <div class="ui-bar">
+                    <span class="ui-bar__fill" style="width: 100%"></span
+                    ><span class="ui-bar__value">650 / 650</span>
+                  </div>
+                  <div class="sg-row sg-caption">4 列货物格</div>
+                  <div class="ui-goods-grid">
+                    <div class="ui-goods-cell">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-wheat"></use></svg
+                      ><span class="ui-goods-cell__count">120</span>
+                    </div>
+                    <div class="ui-goods-cell">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-stone"></use></svg
+                      ><span class="ui-goods-cell__count">80</span>
+                    </div>
+                    <div class="ui-goods-cell is-off">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-log"></use></svg
+                      ><span class="ui-goods-cell__count">60</span>
+                    </div>
+                    <div class="ui-goods-cell is-selected">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-bread"></use></svg
+                      ><span class="ui-goods-cell__count">30</span>
+                    </div>
+                    <div class="ui-goods-cell">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-iron"></use></svg
+                      ><span class="ui-goods-cell__count">50</span>
+                    </div>
+                    <div class="ui-goods-cell">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-gold"></use></svg
+                      ><span class="ui-goods-cell__count">20</span>
+                    </div>
+                    <div class="ui-goods-cell is-empty">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-plank"></use></svg
+                      ><span class="ui-goods-cell__count">0</span>
+                    </div>
+                    <div class="ui-goods-cell is-empty"></div>
+                  </div>
+                </div>
+                <div class="ui-sidebar__commands">
+                  <div class="ui-command-grid">
+                    <button class="ui-command-button" type="button" aria-label="选择">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-pointer"></use>
+                      </svg>
+                    </button>
+                    <button class="ui-command-button" type="button" aria-label="交互">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-hand"></use>
+                      </svg>
+                    </button>
+                    <button class="ui-command-button" type="button" aria-label="查看">
+                      <svg class="ui-icon" aria-hidden="true">
+                        <use href="/mockups/shared/icons.svg#icon-eye"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <button class="ui-hint-tab" type="button">提示</button>
+              </aside>
+              <div class="sg-surfaces__main">
+                <header class="sg-header">
+                  <h2 class="sg-header__title">
+                    原版组合件 · 侧栏 / 货物格 / 建筑格 / 职业卡 / 羊皮纸面板
+                  </h2>
+                  <span class="sg-header__meta">全部 1920×1080 固定尺寸 · 自绘占位</span>
+                </header>
+                <div class="sg-surfaces__grid">
+                  <div class="sg-surfaces__block">
+                    <div class="sg-block__title">建筑格 5 列（可用 / 选中 / 锁定 / 禁用）</div>
+                    <div class="ui-building-grid">
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-house"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-barn"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-mill"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell is-selected" aria-pressed="true">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-bakery"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell is-disabled">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-tower"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-storehouse"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-school"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-inn"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell is-locked"></div>
+                      <div class="ui-building-cell is-locked"></div>
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-workshop"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-quarry"></use>
+                        </svg>
+                      </div>
+                      <div class="ui-building-cell is-locked"></div>
+                      <div class="ui-building-cell is-locked"></div>
+                      <div class="ui-building-cell is-locked"></div>
+                    </div>
+                    <p class="sg-block__hint">
+                      未解锁显示「?」；选中金色内边框 + 外发光；禁用去饱和变暗。
+                    </p>
+                  </div>
+                  <div class="sg-surfaces__block">
+                    <div class="sg-block__title">货物格 4 列（选中 / 关闭交付 / 空）</div>
+                    <div class="sg-row">
+                      <div class="ui-goods-grid">
+                        <div class="ui-goods-cell">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-wheat"></use></svg
+                          ><span class="ui-goods-cell__count">120</span>
+                        </div>
+                        <div class="ui-goods-cell">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-flour"></use></svg
+                          ><span class="ui-goods-cell__count">48</span>
+                        </div>
+                        <div class="ui-goods-cell">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-bread"></use></svg
+                          ><span class="ui-goods-cell__count">70</span>
+                        </div>
+                        <div class="ui-goods-cell is-selected" aria-pressed="true">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-log"></use></svg
+                          ><span class="ui-goods-cell__count">60</span>
+                        </div>
+                        <div class="ui-goods-cell is-off">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-stone"></use></svg
+                          ><span class="ui-goods-cell__count">80</span>
+                        </div>
+                        <div class="ui-goods-cell">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-iron"></use></svg
+                          ><span class="ui-goods-cell__count">50</span>
+                        </div>
+                        <div class="ui-goods-cell">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-coal"></use></svg
+                          ><span class="ui-goods-cell__count">30</span>
+                        </div>
+                        <div class="ui-goods-cell">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-gold"></use></svg
+                          ><span class="ui-goods-cell__count">20</span>
+                        </div>
+                        <div class="ui-goods-cell is-empty">
+                          <span class="ui-goods-cell__count">0</span>
+                        </div>
+                        <div class="ui-goods-cell is-empty">
+                          <span class="ui-goods-cell__count">0</span>
+                        </div>
+                        <div class="ui-goods-cell is-empty">
+                          <span class="ui-goods-cell__count">0</span>
+                        </div>
+                        <div class="ui-goods-cell is-empty">
+                          <span class="ui-goods-cell__count">0</span>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="sg-block__hint">
+                      4 列 68px 方格；关闭交付在右上角显示红色「↩」角标，不只是变色。
+                    </p>
+                  </div>
+                  <div class="sg-surfaces__block">
+                    <div class="sg-block__title">职业选择卡（3 张，中间选中）</div>
+                    <div class="ui-choice-row">
+                      <div class="ui-choice-card">
+                        <div class="ui-choice-card__art">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-log"></use>
+                          </svg>
+                        </div>
+                        <span class="ui-choice-card__name">搬运工</span>
+                        <span class="ui-choice-card__meta">1 金币 / 人</span>
+                      </div>
+                      <div class="ui-choice-card is-selected" aria-pressed="true">
+                        <div class="ui-choice-card__art">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-axe"></use>
+                          </svg>
+                        </div>
+                        <span class="ui-choice-card__name">建筑工</span>
+                        <span class="ui-choice-card__meta">队列 2 / 5</span>
+                      </div>
+                      <div class="ui-choice-card">
+                        <div class="ui-choice-card__art">
+                          <svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-sword"></use>
+                          </svg>
+                        </div>
+                        <span class="ui-choice-card__name">士兵</span>
+                        <span class="ui-choice-card__meta">需装备</span>
+                      </div>
+                    </div>
+                    <p class="sg-block__hint">羊皮纸卡 + 自绘墨水占位肖像；选中金框并上移。</p>
+                  </div>
+                  <div class="sg-surfaces__block">
+                    <div class="sg-block__title">底部羊皮纸面板（相对定位展示）</div>
+                    <div class="ui-paper-panel sg-paper-panel">
+                      <div class="ui-paper-panel__tabs">
+                        <span class="ui-paper-tab"
+                          ><svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-house"></use></svg
+                        ></span>
+                        <span class="ui-paper-tab"
+                          ><svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-barn"></use></svg
+                        ></span>
+                        <span class="ui-paper-tab is-selected"
+                          ><svg class="ui-icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-school"></use></svg
+                        ></span>
+                      </div>
+                      <div class="ui-paper-panel__body">
+                        <div class="ui-choice-row">
+                          <div class="ui-choice-card">
+                            <div class="ui-choice-card__art">
+                              <svg class="ui-icon" aria-hidden="true">
+                                <use href="/mockups/shared/icons.svg#icon-log"></use>
+                              </svg>
+                            </div>
+                            <span class="ui-choice-card__name">搬运工</span>
+                          </div>
+                          <div class="ui-choice-card is-selected" aria-pressed="true">
+                            <div class="ui-choice-card__art">
+                              <svg class="ui-icon" aria-hidden="true">
+                                <use href="/mockups/shared/icons.svg#icon-axe"></use>
+                              </svg>
+                            </div>
+                            <span class="ui-choice-card__name">建筑工</span>
+                          </div>
+                          <div class="ui-choice-card">
+                            <div class="ui-choice-card__art">
+                              <svg class="ui-icon" aria-hidden="true">
+                                <use href="/mockups/shared/icons.svg#icon-sword"></use>
+                              </svg>
+                            </div>
+                            <span class="ui-choice-card__name">士兵</span>
+                          </div>
+                        </div>
+                        <div class="ui-paper-panel__actions">
+                          <button class="ui-button ui-button--small" type="button">前往</button>
+                          <button class="ui-button ui-button--small" type="button">移除</button>
+                          <button class="ui-button ui-button--small" type="button">关闭</button>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="sg-block__hint">
+                      世界区底部面板，不覆盖左侧栏；实际位置见管理面板 Mockup。
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ FEEDBACK ============ -->
+          <section
+            class="mockup-state"
+            data-mockup-state="feedback"
+            data-mockup-label="反馈：告警/浮层/修改器"
+          >
+            <div class="mockup-screen sg-board">
+              <header class="sg-header">
+                <h2 class="sg-header__title">反馈 · 告警、提示、浮层、空/错误态、修改器面板</h2>
+                <span class="sg-header__meta">状态用图标 + 文字/形状表达，不只靠颜色</span>
+              </header>
+              <div class="sg-grid">
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">告警条（世界区底部）</div>
+                    <div class="sg-stage">
+                      <div class="ui-alert-bar">
+                        <div class="ui-alert ui-alert--danger">
+                          <svg class="ui-alert__icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-warning"></use>
+                          </svg>
+                          <div class="ui-alert__body">
+                            <span class="ui-alert__title">断路</span
+                            ><span class="ui-alert__text"
+                              >面包房入口未连接道路，搬运工无法送达。</span
+                            >
+                          </div>
+                          <span class="ui-alert__meta">10:24</span>
+                          <button class="ui-button ui-button--small ui-alert__action" type="button">
+                            定位
+                          </button>
+                        </div>
+                        <div class="ui-alert">
+                          <svg class="ui-alert__icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-info"></use>
+                          </svg>
+                          <div class="ui-alert__body">
+                            <span class="ui-alert__title">缺木板</span
+                            ><span class="ui-alert__text">武器工坊等待木板 ×2。</span>
+                          </div>
+                          <span class="ui-alert__meta">10:21</span>
+                        </div>
+                        <div class="ui-alert ui-alert--success">
+                          <svg class="ui-alert__icon" aria-hidden="true">
+                            <use href="/mockups/shared/icons.svg#icon-check"></use>
+                          </svg>
+                          <div class="ui-alert__body">
+                            <span class="ui-alert__title">已送达</span
+                            ><span class="ui-alert__text">小麦已入库 20 件。</span>
+                          </div>
+                          <span class="ui-alert__meta">10:18</span>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="sg-block__hint">
+                      已确认方案：不新增顶部资源栏；告警使用世界区底部窄条，可展开、可点击定位。
+                    </p>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">羊皮纸提示纸签 / 提示条</div>
+                    <div class="sg-row">
+                      <button class="ui-hint-tab" type="button">提示</button>
+                      <div class="ui-hint-note">
+                        <p class="ui-label ui-label--on-paper">
+                          引导：用道路把仓库和建筑连接起来，再让建筑工去施工。
+                        </p>
+                        <div class="sg-row">
+                          <button class="ui-button ui-button--small" type="button">下一步</button
+                          ><button
+                            class="ui-button ui-button--small ui-button--ghost"
+                            type="button"
+                          >
+                            收起
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">Tooltip 与 Toast</div>
+                    <div class="sg-row">
+                      <span class="ui-tooltip"
+                        ><svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-info"></use></svg
+                        >悬停提示：点击选择建造道路</span
+                      >
+                      <span class="ui-toast"
+                        ><svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-check"></use></svg
+                        >存档已保存到槽位 1。</span
+                      >
+                    </div>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">确认对话框（羊皮纸模态）</div>
+                    <div class="sg-stage">
+                      <div class="ui-modal-backdrop">
+                        <div
+                          class="ui-modal ui-modal--paper ui-modal--sm"
+                          role="dialog"
+                          aria-label="确认覆盖存档"
+                        >
+                          <div class="ui-modal__header">
+                            <span class="ui-heading ui-heading--gold">覆盖存档？</span
+                            ><button class="ui-icon-button" type="button" aria-label="关闭">
+                              <svg class="ui-icon" aria-hidden="true">
+                                <use href="/mockups/shared/icons.svg#icon-close"></use>
+                              </svg>
+                            </button>
+                          </div>
+                          <div class="ui-modal__body">
+                            <p class="ui-label ui-label--on-paper">
+                              槽位 1 已存在存档「任务 1 · 05:42」，覆盖后无法恢复。
+                            </p>
+                          </div>
+                          <div class="ui-modal__footer">
+                            <button class="ui-button ui-button--small" type="button">取消</button
+                            ><button
+                              class="ui-button ui-button--small ui-button--danger"
+                              type="button"
+                            >
+                              覆盖
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sg-block">
+                    <div class="sg-block__title">空 / 错误 / 加载 / 禁用</div>
+                    <div class="sg-row">
+                      <div class="ui-empty-state">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-scroll"></use></svg
+                        ><span>暂无存档</span>
+                      </div>
+                      <div class="ui-error-state">
+                        <svg class="ui-icon" aria-hidden="true">
+                          <use href="/mockups/shared/icons.svg#icon-warning"></use></svg
+                        ><span>存档损坏，无法读取</span>
+                      </div>
+                    </div>
+                    <div class="sg-row">
+                      <span class="ui-loading"
+                        ><span class="ui-loading__dot"></span
+                        ><span class="ui-loading__dot ui-loading__dot--delayed"></span
+                        ><span class="ui-loading__dot ui-loading__dot--late"></span>载入中</span
+                      >
+                      <button class="ui-button ui-button--small" type="button" disabled>
+                        禁用操作
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="sg-col">
+                  <div class="sg-block">
+                    <div class="sg-block__title">官方修改器面板组件（节选）</div>
+                    <div class="sg-cheat-stage">
+                      <div class="ui-cheat-panel">
+                        <div class="ui-cheat-header">
+                          <span class="ui-heading ui-heading--gold">官方修改器</span>
+                          <span class="ui-badge ui-badge--success"
+                            ><svg class="ui-icon ui-icon--xs" aria-hidden="true">
+                              <use href="/mockups/shared/icons.svg#icon-check"></use></svg
+                            >已启用</span
+                          >
+                        </div>
+                        <div class="ui-cheat-body">
+                          <div class="ui-cheat-section">
+                            <div class="ui-row ui-row--between">
+                              <span class="ui-label ui-label--strong">仓库 · 主仓库</span
+                              ><span class="ui-badge ui-badge--dark">容量 650</span>
+                            </div>
+                            <div class="ui-cheat-row">
+                              <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                                <use href="/mockups/shared/icons.svg#icon-plank"></use></svg
+                              ><span class="ui-cheat-row__name">木板</span
+                              ><span class="ui-cheat-row__controls"
+                                ><button class="ui-step-button" type="button" aria-label="减少木板">
+                                  −</button
+                                ><span class="ui-step-value">24</span
+                                ><button class="ui-step-button" type="button" aria-label="增加木板">
+                                  ＋
+                                </button></span
+                              >
+                            </div>
+                            <div class="ui-cheat-row">
+                              <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                                <use href="/mockups/shared/icons.svg#icon-stone"></use></svg
+                              ><span class="ui-cheat-row__name">石料</span
+                              ><span class="ui-cheat-row__controls"
+                                ><button class="ui-step-button" type="button" aria-label="减少石料">
+                                  −</button
+                                ><span class="ui-step-value">12</span
+                                ><button class="ui-step-button" type="button" aria-label="增加石料">
+                                  ＋
+                                </button></span
+                              >
+                            </div>
+                            <div class="ui-cheat-row">
+                              <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                                <use href="/mockups/shared/icons.svg#icon-lock"></use></svg
+                              ><span class="ui-cheat-row__name">金币 · 已锁定</span
+                              ><span class="ui-cheat-row__controls"
+                                ><span class="ui-step-value">8</span
+                                ><span class="ui-badge ui-badge--gold">下限</span></span
+                              >
+                            </div>
+                          </div>
+                        </div>
+                        <div class="ui-cheat-footer">
+                          <button class="ui-button ui-button--small ui-button--block" type="button">
+                            1 tick 完成生产
+                          </button>
+                          <span class="sg-caption"
+                            >F10 右侧独立面板为原创设计，原版无对应界面。</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <section class="mockup-notes">
+      <h2>设计说明</h2>
+      <p>
+        本页是 Issue #56 验收用的共享组件样张：所有类都在
+        <code>src/styles/components.css</code>，只消费 <code>src/styles/token.css</code>
+        的变量。工程起始页与全部 Mockup 共用同一份样式；工程后续 M2-05 HUD 可直接复用这里的类名。
+      </p>
+      <ul>
+        <li>
+          状态切换：顶部按钮或 <code>?state=foundations|controls|surfaces|feedback</code>；<code
+            >?capture=1</code
+          >
+          为 1920×1080 纯净截图。
+        </li>
+        <li>
+          所有图标、徽记、场景占位均为自绘 SVG / CSS，未使用任何原版素材；颜色与字体字面量只存在于
+          <code>token.css</code>。
+        </li>
+        <li>
+          对比度实测见
+          <code>docs/design/06-ui-design-system.md</code> §4；焦点环、禁用态与状态图标均已覆盖。
+        </li>
+      </ul>
+    </section>
+
+    <script src="/mockups/shared/mockup.js"></script>
+  </body>
+</html>

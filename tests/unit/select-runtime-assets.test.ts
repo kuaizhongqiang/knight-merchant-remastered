@@ -30,6 +30,12 @@ const manifest = {
       status: 'deprecated',
       runtime_paths: ['assets/runtime/deprecated.png'],
     },
+    {
+      id: 'd-mockup-sprite',
+      status: 'planned',
+      stage: 'placeholder',
+      runtime_paths: ['mockups/shared/icons.svg'],
+    },
   ],
 };
 
@@ -41,6 +47,7 @@ describe('运行时资产过滤', () => {
       'a-placeholder',
       'b-sample',
       'c-deprecated',
+      'd-mockup-sprite',
     ]);
     const moduleCode = renderRuntimeAssetsModule(selection);
     expect(moduleCode).toContain('assets/runtime/approved.png');
@@ -55,7 +62,25 @@ describe('运行时资产过滤', () => {
       'b-sample',
       'z-approved',
     ]);
-    expect(selection.excluded.map((entry) => entry.id)).toEqual(['c-deprecated']);
+    expect(selection.excluded.map((entry) => entry.id)).toEqual([
+      'c-deprecated',
+      'd-mockup-sprite',
+    ]);
+  });
+
+  it('仅用于 Mockup 的条目在两种模式下都不进入运行时清单', () => {
+    expect(
+      isRuntimeAssetAllowed(
+        { status: 'approved', runtime_paths: ['mockups/shared/icons.svg'] },
+        'production',
+      ),
+    ).toBe(false);
+    expect(
+      isRuntimeAssetAllowed(
+        { status: 'planned', stage: 'placeholder', runtime_paths: ['mockups/shared/icons.svg'] },
+        'development',
+      ),
+    ).toBe(false);
   });
 
   it('拒绝未知模式，且规范化 Windows 分隔符', () => {

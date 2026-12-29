@@ -1,0 +1,175 @@
+/* App-level layout for the engineering start page (Issue #57). */
+
+body {
+  background:
+    radial-gradient(circle at 82% 12%, var(--km-highlight-overlay), transparent 32rem),
+    radial-gradient(circle at 8% 88%, var(--km-shade-overlay), transparent 30rem),
+    var(--km-color-bg);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background-image:
+    linear-gradient(
+      30deg,
+      var(--km-line-light) 12%,
+      var(--km-transparent) 12.5%,
+      var(--km-transparent) 87%,
+      var(--km-line-light) 87.5%,
+      var(--km-line-light)
+    ),
+    linear-gradient(
+      150deg,
+      var(--km-line-light) 12%,
+      var(--km-transparent) 12.5%,
+      var(--km-transparent) 87%,
+      var(--km-line-light) 87.5%,
+      var(--km-line-light)
+    );
+  background-size: 88px 152px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, var(--km-shade-overlay), var(--km-transparent) 78%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(var(--km-space-7), 5vw, var(--km-space-16));
+  width: min(1080px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(var(--km-space-8), 6vw, var(--km-space-16))
+    clamp(var(--km-space-5), 5vw, var(--km-space-12)) var(--km-space-8);
+}
+
+.hero {
+  max-width: 780px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--km-gold);
+  font-family: var(--km-font-family-title);
+  font-size: 0.78rem;
+  font-weight: var(--km-font-weight-bold);
+  letter-spacing: var(--km-letter-spacing-wider);
+  text-shadow: var(--km-shadow-text-soft);
+  text-transform: uppercase;
+}
+
+.shell h1 {
+  margin: var(--km-space-3) 0 var(--km-space-5);
+  color: var(--km-cream-strong);
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: var(--km-font-weight-bold);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  text-shadow: var(--km-shadow-text-title);
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 680px;
+  margin: 0;
+  color: var(--km-cream-soft);
+  font-size: clamp(1rem, 2.2vw, 1.18rem);
+  line-height: 1.8;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--km-space-2);
+  margin: var(--km-space-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  padding: var(--km-space-2) var(--km-space-3);
+  color: var(--km-cream);
+  font-size: 0.82rem;
+  background: var(--km-shade-overlay);
+  border: var(--km-border-width-1) solid var(--km-color-border-soft);
+  border-radius: var(--km-radius-pill);
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--km-space-4);
+}
+
+.card {
+  min-height: 200px;
+  padding: var(--km-space-5);
+  background: var(--km-gradient-wood-dark);
+  border: var(--km-border-width-1) solid var(--km-color-border-soft);
+  border-radius: var(--km-radius-md);
+  box-shadow: var(--km-shadow-panel);
+}
+
+.card:first-child {
+  border-color: var(--km-gold-deep);
+  background:
+    linear-gradient(160deg, var(--km-highlight-overlay), var(--km-transparent) 55%),
+    var(--km-gradient-wood-dark);
+}
+
+.card__number {
+  color: var(--km-gold);
+  font-family: var(--km-font-family-number);
+  font-size: 0.75rem;
+  letter-spacing: var(--km-letter-spacing-wide);
+}
+
+.shell .card h2 {
+  margin: var(--km-space-5) 0 var(--km-space-2);
+  color: var(--km-cream-strong);
+  font-size: 1.08rem;
+  text-shadow: var(--km-shadow-text-soft);
+}
+
+.card p {
+  margin: 0;
+  color: var(--km-cream-soft);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--km-space-4);
+  margin-top: auto;
+  padding-top: var(--km-space-6);
+  color: var(--km-cream-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  border-top: var(--km-border-width-1) solid var(--km-color-border-soft);
+}
+
+.footer__mark {
+  color: var(--km-gold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      border-color var(--km-duration-base) var(--km-ease-standard),
+      transform var(--km-duration-base) var(--km-ease-standard);
+  }
+
+  .card:hover {
+    border-color: var(--km-gold-deep);
+    transform: translateY(-2px);
+  }
+}

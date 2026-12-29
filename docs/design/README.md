@@ -22,6 +22,9 @@
 | --- | --- |
 | [00-document-system.md](00-document-system.md) | 我们的设计文档体系：分层、状态、从资料到决定的流程与写作规范 |
 | [04-naming-i18n.md](04-naming-i18n.md) | 现行 ID 规范、核心术语表与本地化基线（含 ADR-0005 过渡约定） |
+| [05-ui-style-baseline.md](05-ui-style-baseline.md) | 界面风格基线：原版 1998 界面考证、1920×1080 固定画布高清复现约定、界面/状态矩阵与视觉语言（Issue #53） |
+| [06-ui-design-system.md](06-ui-design-system.md) | 界面设计系统：token 分层/唯一来源、共享 CSS 文件职责、对比度与硬编码守卫规则（Issue #54–#57） |
+| [07-ui-mockup-review.md](07-ui-mockup-review.md) | 界面 Mockup 自检评审记录：状态矩阵、原版结构还原与偏离、可读性/守卫结果与待确认项（Issue #59–#64） |
 | [systems/](systems/simulation-core.md) | 13 份系统规格（B1/B2、S1–S6、P 层与官方修改器页面），按 [路线图](../ROADMAP.md) 分层与[覆盖矩阵](../reference/kam-remake/coverage.md) 建立，状态随开发更新 |
 | [_template-system-spec.md](_template-system-spec.md) | 后续系统规格模板（含原版对照与开放问题） |
 | [原版资料库](../reference/README.md) | KaM Remake 仓库与 Wiki 的来源地图、快照、覆盖矩阵与资料条目规范 |
