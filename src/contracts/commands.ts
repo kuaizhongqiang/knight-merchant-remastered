@@ -1,0 +1,81 @@
+/** 命令、可作弊静态白名单与拒绝事件契约（ADR-0004、ADR-0006、ADR-0008）。 */
+
+import type { ContentId } from './ids.ts';
+import type { HandId } from './world.ts';
+
+export type CommandType =
+  'NOOP' | 'SYSTEM_SET_CHEAT_MODE' | 'CHEAT_SET_STOCK' | 'CHEAT_LOCK_STOCK' | 'CHEAT_COMPLETE_TICK';
+
+/** 命令类型级静态白名单：仅官方修改器页面定义的命令类型带可作弊标记。 */
+export const CHEAT_COMMAND_TYPES: readonly CommandType[] = [
+  'CHEAT_SET_STOCK',
+  'CHEAT_LOCK_STOCK',
+  'CHEAT_COMPLETE_TICK',
+];
+
+export function isCheatCommandType(type: string): boolean {
+  return (CHEAT_COMMAND_TYPES as readonly string[]).includes(type);
+}
+
+export interface CommandBase {
+  readonly commandId: number;
+  readonly handId: HandId;
+  readonly type: CommandType;
+}
+
+export interface NoopCommand extends CommandBase {
+  readonly type: 'NOOP';
+}
+
+/** 独立的非作弊系统命令：不受作弊开关状态限制，限定授权方。 */
+export interface SystemSetCheatModeCommand extends CommandBase {
+  readonly type: 'SYSTEM_SET_CHEAT_MODE';
+  readonly payload: { readonly enabled: boolean };
+}
+
+export interface CheatSetStockCommand extends CommandBase {
+  readonly type: 'CHEAT_SET_STOCK';
+  readonly payload: {
+    readonly targetHandId: HandId;
+    readonly goodId: ContentId;
+    readonly quantity: number;
+  };
+}
+
+export interface CheatLockStockCommand extends CommandBase {
+  readonly type: 'CHEAT_LOCK_STOCK';
+  readonly payload: {
+    readonly targetHandId: HandId;
+    readonly goodId: ContentId;
+    readonly locked: boolean;
+  };
+}
+
+export interface CheatCompleteTickCommand extends CommandBase {
+  readonly type: 'CHEAT_COMPLETE_TICK';
+  readonly payload: { readonly targetHandId: HandId };
+}
+
+export type Command =
+  | NoopCommand
+  | SystemSetCheatModeCommand
+  | CheatSetStockCommand
+  | CheatLockStockCommand
+  | CheatCompleteTickCommand;
+
+export type CommandRejectionReason =
+  | 'UNKNOWN_HAND'
+  | 'CROSS_FACTION'
+  | 'UNAUTHORIZED'
+  | 'CHEAT_MODE_DISABLED'
+  | 'INVALID_COMMAND'
+  | 'INVALID_PAYLOAD'
+  | 'UNKNOWN_COMMAND_TYPE';
+
+export interface CommandRejection {
+  readonly commandId: number;
+  readonly tick: number;
+  readonly handId: HandId;
+  readonly type: string;
+  readonly reason: CommandRejectionReason;
+}

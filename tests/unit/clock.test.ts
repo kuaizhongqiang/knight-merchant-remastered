@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SIMULATION_HZ, TICK_MS, ticksToMilliseconds } from '../../src/core/clock';
+import { SIMULATION_HZ, TICK_MS, ticksToMilliseconds } from '../../src/core/clock.ts';
 
 describe('模拟时钟', () => {
   it('采用 20 Hz 固定步长', () => {

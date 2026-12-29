@@ -1,4 +1,4 @@
-import { SIMULATION_HZ, TICK_MS } from './core/clock';
+import { SIMULATION_HZ, TICK_MS } from './core/index.ts';
 
 const stack = [
   'TypeScript 6.0',
