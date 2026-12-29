@@ -62,6 +62,7 @@
 | 2026-12-29（M1-02，Issue `#67`） | `pnpm check` | 全绿：5 个测试文件 65 个用例通过（`clock.test.ts` 12 项、`command-queue.test.ts` 8 项覆盖 ADR-0006 双条件/残留/审计与 ADR-0008 阵营权限）；lint、format:check、typecheck、build 通过 |
 | 2026-12-29（M1-03，Issue `#68`） | `pnpm check` | 全绿：7 个测试文件 73 个用例通过（新增 `prng.test.ts` 5 项、`state-hash.test.ts` 3 项，覆盖同种子序列、状态复原、键序无关、RNG/阵营/作弊开关哈希变化）；lint、format:check、typecheck、build 通过 |
 | 2026-12-29（M1-04，Issue `#69`） | `pnpm check` | 全绿：9 个测试文件 81 个用例通过；`tests/golden/bootstrap.test.ts` 显式启用 `command_validation` 槽位，seed=20261229、tick=10 状态哈希 `8ce0fc213a80a050`；`simulation.test.ts` 覆盖槽位固定顺序、未注册跳过、排序稳定、快照冻结 |
+| 2026-12-29（M1-05，Issue `#70`） | `pnpm check` | 全绿：11 个测试文件 85 个用例通过；`tests/golden/save-load.test.ts` 从 tick 7 存读档后继续至 tick 20 与不中断运行逐 tick 哈希一致；`tests/unit/save.test.ts` 覆盖往返、非法输入恢复与 `tests/fixtures/saves/v0-sample.json` 迁移 |
 
 ## 相关文档
 
