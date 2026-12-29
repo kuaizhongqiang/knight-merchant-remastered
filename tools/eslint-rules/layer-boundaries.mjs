@@ -31,7 +31,7 @@ const ALLOWED = {
     node: true,
     external: true,
   },
-  scripts: { scripts: 'any', tools: 'public', node: true, external: true },
+  scripts: { scripts: 'any', tools: 'any', node: true, external: true },
   tests: {
     contracts: 'any',
     core: 'any',
