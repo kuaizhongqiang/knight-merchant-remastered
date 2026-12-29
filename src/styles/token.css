@@ -524,4 +524,36 @@
   --km-duration-base: 160ms;
   --km-duration-slow: 260ms;
   --km-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ============================================================
+   * 9. M2 HUD runtime palette (exact values migrated from src/styles.css)
+   * ============================================================ */
+  --km-hud-bg: #18211a;
+  --km-hud-input-bg: #101911;
+  --km-hud-cream: #f4ead2;
+  --km-hud-cream-bright: #f6ecd4;
+  --km-hud-cream-soft: #d7cbb2;
+  --km-hud-cream-muted: #cfc4ae;
+  --km-hud-cream-dim: #a99e88;
+  --km-hud-gold: #d2a95a;
+  --km-hud-gold-bright: #efe4cc;
+  --km-hud-info: #8fb7d8;
+  --km-hud-error: #e07a68;
+  --km-hud-surface: rgba(14, 24, 17, 0.72);
+  --km-hud-surface-solid: rgba(24, 33, 26, 0.9);
+  --km-hud-glow-gold: rgba(201, 162, 75, 0.18);
+  --km-hud-glow-slate: rgba(91, 107, 115, 0.22);
+  --km-hud-hatch: rgba(232, 213, 168, 0.045);
+  --km-hud-border-16: rgba(232, 213, 168, 0.16);
+  --km-hud-border-20: rgba(232, 213, 168, 0.2);
+  --km-hud-border-28: rgba(232, 213, 168, 0.28);
+  --km-hud-border-35: rgba(232, 213, 168, 0.35);
+  --km-hud-border-45: rgba(232, 213, 168, 0.45);
+  --km-hud-gold-soft: rgba(210, 169, 90, 0.24);
+  --km-hud-gold-select: rgba(210, 169, 90, 0.35);
+  --km-hud-mask: rgba(0, 0, 0, 0.9);
+  --km-font-family-hud-body:
+    'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+  --km-font-family-hud-title: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --km-font-family-hud-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }

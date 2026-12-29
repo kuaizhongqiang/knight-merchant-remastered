@@ -1,6 +1,6 @@
 # 许可证与署名文本
 
-> 状态：实体目录已建立，尚无登记条目 · 日期：2026-12-28
+> 状态：已登记原创程序化占位许可记录 `project-original-placeholder.md` · 日期：2026-12-29
 > 规则见 [素材政策](../../../docs/ASSET_POLICY.md) 与 [资产清单](../README.md)。
 
 本目录存放随仓库分发的许可证全文、署名文本与脱敏购买凭证摘要。每条资产在 `assets.json` 的 `license_evidence` 字段填写相对路径；证据缺失时不得把资产标为 `approved`。
@@ -9,4 +9,4 @@
 
 ## 当前条目
 
-无（待首个第三方或原创正式资产入库时补充）。
+- `project-original-placeholder.md`：M2-04 三条原创程序化占位图的作者、生成方式与 MIT 贡献记录。

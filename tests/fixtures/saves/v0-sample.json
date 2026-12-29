@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 0,
+  "contentVersion": "base-0.1.0",
+  "mapId": "versus-01",
+  "seed": 20261229,
+  "tick": 3,
+  "rngState": {
+    "seed": 20261229,
+    "value": 20261229,
+    "draws": 0
+  },
+  "stock": [
+    {
+      "handId": "hand:player",
+      "goodId": "base:wood",
+      "quantity": 8,
+      "locked": false
+    }
+  ],
+  "nextEntityId": 1
+}

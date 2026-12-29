@@ -1,0 +1,95 @@
+/** 固定顺序系统槽位注册表（SIM-D1）：后续系统只注册槽位，不改写顺序常量。 */
+
+import type { Command, CommandRejection } from '../../contracts/commands.ts';
+import type { DomainEvent } from '../../contracts/events.ts';
+import type { ContentId } from '../../contracts/ids.ts';
+import type { Hand, HandId } from '../../contracts/world.ts';
+import type { PrngState } from '../prng.ts';
+
+export const SYSTEM_SLOTS = [
+  'command_validation',
+  'roads_construction',
+  'production',
+  'logistics',
+  'movement',
+  'combat',
+  'victory',
+] as const;
+
+export type SystemSlot = (typeof SYSTEM_SLOTS)[number];
+
+export interface StockEntry {
+  handId: HandId;
+  goodId: ContentId;
+  quantity: number;
+  locked: boolean;
+}
+
+export interface WorldState {
+  schemaVersion: number;
+  contentVersion: string;
+  mapId: string;
+  seed: number;
+  tick: number;
+  hands: Hand[];
+  cheatModeEnabled: boolean;
+  rngState: PrngState;
+  enabledSlots: SystemSlot[];
+  stock: StockEntry[];
+  nextEntityId: number;
+}
+
+export interface SystemContext {
+  readonly tick: number;
+  readonly events: DomainEvent[];
+  readonly acceptedCommands: readonly Command[];
+  readonly rejections: readonly CommandRejection[];
+  readonly drawRandom: () => number;
+}
+
+export type SystemHandler = (world: WorldState, context: SystemContext) => void;
+
+export interface SlotRegistry {
+  readonly handlers: { readonly [slot in SystemSlot]: readonly SystemHandler[] };
+}
+
+export function createSlotRegistry(): SlotRegistry {
+  return {
+    handlers: {
+      command_validation: [],
+      roads_construction: [],
+      production: [],
+      logistics: [],
+      movement: [],
+      combat: [],
+      victory: [],
+    },
+  };
+}
+
+export function registerSystem(
+  registry: SlotRegistry,
+  slot: SystemSlot,
+  handler: SystemHandler,
+): SlotRegistry {
+  return {
+    handlers: {
+      ...registry.handlers,
+      [slot]: [...registry.handlers[slot], handler],
+    },
+  };
+}
+
+export function runSystemSlots(
+  registry: SlotRegistry,
+  enabledSlots: readonly SystemSlot[],
+  world: WorldState,
+  context: SystemContext,
+): void {
+  for (const slot of SYSTEM_SLOTS) {
+    if (!enabledSlots.includes(slot)) continue;
+    for (const handler of registry.handlers[slot]) {
+      handler(world, context);
+    }
+  }
+}

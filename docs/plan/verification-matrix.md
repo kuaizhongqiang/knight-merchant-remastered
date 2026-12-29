@@ -14,7 +14,7 @@
 | 代码质量与构建 | `pnpm check`（lint、format:check、typecheck、test、build） | 已通过（当前基线） | 2026-12-28 修订实测见 §5：2 测试文件、14 用例 |
 | 远端必需检查 | `repo-check`、`issue-link` | 随 PR 运行 | PR 检查页与仓库规则集（`required_status_checks` 仅这两项） |
 | CI 质量门禁 | `quality`（`pnpm check`） | 每次 PR 运行，合并前必须全绿；尚未设为远端必需状态检查 | [quality.yml](../../.github/workflows/quality.yml) |
-| 浏览器冒烟（Playwright） | `tests/e2e/`（M2-00 接入） | 未运行 | M2-00 完成前未接入；「首个可交互切片」定义为 M2 完成 |
+| 浏览器冒烟（Playwright） | `tests/e2e/`（M2-00 接入） | 已通过（M2-00 最小冒烟） | 2026-12-29 `pnpm test:e2e` 通过：`tests/e2e/smoke.spec.ts` 1 用例，1920×1080 Chromium 1248；「首个可交互切片」仍以 M2 完成为准 |
 
 ## 2. 逐层验收矩阵
 
@@ -58,6 +58,19 @@
 | 2026-12-28（审查修订后） | `pnpm run check:repo` | 检查 100 个文件，其中 98 个文本文件；校验 1315 个本地链接 |
 | 2026-12-28（审查修订后） | `pnpm test` | 2 个测试文件、14 个用例通过 |
 | 2026-12-28（第二轮修订后，Issue `#49`） | `pnpm check` | 全绿：`check:repo` 检查 101 个文件（99 个文本文件、1370 个本地链接）；lint、format:check、typecheck 通过；2 个测试文件 14 个用例通过；`tsc --noEmit && vite build` 通过 |
+| 2026-12-29（M1-01，Issue `#66`） | `pnpm check` | 全绿：`check:repo` 检查 115 个文件（112 个文本文件、1548 个本地链接）；lint、format:check、typecheck、build 通过；4 个测试文件 50 个用例通过（含 `contracts.test.ts` 15 项、`eslint-boundaries.test.ts` 21 项） |
+| 2026-12-29（M1-02，Issue `#67`） | `pnpm check` | 全绿：5 个测试文件 65 个用例通过（`clock.test.ts` 12 项、`command-queue.test.ts` 8 项覆盖 ADR-0006 双条件/残留/审计与 ADR-0008 阵营权限）；lint、format:check、typecheck、build 通过 |
+| 2026-12-29（M1-03，Issue `#68`） | `pnpm check` | 全绿：7 个测试文件 73 个用例通过（新增 `prng.test.ts` 5 项、`state-hash.test.ts` 3 项，覆盖同种子序列、状态复原、键序无关、RNG/阵营/作弊开关哈希变化）；lint、format:check、typecheck、build 通过 |
+| 2026-12-29（M1-04，Issue `#69`） | `pnpm check` | 全绿：9 个测试文件 81 个用例通过；`tests/golden/bootstrap.test.ts` 显式启用 `command_validation` 槽位，seed=20261229、tick=10 状态哈希 `8ce0fc213a80a050`；`simulation.test.ts` 覆盖槽位固定顺序、未注册跳过、排序稳定、快照冻结 |
+| 2026-12-29（M1-05，Issue `#70`） | `pnpm check` | 全绿：11 个测试文件 85 个用例通过；`tests/golden/save-load.test.ts` 从 tick 7 存读档后继续至 tick 20 与不中断运行逐 tick 哈希一致；`tests/unit/save.test.ts` 覆盖往返、非法输入恢复与 `tests/fixtures/saves/v0-sample.json` 迁移 |
+| 2026-12-29（M1-06，Issue `#71`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；场景 1000 单位、150 建筑、2000 道路、600 库存条目，预热 20 tick + 实测 200 tick；单 tick p50 2.100 ms、p95 3.558 ms、p99 5.008 ms（预算 ≤ 8 ms，通过）；堆增量 12695.1 KB；最终哈希 `8cba565cbf016d8d` |
+| 2026-12-29（M1-06，Issue `#71`） | `pnpm check` | 全绿：`check:repo` 检查 M1 必需文件清单（含 `tools/bench-tick.mjs`、黄金场景与迁移样本）；lint、format:check、typecheck、11 测试文件 85 用例、build 通过 |
+| 2026-12-29（M2-00，Issue `#72`） | `pnpm check` | 全绿：12 个单元测试文件 91 个用例通过（新增 `validate-assets.test.ts` 6 项）；`vite build` 通过；`playwright test` 1 用例通过（Chromium 1248，1920×1080）；`check:repo` 检查 140 个文件并校验 `assets.json` |
+| 2026-12-29（M2-01，Issue `#73`） | `pnpm check` + `node tools/validate-content.mjs` | 全绿：13 个单测文件 95 用例通过（新增 `content-registry.test.ts` 4 项）；Playwright 1 用例通过；内容包诊断输出 `contentVersion=base-0.1.0，条目 0，引用 0` |
+| 2026-12-29（M2-02，Issue `#74`） | `pnpm check` + `node tools/validate-content.mjs` | 全绿：14 个单测文件 99 用例通过（新增 `content-pack.test.ts` 4 项）；Playwright 1 用例通过；内容包诊断输出 `contentVersion=base-0.1.0，条目 6，引用 3` |
+| 2026-12-29（M2-03，Issue `#75`） | `pnpm check` | 全绿：16 个单测文件 108 用例通过（新增 `iso.test.ts` 5 项、`camera.test.ts` 4 项）；Playwright 2 用例通过（新增 `iso-pick.spec.ts` 1080p 平移缩放与点选）；lint、format:check、typecheck、build 全通过 |
+| 2026-12-29（M2-04，Issue `#76`） | `pnpm check` + `pnpm run check:assets` | 全绿：19 个单测文件 117 用例通过（新增 `depth.test.ts` 3 项、`sprite-pool.test.ts` 3 项、`select-runtime-assets.test.ts` 3 项）；Playwright 3 用例通过（新增 `render-smoke.spec.ts`，仅功能与渲染冒烟、留存截图 artifact、不做像素基线）；资产清单 3 条 `planned/placeholder` 校验通过；生产构建虚拟清单只含 `approved` 条目 |
+| 2026-12-29（M2-05，Issue `#77`） | `pnpm check` | 全绿：23 个单测文件 130 用例通过（新增 `throttle.test.ts` 4 项、`input.test.ts` 3 项、`i18n.test.ts` 4 项、`bootstrap.test.ts` 2 项，覆盖键完整、snake_case、UI/app 零中文硬编码与命令同步拒绝）；Playwright 4 用例通过（新增 `hud-smoke.spec.ts`，暂停/调速、拒绝事件可读、存读档、无控制台错误）；CI 单 worker 串行运行 WebGL e2e；lint、format:check、typecheck、build 全通过 |
 
 ## 相关文档
 

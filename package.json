@@ -20,10 +20,13 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm run check:repo && pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run build",
+    "check": "pnpm run check:repo && pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run test:e2e",
+    "test:e2e": "playwright test",
+    "check:assets": "node tools/validate-assets.mjs",
     "setup:git": "node scripts/setup-git.mjs",
     "prepare": "node scripts/setup-git.mjs",
     "check:repo": "node scripts/check-repo.mjs",
+    "bench:tick": "node tools/bench-tick.mjs",
     "reference:sync": "node scripts/reference-sync.mjs",
     "reference:search": "node scripts/reference-search.mjs",
     "reference:manual": "node scripts/reference-manual.mjs"
@@ -35,6 +38,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "^1.64.0",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

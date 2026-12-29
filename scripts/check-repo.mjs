@@ -12,6 +12,7 @@ import {
   validateIndexLinks,
   validateManifestJson,
 } from './check-repo-lib.mjs';
+import { validateAssetsFile } from '../tools/validate-assets.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -104,6 +105,35 @@ const REQUIRED_FILES = [
   'scripts/reference-extract.py',
   'scripts/reference-manual.mjs',
   'scripts/reference-extract-lib.mjs',
+  'src/contracts/ids.ts',
+  'src/contracts/commands.ts',
+  'src/contracts/events.ts',
+  'src/contracts/snapshot.ts',
+  'src/contracts/world.ts',
+  'src/contracts/reservations.ts',
+  'src/contracts/index.ts',
+  'src/core/clock.ts',
+  'src/core/command-queue.ts',
+  'src/core/prng.ts',
+  'src/core/fixed.ts',
+  'src/core/state-hash.ts',
+  'src/core/systems/slots.ts',
+  'src/core/simulation.ts',
+  'src/core/snapshot.ts',
+  'src/core/save.ts',
+  'src/core/migrate.ts',
+  'src/core/index.ts',
+  'tools/eslint-rules/layer-boundaries.mjs',
+  'tools/bench-tick.mjs',
+  'tests/golden/bootstrap.test.ts',
+  'tests/golden/save-load.test.ts',
+  'tests/fixtures/saves/v0-sample.json',
+  'playwright.config.ts',
+  'tools/validate-assets.mjs',
+  'tools/validate-assets.d.mts',
+  'tests/e2e/fixtures.ts',
+  'tests/e2e/smoke.spec.ts',
+  'tests/unit/validate-assets.test.ts',
 ];
 
 const TEXT_EXTENSIONS = new Set([
@@ -316,6 +346,9 @@ for (const doc of BASELINE_DOCS) {
 const manifestPath = join(root, 'assets/manifest/assets.json');
 if (existsSync(manifestPath)) {
   for (const problem of validateManifestJson(readFileSync(manifestPath, 'utf8'))) {
+    failures.push(problem);
+  }
+  for (const problem of validateAssetsFile(root)) {
     failures.push(problem);
   }
 }
