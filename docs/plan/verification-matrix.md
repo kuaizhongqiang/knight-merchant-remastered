@@ -66,6 +66,7 @@
 | 2026-12-29（M1-06，Issue `#71`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；场景 1000 单位、150 建筑、2000 道路、600 库存条目，预热 20 tick + 实测 200 tick；单 tick p50 2.100 ms、p95 3.558 ms、p99 5.008 ms（预算 ≤ 8 ms，通过）；堆增量 12695.1 KB；最终哈希 `8cba565cbf016d8d` |
 | 2026-12-29（M1-06，Issue `#71`） | `pnpm check` | 全绿：`check:repo` 检查 M1 必需文件清单（含 `tools/bench-tick.mjs`、黄金场景与迁移样本）；lint、format:check、typecheck、11 测试文件 85 用例、build 通过 |
 | 2026-12-29（M2-00，Issue `#72`） | `pnpm check` | 全绿：12 个单元测试文件 91 个用例通过（新增 `validate-assets.test.ts` 6 项）；`vite build` 通过；`playwright test` 1 用例通过（Chromium 1248，1920×1080）；`check:repo` 检查 140 个文件并校验 `assets.json` |
+| 2026-12-29（M2-01，Issue `#73`） | `pnpm check` + `node tools/validate-content.mjs` | 全绿：13 个单测文件 95 用例通过（新增 `content-registry.test.ts` 4 项）；Playwright 1 用例通过；内容包诊断输出 `contentVersion=base-0.1.0，条目 0，引用 0` |
 
 ## 相关文档
 

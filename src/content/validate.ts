@@ -1,0 +1,95 @@
+/** 内容包与引用完整性校验（ADR-0005、Q-19=A）。 */
+
+import {
+  assertBaseNamespace,
+  assertNonBaseNamespace,
+  isValidContentId,
+  parseContentId,
+  type ContentId,
+} from '../contracts/ids.ts';
+import { CONTENT_FAMILIES, type ContentEntry, type ContentFamily } from './registry.ts';
+
+export interface ContentReference {
+  readonly from: ContentId;
+  readonly family: ContentFamily;
+  readonly to: ContentId;
+}
+
+export interface ContentPack {
+  readonly contentVersion: string;
+  readonly entries: readonly ContentEntry[];
+  readonly references?: readonly ContentReference[];
+}
+
+export function validateContentPack(pack: ContentPack): string[] {
+  const failures: string[] = [];
+  if (typeof pack.contentVersion !== 'string' || pack.contentVersion.length === 0) {
+    failures.push('contentVersion 必须是非空字符串');
+  }
+  if (!Array.isArray(pack.entries)) {
+    return [...failures, 'entries 必须是数组'];
+  }
+  const seen = new Set<string>();
+  pack.entries.forEach((entry, index) => {
+    const label = `entries[${index}]`;
+    if (entry === null || typeof entry !== 'object') {
+      failures.push(`${label}：条目必须是对象`);
+      return;
+    }
+    if (!isValidContentId(entry.id)) {
+      failures.push(`${label}.id：非法内容 ID ${String(entry.id)}`);
+      return;
+    }
+    if (!CONTENT_FAMILIES.includes(entry.family)) {
+      failures.push(`${label}.family：未知内容族 ${String(entry.family)}`);
+    }
+    if (seen.has(entry.id)) {
+      failures.push(`${label}.id：重复内容 ID ${entry.id}`);
+    }
+    seen.add(entry.id);
+    const parsed = parseContentId(entry.id);
+    if (parsed?.namespace === 'base') {
+      try {
+        assertBaseNamespace(entry.id);
+      } catch (error) {
+        failures.push(`${label}.id：${error instanceof Error ? error.message : String(error)}`);
+      }
+    } else {
+      try {
+        assertNonBaseNamespace(entry.id);
+      } catch (error) {
+        failures.push(`${label}.id：${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+  });
+  failures.push(...validateReferences(pack));
+  return failures;
+}
+
+export function validateReferences(pack: ContentPack): string[] {
+  const failures: string[] = [];
+  if (!Array.isArray(pack.entries) || !Array.isArray(pack.references)) {
+    return failures;
+  }
+  const familyById = new Map<ContentId, ContentFamily>();
+  for (const entry of pack.entries) {
+    if (isValidContentId(entry.id) && !familyById.has(entry.id)) {
+      familyById.set(entry.id, entry.family);
+    }
+  }
+  pack.references.forEach((reference, index) => {
+    const label = `references[${index}]`;
+    if (!isValidContentId(reference.from) || familyById.get(reference.from) !== reference.family) {
+      failures.push(`${label}.from：来源条目不存在或内容族不匹配 ${String(reference.from)}`);
+    }
+    const targetFamily = familyById.get(reference.to);
+    if (targetFamily === undefined) {
+      failures.push(`${label}.to：未知引用 ${String(reference.to)}`);
+    } else if (targetFamily !== reference.family) {
+      failures.push(
+        `${label}.to：引用内容族不匹配 ${reference.to}（期望 ${reference.family}，实际 ${targetFamily}）`,
+      );
+    }
+  });
+  return failures;
+}
