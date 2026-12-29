@@ -12,6 +12,7 @@ import {
   validateIndexLinks,
   validateManifestJson,
 } from './check-repo-lib.mjs';
+import { validateAssetsFile } from '../tools/validate-assets.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -127,6 +128,12 @@ const REQUIRED_FILES = [
   'tests/golden/bootstrap.test.ts',
   'tests/golden/save-load.test.ts',
   'tests/fixtures/saves/v0-sample.json',
+  'playwright.config.ts',
+  'tools/validate-assets.mjs',
+  'tools/validate-assets.d.mts',
+  'tests/e2e/fixtures.ts',
+  'tests/e2e/smoke.spec.ts',
+  'tests/unit/validate-assets.test.ts',
 ];
 
 const TEXT_EXTENSIONS = new Set([
@@ -339,6 +346,9 @@ for (const doc of BASELINE_DOCS) {
 const manifestPath = join(root, 'assets/manifest/assets.json');
 if (existsSync(manifestPath)) {
   for (const problem of validateManifestJson(readFileSync(manifestPath, 'utf8'))) {
+    failures.push(problem);
+  }
+  for (const problem of validateAssetsFile(root)) {
     failures.push(problem);
   }
 }

@@ -23,6 +23,7 @@
 | `@types/react` | 19.3.4 | MIT | React 类型定义 |
 | `@types/react-dom` | 19.3.0 | MIT | ReactDOM 类型定义 |
 | `@vitejs/plugin-react` | 6.4.0 | MIT | Vite React 插件 |
+| `@playwright/test` | 1.64.0 | Apache-2.0 | 浏览器端到端测试 |
 | `eslint` | 10.17.0 | MIT | 静态检查 |
 | `eslint-config-prettier` | 10.2.0 | MIT | 关闭与 Prettier 冲突的规则 |
 | `eslint-plugin-react-hooks` | 7.1.1 | MIT | React Hooks 规则 |
@@ -37,7 +38,7 @@
 
 `pnpm licenses list` 在 2026-12-27 的完整安装树（含直接与传递依赖）许可分布为：MIT 146、Apache-2.0 15、ISC 10、BSD-2-Clause 5、BSD-3-Clause 4、BlueOak-1.0.0 2、MPL-2.0 2、CC-BY-4.0 1。其中 MPL-2.0 为 `lightningcss` 及其平台包（Vite 构建期使用，不随运行时包分发），CC-BY-4.0 为 `caniuse-lite` 浏览器数据。完整依赖与版本以 [pnpm-lock.yaml](pnpm-lock.yaml) 为准；首版发布前执行完整许可证审计并随包附所需声明。本段是工程记录，不构成法律意见。
 
-Electron、electron-builder 与 Playwright 尚未加入依赖；引入时同步更新本文件。
+Electron 与 electron-builder 尚未加入依赖；引入时同步更新本文件。Playwright 已按上表加入开发依赖。
 
 ## 引入时如何更新
 

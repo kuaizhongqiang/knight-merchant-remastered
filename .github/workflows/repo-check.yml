@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # 刻意保持 lfs: false：repo-check 只做文本/路径检查，不读取 LFS 二进制；真实二进制由 quality.yml 拉取。
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: Set up Node.js

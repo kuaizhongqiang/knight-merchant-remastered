@@ -14,7 +14,7 @@
 | 代码质量与构建 | `pnpm check`（lint、format:check、typecheck、test、build） | 已通过（当前基线） | 2026-12-28 修订实测见 §5：2 测试文件、14 用例 |
 | 远端必需检查 | `repo-check`、`issue-link` | 随 PR 运行 | PR 检查页与仓库规则集（`required_status_checks` 仅这两项） |
 | CI 质量门禁 | `quality`（`pnpm check`） | 每次 PR 运行，合并前必须全绿；尚未设为远端必需状态检查 | [quality.yml](../../.github/workflows/quality.yml) |
-| 浏览器冒烟（Playwright） | `tests/e2e/`（M2-00 接入） | 未运行 | M2-00 完成前未接入；「首个可交互切片」定义为 M2 完成 |
+| 浏览器冒烟（Playwright） | `tests/e2e/`（M2-00 接入） | 已通过（M2-00 最小冒烟） | 2026-12-29 `pnpm test:e2e` 通过：`tests/e2e/smoke.spec.ts` 1 用例，1920×1080 Chromium 1248；「首个可交互切片」仍以 M2 完成为准 |
 
 ## 2. 逐层验收矩阵
 
@@ -65,6 +65,7 @@
 | 2026-12-29（M1-05，Issue `#70`） | `pnpm check` | 全绿：11 个测试文件 85 个用例通过；`tests/golden/save-load.test.ts` 从 tick 7 存读档后继续至 tick 20 与不中断运行逐 tick 哈希一致；`tests/unit/save.test.ts` 覆盖往返、非法输入恢复与 `tests/fixtures/saves/v0-sample.json` 迁移 |
 | 2026-12-29（M1-06，Issue `#71`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；场景 1000 单位、150 建筑、2000 道路、600 库存条目，预热 20 tick + 实测 200 tick；单 tick p50 2.100 ms、p95 3.558 ms、p99 5.008 ms（预算 ≤ 8 ms，通过）；堆增量 12695.1 KB；最终哈希 `8cba565cbf016d8d` |
 | 2026-12-29（M1-06，Issue `#71`） | `pnpm check` | 全绿：`check:repo` 检查 M1 必需文件清单（含 `tools/bench-tick.mjs`、黄金场景与迁移样本）；lint、format:check、typecheck、11 测试文件 85 用例、build 通过 |
+| 2026-12-29（M2-00，Issue `#72`） | `pnpm check` | 全绿：12 个单元测试文件 91 个用例通过（新增 `validate-assets.test.ts` 6 项）；`vite build` 通过；`playwright test` 1 用例通过（Chromium 1248，1920×1080）；`check:repo` 检查 140 个文件并校验 `assets.json` |
 
 ## 相关文档
 
