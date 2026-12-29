@@ -2,3 +2,8 @@ export * from './iso.ts';
 export * from './camera.ts';
 export * from './picker.ts';
 export * from './scene.ts';
+export * from './depth.ts';
+export * from './sprite-pool.ts';
+export * from './fog.ts';
+export * from './atlas.ts';
+export * from './renderer.ts';
