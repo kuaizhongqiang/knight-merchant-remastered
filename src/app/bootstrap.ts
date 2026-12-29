@@ -73,7 +73,9 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
   }
 
   function submit(command: Command): void {
-    simulation = simulation.submit(command);
+    simulation = simulation.submit(command).step();
+    currentSnapshot = buildSnapshot(simulation);
+    publish(true);
   }
 
   return {
