@@ -31,23 +31,51 @@ function generateScenario() {
     }
   }
   let registry = createSlotRegistry();
-  // 以纯整数循环模拟 M3-M5 系统负载，度量槽位编排、PRNG 与状态哈希开销。
+  // 简化实体结构进入权威状态并参与每 tick 哈希与确定性更新。
   registry = registerSystem(registry, 'production', (world, context) => {
     let accumulator = 0;
-    for (let index = 0; index < SCENARIO.units; index += 1) {
-      accumulator = (accumulator + context.drawRandom() + index) % 10007;
+    for (let index = 0; index < world.units.length; index += 1) {
+      const unit = world.units[index];
+      unit.tileX = (unit.tileX + 1 + Math.floor(context.drawRandom() % 3)) % 64;
+      accumulator = (accumulator + tileChecksum(unit.tileX, unit.tileY)) % 10007;
     }
-    for (let index = 0; index < SCENARIO.roads; index += 1) {
-      accumulator = (accumulator + index) % 10007;
+    for (let index = 0; index < world.roads.length; index += 1) {
+      const road = world.roads[index];
+      accumulator = (accumulator + road.x * 31 + road.y + index) % 10007;
+    }
+    for (let index = 0; index < world.buildings.length; index += 1) {
+      const building = world.buildings[index];
+      building.stockTick = context.tick;
     }
     world.nextEntityId = accumulator + 1;
   });
-  return createSimulation({
+  const simulation = createSimulation({
     seed: SCENARIO.seed,
     enabledSlots: [...SYSTEM_SLOTS],
     initialStock: stock,
     slotRegistry: registry,
   });
+  simulation.world.buildings = Array.from({ length: SCENARIO.buildings }, (_, index) => ({
+    id: `building_${index}`,
+    tileX: index % 64,
+    tileY: Math.floor(index / 64),
+    stockTick: 0,
+  }));
+  simulation.world.units = Array.from({ length: SCENARIO.units }, (_, index) => ({
+    id: `unit_${index}`,
+    tileX: index % 64,
+    tileY: Math.floor(index / 64) % 64,
+  }));
+  simulation.world.roads = Array.from({ length: SCENARIO.roads }, (_, index) => ({
+    id: `road_${index}`,
+    x: index % 64,
+    y: Math.floor(index / 64) % 64,
+  }));
+  return simulation;
+}
+
+function tileChecksum(x, y) {
+  return x * 131 + y * 17;
 }
 
 function percentile(sortedValues, fraction) {
@@ -55,29 +83,45 @@ function percentile(sortedValues, fraction) {
   return sortedValues[index] ?? 0;
 }
 
-const simulation = generateScenario();
+let simulation = generateScenario();
+const initialHash = simulation.stateHash;
 const initialHeap = process.memoryUsage().heapUsed;
 for (let tick = 0; tick < SCENARIO.warmupTicks; tick += 1) {
-  simulation.step();
+  simulation = simulation.step();
 }
 
 const durationsMs = [];
 for (let tick = 0; tick < SCENARIO.measuredTicks; tick += 1) {
   const start = process.hrtime.bigint();
-  simulation.step();
+  simulation = simulation.step();
   const end = process.hrtime.bigint();
   durationsMs.push(Number(end - start) / 1e6);
 }
 durationsMs.sort((left, right) => left - right);
+
+const expectedTicks = SCENARIO.warmupTicks + SCENARIO.measuredTicks;
+if (simulation.world.tick !== expectedTicks) {
+  console.error(`B1 基准未推进模拟：期望 tick ${expectedTicks}，实际 ${simulation.world.tick}`);
+  process.exitCode = 1;
+}
+if (simulation.stateHash === initialHash) {
+  console.error('B1 基准状态哈希未变化，模拟未真实推进');
+  process.exitCode = 1;
+}
 
 const p50 = percentile(durationsMs, 0.5);
 const p95 = percentile(durationsMs, 0.95);
 const p99 = percentile(durationsMs, 0.99);
 const heapDeltaKb = (process.memoryUsage().heapUsed - initialHeap) / 1024;
 const report = {
-  scenario: { ...SCENARIO, stockEntries: SCENARIO.buildings * 4 },
+  scenario: {
+    ...SCENARIO,
+    stockEntries: SCENARIO.buildings * 4,
+    entitiesInState: SCENARIO.buildings + SCENARIO.units + SCENARIO.roads,
+  },
   node: process.version,
   ticks: durationsMs.length,
+  finalTick: simulation.world.tick,
   p50Ms: Number(p50.toFixed(3)),
   p95Ms: Number(p95.toFixed(3)),
   p99Ms: Number(p99.toFixed(3)),

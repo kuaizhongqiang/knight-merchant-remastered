@@ -11,6 +11,8 @@ import {
   serialize,
   validateSave,
   createSimulation,
+  createSlotRegistry,
+  registerSystem,
 } from '../../src/core/index.ts';
 
 describe('存档序列化与校验', () => {
@@ -58,6 +60,90 @@ describe('存档序列化与校验', () => {
     ).toBe(false);
     expect(validateSave({ ...valid, tick: -1 }).ok).toBe(false);
     expect(validateSave(null).ok).toBe(false);
+  });
+
+  it('队列中有 NOOP 或待执行命令时存档往返不丢档', () => {
+    const noopCommand: Command = {
+      commandId: 1,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'NOOP',
+    };
+    const setStock: Command = {
+      commandId: 2,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'CHEAT_SET_STOCK',
+      payload: { targetHandId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 5 },
+    };
+    const simulation = createSimulation({ seed: 19 }).submit(noopCommand).submit(setStock);
+    const save = deserialize(JSON.stringify(serialize(simulation)));
+    const restored = restoreSimulation(save);
+    expect(restored.commandQueue.pending.map((command) => command.type)).toEqual([
+      'NOOP',
+      'CHEAT_SET_STOCK',
+    ]);
+    expect(restored.stateHash).toBe(simulation.stateHash);
+    expect(restored.world.tick).toBe(0);
+  });
+
+  it('拒绝损坏事件、越界 RNG、重复库存与超上限数量', () => {
+    const valid = serialize(createSimulation({ seed: 1 }).step());
+    expect(validateSave({ ...valid, events: [null] }).ok).toBe(false);
+    expect(
+      validateSave({ ...valid, events: [{ tick: 1, type: 'tick_completed', stateHash: 'nope' }] })
+        .ok,
+    ).toBe(false);
+    expect(
+      validateSave({ ...valid, rngState: { ...valid.rngState, value: 0x1_0000_0000 } }).ok,
+    ).toBe(false);
+    expect(
+      validateSave({
+        ...valid,
+        stock: [
+          { handId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 1, locked: false },
+          { handId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 2, locked: false },
+        ],
+      }).ok,
+    ).toBe(false);
+    expect(() =>
+      deserialize(
+        JSON.stringify({
+          ...valid,
+          commandQueue: {
+            pending: [
+              {
+                commandId: 1,
+                handId: LOCAL_PLAYER_HAND_ID,
+                type: 'CHEAT_SET_STOCK',
+                payload: {
+                  targetHandId: LOCAL_PLAYER_HAND_ID,
+                  goodId: 'base:wood',
+                  quantity: 1e16,
+                },
+              },
+            ],
+            nextCommandId: 2,
+          },
+        }),
+      ),
+    ).toThrow(SaveValidationError);
+  });
+
+  it('deserialize 自动应用 v0→v1 迁移链', () => {
+    const raw = JSON.parse(
+      readFileSync(resolve(process.cwd(), 'tests/fixtures/saves/v0-sample.json'), 'utf8'),
+    );
+    const save = deserialize(JSON.stringify(raw));
+    expect(save.schemaVersion).toBe(1);
+    expect(restoreSimulation(save).world.stock[0]?.quantity).toBe(8);
+  });
+
+  it('restoreSimulation 接收自定义槽位注册表并保留系统执行', () => {
+    const calls: string[] = [];
+    const registry = registerSystem(createSlotRegistry(), 'production', () => calls.push('ran'));
+    const save = serialize(createSimulation({ seed: 5 }).step());
+    const restored = restoreSimulation(save, registry);
+    restored.step();
+    expect(calls).toEqual(['ran']);
   });
 
   it('把 v0 迁移样本升级到 v1 并通过校验', () => {

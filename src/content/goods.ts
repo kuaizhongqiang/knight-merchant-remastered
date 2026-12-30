@@ -8,7 +8,9 @@ export interface GoodDef extends ContentEntry {
   readonly nameKey: string;
 }
 
-export const GOODS: readonly GoodDef[] = [];
+export const GOODS: readonly GoodDef[] = [
+  { id: 'base:wood', family: 'goods', nameKey: 'content.good.wood' },
+];
 
 export function getGood(id: ContentId): GoodDef | undefined {
   return GOODS.find((good) => good.id === id);

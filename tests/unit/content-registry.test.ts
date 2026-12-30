@@ -39,6 +39,7 @@ describe('命名空间内容注册表', () => {
       '非法内容 ID',
     );
     const pack: ContentPack = {
+      namespace: 'base',
       contentVersion: 'base-0.1.0',
       entries: [goodsEntry('base:wood'), goodsEntry('base:wood')],
       references: [
@@ -52,14 +53,31 @@ describe('命名空间内容注册表', () => {
     expect(failures.join('\n')).toContain('来源条目不存在');
   });
 
-  it('Q-19=A 严格正则：模组命名空间合法但不得占用 base', () => {
+  it('Q-19=A 严格正则：本体包与模组包按自身命名空间校验，不得互相占用', () => {
     const modPack: ContentPack = {
+      namespace: 'com_example_mod',
       contentVersion: 'base-0.1.0',
-      entries: [goodsEntry('com_example_mod:iron_ore'), goodsEntry('base:wood')],
+      entries: [goodsEntry('com_example_mod:iron_ore')],
     };
     expect(validateContentPack(modPack)).toEqual([]);
+    // 本体包放入模组命名空间，以及模组包占用 base，都必须报错。
     expect(
       validateContentPack({
+        namespace: 'base',
+        contentVersion: 'base-0.1.0',
+        entries: [goodsEntry('com_example_mod:iron_ore')],
+      }).join('\n'),
+    ).toContain('与内容包命名空间 base 不一致');
+    expect(
+      validateContentPack({
+        namespace: 'com_example_mod',
+        contentVersion: 'base-0.1.0',
+        entries: [goodsEntry('base:wood')],
+      }).join('\n'),
+    ).toContain('模组不得占用保留命名空间 base');
+    expect(
+      validateContentPack({
+        namespace: 'base',
         contentVersion: 'base-0.1.0',
         entries: [goodsEntry('mod:bad-name' as ContentId)],
       }).join('\n'),

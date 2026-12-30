@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  emitSelectedAssets,
   isRuntimeAssetAllowed,
   renderRuntimeAssetsModule,
   selectRuntimeAssets,
@@ -81,6 +82,34 @@ describe('运行时资产过滤', () => {
         'development',
       ),
     ).toBe(false);
+  });
+
+  it('生产构建把已批准资产按相对路径发射到产物目录', () => {
+    const approved = {
+      assets: [
+        {
+          id: 'approved-ground',
+          status: 'approved',
+          runtime_paths: ['assets/runtime/placeholder/ground-tile.png'],
+        },
+      ],
+    };
+    const selection = selectRuntimeAssets(approved, { mode: 'production' });
+    const emitted: { type: string; fileName: string; source: Buffer }[] = [];
+    const paths = emitSelectedAssets(selection, process.cwd(), (asset) => emitted.push(asset));
+    expect(paths).toEqual(['assets/runtime/placeholder/ground-tile.png']);
+    expect(emitted[0]?.type).toBe('asset');
+    expect(emitted[0]?.source.length).toBeGreaterThan(100);
+    expect(() =>
+      emitSelectedAssets(
+        selectRuntimeAssets(
+          { assets: [{ id: 'missing', status: 'approved', runtime_paths: ['no-such-file.png'] }] },
+          { mode: 'production' },
+        ),
+        process.cwd(),
+        () => {},
+      ),
+    ).toThrow('缺少已批准资产文件');
   });
 
   it('拒绝未知模式，且规范化 Windows 分隔符', () => {

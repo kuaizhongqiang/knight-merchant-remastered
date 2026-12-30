@@ -4,6 +4,15 @@ import type { ContentId } from '../contracts/ids.ts';
 import type { WorldSnapshot } from '../contracts/snapshot.ts';
 import { LOCAL_PLAYER_HAND_ID } from '../contracts/world.ts';
 import {
+  createRegistryFromEntries,
+  findMap,
+  getContentPack,
+  listByFamily,
+  validateContentPack,
+  type ContentPack,
+  type MapDef,
+} from '../content/index.ts';
+import {
   advanceTicks,
   buildSnapshot,
   createClock,
@@ -12,15 +21,22 @@ import {
   setClockSpeed,
   type Simulation,
   type SimulationSpeed,
+  type SlotRegistry,
+  type StockEntry,
 } from '../core/index.ts';
 import { createSnapshotThrottle } from '../ui/index.ts';
 import type { AudioAdapter } from './audio.ts';
 import { createSilentAudioAdapter } from './audio.ts';
 import { createLocalStorageAdapter, saveSimulation, type StorageAdapter } from './storage.ts';
 
+/** Max catch-up ticks per frame: drop backlog after background-tab resume (P1-8). */
+export const MAX_CATCH_UP_TICKS = 20;
+
 export interface BootstrapOptions {
   readonly seed?: number;
   readonly mapId?: string;
+  readonly contentPack?: ContentPack;
+  readonly slotRegistry?: SlotRegistry;
   readonly storage?: StorageAdapter | null;
   readonly audio?: AudioAdapter;
   readonly throttleMs?: number;
@@ -31,7 +47,10 @@ export interface AppController {
   readonly speed: () => SimulationSpeed;
   readonly cheatPanelOpen: () => boolean;
   readonly saveStatus: () => string;
+  readonly map: () => MapDef;
+  readonly contentPack: () => ContentPack;
   readonly submit: (command: Command) => void;
+  readonly cancelSelection: () => void;
   readonly setSpeed: (speed: SimulationSpeed) => void;
   readonly toggleCheatPanel: () => void;
   readonly toggleCheatMode: (enabled: boolean) => void;
@@ -44,13 +63,37 @@ export interface AppController {
 }
 
 export function createBootstrap(options: BootstrapOptions = {}): AppController {
+  const contentPack = options.contentPack ?? getContentPack();
+  const packErrors = validateContentPack(contentPack);
+  if (packErrors.length > 0) {
+    throw new Error(`Content pack validation failed: ${packErrors.join('; ')}`);
+  }
+  const mapId = options.mapId ?? 'versus-01';
+  const map = findMap(contentPack, mapId);
+  if (map === undefined) {
+    throw new Error(`Content pack is missing map: ${mapId}`);
+  }
+  const registry = createRegistryFromEntries(contentPack.entries);
+  const knownGoods = listByFamily(registry, 'goods').map((good) => good.id);
+  const knownGoodsSet = new Set(knownGoods);
+  const initialStock: StockEntry[] = map.startingStock
+    .filter((entry) => knownGoodsSet.has(entry.goodId))
+    .map((entry) => ({
+      handId: entry.handId,
+      goodId: entry.goodId,
+      quantity: entry.quantity,
+      locked: false,
+    }));
+  const slotRegistry = options.slotRegistry;
+
   let simulation: Simulation = createSimulation({
     seed: options.seed ?? 20261229,
-    mapId: options.mapId ?? 'versus-01',
+    mapId: map.mapId,
+    contentVersion: contentPack.contentVersion,
     enabledSlots: ['command_validation'],
-    initialStock: [
-      { handId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 20, locked: false },
-    ],
+    initialStock,
+    knownGoods,
+    ...(slotRegistry !== undefined ? { slotRegistry } : {}),
   });
   let clock = createClock(1);
   let currentSnapshot = buildSnapshot(simulation);
@@ -72,8 +115,9 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     return changed;
   }
 
+  /** Enqueue only; validation and execution happen on the clock-driven tick boundary (ADR-0004 #2). */
   function submit(command: Command): void {
-    simulation = simulation.submit(command).step();
+    simulation = simulation.submit(command);
     currentSnapshot = buildSnapshot(simulation);
     publish(true);
   }
@@ -83,7 +127,16 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     speed: () => clock.speed,
     cheatPanelOpen: () => cheatPanelOpen,
     saveStatus: () => saveStatus,
+    map: () => map,
+    contentPack: () => contentPack,
     submit,
+    cancelSelection() {
+      submit({
+        commandId: simulation.commandQueue.nextCommandId,
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'NOOP',
+      });
+    },
     setSpeed(speed) {
       clock = setClockSpeed(clock, speed);
       audio.play('ui.speed');
@@ -120,24 +173,39 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       notify();
     },
     load() {
-      const save = storage?.load() ?? null;
-      if (save === null) {
+      const result = storage?.read() ?? { status: 'missing' as const };
+      if (result.status === 'missing') {
         saveStatus = 'ui.hud.save_status_missing';
         notify();
         return;
       }
-      simulation = restoreSimulation(save);
-      clock = setClockSpeed(clock, save.settings.speed);
-      currentSnapshot = buildSnapshot(simulation);
-      throttle.reset();
-      saveStatus = 'ui.hud.save_status_loaded';
-      publish(true);
+      if (result.status === 'invalid') {
+        saveStatus = 'ui.hud.save_status_invalid';
+        notify();
+        return;
+      }
+      try {
+        // Build the next snapshot before replacing the active simulation so corrupt saves never break the loop.
+        const restored = restoreSimulation(result.save, slotRegistry);
+        const nextSnapshot = buildSnapshot(restored);
+        simulation = restored;
+        clock = setClockSpeed(clock, result.save.settings.speed);
+        currentSnapshot = nextSnapshot;
+        throttle.reset();
+        saveStatus = 'ui.hud.save_status_loaded';
+        publish(true);
+      } catch {
+        saveStatus = 'ui.hud.save_status_invalid';
+        notify();
+      }
     },
     advance(elapsedMs) {
       const result = advanceTicks(clock, elapsedMs);
-      clock = result.clock;
-      if (result.ticks <= 0) return false;
-      for (let index = 0; index < result.ticks; index += 1) {
+      const capped = result.ticks > MAX_CATCH_UP_TICKS;
+      clock = capped ? { speed: result.clock.speed, accumulatorMs: 0 } : result.clock;
+      const ticks = capped ? MAX_CATCH_UP_TICKS : result.ticks;
+      if (ticks <= 0) return false;
+      for (let index = 0; index < ticks; index += 1) {
         simulation = simulation.step();
       }
       const previous = currentSnapshot;

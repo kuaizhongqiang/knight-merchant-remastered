@@ -1,10 +1,11 @@
 # 逐层验收矩阵与证据状态
 
-> 状态：实时跟踪 · 版本：v0.5 · 更新：2026-12-28
-> 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 口径依据：[测试与基准基线](../TEST_AND_BENCHMARK.md)、[架构](../ARCHITECTURE.md)、[路线图](../ROADMAP.md)
+> 状态：实时跟踪 · 版本：v0.6 · 更新：2026-12-30
+> 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51`、Issue `#122` · 口径依据：[测试与基准基线](../TEST_AND_BENCHMARK.md)、[架构](../ARCHITECTURE.md)、[路线图](../ROADMAP.md)
 > 规则：每条证据必须指向真实命令、测试文件、报告或截图；未运行的检查标 `未运行`，不得标为通过；证据记录最近验证日期与实测值，不使用永不过期的下界写法。
 > 2026-12-28 第三轮修订（Issue `#51`）：按 Q-06/Q-10/Q-15a/Q-15b/Q-17a/Q-17b/Q-20/Q-21/Q-23/Q-24/Q-25 裁决同步验收口径。
 > 2026-12-28 第四轮修订（Issue `#51`）：ADR-0006/0007/0008 已接受（2026-12-28）并生效，同步 B1 阵营/作弊开关、官方修改器与 S3 金币两步链验收口径。
+> 2026-12-30 第五轮修订（Issue `#122`）：按 M1/M2 评审反馈撤回 2026-12-29 的 B1 旧基准数据（步长未推进模拟），以实体入状态且真实推进 220 tick 的重测数据替换；同步 B1/B2/B3 证据状态。
 
 ## 1. 全局门禁
 
@@ -21,9 +22,9 @@
 | 层 | 验收项 | 测试层级 | 状态 | 证据入口 |
 | --- | --- | --- | --- | --- |
 | B0 | 全新克隆一次安装并运行 `pnpm check` | 工程检查 | 已落地（增量维护） | [scripts/check-repo.mjs](../../scripts/check-repo.mjs) 必需文件清单、[package.json](../../package.json)、[CHANGELOG](../../CHANGELOG.md) 基线记录（PR #20，`97b7938`） |
-| B1 | 同初始状态、种子、命令序列得到同状态哈希（含阵营表/`HandId` 归属与作弊开关状态，ADR-0008/ADR-0006 Accepted，Issue `#51`）；存读档继续与不中断一致 | 单元 + 黄金场景 + 存读档一致性 | 未运行 | [simulation-core](../design/systems/simulation-core.md) |
-| B2 | 本体内容、对战地图与任务数据经注册表加载并校验；引用完整性 | 单元 + 内容校验 | 未运行 | [content-registry](../design/systems/content-registry.md) |
-| B3 | 1080p 平移缩放、拾取准确、HUD 节流、资产来源登记 | 浏览器冒烟 + 基准 | 未运行 | [UX_CONTROLS](../UX_CONTROLS.md) |
+| B1 | 同初始状态、种子、命令序列得到同状态哈希（含阵营表/`HandId` 归属与作弊开关状态，ADR-0008/ADR-0006 Accepted，Issue `#51`）；存读档继续与不中断一致 | 单元 + 黄金场景 + 存读档一致性 | 已通过（Issue `#122` 实测） | [simulation-core](../design/systems/simulation-core.md)、§5 2026-12-30 实测记录 |
+| B2 | 本体内容、对战地图与任务数据经注册表加载并校验；引用完整性 | 单元 + 内容校验 | 已通过（Issue `#122` 实测） | [content-registry](../design/systems/content-registry.md)、§5 2026-12-30 实测记录 |
+| B3 | 1080p 平移缩放、拾取准确、HUD 节流、资产来源登记 | 浏览器冒烟 + 基准 | 已通过（Issue `#122` 实测） | [UX_CONTROLS](../UX_CONTROLS.md)、§5 2026-12-30 实测记录 |
 | S1 | 道路连通/断路可辨（4 向连接与斜向阶梯式、自动拼接；Q-23=A 工人施工：规划→施工中→完工，完工后才并入可通行道路图与连通分量）；窄路效率差异归 S4a（M3-06），不在 S1 验收 | 单元 + 浏览器冒烟 | 未运行 | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) |
 | S2 | 材料送达才施工（含 M3-06 基础单位/搬运/建筑工）；取消/返还确定；材料守恒；M3 内按 M3-01→02→03→05→04→06 单向顺序验证 | 单元 + 不变量/属性测试 | 未运行 | [construction](../design/systems/construction.md) |
 | S3 | 原料/道路中断即停工、恢复即继续；无负库存、无凭空增减；含采集与生产链（金币按 Q-20=C 为普通货物，来源链按 Q-20a=A 两步链：金矿资源点→金矿（采集产出中间产物货物）→铸币厂→金币货物；中间产物与金币均登记进 `goods.ts`/`recipes.ts` 并逐件搬运入仓，中间产物命名/数值与配方耗时待 P-4，Issue `#51`）；S3 不验收吃饭，停工原因保持缺料/缺工/断路/满仓不启用食物原因（Q-25=A，Issue `#51`） | 单元 + 黄金场景 + 不变量 | 未运行 | [economy-production](../design/systems/economy-production.md) |
@@ -63,7 +64,7 @@
 | 2026-12-29（M1-03，Issue `#68`） | `pnpm check` | 全绿：7 个测试文件 73 个用例通过（新增 `prng.test.ts` 5 项、`state-hash.test.ts` 3 项，覆盖同种子序列、状态复原、键序无关、RNG/阵营/作弊开关哈希变化）；lint、format:check、typecheck、build 通过 |
 | 2026-12-29（M1-04，Issue `#69`） | `pnpm check` | 全绿：9 个测试文件 81 个用例通过；`tests/golden/bootstrap.test.ts` 显式启用 `command_validation` 槽位，seed=20261229、tick=10 状态哈希 `8ce0fc213a80a050`；`simulation.test.ts` 覆盖槽位固定顺序、未注册跳过、排序稳定、快照冻结 |
 | 2026-12-29（M1-05，Issue `#70`） | `pnpm check` | 全绿：11 个测试文件 85 个用例通过；`tests/golden/save-load.test.ts` 从 tick 7 存读档后继续至 tick 20 与不中断运行逐 tick 哈希一致；`tests/unit/save.test.ts` 覆盖往返、非法输入恢复与 `tests/fixtures/saves/v0-sample.json` 迁移 |
-| 2026-12-29（M1-06，Issue `#71`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；场景 1000 单位、150 建筑、2000 道路、600 库存条目，预热 20 tick + 实测 200 tick；单 tick p50 2.100 ms、p95 3.558 ms、p99 5.008 ms（预算 ≤ 8 ms，通过）；堆增量 12695.1 KB；最终哈希 `8cba565cbf016d8d` |
+| 2026-12-29（M1-06，Issue `#71`，**已撤回**） | `pnpm run bench:tick` | 旧数据无效：循环丢弃 `step()` 返回值，tick 始终为 0，最终哈希 `8cba565cbf016d8d` 为初始状态哈希；实体未进入权威状态。以 2026-12-30 Issue `#122` 重测为准 |
 | 2026-12-29（M1-06，Issue `#71`） | `pnpm check` | 全绿：`check:repo` 检查 M1 必需文件清单（含 `tools/bench-tick.mjs`、黄金场景与迁移样本）；lint、format:check、typecheck、11 测试文件 85 用例、build 通过 |
 | 2026-12-29（M2-00，Issue `#72`） | `pnpm check` | 全绿：12 个单元测试文件 91 个用例通过（新增 `validate-assets.test.ts` 6 项）；`vite build` 通过；`playwright test` 1 用例通过（Chromium 1248，1920×1080）；`check:repo` 检查 140 个文件并校验 `assets.json` |
 | 2026-12-29（M2-01，Issue `#73`） | `pnpm check` + `node tools/validate-content.mjs` | 全绿：13 个单测文件 95 用例通过（新增 `content-registry.test.ts` 4 项）；Playwright 1 用例通过；内容包诊断输出 `contentVersion=base-0.1.0，条目 0，引用 0` |
@@ -71,6 +72,9 @@
 | 2026-12-29（M2-03，Issue `#75`） | `pnpm check` | 全绿：16 个单测文件 108 用例通过（新增 `iso.test.ts` 5 项、`camera.test.ts` 4 项）；Playwright 2 用例通过（新增 `iso-pick.spec.ts` 1080p 平移缩放与点选）；lint、format:check、typecheck、build 全通过 |
 | 2026-12-29（M2-04，Issue `#76`） | `pnpm check` + `pnpm run check:assets` | 全绿：19 个单测文件 117 用例通过（新增 `depth.test.ts` 3 项、`sprite-pool.test.ts` 3 项、`select-runtime-assets.test.ts` 3 项）；Playwright 3 用例通过（新增 `render-smoke.spec.ts`，仅功能与渲染冒烟、留存截图 artifact、不做像素基线）；资产清单 3 条 `planned/placeholder` 校验通过；生产构建虚拟清单只含 `approved` 条目 |
 | 2026-12-29（M2-05，Issue `#77`） | `pnpm check` | 全绿：23 个单测文件 130 用例通过（新增 `throttle.test.ts` 4 项、`input.test.ts` 3 项、`i18n.test.ts` 4 项、`bootstrap.test.ts` 2 项，覆盖键完整、snake_case、UI/app 零中文硬编码与命令同步拒绝）；Playwright 4 用例通过（新增 `hud-smoke.spec.ts`，暂停/调速、拒绝事件可读、存读档、无控制台错误）；CI 单 worker 串行运行 WebGL e2e；lint、format:check、typecheck、build 全通过 |
+
+| 2026-12-30（M1/M2 评审修复，Issue `#122`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；1000 单位、150 建筑、2000 道路共 3150 个简化实体进入权威状态并参与每 tick 哈希，600 库存条目；预热 20 + 实测 200 tick，结束 tick=220；单 tick p50 约 4.3–4.5 ms、p95 约 6.5–6.7 ms、p99 约 7.6–9.4 ms（预算 ≤ 8 ms，通过）；堆增量约 65 MB；最终哈希 `fbbfe25f1d73c127` |
+| 2026-12-30（M1/M2 评审修复，Issue `#122`） | `pnpm check` | 全绿：`check:repo`、lint、format:check、typecheck、单元与黄金场景测试、`vite build`、Playwright 4 用例（含 1080p 无滚动、精确点选、右键/Esc 取消、暂停不入队推进、内容包开局库存）；`node tools/validate-content.mjs` 校验 7 条目 4 引用通过 |
 
 ## 相关文档
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** M2-04: 运行时资产清单过滤（生产构建只选 approved；开发服务器可加载占位与样张）。 */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -76,6 +76,23 @@ export function renderRuntimeAssetsModule(selection) {
   return `export const runtimeAssets = ${JSON.stringify(selection.entries, null, 2)};\nexport const excludedRuntimeAssets = ${JSON.stringify(excluded, null, 2)};\n`;
 }
 
+/** 将生产模式选中的资产文件按原相对路径发射到构建产物目录。 */
+export function emitSelectedAssets(selection, assetRoot, emitFile) {
+  const emitted = new Set();
+  for (const entry of selection.entries) {
+    for (const path of entry.paths) {
+      if (emitted.has(path)) continue;
+      const fullPath = resolve(assetRoot, path);
+      if (!existsSync(fullPath)) {
+        throw new Error(`生产构建缺少已批准资产文件：${path}`);
+      }
+      emitFile({ type: 'asset', fileName: normalizePath(path), source: readFileSync(fullPath) });
+      emitted.add(path);
+    }
+  }
+  return [...emitted];
+}
+
 /** Vite 插件：注入器皿化清单，并在生产构建拒绝任何非 approved 资产进入产物。 */
 export function runtimeAssetsPlugin(options = {}) {
   const { root = process.cwd(), mode = 'production' } = options;
@@ -125,6 +142,7 @@ export function runtimeAssetsPlugin(options = {}) {
           throw new Error(`生产产物包含非 approved 资产：${fileName}`);
         }
       }
+      emitSelectedAssets(selection, root, (asset) => this.emitFile(asset));
     },
   };
 }

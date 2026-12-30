@@ -1,8 +1,12 @@
 /** 只读快照构建：按稳定 ID 排序并冻结，外部不得修改权威状态。 */
 
+import type { CommandRejectedEvent } from '../contracts/events.ts';
 import type { HudAlert, WorldSnapshot } from '../contracts/snapshot.ts';
 import { sortedHands } from '../contracts/world.ts';
 import { compareStock, type Simulation } from './simulation.ts';
+
+/** 告警按自身条数上限保留，寿命与倍速和暂停无关。 */
+export const ALERT_MAX_COUNT = 8;
 
 function freezeDeep<T>(value: T): T {
   if (Array.isArray(value)) {
@@ -16,7 +20,8 @@ function freezeDeep<T>(value: T): T {
 export function buildSnapshot(simulation: Simulation): WorldSnapshot {
   const { world } = simulation;
   const alerts: HudAlert[] = simulation.events
-    .filter((event) => event.type === 'command_rejected')
+    .filter((event): event is CommandRejectedEvent => event.type === 'command_rejected')
+    .slice(-ALERT_MAX_COUNT)
     .map((event) => ({
       id: `reject:${event.rejection.commandId}:${event.rejection.tick}`,
       severity: 'error',

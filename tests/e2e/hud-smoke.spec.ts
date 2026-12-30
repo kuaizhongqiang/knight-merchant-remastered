@@ -24,7 +24,13 @@ test('HUD 更新、告警可读与拒绝事件可见', async ({ page }) => {
 
   await page.keyboard.press('F10');
   await expect(page.getByTestId('cheat-panel')).toBeVisible();
+  await page.getByTestId('speed-0').click();
+  const tickBeforeSubmit = await page.getByTestId('hud-tick').textContent();
+  // Enqueueing while paused must not advance the world (ADR-0004 #1/#2).
   await page.getByTestId('cheat-apply').click();
+  await expect(page.getByTestId('hud-tick')).toHaveText(tickBeforeSubmit ?? '');
+  await expect(page.getByTestId('hud-alerts')).toContainText('当前没有告警');
+  await page.getByTestId('speed-2').click();
   await expect(page.getByTestId('hud-alert')).toHaveAttribute('data-severity', 'error');
   await expect(page.getByTestId('hud-alert')).toContainText('命令被权威模拟拒绝');
   await expect(page.getByTestId('hud-alert')).toContainText('错误');

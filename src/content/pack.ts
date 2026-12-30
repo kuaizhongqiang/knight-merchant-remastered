@@ -1,5 +1,6 @@
 /** 本体最小内容包：按稳定顺序汇总条目与引用，供注册表校验。 */
 
+import { BASE_NAMESPACE } from '../contracts/ids.ts';
 import { BUILDINGS } from './buildings.ts';
 import { versus01Map } from './maps/versus-01.ts';
 import { tutorial01Mission } from './missions/tutorial-01.ts';
@@ -24,6 +25,12 @@ const REFERENCES: readonly ContentReference[] = [
     to: building.buildingId,
     toFamily: 'buildings' as const,
   })),
+  ...versus01Map.startingStock.map((entry) => ({
+    from: versus01Map.id,
+    family: 'maps' as const,
+    to: entry.goodId,
+    toFamily: 'goods' as const,
+  })),
   {
     from: tutorial01Mission.id,
     family: 'missions',
@@ -33,6 +40,7 @@ const REFERENCES: readonly ContentReference[] = [
 ];
 
 export const baseContentPack: ContentPack = {
+  namespace: BASE_NAMESPACE,
   contentVersion: CONTENT_VERSION,
   entries: [
     ...GOODS,

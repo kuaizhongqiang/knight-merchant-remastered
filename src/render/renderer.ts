@@ -4,7 +4,7 @@ import { getTexture, type Atlas } from './atlas.ts';
 import { sortByDepth, type DepthEntry } from './depth.ts';
 import { FOG_PRESENTATION, getFogCell, type FogState, type FogVisibility } from './fog.ts';
 import { visibleBounds } from './camera.ts';
-import { DEFAULT_ISO, tileToScreen, type IsoDimensions } from './iso.ts';
+import { DEFAULT_ISO, tileToScreen, type IsoDimensions, type TileCoordinate } from './iso.ts';
 import {
   attachLayer,
   createScene,
@@ -27,6 +27,7 @@ export interface RenderFrameInput {
   readonly camera: CameraState;
   readonly fog: FogState;
   readonly entities?: readonly RenderEntity[];
+  readonly selectedTile?: TileCoordinate | null;
 }
 
 export interface RenderFrameStats {
@@ -45,6 +46,24 @@ export interface RendererOptions {
   readonly iso?: IsoDimensions;
 }
 
+interface RenderCache {
+  readonly fogGraphics: Graphics;
+  readonly selectionGraphics: Graphics;
+  camera: CameraState | null;
+  fog: FogState | null;
+  entities: readonly RenderEntity[] | null;
+  selectedTile: TileCoordinate | null | undefined;
+  width: number;
+  height: number;
+  boundsKey: string;
+  orderedTiles: readonly DepthEntry[];
+  fogCounts: Record<FogVisibility, number>;
+  fogVersion: string;
+  lastSpriteSource: 'none' | 'ground';
+  lastEntitySource: 'none' | 'building';
+  entitiesForSprites: readonly RenderEntity[] | null;
+}
+
 export interface RendererState {
   readonly app: Application;
   readonly layers: Readonly<Record<SceneLayer, Container>>;
@@ -52,6 +71,7 @@ export interface RendererState {
   readonly atlas: Atlas;
   readonly spritePool: SpritePool<Sprite>;
   readonly iso: IsoDimensions;
+  readonly cache: RenderCache;
   width: number;
   height: number;
   lastStats: RenderFrameStats;
@@ -69,7 +89,7 @@ function clearLayer(layer: Container, pool: SpritePool<Sprite>): void {
   for (const child of layer.removeChildren()) {
     if (child instanceof Sprite) {
       pool.release(child);
-    } else {
+    } else if (!(child instanceof Graphics)) {
       child.destroy();
     }
   }
@@ -103,6 +123,15 @@ function drawFogDiamond(
   }
 }
 
+function sameTile(
+  left: TileCoordinate | null | undefined,
+  right: TileCoordinate | null | undefined,
+) {
+  if (left === right) return true;
+  if (left === null || left === undefined || right === null || right === undefined) return false;
+  return left.x === right.x && left.y === right.y;
+}
+
 export async function createRenderer(options: RendererOptions): Promise<RendererState> {
   const app = new Application();
   await app.init({
@@ -129,6 +158,10 @@ export async function createRenderer(options: RendererOptions): Promise<Renderer
     sprite.anchor.set(0.5);
     return sprite;
   }, resetSprite);
+  const fogGraphics = new Graphics();
+  const selectionGraphics = new Graphics();
+  containers.fog.addChild(fogGraphics);
+  containers.overlay.addChild(selectionGraphics);
   return {
     app,
     layers: containers,
@@ -138,6 +171,23 @@ export async function createRenderer(options: RendererOptions): Promise<Renderer
     atlas: options.atlas,
     spritePool: pool,
     iso: options.iso ?? DEFAULT_ISO,
+    cache: {
+      fogGraphics,
+      selectionGraphics,
+      camera: null,
+      fog: null,
+      entities: null,
+      selectedTile: undefined,
+      width: options.width,
+      height: options.height,
+      boundsKey: '',
+      orderedTiles: [],
+      fogCounts: { visible: 0, explored: 0, unexplored: 0 },
+      fogVersion: '',
+      lastSpriteSource: 'none',
+      lastEntitySource: 'none',
+      entitiesForSprites: null,
+    },
     width: options.width,
     height: options.height,
     lastStats: {
@@ -151,35 +201,72 @@ export async function createRenderer(options: RendererOptions): Promise<Renderer
 }
 
 export function resize(state: RendererState, width: number, height: number): void {
+  if (state.width === width && state.height === height) return;
   state.width = width;
   state.height = height;
   state.app.renderer.resize(width, height);
+  state.cache.boundsKey = '';
 }
 
+/** 按输入签名复用静态几何与 Graphics，仅脏输入重绘，避免帧循环每帧全量重建。 */
 export function renderFrame(state: RendererState, input: RenderFrameInput): RenderFrameStats {
-  const { camera, fog, entities = [] } = input;
-  clearLayer(state.layers.ground, state.spritePool);
-  clearLayer(state.layers.building, state.spritePool);
-  clearLayer(state.layers.fog, state.spritePool);
-  state.layers.overlay.removeChildren().forEach((child) => child.destroy());
+  const { camera, fog, entities = [], selectedTile = null } = input;
+  const cache = state.cache;
+  const unchanged =
+    cache.camera === camera &&
+    cache.fog === fog &&
+    cache.entities === entities &&
+    sameTile(cache.selectedTile, selectedTile) &&
+    cache.width === state.width &&
+    cache.height === state.height;
+  if (unchanged) return state.lastStats;
 
-  const bounds = visibleBounds(camera, state.width, state.height);
-  const tiles: DepthEntry[] = [];
+  const boundsKey = [
+    camera.x,
+    camera.y,
+    camera.zoom,
+    state.width,
+    state.height,
+    state.iso.halfWidth,
+    state.iso.halfHeight,
+  ].join('|');
+  const cameraChanged = boundsKey !== cache.boundsKey || cache.camera !== camera;
+  const fogChanged = fogChangedFrom(cache, fog, cameraChanged);
+  cache.camera = camera;
+  cache.fog = fog;
+  cache.entities = entities;
+  cache.selectedTile = selectedTile;
+  cache.width = state.width;
+  cache.height = state.height;
+
+  if (cameraChanged) {
+    cache.boundsKey = boundsKey;
+    const bounds = visibleBounds(camera, state.width, state.height, state.iso);
+    const tiles: DepthEntry[] = [];
+    for (let x = bounds.minX; x <= bounds.maxX; x += 1) {
+      for (let y = bounds.minY; y <= bounds.maxY; y += 1) {
+        tiles.push({ id: `tile:${x},${y}`, tile: { x, y }, layerOrder: 0 });
+      }
+    }
+    cache.orderedTiles = sortByDepth(tiles);
+  }
+
+  const orderedTiles = cache.orderedTiles;
   const fogCounts: Record<FogVisibility, number> = {
     visible: 0,
     explored: 0,
     unexplored: 0,
   };
-  const fogGraphics = new Graphics();
   const hw = state.iso.halfWidth * camera.zoom;
   const hh = state.iso.halfHeight * camera.zoom;
 
-  for (let x = bounds.minX; x <= bounds.maxX; x += 1) {
-    for (let y = bounds.minY; y <= bounds.maxY; y += 1) {
-      tiles.push({ id: `tile:${x},${y}`, tile: { x, y }, layerOrder: 0 });
-      const visibility = getFogCell(fog, x, y);
+  if (cameraChanged || fogChanged) {
+    const fogGraphics = cache.fogGraphics;
+    fogGraphics.clear();
+    for (const entry of orderedTiles) {
+      const visibility = getFogCell(fog, entry.tile.x, entry.tile.y);
       fogCounts[visibility] += 1;
-      const center = tileToScreen(x, y, state.iso);
+      const center = tileToScreen(entry.tile.x, entry.tile.y, state.iso);
       drawFogDiamond(
         fogGraphics,
         camera.x + center.x * camera.zoom,
@@ -189,43 +276,76 @@ export function renderFrame(state: RendererState, input: RenderFrameInput): Rend
         visibility,
       );
     }
+    cache.fogCounts = fogCounts;
+  } else {
+    Object.assign(fogCounts, cache.fogCounts);
   }
-  state.layers.fog.addChild(fogGraphics);
 
-  const orderedTiles = sortByDepth(tiles);
-  for (const entry of orderedTiles) {
-    const sprite = state.spritePool.acquire();
-    sprite.texture = getTexture(state.atlas, GROUND_ATLAS_ID) ?? Texture.EMPTY;
-    sprite.visible = true;
-    sprite.scale.set(camera.zoom);
-    const center = tileToScreen(entry.tile.x, entry.tile.y, state.iso);
-    sprite.position.set(camera.x + center.x * camera.zoom, camera.y + center.y * camera.zoom);
-    state.layers.ground.addChild(sprite);
+  const selectionGraphics = cache.selectionGraphics;
+  selectionGraphics.clear();
+  if (selectedTile !== null) {
+    const center = tileToScreen(selectedTile.x, selectedTile.y, state.iso);
+    const cx = camera.x + center.x * camera.zoom;
+    const cy = camera.y + center.y * camera.zoom;
+    selectionGraphics
+      .poly([cx, cy - hh, cx + hw, cy, cx, cy + hh, cx - hw, cy])
+      .fill({ color: 0xd9a94e, alpha: 0.32 })
+      .stroke({ color: 0xf2ce7a, width: 2 });
+  }
+
+  if (cameraChanged || cache.lastSpriteSource !== 'ground') {
+    clearLayer(state.layers.ground, state.spritePool);
+    for (const entry of orderedTiles) {
+      const sprite = state.spritePool.acquire();
+      sprite.texture = getTexture(state.atlas, GROUND_ATLAS_ID) ?? Texture.EMPTY;
+      sprite.visible = true;
+      sprite.scale.set(camera.zoom);
+      const center = tileToScreen(entry.tile.x, entry.tile.y, state.iso);
+      sprite.position.set(camera.x + center.x * camera.zoom, camera.y + center.y * camera.zoom);
+      state.layers.ground.addChild(sprite);
+    }
+    cache.lastSpriteSource = 'ground';
   }
 
   const orderedEntities = sortByDepth(entities);
-  for (const entity of orderedEntities) {
-    if (getFogCell(fog, entity.tile.x, entity.tile.y) === 'unexplored') continue;
-    const sprite = state.spritePool.acquire();
-    sprite.texture = getTexture(state.atlas, entity.atlasId) ?? Texture.EMPTY;
-    sprite.visible = true;
-    sprite.scale.set(camera.zoom);
-    const center = tileToScreen(entity.tile.x, entity.tile.y, state.iso);
-    sprite.position.set(camera.x + center.x * camera.zoom, camera.y + center.y * camera.zoom);
-    state.layers.building.addChild(sprite);
+  const visibleEntities = orderedEntities.filter(
+    (entity) => getFogCell(fog, entity.tile.x, entity.tile.y) !== 'unexplored',
+  );
+  if (
+    cameraChanged ||
+    cache.entitiesForSprites !== entities ||
+    cache.lastEntitySource !== 'building'
+  ) {
+    clearLayer(state.layers.building, state.spritePool);
+    for (const entity of visibleEntities) {
+      const sprite = state.spritePool.acquire();
+      sprite.texture = getTexture(state.atlas, entity.atlasId) ?? Texture.EMPTY;
+      sprite.visible = true;
+      sprite.scale.set(camera.zoom);
+      const center = tileToScreen(entity.tile.x, entity.tile.y, state.iso);
+      sprite.position.set(camera.x + center.x * camera.zoom, camera.y + center.y * camera.zoom);
+      state.layers.building.addChild(sprite);
+    }
+    cache.entitiesForSprites = entities;
+    cache.lastEntitySource = 'building';
   }
 
   const stats: RenderFrameStats = {
     frame: state.lastStats.frame + 1,
-    spriteCount:
-      orderedTiles.length +
-      orderedEntities.filter(
-        (entity) => getFogCell(fog, entity.tile.x, entity.tile.y) !== 'unexplored',
-      ).length,
+    spriteCount: orderedTiles.length + visibleEntities.length,
     fogCells: fogCounts,
     depthOrder: [...orderedTiles.map((entry) => entry.id), ...orderedEntities.map((e) => e.id)],
     layers: [...state.sceneState.attached],
   };
   state.lastStats = stats;
   return stats;
+}
+
+function fogChangedFrom(cache: RenderCache, fog: FogState, cameraChanged: boolean): boolean {
+  if (cameraChanged || cache.fog !== fog) return true;
+  return cache.fogVersion !== fogVersion(fog);
+}
+
+function fogVersion(fog: FogState): string {
+  return `${fog.width}x${fog.height}:${fog.cells.join('')}`;
 }

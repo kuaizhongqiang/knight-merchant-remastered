@@ -32,13 +32,13 @@ function assertSpeed(speed: SimulationSpeed): void {
   }
 }
 
-/** 按调用方给出的真实经过毫秒数推进固定步长时钟；暂停时不改变累加器。 */
+/** 按调用方给出的真实经过毫秒数推进固定步长时钟；不取整以避免不同刷新率下速度漂移。 */
 export function advanceTicks(
   clock: ClockState,
   elapsedMs: number,
 ): { readonly clock: ClockState; readonly ticks: number } {
-  if (!Number.isFinite(elapsedMs) || elapsedMs < 0 || !Number.isInteger(elapsedMs)) {
-    throw new RangeError('elapsedMs 必须是非负有限整数');
+  if (!Number.isFinite(elapsedMs) || elapsedMs < 0) {
+    throw new RangeError('elapsedMs 必须是非负有限数');
   }
   if (clock.speed === 0) {
     return { clock, ticks: 0 };

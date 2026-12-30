@@ -94,8 +94,68 @@ describe('tick 编排与只读快照', () => {
     expect(stepped.events.map((event) => event.type)).toEqual([
       'cheat_mode_changed',
       'cheat_command_executed',
+    ]);
+    expect(stepped.audit.map((event) => event.type)).toEqual([
+      'cheat_mode_changed',
+      'cheat_command_executed',
       'tick_completed',
     ]);
+  });
+
+  it('自定义槽位注册表保留默认命令应用器，且 NOOP 与自定义系统同时生效', () => {
+    let registry = createSlotRegistry();
+    const calls: string[] = [];
+    registry = registerSystem(registry, 'production', () => calls.push('custom'));
+    const enable: Command = {
+      commandId: 1,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'SYSTEM_SET_CHEAT_MODE',
+      payload: { enabled: true },
+    };
+    const setStock: Command = {
+      commandId: 2,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'CHEAT_SET_STOCK',
+      payload: { targetHandId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 17 },
+    };
+    const stepped = createSimulation({ seed: 3, slotRegistry: registry })
+      .submit(enable)
+      .submit(setStock)
+      .step();
+    expect(calls).toEqual(['custom']);
+    expect(stepped.world.stock).toEqual([
+      { handId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 17, locked: false },
+    ]);
+  });
+
+  it('审计流独立于 HUD 事件缓冲，tick 完成事件不挤掉审计记录', () => {
+    let simulation = createSimulation({ seed: 4 });
+    simulation = simulation.submit({
+      commandId: 1,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'SYSTEM_SET_CHEAT_MODE',
+      payload: { enabled: true },
+    });
+    simulation = simulation.step();
+    for (let tick = 0; tick < 300; tick += 1) simulation = simulation.step();
+    expect(simulation.audit.filter((event) => event.type === 'cheat_mode_changed')).toHaveLength(1);
+    expect(simulation.audit.filter((event) => event.type === 'tick_completed')).toHaveLength(301);
+    expect(simulation.events.some((event) => event.type === 'tick_completed')).toBe(false);
+  });
+
+  it('拒绝告警独立于 tick 事件缓冲，不随倍速或暂停过期', () => {
+    const bad: Command = {
+      commandId: 1,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'CHEAT_SET_STOCK',
+      payload: { targetHandId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 1 },
+    };
+    let simulation = createSimulation({ seed: 8 }).submit(bad);
+    simulation = simulation.step();
+    expect(buildSnapshot(simulation).alerts).toHaveLength(1);
+    for (let tick = 0; tick < 300; tick += 1) simulation = simulation.step();
+    expect(buildSnapshot(simulation).alerts).toHaveLength(1);
+    expect(simulation.audit.filter((event) => event.type === 'tick_completed')).toHaveLength(301);
   });
 
   it('确定性 PRNG 状态随 tick 推进', () => {

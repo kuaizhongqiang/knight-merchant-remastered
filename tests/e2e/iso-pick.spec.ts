@@ -1,25 +1,39 @@
 import { expect, test } from '@playwright/test';
 import { gotoApp } from './fixtures.ts';
 
-test('1080p 平移缩放与地块点选', async ({ page }) => {
+test('1080p 统一 PixiJS 视口平移缩放、精确点选与取消选择', async ({ page }) => {
   const capture = await gotoApp(page);
-  const canvas = page.getByTestId('iso-view');
+  const canvas = page.getByTestId('world-view');
   await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute('data-renderer', 'pixi');
   await expect(canvas).toHaveAttribute('data-zoom', '1');
-  await expect(canvas).toHaveAttribute('data-layers', 'ground');
+  await expect(canvas).toHaveAttribute('data-map-id', 'versus-01');
 
   await canvas.hover({ position: { x: 480, y: 270 } });
   await page.mouse.wheel(0, -120);
   await expect(canvas).toHaveAttribute('data-zoom', '1.2');
 
   const cameraXBeforePan = Number(await canvas.getAttribute('data-camera-x'));
-  await canvas.focus();
   await page.keyboard.press('ArrowRight');
   await expect(canvas).toHaveAttribute('data-camera-x', String(cameraXBeforePan - 48));
 
-  await canvas.click({ position: { x: 480, y: 270 } });
-  const selected = await canvas.getAttribute('data-selected-tile');
-  expect(selected).toMatch(/^-?\d+,-?\d+$/);
+  const cameraX = Number(await canvas.getAttribute('data-camera-x'));
+  const cameraY = Number(await canvas.getAttribute('data-camera-y'));
+  const zoom = Number(await canvas.getAttribute('data-zoom'));
+  // Tile (3,4) projects to ((3-4)*32, (3+4)*16); off-center samples must still pick (3,4).
+  const centerX = cameraX + (3 - 4) * 32 * zoom;
+  const centerY = cameraY + (3 + 4) * 16 * zoom;
+  await canvas.click({ position: { x: centerX + 8, y: centerY + 3 } });
+  await expect(canvas).toHaveAttribute('data-selected-tile', '3,4');
+  await canvas.click({ position: { x: centerX - 8, y: centerY - 3 } });
+  await expect(canvas).toHaveAttribute('data-selected-tile', '3,4');
+
+  await page.keyboard.press('Escape');
+  await expect(canvas).toHaveAttribute('data-selected-tile', '');
+  await canvas.click({ position: { x: centerX, y: centerY } });
+  await expect(canvas).toHaveAttribute('data-selected-tile', '3,4');
+  await canvas.click({ position: { x: centerX, y: centerY }, button: 'right' });
+  await expect(canvas).toHaveAttribute('data-selected-tile', '');
 
   await page.keyboard.press('Home');
   await expect(canvas).toHaveAttribute('data-zoom', '1');

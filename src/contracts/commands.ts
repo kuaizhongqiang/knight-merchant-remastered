@@ -70,6 +70,7 @@ export type CommandRejectionReason =
   | 'CHEAT_MODE_DISABLED'
   | 'INVALID_COMMAND'
   | 'INVALID_PAYLOAD'
+  | 'UNKNOWN_GOOD'
   | 'UNKNOWN_COMMAND_TYPE';
 
 export interface CommandRejection {

@@ -53,6 +53,25 @@ describe('模拟时钟', () => {
     expect(advanceTicks(setClockSpeed(createClock(), 4), 50).ticks).toBe(4);
   });
 
+  it('保留小数帧间隔，60 Hz 与 120 Hz 不因取整产生速度漂移', () => {
+    let clock60 = createClock();
+    let clock120 = createClock();
+    let ticks60 = 0;
+    let ticks120 = 0;
+    for (let frame = 0; frame < 60; frame += 1) {
+      const result = advanceTicks(clock60, 1000 / 60);
+      clock60 = result.clock;
+      ticks60 += result.ticks;
+    }
+    for (let frame = 0; frame < 120; frame += 1) {
+      const result = advanceTicks(clock120, 1000 / 120);
+      clock120 = result.clock;
+      ticks120 += result.ticks;
+    }
+    expect(ticks60).toBe(20);
+    expect(ticks120).toBe(20);
+  });
+
   it('拒绝非法速度档与经过时间', () => {
     expect(() => createClock(3 as 1)).toThrow(RangeError);
     expect(() => advanceTicks(createClock(), -1)).toThrow(RangeError);

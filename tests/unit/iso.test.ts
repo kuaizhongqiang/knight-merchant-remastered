@@ -5,11 +5,22 @@ import { pickEntity, pickTile } from '../../src/render/picker.ts';
 import { attachLayer, createScene, detachLayer } from '../../src/render/scene.ts';
 
 describe('等距网格与拾取', () => {
-  it('屏幕与地块坐标往返精确', () => {
+  it('屏幕与地块坐标往返精确，菱形内偏离中心采样仍命中同一地块', () => {
+    const offsets = [
+      [0, 0],
+      [DEFAULT_ISO.halfWidth * 0.4, 0],
+      [-DEFAULT_ISO.halfWidth * 0.4, 0],
+      [0, DEFAULT_ISO.halfHeight * 0.4],
+      [0, -DEFAULT_ISO.halfHeight * 0.4],
+      [DEFAULT_ISO.halfWidth * 0.25, DEFAULT_ISO.halfHeight * 0.25],
+      [-DEFAULT_ISO.halfWidth * 0.25, -DEFAULT_ISO.halfHeight * 0.25],
+    ] as const;
     for (let x = -5; x <= 5; x += 1) {
       for (let y = -5; y <= 5; y += 1) {
         const screen = tileToScreen(x, y);
-        expect(screenToTile(screen.x, screen.y)).toEqual({ x, y });
+        for (const [dx, dy] of offsets) {
+          expect(screenToTile(screen.x + dx, screen.y + dy)).toEqual({ x, y });
+        }
       }
     }
     expect(tileToScreen(0, 0)).toEqual({ x: 0, y: 0 });
@@ -24,14 +35,16 @@ describe('等距网格与拾取', () => {
     expect(pickTile(screenX, screenY, camera)).toEqual({ x: 3, y: 2 });
   });
 
-  it('按稳定 ID 拾取实体', () => {
+  it('按画面最上层深度优先、同深度稳定 ID 拾取实体', () => {
     const camera = createCamera();
     const center = tileToScreen(2, 1);
     const entities = [
       { id: 'b', tileX: 2, tileY: 1, width: 40, height: 40 },
       { id: 'a', tileX: 2, tileY: 1, width: 40, height: 40 },
+      { id: 'front', tileX: 2, tileY: 2, width: 40, height: 40 },
     ];
-    expect(pickEntity(center.x, center.y, entities, camera)?.id).toBe('a');
+    expect(pickEntity(16, 56, entities, camera)?.id).toBe('front');
+    expect(pickEntity(center.x, center.y, entities.slice(0, 2), camera)?.id).toBe('a');
     expect(pickEntity(9999, 9999, entities, camera)).toBeUndefined();
   });
 

@@ -11,8 +11,12 @@ describe('本体最小内容包与地图/任务纯数据', () => {
     expect(validateContentPack(getContentPack())).toEqual([]);
   });
 
-  it('只登记 M2-02 允许的最小集合', () => {
-    expect(listByFamily(createRegistryFromEntries(baseContentPack.entries), 'goods')).toEqual([]);
+  it('登记开局库存所需的 base:wood 货物与最小集合', () => {
+    expect(
+      listByFamily(createRegistryFromEntries(baseContentPack.entries), 'goods').map(
+        (entry) => entry.id,
+      ),
+    ).toEqual(['base:wood']);
     expect(listByFamily(createRegistryFromEntries(baseContentPack.entries), 'recipes')).toEqual([]);
     expect(listByFamily(createRegistryFromEntries(baseContentPack.entries), 'units')).toEqual([]);
     expect(

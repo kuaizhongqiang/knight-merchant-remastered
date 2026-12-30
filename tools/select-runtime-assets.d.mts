@@ -25,6 +25,11 @@ export function selectRuntimeAssetsFile(
   options?: { mode?: 'production' | 'development' },
 ): RuntimeAssetSelection;
 export function renderRuntimeAssetsModule(selection: RuntimeAssetSelection): string;
+export function emitSelectedAssets(
+  selection: RuntimeAssetSelection,
+  assetRoot: string,
+  emitFile: (asset: { type: 'asset'; fileName: string; source: Buffer }) => void,
+): string[];
 export function runtimeAssetsPlugin(options?: {
   root?: string;
   mode?: 'production' | 'development';
