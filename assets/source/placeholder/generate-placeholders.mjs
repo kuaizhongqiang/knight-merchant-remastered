@@ -56,10 +56,12 @@ function writePng(path, width, height, pixelAt) {
 }
 
 const SIZE = 64;
+const GROUND_WIDTH = 64;
+const GROUND_HEIGHT = 32;
 
 function groundPixel(x, y) {
-  const dx = Math.abs(x - (SIZE - 1) / 2) / (SIZE / 2);
-  const dy = Math.abs(y - (SIZE - 1) / 2) / (SIZE / 2);
+  const dx = Math.abs(x - (GROUND_WIDTH - 1) / 2) / (GROUND_WIDTH / 2);
+  const dy = Math.abs(y - (GROUND_HEIGHT - 1) / 2) / (GROUND_HEIGHT / 2);
   if (dx + dy > 1) return [0, 0, 0, 0];
   const border = dx + dy > 0.92;
   return border ? [232, 213, 168, 255] : [104, 136, 84, 255];
@@ -79,7 +81,7 @@ function fogPixel(x, y) {
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
-writePng(resolve(OUT_DIR, 'ground-tile.png'), SIZE, SIZE, groundPixel);
+writePng(resolve(OUT_DIR, 'ground-tile.png'), GROUND_WIDTH, GROUND_HEIGHT, groundPixel);
 writePng(resolve(OUT_DIR, 'building.png'), SIZE, SIZE, buildingPixel);
 writePng(resolve(OUT_DIR, 'fog.png'), SIZE, SIZE, fogPixel);
 console.log('Generated 3 deterministic placeholder PNGs in assets/runtime/placeholder/');

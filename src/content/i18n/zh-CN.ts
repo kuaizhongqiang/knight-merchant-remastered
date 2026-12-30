@@ -3,6 +3,7 @@
 export const zhCN = {
   ui: {
     app: {
+      eyebrow: '骑士与商人 · 技术基线',
       title: '骑士与商人：复刻版',
       subtitle: '修路、搬运、生产、供给、练兵、征战。',
       stack_item: '技术基线',
@@ -29,6 +30,8 @@ export const zhCN = {
       save_status_saved: '已保存',
       save_status_loaded: '已读取',
       save_status_missing: '没有可读存档',
+      save_status_invalid: '存档校验失败',
+      briefing_label: '任务简报',
     },
     cheat: {
       panel_title: '官方修改器',
@@ -64,6 +67,11 @@ export const zhCN = {
     warehouse_full: '仓库已满，货物无法入仓。',
     command_rejected: '命令被权威模拟拒绝，请检查权限与修改器开关。',
     invalid_payload: '命令参数无效，请重新下达。',
+  },
+  mission: {
+    tutorial_01: {
+      briefing: '建立仓库并守住补给线。',
+    },
   },
   content: {
     building: {

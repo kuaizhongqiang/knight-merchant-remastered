@@ -40,6 +40,6 @@ export const versus01Map: MapDef = {
   height: 4,
   tiles: Array.from({ length: 16 }, () => 'base:grass'),
   startingBuildings: [{ buildingId: 'base:warehouse', handId: 'hand:player', x: 0, y: 0 }],
-  startingStock: [],
+  startingStock: [{ handId: 'hand:player', goodId: 'base:wood', quantity: 20 }],
   resourceNodes: [],
 };

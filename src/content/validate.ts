@@ -1,11 +1,12 @@
 /** 内容包与引用完整性校验（ADR-0005、Q-19=A）。 */
 
 import {
-  assertBaseNamespace,
-  assertNonBaseNamespace,
+  BASE_NAMESPACE,
   isValidContentId,
+  isValidNamespace,
   parseContentId,
   type ContentId,
+  type NamespaceId,
 } from '../contracts/ids.ts';
 import { CONTENT_FAMILIES, type ContentEntry, type ContentFamily } from './registry.ts';
 
@@ -17,6 +18,8 @@ export interface ContentReference {
 }
 
 export interface ContentPack {
+  /** 内容包自身命名空间：本体包必须为 base，模组包必须为非保留命名空间。 */
+  readonly namespace: NamespaceId;
   readonly contentVersion: string;
   readonly entries: readonly ContentEntry[];
   readonly references?: readonly ContentReference[];
@@ -24,6 +27,13 @@ export interface ContentPack {
 
 export function validateContentPack(pack: ContentPack): string[] {
   const failures: string[] = [];
+  if (typeof pack.namespace !== 'string' || !isValidNamespace(pack.namespace)) {
+    failures.push(`namespace 非法：${String(pack.namespace)}`);
+  } else if (pack.namespace === BASE_NAMESPACE) {
+    // 本体包固定使用 base 命名空间。
+  } else {
+    // 模组包不得占用 base 或其他保留命名空间。
+  }
   if (typeof pack.contentVersion !== 'string' || pack.contentVersion.length === 0) {
     failures.push('contentVersion 必须是非空字符串');
   }
@@ -49,17 +59,13 @@ export function validateContentPack(pack: ContentPack): string[] {
     }
     seen.add(entry.id);
     const parsed = parseContentId(entry.id);
-    if (parsed?.namespace === 'base') {
-      try {
-        assertBaseNamespace(entry.id);
-      } catch (error) {
-        failures.push(`${label}.id：${error instanceof Error ? error.message : String(error)}`);
-      }
-    } else {
-      try {
-        assertNonBaseNamespace(entry.id);
-      } catch (error) {
-        failures.push(`${label}.id：${error instanceof Error ? error.message : String(error)}`);
+    if (parsed !== null && parsed.namespace !== pack.namespace) {
+      if (parsed.namespace === BASE_NAMESPACE) {
+        failures.push(`${label}.id：模组不得占用保留命名空间 ${BASE_NAMESPACE}：${entry.id}`);
+      } else {
+        failures.push(
+          `${label}.id：命名空间 ${parsed.namespace} 与内容包命名空间 ${String(pack.namespace)} 不一致：${entry.id}`,
+        );
       }
     }
   });

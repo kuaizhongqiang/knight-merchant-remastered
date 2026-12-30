@@ -37,4 +37,22 @@ describe('状态哈希与规范化序列化', () => {
     expect(() => hashWorld({ bad: () => 1 })).toThrow(TypeError);
     expect(() => hashWorld({ bad: Number.NaN })).toThrow(TypeError);
   });
+
+  it('双 32 位 FNV-1a 实现与 64 位 BigInt 参考实现逐位等价', () => {
+    const reference = (text: string): string => {
+      let hash = 0xcbf29ce484222325n;
+      for (let index = 0; index < text.length; index += 1) {
+        hash ^= BigInt(text.charCodeAt(index));
+        hash = (hash * 0x100000001b3n) & 0xffffffffffffffffn;
+      }
+      return hash.toString(16).padStart(16, '0');
+    };
+    for (const size of [0, 1, 7, 64, 513]) {
+      let text = '';
+      for (let index = 0; index < size; index += 1) {
+        text += String.fromCharCode((index * 37 + size * 13) % 65536);
+      }
+      expect(hashWorld(text)).toBe(reference(serializeCanonical(text)));
+    }
+  });
 });

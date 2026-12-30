@@ -36,6 +36,13 @@
 - 模组增删后旧存档的兼容或降级策略；迁移责任归属运行时还是内容包。
 - 实现与测试优先级（首版开发 B1 最小版本与 S1–S6/P、后续开发扩展）。
 
+## 实现口径记录（2026-12-30，Issue #122）
+
+本记录补齐上述开放问题中已在 M1/M2 落地并锁定的两项口径，不修改已接受决策：
+
+- **状态哈希算法**：`serializeCanonical`（键按字典序、数组保序、undefined 视为 null）后逐 UTF-16 码元计算 FNV-1a 64 位哈希，输出 16 位小写十六进制。实现采用双 32 位通道（`Math.imul`）与 BigInt 参考实现逐位等价（见 `tests/unit/state-hash.test.ts`），黄金哈希保持不变；哈希只覆盖权威 `WorldState`，不含渲染/UI 状态，逐 tick 全量计算并纳入 B1 8 ms p95 预算。
+- **存档序列化格式**：明文 JSON（`SaveGame` 纯数据快照，schemaVersion 当前为 1）；`events` 字段保存完整审计事件流（含 `tick_completed`），`deserialize` 先按版本迁移链升级再严格逐项校验，`restoreSimulation` 可接收 `slotRegistry` 以复原已注册系统。
+
 ## 后果（已接受）
 
 - **正面**：回放、测试、调试、存档与模组 ID 有统一契约，减少不可复现问题。

@@ -1,11 +1,11 @@
 /** React composition root: consumes controller, read-only snapshot and message catalog. */
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getMessage } from '../content/index.ts';
 import type { WorldSnapshot } from '../contracts/snapshot.ts';
 import { Hud, type HudSpeed } from '../ui/index.ts';
 import { createBootstrap, type AppController } from './bootstrap.ts';
 import { resolveKeyAction } from './input.ts';
-import { IsoPreview, RenderPreview } from './world-view.tsx';
+import { WorldView } from './world-view.tsx';
 
 export interface AppRootProps {
   readonly controller?: AppController;
@@ -29,7 +29,7 @@ export function AppRoot({ controller }: AppRootProps) {
     let frameId = 0;
     let previous = performance.now();
     const tick = (now: number) => {
-      const elapsed = Math.max(0, Math.round(now - previous));
+      const elapsed = Math.max(0, now - previous);
       previous = now;
       app.advance(elapsed);
       frameId = requestAnimationFrame(tick);
@@ -71,10 +71,12 @@ export function AppRoot({ controller }: AppRootProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [app]);
 
+  const handleCancel = useCallback(() => app.cancelSelection(), [app]);
+
   return (
     <main className="shell">
       <section className="hero" aria-labelledby="page-title">
-        <p className="eyebrow">M2 · BASE</p>
+        <p className="eyebrow">{getMessage('ui.app.eyebrow')}</p>
         <h1 id="page-title">{getMessage('ui.app.title')}</h1>
         <p className="lead">{getMessage('ui.app.subtitle')}</p>
         <Hud
@@ -89,8 +91,7 @@ export function AppRoot({ controller }: AppRootProps) {
           onCheatToggle={(enabled) => app.toggleCheatMode(enabled)}
           onCheatStockApply={(goodId, quantity) => app.applyCheatStock(goodId, quantity)}
         />
-        <IsoPreview translate={getMessage} />
-        <RenderPreview translate={getMessage} />
+        <WorldView translate={getMessage} map={app.map()} onCancel={handleCancel} />
       </section>
 
       <footer className="footer">

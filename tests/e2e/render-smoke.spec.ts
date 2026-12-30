@@ -3,7 +3,7 @@ import { gotoApp } from './fixtures.ts';
 
 test('PixiJS 渲染管线与迷雾层功能冒烟', async ({ page }, testInfo) => {
   const capture = await gotoApp(page);
-  const canvas = page.getByTestId('pixi-view');
+  const canvas = page.getByTestId('world-view');
   await expect(canvas).toBeVisible();
   await expect(canvas).toHaveAttribute('data-renderer', 'pixi');
   await expect(canvas).toHaveAttribute('data-render-frame', '1');
@@ -18,6 +18,7 @@ test('PixiJS 渲染管线与迷雾层功能冒烟', async ({ page }, testInfo) =
   expect(visible).toBeGreaterThan(0);
   expect(explored).toBeGreaterThan(0);
   expect(unexplored).toBeGreaterThan(0);
+  // One warehouse from versus-01 map data; fog covers every rendered ground tile.
   expect(visible + explored + unexplored).toBe(spriteCount - 1);
 
   await expect(canvas).toHaveAttribute('data-scene-layers', 'ground,road,building,fog,overlay');
@@ -26,7 +27,11 @@ test('PixiJS 渲染管线与迷雾层功能冒烟', async ({ page }, testInfo) =
     'placeholder-building,placeholder-fog,placeholder-ground-tile',
   );
 
-  // 仅作渲染非空与 CI artifact 留存，不做像素基线比对（Q-15b=A）。
+  // 1080p first screen must fit without vertical scrolling.
+  const scrollHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(scrollHeight).toBeLessThanOrEqual(1080);
+
+  // Smoke artifact only; no pixel baseline comparison (Q-15b=A).
   const image = await canvas.screenshot({
     path: testInfo.outputPath('render-smoke.png'),
   });

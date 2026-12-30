@@ -148,6 +148,54 @@ describe('命令队列', () => {
     expect(aiCheat.rejections[0]?.reason).toBe('UNAUTHORIZED');
   });
 
+  it('未知命令类型、缺失 payload、超安全整数与未登记货物均产生拒绝事件而非抛异常', () => {
+    const unknown = {
+      commandId: 1,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'UNKNOWN_CMD',
+    } as unknown as Command;
+    const missingPayload = {
+      commandId: 2,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'CHEAT_SET_STOCK',
+    } as unknown as Command;
+    const unsafeQuantity: Command = {
+      commandId: 3,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'CHEAT_SET_STOCK',
+      payload: {
+        targetHandId: LOCAL_PLAYER_HAND_ID,
+        goodId: 'base:wood',
+        quantity: 1e16,
+      },
+    };
+    const unknownGood: Command = {
+      commandId: 4,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'CHEAT_SET_STOCK',
+      payload: {
+        targetHandId: LOCAL_PLAYER_HAND_ID,
+        goodId: 'base:no_such_good' as ContentId,
+        quantity: 5,
+      },
+    };
+    let queue = createCommandQueue();
+    for (const command of [unknown, missingPayload, unsafeQuantity, unknownGood]) {
+      queue = enqueue(queue, command);
+    }
+    const result = validateAndDrain(queue, {
+      ...authority(true),
+      knownGoods: new Set<ContentId>(['base:wood']),
+    });
+    expect(result.rejections.map((rejection) => rejection.reason)).toEqual([
+      'UNKNOWN_COMMAND_TYPE',
+      'INVALID_PAYLOAD',
+      'INVALID_PAYLOAD',
+      'UNKNOWN_GOOD',
+    ]);
+    expect(result.accepted).toEqual([]);
+  });
+
   it('拒绝非法载荷且不修改队列外的状态', () => {
     const badGood: Command = {
       commandId: 1,

@@ -18,7 +18,7 @@ export type TextureLoader = (url: string) => Promise<Texture>;
 
 export function createAtlasManifest(
   entries: readonly { readonly id: string; readonly paths: readonly string[] }[],
-  base = '/',
+  base = './',
 ): AtlasManifest {
   return {
     entries: entries

@@ -1,6 +1,7 @@
 /** 地块与实体拾取：只消费相机投影与只读实体视图，不修改世界状态。 */
 
 import type { CameraState } from './camera.ts';
+import { depthOf } from './depth.ts';
 import {
   DEFAULT_ISO,
   screenToTile,
@@ -28,7 +29,7 @@ export function pickTile(
   return screenToTile(worldX, worldY, iso);
 }
 
-/** 按稳定 ID 顺序返回命中的第一个实体（命中框以地块投影中心为基准）。 */
+/** 按画面最上层（等距深度最大）优先、同深度按稳定 ID 返回命中实体。 */
 export function pickEntity(
   screenX: number,
   screenY: number,
@@ -36,9 +37,12 @@ export function pickEntity(
   camera: CameraState,
   iso: IsoDimensions = DEFAULT_ISO,
 ): PickableEntity | undefined {
-  const sorted = [...entities].sort((left, right) =>
-    left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
-  );
+  const sorted = [...entities].sort((left, right) => {
+    const depthDelta =
+      depthOf({ x: right.tileX, y: right.tileY }) - depthOf({ x: left.tileX, y: left.tileY });
+    if (depthDelta !== 0) return depthDelta;
+    return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
+  });
   for (const entity of sorted) {
     const center = tileToScreen(entity.tileX, entity.tileY, iso);
     const x = camera.x + center.x * camera.zoom;

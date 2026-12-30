@@ -37,7 +37,7 @@ export function screenToTile(
   const a = screenX / iso.halfWidth;
   const b = screenY / iso.halfHeight;
   return {
-    x: Math.floor((b + a) / 2),
-    y: Math.floor((b - a) / 2),
+    x: Math.round((b + a) / 2) + 0,
+    y: Math.round((b - a) / 2) + 0,
   };
 }

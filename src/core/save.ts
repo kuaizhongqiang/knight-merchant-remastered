@@ -4,13 +4,14 @@ import { isCheatCommandType, type Command } from '../contracts/commands.ts';
 import type { DomainEvent } from '../contracts/events.ts';
 import { isValidContentId } from '../contracts/ids.ts';
 import {
+  createDefaultHands,
   findHand,
   isHandId,
   LOCAL_PLAYER_HAND_ID,
   type Hand,
   type HandRole,
 } from '../contracts/world.ts';
-import type { CommandQueue } from './command-queue.ts';
+import { MAX_STOCK_QUANTITY, type CommandQueue } from './command-queue.ts';
 import { assertNonNegativeInt } from './fixed.ts';
 import type { PrngState } from './prng.ts';
 import { createSimulation, SAVE_SCHEMA_VERSION, type Simulation } from './simulation.ts';
@@ -20,6 +21,7 @@ import {
   type SystemSlot,
   type WorldState,
 } from './systems/slots.ts';
+import type { SlotRegistry } from './systems/slots.ts';
 import { hashWorld } from './state-hash.ts';
 
 export { SAVE_SCHEMA_VERSION };
@@ -77,7 +79,7 @@ export function serialize(simulation: Simulation, settings: SaveSettings = { spe
       pending: simulation.commandQueue.pending.map((command) => structuredClone(command)),
       nextCommandId: simulation.commandQueue.nextCommandId,
     },
-    events: structuredClone([...simulation.events]),
+    events: structuredClone([...simulation.audit]),
     settings: { ...settings },
   };
 }
@@ -97,7 +99,8 @@ function validateCommand(
     return;
   }
   if (
-    !isHandId(String(value.handId)) ||
+    typeof value.handId !== 'string' ||
+    !isHandId(value.handId) ||
     findHand(hands, value.handId as Hand['id']) === undefined
   ) {
     errors.push(`${path}.handId 未知或非法`);
@@ -105,25 +108,93 @@ function validateCommand(
   if (!Number.isSafeInteger(value.commandId) || (value.commandId as number) < 0) {
     errors.push(`${path}.commandId 必须是非负安全整数`);
   }
-  const type = String(value.type);
-  if (type !== 'NOOP' && type !== 'SYSTEM_SET_CHEAT_MODE' && !isCheatCommandType(type)) {
-    errors.push(`${path}.type 未知：${type}`);
+  const type = value.type;
+  if (
+    typeof type !== 'string' ||
+    (type !== 'NOOP' && type !== 'SYSTEM_SET_CHEAT_MODE' && !isCheatCommandType(type))
+  ) {
+    errors.push(`${path}.type 未知：${String(type)}`);
     return;
   }
+  // NOOP 命令不带 payload；其余命令必须带完整且类型正确的 payload。
+  if (type === 'NOOP') return;
   if (!isObject(value.payload)) {
     errors.push(`${path}.payload 必须是对象`);
     return;
   }
-  if (type === 'CHEAT_SET_STOCK' || type === 'CHEAT_LOCK_STOCK') {
-    if (!isValidContentId(String(value.payload.goodId))) {
+  const payload = value.payload;
+  if (type === 'SYSTEM_SET_CHEAT_MODE') {
+    if (typeof payload.enabled !== 'boolean') errors.push(`${path}.payload.enabled 必须是布尔值`);
+  } else if (type === 'CHEAT_SET_STOCK' || type === 'CHEAT_LOCK_STOCK') {
+    if (!isValidContentId(String(payload.goodId))) {
       errors.push(`${path}.payload.goodId 不是合法内容 ID`);
     }
     if (
-      !isHandId(String(value.payload.targetHandId)) ||
-      findHand(hands, value.payload.targetHandId as Hand['id']) === undefined
+      typeof payload.targetHandId !== 'string' ||
+      !isHandId(payload.targetHandId) ||
+      findHand(hands, payload.targetHandId as Hand['id']) === undefined
     ) {
       errors.push(`${path}.payload.targetHandId 未知或非法`);
     }
+    if (type === 'CHEAT_SET_STOCK') {
+      if (
+        !Number.isSafeInteger(payload.quantity) ||
+        (payload.quantity as number) < 0 ||
+        (payload.quantity as number) > MAX_STOCK_QUANTITY
+      ) {
+        errors.push(`${path}.payload.quantity 超出合法库存范围`);
+      }
+    } else if (typeof payload.locked !== 'boolean') {
+      errors.push(`${path}.payload.locked 必须是布尔值`);
+    }
+  } else if (type === 'CHEAT_COMPLETE_TICK') {
+    if (
+      typeof payload.targetHandId !== 'string' ||
+      !isHandId(payload.targetHandId) ||
+      findHand(hands, payload.targetHandId as Hand['id']) === undefined
+    ) {
+      errors.push(`${path}.payload.targetHandId 未知或非法`);
+    }
+  }
+}
+
+function validateEvent(value: unknown, errors: string[], path: string): void {
+  if (!isObject(value) || !Number.isSafeInteger(value.tick) || (value.tick as number) < 0) {
+    errors.push(`${path} 结构或 tick 非法`);
+    return;
+  }
+  const type = value.type;
+  if (type === 'command_rejected') {
+    const rejection = value.rejection;
+    if (
+      !isObject(rejection) ||
+      !Number.isSafeInteger(rejection.commandId) ||
+      !Number.isSafeInteger(rejection.tick) ||
+      typeof rejection.handId !== 'string' ||
+      typeof rejection.type !== 'string' ||
+      typeof rejection.reason !== 'string'
+    ) {
+      errors.push(`${path}.rejection 非法`);
+    }
+  } else if (type === 'cheat_mode_changed') {
+    if (typeof value.handId !== 'string' || typeof value.enabled !== 'boolean') {
+      errors.push(`${path} 字段非法`);
+    }
+  } else if (type === 'cheat_command_executed' || type === 'cheat_command_rejected') {
+    if (
+      typeof value.handId !== 'string' ||
+      typeof value.commandType !== 'string' ||
+      !Number.isSafeInteger(value.commandId) ||
+      (type === 'cheat_command_rejected' && typeof value.reason !== 'string')
+    ) {
+      errors.push(`${path} 字段非法`);
+    }
+  } else if (type === 'tick_completed') {
+    if (typeof value.stateHash !== 'string' || !/^[0-9a-f]{16}$/.test(value.stateHash)) {
+      errors.push(`${path}.stateHash 非法`);
+    }
+  } else {
+    errors.push(`${path}.type 未知：${String(type)}`);
   }
 }
 
@@ -157,7 +228,11 @@ export function validateSave(value: unknown): SaveValidationResult {
   if (
     !isObject(rng) ||
     !Number.isInteger(rng.seed) ||
+    (rng.seed as number) < 0 ||
+    (rng.seed as number) > 0xffffffff ||
     !Number.isInteger(rng.value) ||
+    (rng.value as number) < 0 ||
+    (rng.value as number) > 0xffffffff ||
     !Number.isSafeInteger(rng.draws) ||
     (rng.draws as number) < 0
   ) {
@@ -208,22 +283,33 @@ export function validateSave(value: unknown): SaveValidationResult {
   if (!Array.isArray(value.stock)) {
     errors.push('stock 必须是数组');
   } else {
+    const seenStock = new Set<string>();
     value.stock.forEach((entry, index) => {
       if (!isObject(entry)) {
         errors.push(`stock[${index}] 必须是对象`);
         return;
       }
-      if (!isValidContentId(String(entry.goodId))) {
+      if (typeof entry.goodId !== 'string' || !isValidContentId(entry.goodId)) {
         errors.push(`stock[${index}].goodId 不是合法内容 ID`);
       }
       if (
-        !isHandId(String(entry.handId)) ||
+        typeof entry.handId !== 'string' ||
+        !isHandId(entry.handId) ||
         findHand(hands, entry.handId as Hand['id']) === undefined
       ) {
         errors.push(`stock[${index}].handId 未知或非法`);
       }
-      if (!Number.isSafeInteger(entry.quantity) || (entry.quantity as number) < 0) {
-        errors.push(`stock[${index}].quantity 必须是非负安全整数`);
+      if (typeof entry.handId === 'string' && typeof entry.goodId === 'string') {
+        const key = `${entry.handId}|${entry.goodId}`;
+        if (seenStock.has(key)) errors.push(`stock[${index}] 重复库存条目 ${key}`);
+        seenStock.add(key);
+      }
+      if (
+        !Number.isSafeInteger(entry.quantity) ||
+        (entry.quantity as number) < 0 ||
+        (entry.quantity as number) > MAX_STOCK_QUANTITY
+      ) {
+        errors.push(`stock[${index}].quantity 超出合法库存范围`);
       }
       if (typeof entry.locked !== 'boolean') {
         errors.push(`stock[${index}].locked 必须是布尔值`);
@@ -248,6 +334,8 @@ export function validateSave(value: unknown): SaveValidationResult {
   }
   if (!Array.isArray(value.events)) {
     errors.push('events 必须是数组');
+  } else {
+    value.events.forEach((event, index) => validateEvent(event, errors, `events[${index}]`));
   }
   const settings = value.settings;
   if (
@@ -275,14 +363,14 @@ export function deserialize(input: string | unknown): SaveGame {
       ]);
     }
   }
-  const result = validateSave(parsed);
+  const result = migrateSave(parsed);
   if (!result.ok) {
     throw new SaveValidationError(result.errors);
   }
   return result.save;
 }
 
-export function restoreSimulation(save: SaveGame): Simulation {
+export function restoreSimulation(save: SaveGame, slotRegistry?: SlotRegistry): Simulation {
   const validated = validateSave(save);
   if (!validated.ok) {
     throw new SaveValidationError(validated.errors);
@@ -294,6 +382,7 @@ export function restoreSimulation(save: SaveGame): Simulation {
     contentVersion: validated.save.contentVersion,
     hands: validated.save.hands,
     enabledSlots: validated.save.enabledSlots,
+    ...(slotRegistry !== undefined ? { slotRegistry } : {}),
   });
   const world: WorldState = {
     ...simulation.world,
@@ -307,12 +396,57 @@ export function restoreSimulation(save: SaveGame): Simulation {
     pending: validated.save.commandQueue.pending.map((command) => structuredClone(command)),
     nextCommandId: validated.save.commandQueue.nextCommandId,
   };
+  const audit = structuredClone(validated.save.events);
   simulation = {
     ...simulation,
     world,
     commandQueue: queue,
-    events: structuredClone(validated.save.events),
+    events: audit.filter((event) => event.type !== 'tick_completed'),
+    audit,
     stateHash: hashWorld(world),
   };
   return simulation;
+}
+
+export type Migration = (raw: Record<string, unknown>) => Record<string, unknown>;
+
+function migrateV0ToV1(raw: Record<string, unknown>): Record<string, unknown> {
+  return {
+    ...raw,
+    schemaVersion: 1,
+    hands: Array.isArray(raw.hands) && raw.hands.length > 0 ? raw.hands : createDefaultHands(),
+    cheatModeEnabled: raw.cheatModeEnabled === true,
+    enabledSlots: Array.isArray(raw.enabledSlots) ? raw.enabledSlots : [...SYSTEM_SLOTS],
+    commandQueue: raw.commandQueue ?? { pending: [], nextCommandId: 1 },
+    events: raw.events ?? [],
+    settings: raw.settings ?? { speed: 1 },
+  };
+}
+
+export const MIGRATIONS: Readonly<Record<number, Migration>> = {
+  0: migrateV0ToV1,
+};
+
+/** 读档统一走版本迁移链，再执行当前版本严格校验。 */
+export function migrateSave(raw: unknown): SaveValidationResult {
+  if (!isObject(raw)) {
+    return { ok: false, errors: ['存档根必须是对象'] };
+  }
+  let current: Record<string, unknown> = { ...raw };
+  let version = current.schemaVersion;
+  while (typeof version === 'number' && version < SAVE_SCHEMA_VERSION) {
+    const migration = MIGRATIONS[version];
+    if (migration === undefined) {
+      return { ok: false, errors: [`缺少 schema 版本 ${version} → ${version + 1} 的迁移函数`] };
+    }
+    current = migration(current);
+    version = current.schemaVersion;
+  }
+  if (version !== SAVE_SCHEMA_VERSION) {
+    return {
+      ok: false,
+      errors: [`存档 schema 版本过高或非法：${String(version)}，当前支持 ${SAVE_SCHEMA_VERSION}`],
+    };
+  }
+  return validateSave(current);
 }

@@ -1,6 +1,7 @@
 /** 权威模拟编排：固定槽位顺序、命令队列校验、确定性 PRNG 与只读输出。 */
 
 import type { Command } from '../contracts/commands.ts';
+import type { ContentId } from '../contracts/ids.ts';
 import type { DomainEvent } from '../contracts/events.ts';
 import { createDefaultHands, sortedHands, type Hand } from '../contracts/world.ts';
 import {
@@ -25,6 +26,7 @@ import {
 export const SAVE_SCHEMA_VERSION = 1;
 export const DEFAULT_CONTENT_VERSION = 'base-0.1.0';
 export const MAX_EVENTS = 256;
+export const MAX_AUDIT_EVENTS = 1024;
 
 export interface SimulationConfig {
   readonly seed?: number;
@@ -34,12 +36,16 @@ export interface SimulationConfig {
   readonly enabledSlots?: readonly SystemSlot[];
   readonly initialStock?: readonly StockEntry[];
   readonly slotRegistry?: SlotRegistry;
+  readonly knownGoods?: readonly ContentId[];
 }
 
 export interface Simulation {
   readonly world: WorldState;
   readonly commandQueue: CommandQueue;
+  /** 面向 HUD 的领域事件（不含逐 tick 完成事件），避免高频事件挤掉告警与审计。 */
   readonly events: readonly DomainEvent[];
+  /** 完整审计事件流（含 tick_completed），与 HUD 事件缓冲分离。 */
+  readonly audit: readonly DomainEvent[];
   readonly slotRegistry: SlotRegistry;
   readonly stateHash: string;
   submit(command: Command): Simulation;
@@ -111,10 +117,24 @@ function defaultRegistry(): SlotRegistry {
   return registerSystem(createSlotRegistry(), 'command_validation', applyAcceptedCommands);
 }
 
+/** 默认命令应用器始终保留，自定义系统只在其上追加（P1-1）。 */
+function mergeRegistry(custom?: SlotRegistry): SlotRegistry {
+  let registry = defaultRegistry();
+  if (custom !== undefined) {
+    for (const slot of SYSTEM_SLOTS) {
+      for (const handler of custom.handlers[slot]) {
+        registry = registerSystem(registry, slot, handler);
+      }
+    }
+  }
+  return registry;
+}
+
 export function createSimulation(config: SimulationConfig = {}): Simulation {
   const seed = config.seed ?? 1;
   const prng = createPrng(seed);
   const enabledSlots = config.enabledSlots ? [...config.enabledSlots] : [...SYSTEM_SLOTS];
+  const knownGoods = config.knownGoods === undefined ? undefined : new Set(config.knownGoods);
   const world: WorldState = {
     schemaVersion: SAVE_SCHEMA_VERSION,
     contentVersion: config.contentVersion ?? DEFAULT_CONTENT_VERSION,
@@ -132,7 +152,8 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
     world,
     commandQueue: createCommandQueue(),
     events: [],
-    slotRegistry: config.slotRegistry ?? defaultRegistry(),
+    audit: [],
+    slotRegistry: mergeRegistry(config.slotRegistry),
     stateHash: hashWorld(world),
     submit(command) {
       return { ...this, commandQueue: enqueue(this.commandQueue, command) };
@@ -151,6 +172,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
         tick: draft.tick,
         hands: draft.hands,
         cheatModeEnabled: draft.cheatModeEnabled,
+        ...(knownGoods !== undefined ? { knownGoods } : {}),
       });
       draft.cheatModeEnabled = drain.cheatModeEnabled;
 
@@ -169,13 +191,15 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
       runSystemSlots(this.slotRegistry, draft.enabledSlots, draft, context);
       draft.rngState = rngState;
       const stateHash = hashWorld(draft);
-      context.events.push({ tick: draft.tick, type: 'tick_completed', stateHash });
+      const tickCompleted: DomainEvent = { tick: draft.tick, type: 'tick_completed', stateHash };
       const events = [...this.events, ...context.events].slice(-MAX_EVENTS);
+      const audit = [...this.audit, ...context.events, tickCompleted].slice(-MAX_AUDIT_EVENTS);
       return {
         ...this,
         world: draft,
         commandQueue: drain.queue,
         events,
+        audit,
         stateHash,
       };
     },

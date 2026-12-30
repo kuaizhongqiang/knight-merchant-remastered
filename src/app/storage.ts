@@ -9,7 +9,13 @@ import {
 
 export const DEFAULT_SAVE_KEY = 'kmr.save.v1';
 
+export type StorageReadResult =
+  | { readonly status: 'ok'; readonly save: SaveGame }
+  | { readonly status: 'missing' }
+  | { readonly status: 'invalid'; readonly errors: readonly string[] };
+
 export interface StorageAdapter {
+  read(): StorageReadResult;
   load(): SaveGame | null;
   save(save: SaveGame): void;
   clear(): void;
@@ -20,14 +26,21 @@ export function createStorageAdapter(
   key: string = DEFAULT_SAVE_KEY,
 ): StorageAdapter {
   return {
-    load() {
+    read() {
       const raw = storage.getItem(key);
-      if (raw === null) return null;
+      if (raw === null) return { status: 'missing' };
       try {
-        return deserialize(raw);
-      } catch {
-        return null;
+        return { status: 'ok', save: deserialize(raw) };
+      } catch (error) {
+        return {
+          status: 'invalid',
+          errors: [error instanceof Error ? error.message : String(error)],
+        };
       }
+    },
+    load() {
+      const result = this.read();
+      return result.status === 'ok' ? result.save : null;
     },
     save(save) {
       storage.setItem(key, JSON.stringify(save));

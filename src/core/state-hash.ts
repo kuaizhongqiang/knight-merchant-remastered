@@ -55,13 +55,21 @@ function writeCanonical(value: unknown, parts: string[]): void {
   }
 }
 
-/** FNV-1a 64 位哈希，返回 16 位小写十六进制字符串。 */
+/**
+ * FNV-1a 64 位哈希，返回 16 位小写十六进制字符串。
+ * 用双 32 位通道（Math.imul）实现，与 BigInt 逐字符乘法逐位等价，避免每字符 BigInt 分配。
+ */
 export function hashWorld(world: unknown): string {
   const canonical = serializeCanonical(world);
-  let hash = 0xcbf29ce484222325n;
+  let lo = 0x84222325;
+  let hi = 0xcbf29ce4;
   for (let index = 0; index < canonical.length; index += 1) {
-    hash ^= BigInt(canonical.charCodeAt(index));
-    hash = (hash * 0x100000001b3n) & 0xffffffffffffffffn;
+    lo = (lo ^ canonical.charCodeAt(index)) >>> 0;
+    // prime = 0x100000001b3 = hiPrime * 2^32 + loPrime
+    const loProduct = lo * 0x1b3;
+    const carry = Math.floor(loProduct / 0x100000000);
+    hi = (Math.imul(hi, 0x1b3) + carry + lo * 0x100) >>> 0;
+    lo = Math.imul(lo, 0x1b3) >>> 0;
   }
-  return hash.toString(16).padStart(16, '0');
+  return hi.toString(16).padStart(8, '0') + lo.toString(16).padStart(8, '0');
 }
