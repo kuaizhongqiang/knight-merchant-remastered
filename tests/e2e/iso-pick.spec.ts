@@ -38,8 +38,8 @@ test('1080p 统一 PixiJS 视口平移缩放、精确点选与取消选择', asy
   // Out-of-map tiles (N5) must not become selected.
   await canvas.click({ position: { x: centerX, y: centerY } });
   await expect(canvas).toHaveAttribute('data-selected-tile', '3,3');
-  const outsideX = cameraX + (3 - 4) * 32 * zoom;
-  const outsideY = cameraY + (3 + 4) * 16 * zoom;
+  const outsideX = cameraX + (-1 - 5) * 32 * zoom;
+  const outsideY = cameraY + (-1 + 5) * 16 * zoom;
   await canvas.click({ position: { x: outsideX, y: outsideY } });
   await expect(canvas).toHaveAttribute('data-selected-tile', '');
 

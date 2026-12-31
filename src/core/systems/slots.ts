@@ -5,6 +5,7 @@ import type { DomainEvent } from '../../contracts/events.ts';
 import type { ContentId } from '../../contracts/ids.ts';
 import type { Hand, HandId } from '../../contracts/world.ts';
 import type { DomainState } from '../domain.ts';
+import type { GameModeState } from '../mode/game-mode.ts';
 import type { PrngState } from '../prng.ts';
 
 export const SYSTEM_SLOTS = [
@@ -42,6 +43,8 @@ export interface WorldState {
   nextEntityId: number;
   /** 由 M3 起初始化的领域状态；M1/M2 空地图场景保持 undefined 以维持既有黄金哈希。 */
   domain?: DomainState;
+  /** M7 模式与胜负状态；未启用模式的对局保持 undefined 以维持既有黄金哈希。 */
+  mode?: GameModeState;
 }
 
 export interface SystemContext {

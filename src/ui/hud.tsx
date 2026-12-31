@@ -1,7 +1,8 @@
 /** HUD consumes read-only snapshots and command callbacks; all copy via translate keys. */
-import { useState } from 'react';
 import type { WorldSnapshot } from '../contracts/snapshot.ts';
+import { LOCAL_PLAYER_HAND_ID } from '../contracts/world.ts';
 import { Alerts } from './alerts.tsx';
+import { CheatConsole } from './cheat-console.tsx';
 
 export type HudSpeed = 0 | 1 | 2 | 4;
 
@@ -16,6 +17,11 @@ export interface HudProps {
   readonly onLoad: () => void;
   readonly onCheatToggle: (enabled: boolean) => void;
   readonly onCheatStockApply: (goodId: string, quantity: number) => void;
+  readonly onCheatStockAdjust?: (goodId: string, delta: number) => void;
+  readonly onCheatStockLock?: (goodId: string, locked: boolean) => void;
+  readonly onCheatStockLockToggle?: (goodId: string) => void;
+  readonly onCheatCompleteTick?: () => void;
+  readonly onCheatClose?: () => void;
 }
 
 const SPEED_OPTIONS: readonly { readonly speed: HudSpeed; readonly key: string }[] = [
@@ -36,11 +42,13 @@ export function Hud({
   onLoad,
   onCheatToggle,
   onCheatStockApply,
+  onCheatStockAdjust,
+  onCheatStockLock,
+  onCheatStockLockToggle,
+  onCheatCompleteTick,
+  onCheatClose,
 }: HudProps) {
-  const [goodId, setGoodId] = useState('base:wood');
-  const [quantity, setQuantity] = useState(10);
-  const [cheatPanelError, setCheatPanelError] = useState('');
-
+  const ownStock = snapshot.stock.filter((entry) => entry.handId === LOCAL_PLAYER_HAND_ID);
   return (
     <section className="hud" data-testid="hud" aria-label={translate('ui.hud.panel_label')}>
       <div className="hud__row">
@@ -96,14 +104,20 @@ export function Hud({
 
       <div className="hud__stock" data-testid="hud-stock">
         <h2 className="hud__label">{translate('ui.hud.stock_label')}</h2>
-        {snapshot.stock.length === 0 ? (
+        {ownStock.length === 0 ? (
           <p>{translate('ui.hud.stock_empty')}</p>
         ) : (
           <ul>
-            {snapshot.stock.map((entry) => (
-              <li key={`${entry.handId}:${entry.goodId}`}>
+            {ownStock.map((entry) => (
+              <li key={`${entry.handId}:${entry.goodId}`} data-testid={`hud-stock-${entry.goodId}`}>
                 <span>{translate(`content.good.${entry.goodId.split(':')[1] ?? ''}`)} </span>
                 <strong>{entry.quantity}</strong>
+                {entry.locked === true && (
+                  <span data-testid={`hud-locked-${entry.goodId}`}>
+                    {' '}
+                    {translate('ui.cheat.locked_label')}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -113,55 +127,19 @@ export function Hud({
       <Alerts alerts={snapshot.alerts} translate={translate} />
 
       {cheatPanelOpen && (
-        <div className="hud__cheat" data-testid="cheat-panel">
-          <h2>{translate('ui.cheat.panel_title')}</h2>
-          <p>{translate('ui.cheat.hint')}</p>
-          <label className="hud__checkbox">
-            <input
-              type="checkbox"
-              data-testid="cheat-toggle"
-              checked={snapshot.cheatModeEnabled}
-              onChange={(event) => onCheatToggle(event.target.checked)}
-            />
-            {translate('ui.cheat.toggle_label')}
-          </label>
-          <div className="hud__row">
-            <label>
-              {translate('ui.cheat.stock_good_label')}
-              <input
-                type="text"
-                data-testid="cheat-good-id"
-                value={goodId}
-                onChange={(event) => setGoodId(event.target.value)}
-              />
-            </label>
-            <label>
-              {translate('ui.cheat.stock_quantity_label')}
-              <input
-                type="number"
-                data-testid="cheat-quantity"
-                value={quantity}
-                onChange={(event) => setQuantity(Number(event.target.value))}
-              />
-            </label>
-            <button
-              type="button"
-              className="hud__button"
-              data-testid="cheat-apply"
-              onClick={() => {
-                if (!Number.isInteger(quantity) || quantity < 0) {
-                  setCheatPanelError(translate('alert.invalid_payload'));
-                  return;
-                }
-                setCheatPanelError('');
-                onCheatStockApply(goodId, quantity);
-              }}
-            >
-              {translate('ui.cheat.apply_stock_button')}
-            </button>
-          </div>
-          {cheatPanelError && <p className="hud__error">{cheatPanelError}</p>}
-        </div>
+        <CheatConsole
+          snapshot={snapshot}
+          translate={translate}
+          onToggle={onCheatToggle}
+          onSetStock={onCheatStockApply}
+          onAdjustStock={onCheatStockAdjust ?? (() => undefined)}
+          onLockStock={onCheatStockLock ?? (() => undefined)}
+          {...(onCheatStockLockToggle !== undefined
+            ? { onToggleLock: onCheatStockLockToggle }
+            : {})}
+          onCompleteTick={onCheatCompleteTick ?? (() => undefined)}
+          onClose={onCheatClose ?? (() => undefined)}
+        />
       )}
     </section>
   );

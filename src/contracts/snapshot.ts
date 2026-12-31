@@ -18,6 +18,34 @@ export interface StockView {
   readonly handId: HandId;
   readonly goodId: ContentId;
   readonly quantity: number;
+  /** 锁定状态（Q-17b=A）：仅在已锁定时暴露，减少未锁定条目的载荷变化。 */
+  readonly locked?: boolean;
+  readonly lockedQuantity?: number;
+}
+
+export interface SnapshotObjectiveProgress {
+  readonly id: string;
+  readonly progress: number;
+  readonly completed: boolean;
+}
+
+export interface SnapshotVictory {
+  readonly finished: boolean;
+  readonly outcome: 'playing' | 'victory' | 'defeat' | 'draw';
+  readonly winnerHandId: HandId | null;
+  readonly reason: string | null;
+  readonly tick: number | null;
+}
+
+export interface SnapshotMode {
+  readonly kind: 'versus' | 'mission';
+  readonly modeId: string;
+  readonly victory: SnapshotVictory;
+  readonly mission: {
+    readonly missionId: string;
+    readonly currentStepIndex: number;
+    readonly objectives: readonly SnapshotObjectiveProgress[];
+  } | null;
 }
 
 export interface WorldSnapshot {
@@ -34,4 +62,5 @@ export interface WorldSnapshot {
   readonly stock: readonly StockView[];
   readonly alerts: readonly HudAlert[];
   readonly events: readonly DomainEvent[];
+  readonly mode: SnapshotMode | null;
 }

@@ -1,6 +1,6 @@
 # 逐层验收矩阵与证据状态
 
-> 状态：实时跟踪 · 版本：v0.6 · 更新：2026-12-30
+> 状态：实时跟踪 · 版本：v0.9 · 更新：2026-12-31
 > 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51`、Issue `#122`、Issue `#124` · 口径依据：[测试与基准基线](../TEST_AND_BENCHMARK.md)、[架构](../ARCHITECTURE.md)、[路线图](../ROADMAP.md)
 > 规则：每条证据必须指向真实命令、测试文件、报告或截图；未运行的检查标 `未运行`，不得标为通过；证据记录最近验证日期与实测值，不使用永不过期的下界写法。
 > 2026-12-28 第三轮修订（Issue `#51`）：按 Q-06/Q-10/Q-15a/Q-15b/Q-17a/Q-17b/Q-20/Q-21/Q-23/Q-24/Q-25 裁决同步验收口径。
@@ -11,6 +11,9 @@
 > 2026-12-31 第八轮修订（Issue `#90`–`#94`，M5）：S5/S6 招募、饱食/饿死、军备训练、小队阵型士气与确定性战斗落地；新增单元测试与黄金场景 `starvation`/`equipment-chain`/`battle-seed`/`military-economy`（全系统子集槽位）。
 > 2026-12-31 第九轮修订（Issue `#129`–`#142`，M3–M5 评审修复）：存档 schema 升级到 v3 并补齐 v2 样本；`domain` 读档逐项校验；组合根自动派工（道路/施工）；学堂白名单与军队送粮消耗；预留守恒与可用库存；阵营权限与占位互斥；修路任务释放；满仓通知节流；侧身延迟/显式交换状态机；`ticks<=1` 配方边界；施工侧 `warehouse_full` 移除并独立取消返还原因。
 > 2026-12-31 第十轮修订（Issue `#143`–`#146`，M3–M5 评审修复复审）：进食移动不再被 movement 槽位二次推进；取消在建建筑释放关联搬运任务与携带货物；`bench:sim` 补全 M5 领域字段并恢复可复现基准（新增 `--smoke` 冒烟测试接入 `pnpm check`）；取货后退款失败进入 `refunding` 等待且空路径不得提前交付。
+> 2026-12-31 第十一轮修订（Issue `#95`–`#103`，M6/M7）：官方修改器页面（双条件可作弊通道、仓库增减/锁定=下限、1 tick 完成生产与建造、F10 面板）与对战/任务模式（模式/胜负/重开、AI 经济建军与攻击、对战地图、教学任务与目标面板）落地；存档 schema 升至 v4（`mode` 可选字段，v3→v4 迁移不改写既有权威哈希）；新增 M6/M7 单元、黄金场景与浏览器测试。
+> 2026-12-31 第十三轮修订（Issue `#151` 复审、`#159`，M6/M7 最终评审修复）：快捷建造把 `refunding` 搬运工的携带货物作为超出部分退回仓库；AI 指挥官反馈记忆（阻塞选址/道路格与待验证下令）纳入存档 schema v5 与 `bootstrap.load()` 恢复，读档后决策与不中断运行一致；新增读档一致性与 `refunding` 回归测试。
+> 2026-12-31 第十二轮修订（Issue `#149`–`#158`，M6/M7 评审修复）：存档校验补 `lockedQuantity` 与 `mode`（未知任务、目标集合/进度/步索引、`victory` 字段一致性）；任务目标阈值统一为 `requiredCount` 并拒绝条件内重复计数字段；任务模式 `RESIGN` 按 `RESIGN_NOT_ALLOWED` 拒绝；快捷建造结清在途搬运与预留；AI 加入食物自给链、选址/道路失败反馈闭环与阻塞格记忆；HUD 库存只显示本地玩家阵营；修改器相对增减/锁定按排队后目标累积；对局结束冻结世界并把后续命令按 `MATCH_FINISHED` 拒绝、面板禁用。
 
 ## 1. 全局门禁
 
@@ -36,9 +39,9 @@
 | S4 | S4a（M3-06）：基础移动/寻路、搬运/建筑工最小任务、窄路效率差异可观察（已通过 `#83`）；S4b（M4-04）：每格 1 单位、侧身 10 tick、可改道、拥堵深化；无瞬移、无负库存、货物守恒；队列有界与拒绝事件 | 单元 + 不变量/属性测试 | 已通过（S4a `#83`；S4b `#87` 与黄金场景 `crowd`） | [units-movement](../design/systems/units-movement.md)、§5 2026-12-31 M4 记录 |
 | S5 | 金币招募人形单位缺食饿死；食物约束人口；Q-24=A：所有受控人形单位（含开局预置搬运工/建筑工、学堂训练的各职业人员、在训人员与士兵）均需进食，饱食低于 1/4 触发进食、达阈值先完成当前原子取放事务后离岗，建筑停工显示「缺工（用餐）」（Issue `#51`）；Q-25=A：食堂库存/容量与普通搬运补货、军队送粮（`meal.ts`）、食堂无食物有限等待后返岗、M5-02 扩展「缺食物/缺粮」「缺工（用餐）」纳入 S5（M5-02）验证（Issue `#51`） | 单元 + 黄金场景 | 已通过（Issue `#90`–`#91` 实测） | [population-food](../design/systems/population-food.md)、§5 2026-12-31 M5 记录 |
 | S6 | 经济转军队（Q-21=A：兵营以学堂新兵 + 装备训练士兵，装备训练完成时绑定到具体单位）、战损反馈生产；固定种子战斗回放；军事数据与规则按 Q-10 合法核验/研究原版代码提炼后重写（原版细则事实仍待核验，Issue `#51`） | 单元 + 黄金场景 | 已通过（Issue `#92`–`#94` 实测） | [military-combat](../design/systems/military-combat.md)、§5 2026-12-31 M5 记录 |
-| P-对战 | 标准难度 AI 在测试对局中存在真实胜利可能；胜负/存读档/重开不绕过规则；战争迷雾下 AI 仅依据可见信息决策（Q-06=B，Issue `#51`） | 黄金场景 + 浏览器冒烟 | 未运行 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md) |
-| P-任务 | 玩家可通关、无软锁、失败可理解；教学引导可用 | 黄金场景 + 浏览器冒烟 | 未运行 | [mission-mode](../design/systems/mission-mode.md) |
-| 官方修改器 | 可呼出页面（F10，可重绑定）；仓库数量增/减/锁定（锁定=下限）；1 tick 完成生产与建造仍按配方/施工规则结算材料与成本（只跳过计时）；Q-17a=A 按 [ADR-0006（Accepted）](../adr/0006-cheat-command-mode.md)（修订 ADR-0004 第 13 条，2026-12-28 生效）执行：双条件放行（仅「命令带可作弊标记且总开关开启」放行），普通非法命令始终拒绝；总开关默认关闭、授权切换、执行前按当时权威状态校验、残留队列拒绝并记事件；开关状态入存档/状态哈希/回放；Q-17b 已拍板（Issue `#51`） | 单元 + 黄金场景 + 浏览器冒烟 | 未运行 | [cheat-console](../design/systems/cheat-console.md) |
+| P-对战 | 标准难度 AI 在测试对局中存在真实胜利可能；胜负/存读档/重开不绕过规则；战争迷雾下 AI 仅依据可见信息决策（Q-06=B，Issue `#51`） | 单元 + 黄金场景 + 浏览器冒烟 | 已通过（Issue `#99`–`#102` 实测；开局配置与胜负条件为原创近似，待 P-5 试玩核验） | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md)、§5 2026-12-31 M7 记录 |
+| P-任务 | 玩家可通关、无软锁、失败可理解；教学引导可用 | 单元 + 黄金场景 + 浏览器冒烟 | 已通过（Issue `#103` 实测） | [mission-mode](../design/systems/mission-mode.md)、§5 2026-12-31 M7 记录 |
+| 官方修改器 | 可呼出页面（F10，可重绑定）；仓库数量增/减/锁定（锁定=下限）；1 tick 完成生产与建造仍按配方/施工规则结算材料与成本（只跳过计时）；Q-17a=A 按 [ADR-0006（Accepted）](../adr/0006-cheat-command-mode.md)（修订 ADR-0004 第 13 条，2026-12-28 生效）执行：双条件放行（仅「命令带可作弊标记且总开关开启」放行），普通非法命令始终拒绝；总开关默认关闭、授权切换、执行前按当时权威状态校验、残留队列拒绝并记事件；开关状态入存档/状态哈希/回放；Q-17b 已拍板（Issue `#51`） | 单元 + 黄金场景 + 浏览器冒烟 | 已通过（Issue `#95`–`#98` 实测） | [cheat-console](../design/systems/cheat-console.md)、§5 2026-12-31 M6 记录 |
 | 本地化（Q-15a=A） | 文案集中在 `src/content/i18n/zh-CN.ts`（类型化嵌套对象 `as const`，点号分层 + snake_case 键）；静态 import 编译打包、无运行时 fetch/异步回退；`tests/unit/i18n.test.ts` 校验键完整与无硬编码字符串（Issue `#51`） | 单元 + 仓库检查 | 未运行 | [命名与本地化基线](../design/04-naming-i18n.md)、[UX_CONTROLS](../UX_CONTROLS.md) |
 | W-ART | 50%/100%/200% 组合场景可读性评审；来源与许可证登记齐全 | 可读性评审 + 清单核对 | 未运行 | [art-pipeline](art-pipeline.md)、[assets-inventory](assets-inventory.md) |
 | 性能 | 1080p 60 fps；20 Hz 单 tick p95、内存、长稳与分配采样达标 | 基准报告 | 未运行 | [测试与基准基线](../TEST_AND_BENCHMARK.md) 模板 |
@@ -50,6 +53,7 @@
 - 黄金场景显式声明启用的系统子集/槽位；层级集成场景只注册本层所需槽位，M5-05、M7-04 等全链路场景才声明全系统；预期哈希变更须附首个偏离 tick/命令、原因与评审确认，禁止无说明批量刷新（见 [测试与基准基线](../TEST_AND_BENCHMARK.md) §2）。
 - 不变量清单：库存守恒、施工材料守恒、道路连通、队列有界、确定性（同上 §3）。
 - 每新增一个黄金场景，在本表登记场景 ID、输入文件、预期哈希或断言与运行命令。
+- M6/M7 新增场景：`cheat-lock`（锁定下限与存读档回放）、`cheat-instant`（1 tick 完成生产/建造）、`restart`（重开与全新开局哈希一致）、`ai-economy`（AI 经济/金币链/建军固定种子可复现）、`ai-vs-ai`（双 AI 交战确定结果/平局）、`ai-vs-scripted`（标准 AI 对脚本守军取胜）、`versus`（固定命令序列分出胜负）、`mission-walkthrough`（教学任务脚本化通关与存读档一致）。
 
 ## 4. 待接入
 
@@ -90,6 +94,9 @@ construction`/`construction-invariants`/`movement`/`hauling`/`builder-task` 与�
 | 2026-12-31（M5，Issue `#90`–`#94`） | `pnpm check` | 全绿：`check:repo`（323 个文件/314 个文本文件/1577 个本地链接）、`lint`、`format:check`、`typecheck`、66 个测试文件 233 用例（新增 `recruit`/`recruit-queue`/`hunger`/`starvation`/`equipment`/`training`/`combat`/`morale` 与黄金场景 `starvation`/`equipment-chain`/`battle-seed`/`military-economy`）、`vite build`、Playwright 5 用例 |
 | 2026-12-31（M3–M5 评审修复，Issue `#129`–`#142`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、67 个测试文件 257 用例（新增 `review-m3-m5-fixes` 覆盖组合根派工、学堂白名单、军队送粮、双向士气、预留生命周期、阵营权限、占位互斥、任务释放、满仓节流、侧身轨迹、配方边界，以及 `save.test` domain 严格校验与 v2 样本迁移）、`vite build`、Playwright 5 用例 |
 | 2026-12-31（M3–M5 评审修复复审，Issue `#143`–`#146`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、69 个测试文件 263 用例（新增 `review-followup-fixes` 覆盖进食移动槽位去重、取消施工释放搬运任务与携带货物、断路退款等待/空路径不交付，新增 `bench-sim-smoke` 校验 `pnpm run bench:sim --smoke`）、`vite build`、Playwright 5 用例；`military-economy` 黄金场景因进食单位不再被 movement 二次推进，行动时序自首次进食移动起变化（该场景只校验确定性与关键结果，不刷新固定哈希） |
+| 2026-12-31（M6/M7，Issue `#95`–`#103`） | `pnpm check` | 全绿：`check:repo`（378 个文件/369 个文本文件/1575 个本地链接）、`lint`、`format:check`、`typecheck`、84 个测试文件 303 用例（新增 M6 作弊通道/仓库增减/锁定/1 tick 完成与 M7 胜负/重开/AI 经济与攻击/对战/教学任务单元与黄金场景，黄金场景新增 `cheat-lock`/`cheat-instant`/`restart`/`ai-economy`/`ai-vs-ai`/`ai-vs-scripted`/`versus`/`mission-walkthrough`）、`vite build`、Playwright 8 用例（新增 `cheat-console`/`versus`/`mission`，`hud-smoke`/`iso-pick`/`render-smoke` 随 20×12 对战地图与告警调整） |
+| 2026-12-31（M6/M7 评审修复，Issue `#149`–`#158`） | `pnpm check` | 全绿：`check:repo`（382 个文件/373 个文本文件/1575 个本地链接）、`lint`、`format:check`、`typecheck`、88 个测试文件 316 用例（新增 `instant-inflight`/`ai-site-feedback`/`ai-food-sustainability`/`match-freeze` 与 `save`/`mission`/`bootstrap`/`ai-economy` 评审修复回归）、`vite build`、Playwright 8 用例（`versus.spec.ts` 补 HUD 本地库存与终局禁用断言） |
+| 2026-12-31（M6/M7 最终评审修复，Issue `#151` 复审、`#159`） | `pnpm check` | 全绿：`check:repo`（384 个文件/375 个文本文件/1575 个本地链接）、`lint`、`format:check`、`typecheck`、89 个测试文件 320 用例（新增 `ai-commander-save` 与 `bootstrap`/`instant-inflight`/`save` 的 AI 读档一致性及 `refunding` 回归）、`vite build`、Playwright 8 用例 |
 
 ## 相关文档
 

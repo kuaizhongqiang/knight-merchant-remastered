@@ -2,6 +2,7 @@
 import {
   deserialize,
   serialize,
+  type AiCommanderSavedState,
   type SaveGame,
   type SaveSettings,
   type Simulation,
@@ -80,6 +81,7 @@ export function saveSimulation(
   simulation: Simulation,
   adapter: StorageAdapter,
   settings: SaveSettings = { speed: 1 },
+  ai: AiCommanderSavedState | null = null,
 ): void {
-  adapter.save(serialize(simulation, settings));
+  adapter.save(serialize(simulation, settings, ai !== null ? { ai } : {}));
 }

@@ -10,6 +10,14 @@ import {
 } from '../contracts/ids.ts';
 import { CONTENT_FAMILIES, type ContentEntry, type ContentFamily } from './registry.ts';
 
+const MISSION_CONDITION_KINDS = [
+  'stock_at_least',
+  'building_complete',
+  'road_complete',
+  'unit_count',
+  'canteen_food',
+] as const;
+
 export interface ContentReference {
   readonly from: ContentId;
   readonly family: ContentFamily;
@@ -87,6 +95,86 @@ export function validateContentPack(pack: ContentPack): string[] {
             cost.quantity < 1
           ) {
             failures.push(`${label}.${field}[${itemIndex}].quantity：必须是正整数`);
+          }
+        });
+      }
+    }
+    if (entry.family === 'missions') {
+      const mission = entry as unknown as Record<string, unknown>;
+      if (typeof mission.missionId !== 'string' || mission.missionId.length === 0) {
+        failures.push(`${label}.missionId：必须是非空字符串`);
+      }
+      if (typeof mission.mapId !== 'string' || mission.mapId.length === 0) {
+        failures.push(`${label}.mapId：必须是非空字符串`);
+      }
+      if (typeof mission.briefingKey !== 'string' || mission.briefingKey.length === 0) {
+        failures.push(`${label}.briefingKey：必须是非空字符串`);
+      }
+      if (!Array.isArray(mission.objectives) || mission.objectives.length === 0) {
+        failures.push(`${label}.objectives：至少需要一个目标且必须为数组`);
+      } else {
+        const seenObjectiveIds = new Set<string>();
+        mission.objectives.forEach((objective, objectiveIndex) => {
+          const objectiveLabel = `${label}.objectives[${objectiveIndex}]`;
+          if (objective === null || typeof objective !== 'object') {
+            failures.push(`${objectiveLabel}：必须是对象`);
+            return;
+          }
+          const item = objective as Record<string, unknown>;
+          if (typeof item.id !== 'string' || item.id.length === 0) {
+            failures.push(`${objectiveLabel}.id：必须是非空字符串`);
+          } else if (seenObjectiveIds.has(item.id)) {
+            failures.push(`${objectiveLabel}.id：目标 ID 重复 ${item.id}`);
+          } else {
+            seenObjectiveIds.add(item.id);
+          }
+          if (typeof item.titleKey !== 'string' || item.titleKey.length === 0) {
+            failures.push(`${objectiveLabel}.titleKey：必须是非空字符串`);
+          }
+          if (typeof item.hintKey !== 'string' || item.hintKey.length === 0) {
+            failures.push(`${objectiveLabel}.hintKey：必须是非空字符串`);
+          }
+          if (
+            typeof item.requiredCount !== 'number' ||
+            !Number.isSafeInteger(item.requiredCount) ||
+            item.requiredCount < 1
+          ) {
+            failures.push(`${objectiveLabel}.requiredCount：必须是正整数`);
+          }
+          const condition = item.condition;
+          if (condition === null || typeof condition !== 'object') {
+            failures.push(`${objectiveLabel}.condition：必须是对象`);
+            return;
+          }
+          const cond = condition as Record<string, unknown>;
+          if (
+            typeof cond.kind !== 'string' ||
+            !(MISSION_CONDITION_KINDS as readonly string[]).includes(cond.kind)
+          ) {
+            failures.push(`${objectiveLabel}.condition.kind：未知条件原语`);
+            return;
+          }
+          if ('count' in cond || 'quantity' in cond) {
+            failures.push(
+              `${objectiveLabel}.condition：阈值只由 requiredCount 定义，条件内不得重复 count/quantity`,
+            );
+          }
+          if (cond.kind === 'stock_at_least') {
+            if (typeof cond.goodId !== 'string' || !isValidContentId(cond.goodId)) {
+              failures.push(`${objectiveLabel}.condition.goodId：不是合法内容 ID`);
+            }
+          } else if (cond.kind === 'building_complete') {
+            if (typeof cond.buildingId !== 'string' || !isValidContentId(cond.buildingId)) {
+              failures.push(`${objectiveLabel}.condition.buildingId：不是合法内容 ID`);
+            }
+          } else if (cond.kind === 'road_complete') {
+            // 阈值只由 requiredCount 定义。
+          } else if (cond.kind === 'unit_count') {
+            if (typeof cond.unitId !== 'string' || !isValidContentId(cond.unitId)) {
+              failures.push(`${objectiveLabel}.condition.unitId：不是合法内容 ID`);
+            }
+          } else if (cond.kind === 'canteen_food') {
+            // 阈值只由 requiredCount 定义。
           }
         });
       }

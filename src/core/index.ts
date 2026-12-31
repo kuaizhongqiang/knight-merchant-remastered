@@ -1,4 +1,5 @@
 export * from './data.ts';
+export * from './cheat/index.ts';
 export * from './domain.ts';
 export * from './clock.ts';
 export * from './command-queue.ts';
@@ -6,6 +7,9 @@ export * from './prng.ts';
 export * from './fixed.ts';
 export * from './state-hash.ts';
 export * from './systems/slots.ts';
+export * from './mode/index.ts';
+export * from './ai/index.ts';
+export * from './mission/index.ts';
 export * from './simulation.ts';
 export * from './snapshot.ts';
 export * from './save.ts';

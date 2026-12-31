@@ -3,7 +3,7 @@
 import { BASE_NAMESPACE } from '../contracts/ids.ts';
 import { BUILDINGS } from './buildings.ts';
 import { versus01Map } from './maps/versus-01.ts';
-import { tutorial01Mission } from './missions/tutorial-01.ts';
+import { MISSIONS, tutorial01Mission } from './missions/tutorial-01.ts';
 import { GOODS } from './goods.ts';
 import { RECIPES } from './recipes.ts';
 import { TERRAIN } from './terrain.ts';
@@ -31,25 +31,57 @@ const REFERENCES: readonly ContentReference[] = [
     to: entry.goodId,
     toFamily: 'goods' as const,
   })),
+  ...(versus01Map.startingUnits ?? []).map((unit) => ({
+    from: versus01Map.id,
+    family: 'maps' as const,
+    to: unit.unitId,
+    toFamily: 'units' as const,
+  })),
   {
     from: tutorial01Mission.id,
     family: 'missions',
     to: versus01Map.id,
     toFamily: 'maps',
   },
+  ...tutorial01Mission.objectives.flatMap((objective): readonly ContentReference[] => {
+    const condition = objective.condition;
+    if (condition.kind === 'stock_at_least') {
+      return [
+        {
+          from: tutorial01Mission.id,
+          family: 'missions',
+          to: condition.goodId,
+          toFamily: 'goods',
+        },
+      ];
+    }
+    if (condition.kind === 'building_complete') {
+      return [
+        {
+          from: tutorial01Mission.id,
+          family: 'missions',
+          to: condition.buildingId,
+          toFamily: 'buildings',
+        },
+      ];
+    }
+    if (condition.kind === 'unit_count') {
+      return [
+        {
+          from: tutorial01Mission.id,
+          family: 'missions',
+          to: condition.unitId,
+          toFamily: 'units',
+        },
+      ];
+    }
+    return [];
+  }),
 ];
 
 export const baseContentPack: ContentPack = {
   namespace: BASE_NAMESPACE,
   contentVersion: CONTENT_VERSION,
-  entries: [
-    ...GOODS,
-    ...RECIPES,
-    ...UNITS,
-    ...BUILDINGS,
-    ...TERRAIN,
-    versus01Map,
-    tutorial01Mission,
-  ],
+  entries: [...GOODS, ...RECIPES, ...UNITS, ...BUILDINGS, ...TERRAIN, versus01Map, ...MISSIONS],
   references: REFERENCES,
 };

@@ -30,6 +30,7 @@ describe('本体最小内容包与地图/任务纯数据', () => {
       'base:plank_recipe',
       'base:flour_recipe',
       'base:bread_recipe',
+      'base:farm_recipe',
       'base:gold_recipe',
       'base:iron_recipe',
       'base:weapon_recipe',

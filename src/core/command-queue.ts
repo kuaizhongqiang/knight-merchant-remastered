@@ -9,6 +9,7 @@ import {
 import type { DomainEvent } from '../contracts/events.ts';
 import { isValidContentId, type ContentId } from '../contracts/ids.ts';
 import { findHand, type Hand, type HandId } from '../contracts/world.ts';
+import type { GameModeKind } from './mode/game-mode.ts';
 
 const KNOWN_COMMAND_TYPES = new Set<string>([
   'NOOP',
@@ -25,6 +26,7 @@ const KNOWN_COMMAND_TYPES = new Set<string>([
   'CANCEL_RECRUIT',
   'FORM_SQUAD',
   'ORDER_ATTACK',
+  'RESIGN',
 ]);
 
 /** 库存数量的业务上限，防止安全整数溢出破坏定点与存档一致性。 */
@@ -41,6 +43,10 @@ export interface CommandAuthority {
   readonly cheatModeEnabled: boolean;
   /** 由组合根注入的内容层已登记货物集合；core 不直接依赖 content 层。 */
   readonly knownGoods?: ReadonlySet<ContentId>;
+  /** 当前对局模式；任务模式下 RESIGN 不被允许。 */
+  readonly modeKind?: GameModeKind;
+  /** 对局已结束：所有命令在终局冻结期间按 MATCH_FINISHED 拒绝。 */
+  readonly matchFinished?: boolean;
 }
 
 export interface DrainResult {
@@ -89,12 +95,14 @@ function validatePayload(
 ): CommandRejectionReason | null {
   if (
     command.type !== 'NOOP' &&
+    command.type !== 'RESIGN' &&
     (command.payload === null || typeof command.payload !== 'object')
   ) {
     return 'INVALID_PAYLOAD';
   }
   switch (command.type) {
     case 'NOOP':
+    case 'RESIGN':
       return null;
     case 'SYSTEM_SET_CHEAT_MODE':
       return typeof command.payload.enabled === 'boolean' ? null : 'INVALID_PAYLOAD';
@@ -190,6 +198,12 @@ function validateCommand(
   }
   if (findHand(authority.hands, command.handId) === undefined) {
     return 'UNKNOWN_HAND';
+  }
+  if (authority.matchFinished === true) {
+    return 'MATCH_FINISHED';
+  }
+  if (command.type === 'RESIGN' && authority.modeKind === 'mission') {
+    return 'RESIGN_NOT_ALLOWED';
   }
   if (command.type === 'SYSTEM_SET_CHEAT_MODE') {
     if (isLocalPlayerHand(authority.hands, command.handId) === undefined) {

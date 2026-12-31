@@ -316,7 +316,7 @@ export function advanceHaulTask(
       // 军队送粮成功：该件面包在送达时直接消耗，不写回仓库库存。
     } else if (targetBuilding !== undefined) {
       const info = data.buildings.get(targetBuilding.buildingId);
-      if (info?.role === 'canteen') {
+      if (targetBuilding.status === 'complete' && info?.role === 'canteen') {
         if (targetBuilding.foodStock >= targetBuilding.foodCapacity) {
           failure = 'warehouse_full';
         } else {
