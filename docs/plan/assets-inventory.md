@@ -55,8 +55,11 @@
 | --- | --- | --- |
 | `workBuild` | 施工/修路（builder） | 6 |
 | `workChop` | 伐木（woodcutter） | 6 |
-| `workFarm` | 耕作（farmer） | 6 |
 | `workMine` | 采矿（miner） | 6 |
+| `sowSeeds` | 撒种子（farmer） | 6 |
+| `harvest` | 收割（farmer） | 6 |
+| `pickGrapes` | 摘葡萄（farmer） | 6 |
+| `harvestGrapes` | 采葡萄（farmer） | 6 |
 
 **战斗动作（每方向帧数，方向数 8）**
 
@@ -109,25 +112,25 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 世界 | 地形与道路 | 14 | 82 | 15.6 MB | 2 | 3.9 MB |
 | 世界 | 建筑 | 13 | 65 | 65.0 MB | 5 | 16.3 MB |
-| 世界 | 人物 | 9 | 3168 | 594.0 MB | 44 | 148.5 MB |
+| 世界 | 人物 | 9 | 3312 | 621.0 MB | 46 | 155.3 MB |
 | 世界 | 货物 | 11 | 22 | 1.4 MB | 1 | 352.0 KB |
 | 界面 | 图标 | 60 | 60 | 1.8 MB | 1 | 456.0 KB |
 | 界面 | 字体与文字样式 | 4 | 0 | 0 B | 0 | 0 B |
-| 合计 | 全部资产族 | 111 | 3397 | 677.8 MB | 50 | 169.4 MB |
+| 合计 | 全部资产族 | 111 | 3541 | 704.8 MB | 52 | 176.2 MB |
 
 **按优先级**
 
 | 优先级 | 分期 | 条目数 | 输出帧数 | 说明 |
 | --- | --- | --- | --- | --- |
 | P0 | 首批样张 | 14 | 911 | 1 栋建筑全状态、道路自动拼接全集（含施工中）、carrier+builder、5 个货物图标、菜单与文字样式；评审通过后进入量产 |
-| P1 | 首版量产 | 96 | 2482 | 其余首版内容主键资产与 UI 图标 |
+| P1 | 首版量产 | 96 | 2626 | 其余首版内容主键资产与 UI 图标 |
 | P2 | 后续 | 1 | 4 | 可选环境氛围与后续变体；不阻塞首版 |
 
 **按制作阶段**
 
 | 制作阶段 | 条目数 | 输出帧数 | 说明 |
 | --- | --- | --- | --- |
-| 计划 | 111 | 3397 | 本表全部为纯计划条目（文件尚未产出，不登记 assets.json） |
+| 计划 | 111 | 3541 | 本表全部为纯计划条目（文件尚未产出，不登记 assets.json） |
 | 占位 | 0 | 0 | 本表暂无 |
 | 样张 | 0 | 0 | 本表暂无 |
 | 正式 | 0 | 0 | 本表暂无 |
@@ -137,7 +140,7 @@
 
 | 状态 | 条目数 | 输出帧数 |
 | --- | --- | --- |
-| 计划 | 108 | 3393 |
+| 计划 | 108 | 3537 |
 | 待样张校准（可选） | 1 | 4 |
 | 待确认（字体未落地） | 2 | 0 |
 
@@ -158,7 +161,7 @@
 - 图集单页 2048×2048（85% 填充率），按族分包；单页尺寸与格式按 Q-15b=A 留 M8-01 锁定；此处以 2048×2048、85% 填充率粗算；图集按族分包组织。
 - 显存口径：原始 RGBA8 无压缩按 4 B/px；压缩粗算按 1 B/px；压缩按 Basis/KTX2 约 1 B/px 粗算，实际压缩比与 GPU 格式待 M8-01 实测锁定。
 - 标签页显存预算 512.0 MB（536,870,912 B）；1 MB = 1,048,576 B。
-- 结果：全部 111 条、3397 输出帧；原始 RGBA 显存约 677.8 MB（精确 710705152 B），已超 512 MB 标签页预算；压缩粗算约 169.4 MB（精确 177676288 B）；图集页数合计 50 页（按族分包向上取整）。角色动画占原始显存约 87.6%。结论：2× 无压缩不可行，M8-01 需采用 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体格式与压缩比在 M8-01 实测锁定。
+- 结果：全部 111 条、3541 输出帧；原始 RGBA 显存约 704.8 MB（精确 739016704 B），已超 512 MB 标签页预算；压缩粗算约 176.2 MB（精确 184754176 B）；图集页数合计 52 页（按族分包向上取整）。角色动画占原始显存约 88.1%。结论：2× 无压缩不可行，M8-01 需采用 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体格式与压缩比在 M8-01 实测锁定。
 
 ## 6. P0 首批样张完整明细
 
@@ -227,7 +230,7 @@
 | `unit-carrier` | 角色：搬运工 | 人物 | `base:carrier` | 动作集 worker-base（idle4/walk6/carryLong4/carryPlank4/carryHeavy4/carrySack4/carrySmall4/carryOre4/load4/unload4/eat4/collapse4） | 50 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 400 | P0 | 计划 | 计划；待样张校准 |
 | `unit-builder` | 角色：建筑工 | 人物 | `base:builder` | 动作集 worker-base（idle4/walk6/carryLong4/carryPlank4/carryHeavy4/carrySack4/carrySmall4/carryOre4/load4/unload4/eat4/collapse4/workBuild6） | 56 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 448 | P0 | 计划 | 计划；待样张校准 |
 | `unit-woodcutter` | 角色：伐木工 | 人物 | `base:woodcutter` | 动作集 worker-base（idle4/walk6/carryLong4/carryPlank4/carryHeavy4/carrySack4/carrySmall4/carryOre4/load4/unload4/eat4/collapse4/workChop6） | 56 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 448 | P1 | 计划 | 计划；待样张校准 |
-| `unit-farmer` | 角色：农夫 | 人物 | `base:farmer` | 动作集 worker-base（idle4/walk6/carryLong4/carryPlank4/carryHeavy4/carrySack4/carrySmall4/carryOre4/load4/unload4/eat4/collapse4/workFarm6） | 56 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 448 | P1 | 计划 | 计划；待样张校准 |
+| `unit-farmer` | 角色：农夫 | 人物 | `base:farmer` | 动作集 worker-base（idle4/walk6/carryLong4/carryPlank4/carryHeavy4/carrySack4/carrySmall4/carryOre4/load4/unload4/eat4/collapse4/sowSeeds6/harvest6/pickGrapes6/harvestGrapes6） | 74 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 592 | P1 | 计划 | 计划；待样张校准；待确认：葡萄/葡萄园未进入 src/content |
 | `unit-miner` | 角色：矿工 | 人物 | `base:miner` | 动作集 worker-base（idle4/walk6/carryLong4/carryPlank4/carryHeavy4/carrySack4/carrySmall4/carryOre4/load4/unload4/eat4/collapse4/workMine6） | 56 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 448 | P1 | 计划 | 计划；待样张校准 |
 | `unit-soldier` | 角色：士兵 | 人物 | `base:soldier` | 动作集 combat-base（idle4/walk6/attack6/hit4/collapse4） | 24 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 192 | P1 | 计划 | 计划；待样张校准 |
 | `unit-archer` | 角色：弓手 | 人物 | `base:archer` | 动作集 combat-base（idle4/walk6/attack6/hit4/collapse4） | 24 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 192 | P1 | 计划 | 计划；待样张校准 |
@@ -366,6 +369,7 @@
 | F-06 | 道路活跃度压痕与季节/天气变体未计入首版帧数 | 待确认 | ART_DIRECTION 提到连通道路的轻微压痕/活跃度变化与后续可评估的轻量环境氛围；本表首版帧数只计道路 16 掩码 × 规划/施工中/完工，不含活跃度叠加与季节天气变体；是否纳入由样张评审决定（env-cloud-shadow 仅列 P2 可选）。 |
 | F-07 | 队伍色表达方式待样张确认 | 待确认 | ART_DIRECTION 要求用旗帜、盾徽、衣领、屋脊饰带等可替换区域区分阵营（3–4 个高对比低饱和阵营色），不把整个建筑染成队伍色；本表不按 4 阵营重复绘制帧数，默认用可替换区域/染色实现，需在 M8-02 样张确认技术方案。 |
 | F-08 | 面板与控件、音频不进本表 | 已确认 | 面板与控件由 React + DOM/CSS 实现（src/styles/components.css 与 mockups），不是出图资产；音频为独立族，由 M8-03 处理（docs/AUDIO_DIRECTION.md）。本表范围不含二者。 |
+| F-09 | 农民葡萄作业与 src/content 缺口 | 待确认 | 农民（base:farmer）职业动作已细分为撒种子（sowSeeds）、收割（harvest）、摘葡萄（pickGrapes）、采葡萄（harvestGrapes）；但当前 src/content/goods.ts 无 base:grapes、src/content/buildings.ts 无葡萄园/葡萄架建筑，仅 mockups 有葡萄园/葡萄占位（icons.svg 有 icon-grapes），属于非货物/非内容占位。需由策划/P-4 或后续内容 Issue 决定葡萄与葡萄园是否进入首版内容；进入时同步 goods/buildings 并补充对应货物/建筑/资源资产行，本 Issue 不改 src/content。 |
 
 ## 10. 相关文档
 

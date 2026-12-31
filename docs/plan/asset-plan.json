@@ -170,13 +170,25 @@
         "framesPerDirection": 6,
         "label": "伐木（woodcutter）"
       },
-      "workFarm": {
-        "framesPerDirection": 6,
-        "label": "耕作（farmer）"
-      },
       "workMine": {
         "framesPerDirection": 6,
         "label": "采矿（miner）"
+      },
+      "sowSeeds": {
+        "framesPerDirection": 6,
+        "label": "撒种子（farmer）"
+      },
+      "harvest": {
+        "framesPerDirection": 6,
+        "label": "收割（farmer）"
+      },
+      "pickGrapes": {
+        "framesPerDirection": 6,
+        "label": "摘葡萄（farmer）"
+      },
+      "harvestGrapes": {
+        "framesPerDirection": 6,
+        "label": "采葡萄（farmer）"
       }
     },
     "combatActions": {
@@ -2158,9 +2170,12 @@
         "unload": 4,
         "eat": 4,
         "collapse": 4,
-        "workFarm": 6
+        "sowSeeds": 6,
+        "harvest": 6,
+        "pickGrapes": 6,
+        "harvestGrapes": 6
       },
-      "framesPerDirection": 56,
+      "framesPerDirection": 74,
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
@@ -2196,9 +2211,10 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准"
+        "待样张校准",
+        "待确认：葡萄/葡萄园未进入 src/content"
       ],
-      "notes": "8 方向不镜像；worker-base 动作集；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；worker-base 动作集 + 农夫职业动作（撒种子/收割/摘葡萄/采葡萄）；葡萄与葡萄园尚未进入 src/content（仅 mockup 占位），对应资产行待内容登记后补充；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-miner",
@@ -5258,6 +5274,12 @@
       "title": "面板与控件、音频不进本表",
       "status": "已确认",
       "detail": "面板与控件由 React + DOM/CSS 实现（src/styles/components.css 与 mockups），不是出图资产；音频为独立族，由 M8-03 处理（docs/AUDIO_DIRECTION.md）。本表范围不含二者。"
+    },
+    {
+      "id": "F-09",
+      "title": "农民葡萄作业与 src/content 缺口",
+      "status": "待确认",
+      "detail": "农民（base:farmer）职业动作已细分为撒种子（sowSeeds）、收割（harvest）、摘葡萄（pickGrapes）、采葡萄（harvestGrapes）；但当前 src/content/goods.ts 无 base:grapes、src/content/buildings.ts 无葡萄园/葡萄架建筑，仅 mockups 有葡萄园/葡萄占位（icons.svg 有 icon-grapes），属于非货物/非内容占位。需由策划/P-4 或后续内容 Issue 决定葡萄与葡萄园是否进入首版内容；进入时同步 goods/buildings 并补充对应货物/建筑/资源资产行，本 Issue 不改 src/content。"
     }
   ]
 }
