@@ -9,6 +9,7 @@
 > 2026-12-28 第四轮修订（Issue `#51`）：ADR-0006/ADR-0008 已接受，Q-17a 与 Q-26/CON-D4 施工预留契约移入 §3.1；正式引用可作弊双条件放行、总开关与阵营权限规则。
 > 2026-12-31 评审修复（Issue `#129`、`#133`、`#134`、`#138`、`#142`）：组合根接入通用派工与阵营校验；取消施工/拆除道路主动释放工人任务；施工侧 `warehouse_full` 原因移除（满仓仅属生产输出与取消返还），取消返还满仓使用独立原因 `refund_warehouse_full`。
 > 2026-12-31 复审修复（Issue `#144`）：取消在建建筑时同步释放指向该 `building:<id>` 的搬运任务与已取消预留；空手单位回 idle，携带货物退回仓库（满仓则保留并标记原因），避免不变量持续报错与白跑。
+> 2026-12-31 决策归档（Issue `#164`）：首版建筑状态与贴图态定为 6 个基础态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled），`complete + stallReason` 以停工原因叠加表达；`BuildStatus` 不含 `damaged`，受损/废弃与 `haFire` 火叠加列为后续范围、首版不产出、不计帧。9 类停工原因与图标映射见 §7 与 [美术方向](../../ART_DIRECTION.md)。
 
 ## 1. 范围与非目标
 
@@ -76,7 +77,8 @@
 
 ## 7. 界面与可读性
 
-- 建造预览显示占地、入口点与道路连通；建筑状态（地基/施工/运转/停工/损毁）不靠单一颜色或小图标表达（[美术方向](../../ART_DIRECTION.md)、[UX_CONTROLS](../../UX_CONTROLS.md)）。（2026-12-31 Issue `#164`/资产计划 v2.1 注：core `BuildingStatus` 目前无 `damaged` 状态与修复/废弃规则，首版资产计划暂不产出 `damaged` 贴图与 `haFire` 火叠加、不计帧；是否纳入由 `#164` 决策。）
+- **建筑状态与贴图态（Issue `#164` 决策）**：首版 6 个基础贴图态——`foundation`（地基）、`waiting_materials`（待料，缺料等待）、`constructing_wood` / `constructing_stone`（施工中，按 `progress / requiredTicks` 前半/后半映射 core `constructing`）、`complete`（完工/运转）、`stalled`（停工；核心以 `status='stalled'` 或 `complete + stallReason` 表达）。核心 `BuildingStatus` 保持 5 值（`foundation/waiting_materials/constructing/complete/stalled`），**不加入 `damaged`**：受损/废弃与 `haFire` 火叠加为后续范围，首版不产出、不计帧，也不要求触发/修复规则；`ART_DIRECTION.md`、`docs/plan/asset-plan.json`（RS-04、F-10/F-18）与资产表已按此同步。
+- **停工原因 9 类（`StallReason`）**：`no_materials`（缺料：施工 `waiting_materials`）、`no_road`（断路）、`no_worker`（缺工）、`workers_eating`（缺工用餐）、`warehouse_full`（满仓：仅生产/取消返还）、`no_input`（缺生产原料）、`no_food`（缺食物/缺粮：仅食堂供应不足）、`no_equipment`（缺装备：兵营训练）、`no_recruit`（缺新兵：兵营训练）。每类以形状 + 颜色 + 文字区分，不只靠颜色；对应图标 ID 见 [美术方向](../../ART_DIRECTION.md) 与 [UX_CONTROLS](../../UX_CONTROLS.md) §3.1。UI 与美术要求不得少于这 9 类，也不得发明与核心枚举冲突的新原因。
 
 ## 8. 边界与异常
 
@@ -124,6 +126,7 @@
 | 2026-12-28 | v0.5 | 第四轮修订（Issue `#51`）：ADR-0006/ADR-0008 已接受，Q-17a 与 Q-26/CON-D4 移入 §3.1；引用可作弊双条件放行、总开关与阵营归属/权限规则 | `#51` |
 | 2026-12-31 | v0.6 | 评审修复：仓库满不作为施工停工原因（保留生产/取消返还并独立取消原因）、道路与建筑占位先占者优先、组合根自动派工、取消施工释放工人任务 | `#129`、`#137`、`#138`、`#142` |
 | 2026-12-31 | v0.7 | 复审修复：取消在建建筑释放关联搬运任务、退回携带货物并保持预留不变量 | `#144` |
+| 2026-12-31 | v0.8 | Issue `#164` 决策归档：首版 6 基础贴图态与 `waiting_materials`/`complete+stallReason` 归属；9 类 `StallReason` 与图标口径统一；`damaged`/`haFire` 列为后续范围、不计帧 | `#164` |
 
 ## 相关文档
 
