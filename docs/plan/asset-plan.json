@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "plan_version": "2.0",
+  "plan_version": "2.1",
   "issue": 161,
   "updated": "2026-12-31",
   "title": "首版美术资产计划表（世界/界面两级结构与维度字典）",
-  "summary": "美术生产路线：Blender 离线 3D 建模 → 风格化渲染 → 2D 精灵图集（AI 仅用于纹理/静态关键图精修，不用于动画帧）；运行时保留 TypeScript + PixiJS。本表是纯计划；assets.json 仍只登记文件已存在的条目。v2.0（2026-12-31，Issue #161）：首版范围/原创替代/排除逐项锁定（releaseScope）、动作字典以原版 13 动作类型为基线按职业取子集、建筑屋内工作/旗/火/烟叠加计入首版帧数并重算。",
+  "summary": "美术生产路线：Blender 离线 3D 建模 → 风格化渲染 → 2D 精灵图集（AI 仅用于纹理/静态关键图精修，不用于动画帧）；运行时保留 TypeScript + PixiJS。本表是纯计划；assets.json 仍只登记文件已存在的条目。v2.1（2026-12-31，Issue #161；复核修复 #174～#181）：首版范围/原创替代/排除逐项锁定（releaseScope）；动作字典以原版 13 动作类型为基线按职业取子集；建筑首版 6 基础贴图态（damaged 与 haFire 待 #164，不计首版帧数）+ 屋内工作叠加（haWork1..5）+ 旗/烟叠加；重算 232 条计划行 / 6556 帧。",
   "source": {
     "contentFiles": [
       "src/content/terrain.ts",
@@ -18,12 +18,12 @@
       "buildings": 28,
       "goods": 30,
       "units": 25,
-      "resourceNodes": 5,
-      "recipes": 23,
+      "resourceNodes": 6,
+      "recipes": 24,
       "maps": 1,
       "missions": 1
     },
-    "note": "terrain/buildings/goods/units/resource-node 全部内容主键纳入计划；recipes/maps/missions 为不可渲染内容键，不进入资产行；#167 起 buildings/goods/units 含原版全集（26 建筑口径 + mint/smelter 我方设计；28 货物 + weapon/grapes 原创；14 平民 + 9 军事 + 既有 soldier/archer 兼容）"
+    "note": "terrain/buildings/goods/units/resource-node 全部内容主键纳入计划；recipes/maps/missions 为不可渲染内容键，不进入资产行；#167 起 buildings/goods/units 含原版全集（26 建筑口径 + mint/smelter 我方设计；28 货物 + weapon/grapes 原创；14 平民 + 9 军事 + 既有 soldier/archer 兼容）；#178 新增煤资源点（资源点 6）与长枪配方（配方 24）"
   },
   "scope": {
     "levels": [
@@ -57,7 +57,7 @@
         "id": "buildings",
         "level": "world",
         "label": "建筑",
-        "scope": "28 类内容键（原版 26 栋口径 + 我方 mint/smelter 原创设计）；固定朝向；7 个基础贴图态（6 语义态，施工拆 hbsWood/hbsStone）+ 屋内工作叠加（haWork1..5 所需子集）+ 附加叠加（旗/火/烟）"
+        "scope": "28 类内容键（原版 26 栋口径 + 我方 mint/smelter 原创设计）；固定朝向；6 个首版基础贴图态（constructing 拆 hbsWood/hbsStone；damaged/haFire 待 #164、不产出不计帧）+ 屋内工作叠加（haWork1..5 所需子集）+ 附加叠加（旗/烟）"
       },
       {
         "id": "characters",
@@ -96,8 +96,8 @@
     ]
   },
   "releaseScope": {
-    "status": "已锁定（2026-12-31，asset-plan v2.0，随 Issue #161 PR 维护者审阅生效）；数值/耗时与样张校准不在本锁定范围（见 RS-06 / lockDecisions）",
-    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；不以“待 P-4 锁定”代替原因。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
+    "status": "已锁定（2026-12-31，asset-plan v2.1，Issue #161；经 #174/#175/#181 复核修订）：首版范围、动作基线与建筑首版贴图态/叠加动画计帧已锁定；仍待确认项统一列于 originalBaseline.lockDecisions.items（数值/耗时、样张校准 F-19/F-20、#164 损毁/火叠加、#163 职业/兵种行为与装备外观 F-12/F-14 等）；资产行 pending 仅保留具体剩余项，不再使用旧的统一 P-4 首版锁定文案",
+    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（样张校准、#165 mockup 图标对齐、金矿链数值待 P-4、#163 获取链、#164 损毁/火叠加决策）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
     "decisions": [
       {
         "id": "RS-01",
@@ -123,8 +123,8 @@
       {
         "id": "RS-04",
         "topic": "建筑动画计帧",
-        "decision": "计入首版：基底 7 状态贴图（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled/damaged，512×512×1）、屋内工作叠加（haWork1..5 所需子集，每子动作 4 帧、256×256）、附加叠加（旗杆 1 帧+旗 4 帧+火 8 帧+烟 4 帧〔仅 9 栋烟囱/炉火建筑〕，256×256）；haIdle 不单列（由旗/烟循环承载）；施工阶段 hbsWood/hbsStone 映射为 constructing_wood/constructing_stone（progress 前半/后半）。",
-        "reason": "原版房屋动画是运转可读性的核心；叠加层独立成行避免整栋 512×512 重绘导致显存爆炸；6 语义态与 9 停工图标为我方设计，原版以 hstEmpty/hstIdle/hstWork + ha* 叠加表达。",
+        "decision": "计入首版：基底 6 贴图态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled，512×512×1）、屋内工作叠加（haWork1..5 所需子集，每子动作 4 帧、256×256）、附加叠加（旗杆 1 帧+旗 4 帧+烟 4 帧〔仅 9 栋烟囱/炉火建筑〕，256×256）；haIdle 不单列（由旗/烟循环承载）；施工阶段 hbsWood/hbsStone 映射为 constructing_wood/constructing_stone（progress 前半/后半）。damaged（损毁）与 haFire（火 8 帧）与 #164 联动，因 core 无 damaged 状态，首版不产出、不计帧（待 #164 决策，若纳入需加回 28 状态帧 + 224 火帧并重算）。",
+        "reason": "原版房屋动画是运转可读性的核心；叠加层独立成行避免整栋 512×512 重绘导致显存爆炸；6 语义态与 9 停工图标为我方设计，原版以 hstEmpty/hstIdle/hstWork + ha* 叠加表达；damaged/haFire 在 #164 未拍板前不预分配美术量（#175）。",
         "issue": "#161、#164、F-18、F-19"
       },
       {
@@ -137,8 +137,8 @@
       {
         "id": "RS-06",
         "topic": "数值与耗时（未锁定，不阻塞资产计划）",
-        "decision": "配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期、样张帧尺寸/锚点/挂点校准仍由 P-4（M0-01）与样张评审锁定。",
-        "reason": "属数值/平衡与样张校准范围，不影响资产条目与动作/建筑维度清单。",
+        "decision": "配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期、资源点采集/生长数值（F-14）、兵种装备外观与轮廓（F-12）、样张帧尺寸/锚点/挂点校准（F-19/F-20）以及 #164 损毁/火叠加决策仍待 P-4（M0-01）或样张评审锁定，均显式列于 lockDecisions.items。",
+        "reason": "属数值/平衡、样张校准与 #164 决策范围，不影响已锁定的资产条目与动作/建筑首版维度清单。",
         "issue": "P-4、M0-01、F-03、F-19"
       },
       {
@@ -322,7 +322,7 @@
       },
       {
         "role": "bowman",
-        "label": "弓手",
+        "label": "长弓手",
         "originalName": "Bowman",
         "contentId": "base:bowman",
         "group": "military",
@@ -392,7 +392,7 @@
       },
       {
         "role": "archer",
-        "label": "弓手",
+        "label": "通用弓手",
         "originalName": "（非原版，我方通用兵种）",
         "contentId": "base:archer",
         "group": "compat",
@@ -1198,7 +1198,7 @@
         "note": "近战攻击复用 work；walk_arm 着甲行军；hit/rout 为原创扩展"
       },
       "militaryRanged": {
-        "label": "军事·弓手",
+        "label": "军事·长弓/通用弓",
         "actions": {
           "walk": 6,
           "walk_arm": 6,
@@ -1388,7 +1388,8 @@
           "foundation"
         ],
         "originalMapping": "场地平整完成 / 未立木架（近似 hbsNoGlyph 地基语义）",
-        "designNote": "我方语义态；原版建造阶段映射"
+        "designNote": "我方语义态；原版建造阶段映射",
+        "firstRelease": true
       },
       {
         "id": "waiting_materials",
@@ -1398,7 +1399,8 @@
           "waiting_materials"
         ],
         "originalMapping": "原版无独立待料状态：hbsWood/hbsStone 施工停滞 + 缺料表现",
-        "designNote": "我方设计语义态"
+        "designNote": "我方设计语义态",
+        "firstRelease": true
       },
       {
         "id": "constructing",
@@ -1409,7 +1411,8 @@
           "constructing_stone"
         ],
         "originalMapping": "hbsWood（先木架）→ hbsStone（后石料）→ hbsDone",
-        "designNote": "原版建造阶段映射：core progress 前半 → constructing_wood，后半 → constructing_stone（我方映射，F-19）"
+        "designNote": "原版建造阶段映射：core progress 前半 → constructing_wood，后半 → constructing_stone（我方映射，F-19）",
+        "firstRelease": true
       },
       {
         "id": "complete",
@@ -1419,7 +1422,8 @@
           "complete"
         ],
         "originalMapping": "hbsDone + hstIdle / hstWork（+ haWork* 叠加）",
-        "designNote": "原版运行态映射；屋内工作/旗/烟/火为叠加层行"
+        "designNote": "原版运行态映射；屋内工作/旗/烟为叠加层行（haFire 随 damaged 待 #164）",
+        "firstRelease": true
       },
       {
         "id": "stalled",
@@ -1429,17 +1433,17 @@
           "stalled"
         ],
         "originalMapping": "hstEmpty（无工人）/ hstIdle（缺料/满仓等待）+ 停工原因图标",
-        "designNote": "我方设计语义态（9 类停工原因图标，形状+颜色区分）"
+        "designNote": "我方设计语义态（9 类停工原因图标，形状+颜色区分）",
+        "firstRelease": true
       },
       {
         "id": "damaged",
         "label": "损毁",
         "codeStatus": null,
-        "spriteStates": [
-          "damaged"
-        ],
-        "originalMapping": "原版无静态损毁态：haFire1..8 叠加表现受损",
-        "designNote": "我方设计；core 当前无 damaged 状态（F-10/#164）"
+        "spriteStates": [],
+        "originalMapping": "原版无静态损毁态：haFire1..8 叠加表现受损（haFire 随 damaged 一并不进入首版帧数）",
+        "designNote": "我方设计；core 无 damaged 状态；待 #164 决策（F-10/F-18）",
+        "firstRelease": false
       }
     ],
     "stopReasons": [
@@ -1511,7 +1515,7 @@
     "priorityPhases": {
       "P0": {
         "label": "首批样张",
-        "note": "1 栋建筑全状态（仓库 7 基础贴图态 + 旗/火叠加）、道路自动拼接全集（含施工中）、搬运工与建筑工（按 v2.0 动作集 30/32 帧每方向）、5 个货物图标、菜单与文字样式；评审通过后进入量产"
+        "note": "1 栋建筑全状态（仓库 6 基础贴图态 + 旗叠加 5 帧；damaged/haFire 待 #164 不计帧）、道路自动拼接全集（含施工中）、搬运工与建筑工（按 v2.1 动作集 30/32 帧每方向）、5 个货物图标、菜单与文字样式；评审通过后进入量产"
       },
       "P1": {
         "label": "首版量产",
@@ -1564,7 +1568,7 @@
         "source": "UnitStatus",
         "value": "eating",
         "action": "walk（或对应行走）→ eat",
-        "note": "Q-24 全部受控人形单位（含士兵/新兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit #162）"
+        "note": "Q-24 全部受控人形单位（含士兵/新兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit #163）"
       },
       {
         "source": "UnitStatus",
@@ -1650,7 +1654,8 @@
         "action": "military 动作集：walk / walk_arm / work（近战或射箭）/ spec（弩特殊射击）/ hit / rout / eat / die",
         "note": "core 战斗为小队回合结算；morale < 25 触发 routSquad 清除目标，单位无独立 hit/rout 状态字段（hit/rout 为原创扩展）"
       }
-    ]
+    ],
+    "workStepsRule": "作业步数按序列公式复核：小数步数向上取整（ceil，如 4×(haWork2+haWork3)+haWork2+haWork3×0.25=9.25→10、4×(haWork2+haWork3+haWork4)+haWork2×0.25=12.25→13、4×(haWork2+haWork3+haWork4)+haWork2+haWork3×0.1=13.1→14）；单个 haWork×大整数（如 haWork2×47、haWork2×25）按 1 步长循环计；学堂训练按累计 150 步；兵营我方模板 haWork2×N 的步数为 N+2，N 待 #163/P-4，workSteps=null（待定）。render-asset-plan.mjs 生成时逐栋校验 workSteps 与 workSequence 一致。"
   },
   "naming": {
     "assetId": {
@@ -1708,7 +1713,7 @@
       "总帧数 = 变体轴取值数乘积 × 每方向帧数 × 方向数 × 输出数",
       "单帧像素 = width × height",
       "原始显存（B）= Σ(输出帧数 × 单帧像素 × 4)",
-      "图集页数 = ceil(Σ(输出帧数 × 单帧像素) / (pageWidth × pageHeight × fillRatio))",
+      "图集页数（按族分包）= Σ_族 ceil(族输出帧像素 / (pageWidth × pageHeight × fillRatio))（各族页数向上取整后求和，§4 分项之和等于合计）",
       "压缩显存粗算（B）= Σ(输出帧数 × 单帧像素 × 1)"
     ]
   },
@@ -2253,6 +2258,11 @@
         "kind": "building",
         "originalName": "Market（House 29）",
         "reason": "KMR 新增非原版，首版排除"
+      },
+      {
+        "kind": "building",
+        "originalName": "_Unused_（House 26）",
+        "reason": "原版房屋索引 26 为空槽（_Unused_），非可用建筑，首版排除"
       }
     ],
     "buildings": [
@@ -2871,8 +2881,8 @@
       }
     ],
     "lockDecisions": {
-      "status": "资产范围/动作基线/建筑动画计帧已锁定（见 releaseScope，2026-12-31，Issue #161）；数值/耗时与样张校准仍待 P-4（M0-01）",
-      "note": "RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链接；以下仅保留不影响资产条目与动作/建筑维度清单的待锁定项。",
+      "status": "资产范围/动作基线/建筑首版贴图态与叠加计帧已锁定（见 releaseScope，v2.1，2026-12-31）；数值/耗时、样张校准与 #164 等仍待确认项统一列于 items，不再使用旧的统一 P-4 首版锁定文案标注资产行",
+      "note": "RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链接；以下 items 覆盖全部未决 finding/资产 pending 阻塞项，与 releaseScope.status、findings 及资产行 pending 口径一致。",
       "locked": [
         {
           "topic": "首版职业/兵种/建筑/货物范围与原创替代",
@@ -2883,14 +2893,17 @@
           "decision": "见 dimensions.actionBaseline（RS-02）"
         },
         {
-          "topic": "建筑屋内工作动画/烟/旗/火是否计帧",
-          "decision": "计入首版：基底 7 状态 + 屋内工作叠加 + 旗/火/烟叠加（RS-04、F-18）"
+          "topic": "建筑屋内工作动画/旗/烟是否计帧（damaged/haFire 延后）",
+          "decision": "首版基底 6 态 + 屋内工作叠加 + 旗/烟叠加计入帧数；damaged 与 haFire 待 #164，不产出不计帧（RS-04、F-10、F-18）"
         }
       ],
       "items": [
-        "配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例（P-4 / M0-01）",
-        "样张校准：单帧尺寸、叠加层 256×256 与帧数（子动作 4 帧、火 8 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（M8-02 样张，F-19）",
-        "mint/smelter 与既有兼容货物/兵种若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行"
+        "数值/耗时（P-4 / M0-01）：配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例、金币链数值（F-03）、资源点采集/生长数值（F-14）；兵种装备外观与轮廓的 P-4 确认（F-12）",
+        "样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）",
+        "#164 建筑损毁/火叠加（F-10/F-18 延后项）：damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）首版不产出、不计首版帧数；若 #164 决定纳入，需先补 core damaged 状态/规则并重算总帧数与显存",
+        "#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：8 个新增平民的到岗/屋内动画/专用任务、播种—收割周期、矿洞模型、渔夫/葡萄/鱼获取链、兵营 9 兵种换装链与装备外观；不影响已锁定的资产条目范围",
+        "关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、#166 字体落地（F-01）、地形范围（F-11，见 #163 与内容扩展）",
+        "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行"
       ]
     }
   },
@@ -2927,7 +2940,7 @@
           "coreStatus": "to_source/to_destination/refunding 可触发（haul-task.ts）；load/unload 属表现层原创扩展"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "部分接入（#163 审计）",
       "coreTrigger": "haul-task.ts + transport-system.ts：to_source/to_destination/refunding 可触发；每次 1 件；load/unload 为表现层补帧（原创扩展）；送军粮/食堂补货见 Q-25 与 #163",
       "notes": "搬运由 walk_booty/walk_booty2 + 货物世界精灵叠加表达（原 6 类全身搬运改为 2 套搬运步态 + 货物叠加，F-20）；load/unload 为原创扩展"
@@ -3018,7 +3031,7 @@
           "coreStatus": "未接入（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "部分接入（2/6 类）",
       "coreTrigger": "core 仅 build（工地施工）与 road（修路）2 类，共用 status=building/phase=constructing；按进度与任务映射 work/work1/work2；麦田/葡萄园/平整地基/修房 4 类未接入（#163）",
       "notes": "施工/修路共用 work/work1/work2（按进度与脚本映射）；core 目前仅 build/road 2 类（#163）"
@@ -3051,7 +3064,7 @@
           "coreStatus": "通用采集可触发（to_node/harvesting/to_warehouse）；采石场绑定/屋内加工未接入"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "部分接入（通用采集）",
       "coreTrigger": "core gather-task.ts ROLE_GOODS.stonemason=[base:stone] 可产出石料；采石场绑定与屋内加工 haWork1+haWork2×9+haWork5 未接入（#163）",
       "notes": "采石 work×8 + 带石回矿场 walk_tool；采石场屋内加工 haWork1+haWork2×9+haWork5 由建筑叠加表现"
@@ -3099,7 +3112,7 @@
           "coreStatus": "未接入（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "部分接入（砍树已接入，种树未接）",
       "coreTrigger": "core gather-task.ts ROLE_GOODS.woodcutter=[base:wood] 砍树采集可触发；种树与采集建筑 base:woodcutter_hut 绑定未接入（#163）",
       "notes": "砍树 work×15 / 种树 work×12；WalkBooty/WalkTool 去程、WalkTool2 带回原木"
@@ -3130,7 +3143,7 @@
           "coreStatus": "生产可跑（通用配方）；职业到岗与屋内动画未接入（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "未接入（屋内动画/职业工人待 #163）",
       "coreTrigger": "core 生产按建筑配方运行，不绑定职业工人与屋内动画；单位仅需 walk/eat/die（外出用餐/回家）；屋内工作由 building-sawmill-work / building-weapons-workshop-work / building-armory-workshop-work 叠加表现",
       "notes": "原版完全不出门，作业由锯木厂/武器工坊/盔甲工坊 haWork* 叠加表现；单位仅需 walk/eat/die"
@@ -3191,7 +3204,7 @@
           "coreStatus": "未接入（#163）；葡萄园屋内加工见 building-vineyard-work"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "部分接入（采集已接入，播种/葡萄周期未接）",
       "coreTrigger": "core gather-task.ts ROLE_GOODS.farmer=[base:wheat, base:grapes]，阶段 to_node/harvesting/to_warehouse；无播种—收获周期、无葡萄资源点/葡萄园加工链（#163）；采葡萄=work2，旧 harvestGrapes 已移除",
       "notes": "收玉米 work / 播玉米 work1 / 采葡萄 work2；旧 harvestGrapes 已移除"
@@ -3234,7 +3247,7 @@
           "coreStatus": "同上"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "未接入（屋内动画/职业工人待 #163）",
       "coreTrigger": "core 生产按建筑配方运行，不绑定职业工人与屋内动画；单位仅需 walk/eat/die；屋内工作由 building-mill-work / building-bakery-work 叠加表现",
       "notes": "原版完全不出门，作业由磨坊/面包房 haWork* 叠加表现；单位仅需 walk/eat/die"
@@ -3277,7 +3290,7 @@
           "coreStatus": "同上"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "未接入（屋内动画/职业工人待 #163）",
       "coreTrigger": "core 生产按建筑配方运行，不绑定职业工人与屋内动画；单位仅需 walk/eat/die；屋内工作由 building-swine-farm-work / building-stables-work 叠加表现",
       "notes": "原版完全不出门，作业由养猪场/马厩 haWork* 叠加表现；单位仅需 walk/eat/die"
@@ -3320,7 +3333,7 @@
           "coreStatus": "同上"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "未接入（屋内动画/职业工人待 #163）",
       "coreTrigger": "core 生产按建筑配方运行，不绑定职业工人与屋内动画；单位仅需 walk/eat/die；屋内工作由 building-butchery-work / building-tannery-work 叠加表现",
       "notes": "原版完全不出门，作业由屠宰场/制革坊 haWork* 叠加表现；单位仅需 walk/eat/die"
@@ -3359,7 +3372,7 @@
           "coreStatus": "未接入（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "未接入（#163）",
       "coreTrigger": "core 无捕鱼任务/水域资源点/fisherman 采集绑定；work/work1/work2/work_end 均不可触发（#163）；WorkEnd 仅渔夫使用",
       "notes": "WorkEnd 仅渔夫使用；work1 抛线 / work2 等鱼钓鱼 / work 收线"
@@ -3402,7 +3415,7 @@
           "coreStatus": "未接入；当前走 smelter 兼容"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "未接入（屋内动画/职业工人待 #163）",
       "coreTrigger": "core 无冶炼工到岗与屋内动画；我方 mint/smelter 仍保留兼容（RS-03）；原版链切换待 #163/ADR；单位仅需 walk/eat/die",
       "notes": "原版完全不出门，作业由炼金厂/铁工坊 haWork* 叠加表现；单位仅需 walk/eat/die；mint/smelter 兼容见 RS-03"
@@ -3424,7 +3437,7 @@
           "id": "weapon-smithy",
           "label": "武器铁匠铺",
           "building": "base:weapon_smithy",
-          "steps": "完全不出门；hstWork → haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步）→ 铁×1+煤×1→剑/长矛/弩 → hstIdle",
+          "steps": "完全不出门；hstWork → haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步）→ 铁×1+煤×1→长剑/长枪/弩（含 #178 新增 base:pike_recipe） → hstIdle",
           "actions": [
             "walk",
             "eat",
@@ -3445,7 +3458,7 @@
           "coreStatus": "未接入（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "未接入（屋内动画/职业工人待 #163）",
       "coreTrigger": "core 无铁匠到岗与屋内动画；兵营多兵种换装链待 #163；单位仅需 walk/eat/die",
       "notes": "原版完全不出门，作业由武器/盔甲铁匠铺 haWork* 叠加表现；单位仅需 walk/eat/die；兵营多兵种换装链待 #163"
@@ -3476,9 +3489,9 @@
           "coreStatus": "core 当前用野外 gather（不一致，见 professionAudit 与 #163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "不一致（野外采集模型，待 #163 切换）",
-      "coreTrigger": "原版矿工不走出建筑（矿洞内房屋动画）；core 仍为野外资源点采集模型（gather-task.ts ROLE_GOODS.miner=[base:stone,base:gold_ore,base:iron_ore]），待 #163 切换；单位动作仅 walk/eat/die",
+      "coreTrigger": "原版矿工不走出建筑（矿洞内房屋动画）；core 仍为野外资源点采集模型（gather-task.ts ROLE_GOODS.miner=[base:stone,base:gold_ore,base:iron_ore,base:coal]），待 #163 切换（#178 已补煤资源点与矿工采集 base:coal）；单位动作仅 walk/eat/die",
       "notes": "原版矿工不走出建筑；作业由金矿/铁矿/煤矿屋内 haWork* 叠加表现（单位仅 walk/eat/die）"
     },
     {
@@ -3531,7 +3544,7 @@
           "coreStatus": "无瞭望塔与投石机制（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "部分接入（学堂可训练；兵营/瞭望塔待 #163）",
       "coreTrigger": "core school.ts 可训练白名单含 recruit；training.ts 消耗 recruit+base:weapon 产出 base:soldier；无兵营换装/瞭望塔投石表现（#163/P-4）",
       "notes": "学堂训练/兵营换装/瞭望塔投石由建筑动画或投射物表现；单位仅 stay（walk 首帧）/walk/eat/die"
@@ -3570,7 +3583,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；数据层已登记（#167）"
@@ -3609,7 +3622,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；数据层已登记（#167）"
@@ -3648,14 +3661,14 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；数据层已登记（#167）"
     },
     {
       "role": "bowman",
-      "label": "弓手",
+      "label": "长弓手",
       "originalName": "Bowman",
       "contentId": "base:bowman",
       "group": "military",
@@ -3687,7 +3700,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；数据层已登记（#167）"
@@ -3728,7 +3741,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；数据层已登记（#167）"
@@ -3767,7 +3780,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；数据层已登记（#167）"
@@ -3806,7 +3819,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；数据层已登记（#167）"
@@ -3845,7 +3858,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；坐骑/骑兵表现待样张校准"
@@ -3884,7 +3897,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；该兵种正常玩法不可达（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；正常玩法不可达；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；坐骑/骑兵表现待样张校准"
@@ -3923,14 +3936,14 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；多兵种换装链未实现（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；无多兵种换装链；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；我方通用兵种，保留兼容（RS-01）"
     },
     {
       "role": "archer",
-      "label": "弓手",
+      "label": "通用弓手",
       "originalName": "（非原版，我方通用兵种）",
       "contentId": "base:archer",
       "group": "compat",
@@ -3962,7 +3975,7 @@
           "coreStatus": "core 战斗为小队回合结算（combat-system.ts），无单位移动/攻击/受击/溃退表现状态字段；兵营只产 base:soldier；该兵种正常玩法不可达（#163）"
         }
       ],
-      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#162）",
+      "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（core 当前行为见 professionAudit/#163）",
       "triggerStatus": "有限接入（兵营产 soldier；无单位动作表现状态；其余兵种不可达，见 #163）",
       "coreTrigger": "core 战斗为小队回合结算（combat-system.ts）；兵营 training.ts 只产 base:soldier；正常玩法不可达；无单位动作/受击/溃退表现状态字段（#163）",
       "notes": "着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；我方通用兵种，保留兼容（RS-01）"
@@ -3991,10 +4004,15 @@
       },
       "deviation": "原版 Storehouse；无工作动画/仓储运输节点",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 0,
-        "fx": 13,
-        "total": 20
+        "fx": 5,
+        "total": 11
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4023,10 +4041,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4053,10 +4076,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 4,
-        "fx": 13,
-        "total": 24
+        "fx": 5,
+        "total": 15
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4084,10 +4112,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 8,
-        "fx": 17,
-        "total": 32
+        "fx": 9,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4117,10 +4150,15 @@
       },
       "deviation": "我方原创替代：原版无铸币厂（金币由 Metallurgist's 用金矿石+煤炼成）；按 Q-20a=A 保留并单列我方设计屋内动画模板；去留/切换见 releaseScope RS-03",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 16,
-        "fx": 17,
-        "total": 40
+        "fx": 9,
+        "total": 31
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4145,10 +4183,15 @@
       },
       "deviation": "外部作业由单位动作表现，无屋内工作动画",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 0,
-        "fx": 13,
-        "total": 20
+        "fx": 5,
+        "total": 11
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4173,10 +4216,15 @@
       },
       "deviation": "外部作业由单位动作表现，无屋内工作动画",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 0,
-        "fx": 13,
-        "total": 20
+        "fx": 5,
+        "total": 11
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4205,10 +4253,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4237,10 +4290,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4270,10 +4328,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 16,
-        "fx": 13,
-        "total": 36
+        "fx": 5,
+        "total": 27
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4296,7 +4359,7 @@
         "haWork4",
         "haWork5"
       ],
-      "workSteps": 19,
+      "workSteps": 14,
       "smoke": true,
       "overlays": {
         "work": "building-smelter-work",
@@ -4304,10 +4367,15 @@
       },
       "deviation": "我方原创替代/兼容：合并 Iron Smithy/Weapon Smithy 等角色且无煤输入；屋内动画为我方设计模板；原版独立铁工坊/铁匠铺已在计划内",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 20,
-        "fx": 17,
-        "total": 44
+        "fx": 9,
+        "total": 35
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4328,7 +4396,7 @@
         "haWork2",
         "haWork5"
       ],
-      "workSteps": 3,
+      "workSteps": null,
       "smoke": false,
       "overlays": {
         "work": "building-barracks-work",
@@ -4336,10 +4404,16 @@
       },
       "deviation": "原版建筑，训练/换装动画原版未定义资料 → 我方设计模板（haWork1+haWork2×N+haWork5）",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "workStepsFormula": "N+2（待定）",
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4364,10 +4438,15 @@
       },
       "deviation": "原版 Inn（索引 27），内容 ID 为 base:canteen；无工作动画，Eat 是单位动作；6 个就餐位",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 0,
-        "fx": 17,
-        "total": 24
+        "fx": 9,
+        "total": 15
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4395,10 +4474,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 8,
-        "fx": 17,
-        "total": 32
+        "fx": 9,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4411,7 +4495,7 @@
       "workerLabel": "铁匠（blacksmith）",
       "runStates": "hstEmpty（无工人/空置） / hstIdle（有工人待命） / hstWork（作业中）+ ha* 叠加",
       "constructionPhases": "hbsNoGlyph（规划/地基）→ hbsWood（木架）→ hbsStone（石料）→ hbsDone（完工）",
-      "chain": "铁×1+煤×1→长剑/长矛/弩",
+      "chain": "铁×1+煤×1→长剑/长枪/弩",
       "workOrigin": "original",
       "workSequence": "haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步）",
       "workActions": [
@@ -4429,10 +4513,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 20,
-        "fx": 17,
-        "total": 44
+        "fx": 9,
+        "total": 35
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4461,10 +4550,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4493,10 +4587,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4521,10 +4620,15 @@
       },
       "deviation": "外部作业由单位动作表现，无屋内工作动画",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 0,
-        "fx": 13,
-        "total": 20
+        "fx": 5,
+        "total": 11
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4554,10 +4658,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 16,
-        "fx": 17,
-        "total": 40
+        "fx": 9,
+        "total": 31
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4588,10 +4697,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 20,
-        "fx": 13,
-        "total": 40
+        "fx": 5,
+        "total": 31
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4620,10 +4734,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 17,
-        "total": 36
+        "fx": 9,
+        "total": 27
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4651,10 +4770,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 8,
-        "fx": 13,
-        "total": 28
+        "fx": 5,
+        "total": 19
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4681,10 +4805,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 4,
-        "fx": 13,
-        "total": 24
+        "fx": 5,
+        "total": 15
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4715,10 +4844,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 20,
-        "fx": 13,
-        "total": 40
+        "fx": 5,
+        "total": 31
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4747,10 +4881,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4780,10 +4919,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 16,
-        "fx": 17,
-        "total": 40
+        "fx": 9,
+        "total": 31
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4811,10 +4955,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 8,
-        "fx": 13,
-        "total": 28
+        "fx": 5,
+        "total": 19
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     },
     {
@@ -4843,10 +4992,15 @@
       },
       "deviation": "",
       "frames": {
-        "base": 7,
+        "base": 6,
         "work": 12,
-        "fx": 13,
-        "total": 32
+        "fx": 5,
+        "total": 23
+      },
+      "deferredFrames": {
+        "damaged": 1,
+        "fire": 8,
+        "note": "待 #164 决策，首版不产出、不计帧"
       }
     }
   ],
@@ -5261,6 +5415,56 @@
       "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；待样张校准"
     },
     {
+      "id": "resource-coal",
+      "title": "资源点精灵：煤",
+      "level": "world",
+      "family": "terrain-road",
+      "kind": "sprite",
+      "contentId": "base:coal",
+      "contentSource": "resource-node",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "full",
+            "depleted",
+            "growing"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 256,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9,
+        "label": "底部居中（资源点落点）",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "harvest",
+          "x": 0.5,
+          "y": 0.72,
+          "label": "采集工作点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准"
+      ],
+      "notes": "3 态：充盈/耗尽/生长；#178 新增煤矿资源点（versus-01，供矿工采集 base:coal）；与货物图标形状区分；待样张校准"
+    },
+    {
       "id": "fog-overlay",
       "title": "战争迷雾遮罩（未探索/已探索/可见）",
       "level": "world",
@@ -5517,8 +5721,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -5559,7 +5762,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/火）；占地 2×2，role=warehouse，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=warehouse，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -5590,14 +5793,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-warehouse-fx",
-      "title": "建筑叠加动画：仓库旗/火",
+      "title": "建筑叠加动画：仓库旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -5606,9 +5808,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-warehouse 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-sawmill",
@@ -5627,8 +5830,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -5669,7 +5871,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-sawmill-work；附加叠加 building-sawmill-fx（旗/火）；占地 2×2，role=sawmill，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-sawmill-work；附加叠加 building-sawmill-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=sawmill，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -5740,14 +5942,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-sawmill-fx",
-      "title": "建筑叠加动画：锯木厂旗/火",
+      "title": "建筑叠加动画：锯木厂旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -5756,9 +5957,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-sawmill 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-mill",
@@ -5777,8 +5979,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -5819,7 +6020,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-mill-work；附加叠加 building-mill-fx（旗/火）；占地 2×2，role=mill，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-mill-work；附加叠加 building-mill-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=mill，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -5888,14 +6089,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-mill-fx",
-      "title": "建筑叠加动画：磨坊旗/火",
+      "title": "建筑叠加动画：磨坊旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -5904,9 +6104,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-mill 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-bakery",
@@ -5925,8 +6126,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -5967,7 +6167,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-bakery-work；附加叠加 building-bakery-fx（旗/火/烟）；占地 2×2，role=bakery，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-bakery-work；附加叠加 building-bakery-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=bakery，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6037,15 +6237,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-bakery-fx",
-      "title": "建筑叠加动画：面包房旗/火/烟",
+      "title": "建筑叠加动画：面包房旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -6054,9 +6253,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-bakery 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-mint",
@@ -6075,8 +6275,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -6118,7 +6317,7 @@
         "待样张校准",
         "待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03）"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-mint-work；附加叠加 building-mint-fx（旗/火/烟）；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-mint-work；附加叠加 building-mint-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6190,15 +6389,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-mint-fx",
-      "title": "建筑叠加动画：铸币厂旗/火/烟",
+      "title": "建筑叠加动画：铸币厂旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -6207,9 +6405,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-mint 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-woodcutter",
@@ -6228,8 +6427,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -6270,7 +6468,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 无；附加叠加 building-woodcutter-fx（旗/火）；占地 2×2，role=woodcutter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-woodcutter-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=woodcutter，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6301,14 +6499,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-woodcutter-fx",
-      "title": "建筑叠加动画：伐木屋旗/火",
+      "title": "建筑叠加动画：伐木屋旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -6317,9 +6514,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-woodcutter 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-farm",
@@ -6338,8 +6536,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -6380,7 +6577,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/火）；占地 2×2，role=farm，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=farm，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6411,14 +6608,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-farm-fx",
-      "title": "建筑叠加动画：农舍旗/火",
+      "title": "建筑叠加动画：农舍旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -6427,9 +6623,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-farm 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-quarry",
@@ -6448,8 +6645,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -6490,7 +6686,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-quarry-work；附加叠加 building-quarry-fx（旗/火）；占地 2×2，role=quarry，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-quarry-work；附加叠加 building-quarry-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=quarry，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6561,14 +6757,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-quarry-fx",
-      "title": "建筑叠加动画：采石场旗/火",
+      "title": "建筑叠加动画：采石场旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -6577,9 +6772,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-quarry 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-gold-mine",
@@ -6598,8 +6794,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -6640,7 +6835,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-gold-mine-work；附加叠加 building-gold-mine-fx（旗/火）；占地 2×2，role=gold_mine，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-gold-mine-work；附加叠加 building-gold-mine-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=gold_mine，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6711,14 +6906,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-gold-mine-fx",
-      "title": "建筑叠加动画：金矿旗/火",
+      "title": "建筑叠加动画：金矿旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -6727,9 +6921,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-gold-mine 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-school",
@@ -6748,8 +6943,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -6790,7 +6984,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-school-work；附加叠加 building-school-fx（旗/火）；占地 2×2，role=school，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-school-work；附加叠加 building-school-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=school，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6862,14 +7056,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-school-fx",
-      "title": "建筑叠加动画：学堂旗/火",
+      "title": "建筑叠加动画：学堂旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -6878,9 +7071,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-school 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-smelter",
@@ -6899,8 +7093,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -6942,7 +7135,7 @@
         "待样张校准",
         "待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03）"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-smelter-work；附加叠加 building-smelter-fx（旗/火/烟）；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-smelter-work；附加叠加 building-smelter-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7015,15 +7208,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-smelter-fx",
-      "title": "建筑叠加动画：冶炼厂旗/火/烟",
+      "title": "建筑叠加动画：冶炼厂旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -7032,9 +7224,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-smelter 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-barracks",
@@ -7053,8 +7246,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -7096,7 +7288,7 @@
         "待样张校准",
         "待确认：训练/换装动画为我方设计模板（#163）"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-barracks-work；附加叠加 building-barracks-fx（旗/火）；占地 2×2，role=barracks，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-barracks-work；附加叠加 building-barracks-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=barracks，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7167,14 +7359,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-barracks-fx",
-      "title": "建筑叠加动画：兵营旗/火",
+      "title": "建筑叠加动画：兵营旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -7183,9 +7374,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-barracks 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-canteen",
@@ -7204,8 +7396,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -7246,7 +7437,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 无；附加叠加 building-canteen-fx（旗/火/烟）；占地 2×2，role=canteen，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-canteen-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=canteen，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7277,15 +7468,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-canteen-fx",
-      "title": "建筑叠加动画：食堂旗/火/烟",
+      "title": "建筑叠加动画：食堂旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -7294,9 +7484,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-canteen 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "unit-carrier",
@@ -7689,7 +7880,7 @@
     },
     {
       "id": "unit-archer",
-      "title": "角色：弓手",
+      "title": "角色：通用弓手",
       "level": "world",
       "family": "characters",
       "kind": "sprite",
@@ -8510,6 +8701,39 @@
         "待确认（mockup 未对齐）"
       ],
       "notes": "资源点/资源图标；与货物图标区分；mockup 缺 gold_ore/iron_ore 对应符号；待样张校准"
+    },
+    {
+      "id": "icon-resource-coal",
+      "title": "资源图标：煤",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:coal",
+      "contentSource": "resource-node",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准"
+      ],
+      "notes": "资源点/资源图标；#178 新增煤矿资源点图标；可复用 mockup icon-coal（待 #165 确认）；待样张校准"
     },
     {
       "id": "icon-building-warehouse",
@@ -10601,8 +10825,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -10644,7 +10867,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-iron-smithy-work；附加叠加 building-iron-smithy-fx（旗/火/烟）；占地 2×2，role=iron_smithy，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-iron-smithy-work；附加叠加 building-iron-smithy-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=iron_smithy，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -10714,15 +10937,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-iron-smithy-fx",
-      "title": "建筑叠加动画：炼铁坊旗/火/烟",
+      "title": "建筑叠加动画：炼铁坊旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -10731,9 +10953,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-iron-smithy 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-weapon-smithy",
@@ -10752,8 +10975,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -10795,7 +11017,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-weapon-smithy-work；附加叠加 building-weapon-smithy-fx（旗/火/烟）；占地 2×2，role=weapon_smithy，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-weapon-smithy-work；附加叠加 building-weapon-smithy-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=weapon_smithy，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -10868,15 +11090,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-weapon-smithy-fx",
-      "title": "建筑叠加动画：武器铁匠铺旗/火/烟",
+      "title": "建筑叠加动画：武器铁匠铺旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -10885,9 +11106,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-weapon-smithy 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-coal-mine",
@@ -10906,8 +11128,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -10949,7 +11170,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-coal-mine-work；附加叠加 building-coal-mine-fx（旗/火）；占地 2×2，role=coal_mine，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-coal-mine-work；附加叠加 building-coal-mine-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=coal_mine，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11020,14 +11241,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-coal-mine-fx",
-      "title": "建筑叠加动画：煤矿旗/火",
+      "title": "建筑叠加动画：煤矿旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -11036,9 +11256,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-coal-mine 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-iron-mine",
@@ -11057,8 +11278,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -11100,7 +11320,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-iron-mine-work；附加叠加 building-iron-mine-fx（旗/火）；占地 2×2，role=iron_mine，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-iron-mine-work；附加叠加 building-iron-mine-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=iron_mine，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11171,14 +11391,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-iron-mine-fx",
-      "title": "建筑叠加动画：铁矿旗/火",
+      "title": "建筑叠加动画：铁矿旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -11187,9 +11406,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-iron-mine 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-fisherman-hut",
@@ -11208,8 +11428,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -11251,7 +11470,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 无；附加叠加 building-fisherman-hut-fx（旗/火）；占地 2×2，role=fisherman_hut，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-fisherman-hut-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=fisherman_hut，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11282,14 +11501,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-fisherman-hut-fx",
-      "title": "建筑叠加动画：渔夫小屋旗/火",
+      "title": "建筑叠加动画：渔夫小屋旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -11298,9 +11516,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-fisherman-hut 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-armor-smithy",
@@ -11319,8 +11538,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -11362,7 +11580,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-armor-smithy-work；附加叠加 building-armor-smithy-fx（旗/火/烟）；占地 2×2，role=armor_smithy，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-armor-smithy-work；附加叠加 building-armor-smithy-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=armor_smithy，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11434,15 +11652,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-armor-smithy-fx",
-      "title": "建筑叠加动画：盔甲铁匠铺旗/火/烟",
+      "title": "建筑叠加动画：盔甲铁匠铺旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -11451,9 +11668,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-armor-smithy 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-stables",
@@ -11472,8 +11690,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -11515,7 +11732,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-stables-work；附加叠加 building-stables-fx（旗/火）；占地 2×2，role=stables，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-stables-work；附加叠加 building-stables-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=stables，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11588,14 +11805,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-stables-fx",
-      "title": "建筑叠加动画：马厩旗/火",
+      "title": "建筑叠加动画：马厩旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -11604,9 +11820,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-stables 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-metallurgist-shop",
@@ -11625,8 +11842,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -11668,7 +11884,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-metallurgist-shop-work；附加叠加 building-metallurgist-shop-fx（旗/火/烟）；占地 2×2，role=metallurgist_shop，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-metallurgist-shop-work；附加叠加 building-metallurgist-shop-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=metallurgist_shop，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11739,15 +11955,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-metallurgist-shop-fx",
-      "title": "建筑叠加动画：炼金厂旗/火/烟",
+      "title": "建筑叠加动画：炼金厂旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -11756,9 +11971,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-metallurgist-shop 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-swine-farm",
@@ -11777,8 +11993,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -11820,7 +12035,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-swine-farm-work；附加叠加 building-swine-farm-fx（旗/火）；占地 2×2，role=swine_farm，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-swine-farm-work；附加叠加 building-swine-farm-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=swine_farm，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11890,14 +12105,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-swine-farm-fx",
-      "title": "建筑叠加动画：养猪场旗/火",
+      "title": "建筑叠加动画：养猪场旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -11906,9 +12120,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-swine-farm 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-watchtower",
@@ -11927,8 +12142,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -11970,7 +12184,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-watchtower-work；附加叠加 building-watchtower-fx（旗/火）；占地 2×2，role=watchtower，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-watchtower-work；附加叠加 building-watchtower-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=watchtower，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12039,14 +12253,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-watchtower-fx",
-      "title": "建筑叠加动画：瞭望塔旗/火",
+      "title": "建筑叠加动画：瞭望塔旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -12055,9 +12268,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-watchtower 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-weapons-workshop",
@@ -12076,8 +12290,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -12119,7 +12332,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-weapons-workshop-work；附加叠加 building-weapons-workshop-fx（旗/火）；占地 2×2，role=weapons_workshop，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-weapons-workshop-work；附加叠加 building-weapons-workshop-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=weapons_workshop，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12192,14 +12405,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-weapons-workshop-fx",
-      "title": "建筑叠加动画：武器工坊旗/火",
+      "title": "建筑叠加动画：武器工坊旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -12208,9 +12420,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-weapons-workshop 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-armory-workshop",
@@ -12229,8 +12442,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -12272,7 +12484,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-armory-workshop-work；附加叠加 building-armory-workshop-fx（旗/火）；占地 2×2，role=armory_workshop，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-armory-workshop-work；附加叠加 building-armory-workshop-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=armory_workshop，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12343,14 +12555,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-armory-workshop-fx",
-      "title": "建筑叠加动画：盔甲工坊旗/火",
+      "title": "建筑叠加动画：盔甲工坊旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -12359,9 +12570,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-armory-workshop 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-butchery",
@@ -12380,8 +12592,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -12423,7 +12634,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-butchery-work；附加叠加 building-butchery-fx（旗/火/烟）；占地 2×2，role=butchery，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-butchery-work；附加叠加 building-butchery-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=butchery，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12495,15 +12706,14 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-butchery-fx",
-      "title": "建筑叠加动画：屠宰场旗/火/烟",
+      "title": "建筑叠加动画：屠宰场旗/烟",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
         "haFlag": 4,
-        "haFire": 8,
         "haSmoke": 4
       },
-      "framesPerDirection": 17,
+      "framesPerDirection": 9,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -12512,9 +12722,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射） + haSmoke（4 帧循环；烟囱/炉火建筑）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-butchery 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-tannery",
@@ -12533,8 +12744,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -12576,7 +12786,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-tannery-work；附加叠加 building-tannery-fx（旗/火）；占地 2×2，role=tannery，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-tannery-work；附加叠加 building-tannery-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=tannery，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12646,14 +12856,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-tannery-fx",
-      "title": "建筑叠加动画：制革坊旗/火",
+      "title": "建筑叠加动画：制革坊旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -12662,9 +12871,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-tannery 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-vineyard",
@@ -12683,8 +12893,7 @@
             "constructing_wood",
             "constructing_stone",
             "complete",
-            "stalled",
-            "damaged"
+            "stalled"
           ]
         }
       ],
@@ -12726,7 +12935,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；7 个基础贴图态（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作叠加 building-vineyard-work；附加叠加 building-vineyard-fx（旗/火）；占地 2×2，role=vineyard，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-vineyard-work；附加叠加 building-vineyard-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=vineyard，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12797,14 +13006,13 @@
       "phase": "计划",
       "status": "计划",
       "id": "building-vineyard-fx",
-      "title": "建筑叠加动画：葡萄园旗/火",
+      "title": "建筑叠加动画：葡萄园旗",
       "variantAxes": [],
       "actions": {
         "haFlagpole": 1,
-        "haFlag": 4,
-        "haFire": 8
+        "haFlag": 4
       },
-      "framesPerDirection": 13,
+      "framesPerDirection": 5,
       "frameSize": {
         "width": 256,
         "height": 256
@@ -12813,9 +13021,10 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
+        "待 #164 损毁/火叠加决策（首版不计帧）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）+ haFire（8 帧循环，原版 haFire1..8 我方映射）；haIdle 不单列（由旗/烟循环承载）；叠加在 building-vineyard 对应状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "unit-stonemason",
@@ -13509,7 +13718,7 @@
     },
     {
       "id": "unit-bowman",
-      "title": "角色：弓手",
+      "title": "角色：长弓手",
       "level": "world",
       "family": "characters",
       "kind": "sprite",
@@ -13871,8 +14080,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -13915,7 +14123,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -13958,7 +14166,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14001,7 +14209,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14044,7 +14252,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14087,7 +14295,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14130,7 +14338,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（可复用符号待确认）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14173,7 +14381,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（可复用符号待确认）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14216,7 +14424,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14259,7 +14467,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14302,7 +14510,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（可复用符号待确认）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14345,7 +14553,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（可复用符号待确认）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14388,7 +14596,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14431,7 +14639,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14474,7 +14682,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（可复用符号待确认）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14517,7 +14725,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14560,7 +14768,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14603,7 +14811,8 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #165 mockup 图标对齐（缺专用符号）",
+        "待 #163 渔业产出/采集链"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14646,7 +14855,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围"
+        "待 #163 葡萄采集/种植链"
       ],
       "notes": "原创原料货物（原版仓库货物表无此项，供葡萄园配方）；一条资产两个输出（世界精灵 + UI 图标）；待样张校准"
     },
@@ -14680,8 +14889,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14715,8 +14923,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14750,8 +14957,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14785,8 +14991,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14820,8 +15025,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14855,8 +15059,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14890,8 +15093,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14925,8 +15127,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14960,8 +15161,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -14995,8 +15195,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -15030,8 +15229,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -15065,8 +15263,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -15100,8 +15297,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -15135,8 +15331,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     },
@@ -15170,8 +15365,7 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定首版范围",
-        "待确认（mockup 未对齐）"
+        "待 #165 mockup 图标对齐"
       ],
       "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     }
@@ -15261,20 +15455,20 @@
     {
       "id": "F-02",
       "title": "mockups/shared/icons.svg 与当前数据不对齐",
-      "status": "待确认",
-      "detail": "货物：mockups/shared/icons.svg 有 log/plank/stone/wheat/flour/bread/iron/gold 等符号，但缺 gold_ore/iron_ore、coal、grapes、fish、wine、leather、sausage 等新增货物符号；weapon 货物无独立符号（可用 icon-sword 占位，待确认）。建筑 role：28 栋内容键中仅旧 13 键有部分符号（warehouse→icon-storehouse、sawmill、mill、bakery、school、barracks、quarry、woodcutter 等），新增 15 栋与 mint/smelter 缺专用符号。停工原因：core StallReason 9 值均无专用符号（icons.svg 无停工原因符号）。已另立 Issue #165。"
+      "status": "待确认（v2.1 已逐项复核；#165 跟踪）",
+      "detail": "按 v2.1 复核（mockups/shared/icons.svg 共 63 个 symbol，对照 30 货物 / 28 建筑 / 9 类停工原因）：【货物 30】有专用符号 10：wood→icon-log、stone→icon-stone、plank→icon-plank、wheat→icon-wheat、flour→icon-flour、bread→icon-bread、gold→icon-gold、iron→icon-iron、coal→icon-coal、grapes→icon-grapes（coal/grapes 已有专用符号，此前 F-02 误记为缺失并已修正）；有可复用符号 6（用途待 #165 确认）：weapon→icon-sword/icon-swords、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield→icon-shield、long_shield→icon-shield；无任何符号需新增 14：gold_ore、iron_ore、wine、leather、sausage、pig、skin、leather_armor、iron_armament、lance、pike、crossbow、horse、fish。【建筑 role 28 栋】有专用符号 9：warehouse→icon-storehouse、sawmill→icon-sawmill、mill→icon-mill、bakery→icon-bakery、woodcutter_hut→icon-woodcutter、quarry→icon-quarry、school→icon-school、barracks→icon-barracks、canteen→icon-inn；有可复用符号 16（用途待 #165 逐项确认）：mint→icon-gold/icon-scales、farm→icon-barn/icon-wheat、gold_mine→icon-mine、smelter→icon-workshop/icon-hammer、iron_smithy→icon-workshop/icon-hammer、weapon_smithy→icon-workshop/icon-sword、coal_mine→icon-mine、iron_mine→icon-mine、armor_smithy→icon-workshop/icon-shield、stables→icon-barn、metallurgist_shop→icon-workshop/icon-hammer、swine_farm→icon-barn、watchtower→icon-tower、weapons_workshop→icon-workshop/icon-axe、armory_workshop→icon-workshop/icon-shield、vineyard→icon-grapes；无符号需新增 3：fisherman_hut、butchery、tannery。（旧基线 13 栋含 mint/smelter，不应再把这 2 栋重复计为新增 15 栋缺口。）【停工原因 9 类】icons.svg 无任何停工原因符号，9 类全部需新增（no_materials/no_road/no_worker/workers_eating/warehouse_full/no_input/no_food/no_equipment/no_recruit）。以上为 #165 范围（本表不改 icons.svg）。"
     },
     {
       "id": "F-03",
       "title": "金矿链中间产物命名/数值与配方耗时待 P-4 锁定",
       "status": "待确认",
-      "detail": "按 Q-20a=A 两步链（金矿资源点→金矿→铸币厂→金币），当前 src/content 已有 base:gold_ore、base:gold_recipe（gold_ore→gold）；中间产物命名/数值、配方耗时由 P-4 锁定。mint 按 Q-20a=A 与 releaseScope RS-03 保留首版（我方原创替代）；涉及 good-gold-ore、resource-gold-ore、icon-resource-gold-ore、building-gold-mine、building-mint、icon-building-gold-mine、icon-building-mint 在 pending 中标记待 P-4 锁定数值/耗时。"
+      "detail": "按 Q-20a=A 两步链（金矿资源点→金矿→铸币厂→金币），当前 src/content 已有 base:gold_ore、base:gold_recipe（gold_ore→gold）；中间产物命名/数值、配方耗时由 P-4 锁定（已列入 lockDecisions.items 数值项）。mint 按 Q-20a=A 与 releaseScope RS-03 保留首版（我方原创替代）；涉及 good-gold-ore、resource-gold-ore、icon-resource-gold-ore、building-gold-mine、building-mint、icon-building-gold-mine、icon-building-mint 在 pending 中标记待样张校准/金矿链数值待 P-4。"
     },
     {
       "id": "F-04",
       "title": "2× 无压缩显存估算超 512 MB 标签页预算",
       "status": "待确认",
-      "detail": "按本表 v2.0 帧数与单帧尺寸估算：全部 230 条、6804 输出帧；原始 RGBA8 无压缩约 1459.1 MB，超过 512 MB 标签页预算；1 B/px 压缩粗算约 364.8 MB（低于 512 MB 预算）；图集页数按族分包向上取整见 §4。倾向 M8-01 落 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体压缩格式、压缩比与分包策略在 M8-01 实测锁定。"
+      "detail": "按本表 v2.1 帧数与单帧尺寸估算：全部 232 条、6556 输出帧；原始 RGBA8 无压缩约 1376.0 MB，超过 512 MB 标签页预算；1 B/px 压缩粗算约 344.0 MB（低于 512 MB 预算）；图集页数按族分包向上取整求和 = 104 页（§4 分项之和；各族 ceil 后相加）。倾向 M8-01 落 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体压缩格式、压缩比与分包策略在 M8-01 实测锁定。"
     },
     {
       "id": "F-05",
@@ -15309,8 +15503,8 @@
     {
       "id": "F-10",
       "title": "建筑状态与停工原因映射（core / 文档 / 资产表）",
-      "status": "待确认",
-      "detail": "core domain.ts 的 BuildingStatus 为 foundation/waiting_materials/constructing/complete/stalled 共 5 值，生产/食堂/兵营停工以 complete + stallReason 非空表达；v2.0 建筑基础贴图态为 7 个（6 语义态；constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，按 progress 前半/后半映射；waiting_materials/stalled/damaged 为我方设计语义槽）；原版运行态 hstEmpty/hstIdle/hstWork 与 ha* 叠加映射见 dimensions.buildingStates 与 buildingWorkModel。damaged（损毁）仅见于 ART_DIRECTION 与 construction §7，core 无对应状态与触发机制；core StallReason 9 值，ART_DIRECTION/UX_CONTROLS 只列 6 类，本表已补全 9 个状态图标并记录 F-02/F-10（#164）。"
+      "status": "待确认（damaged 首版不产出、不计帧；#164 跟踪）",
+      "detail": "core domain.ts 的 BuildingStatus 为 foundation/waiting_materials/constructing/complete/stalled 共 5 值，生产/食堂/兵营停工以 complete + stallReason 非空表达；v2.1 首版建筑基础贴图态为 6 个（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，按 progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽）。damaged（损毁）与 haFire 火叠加因 core 无 damaged 状态/触发与修复规则，按 #164 未决前首版不产出、不计帧（已写入 releaseScope RS-04 与 lockDecisions.items；若 #164 纳入需重算）。core StallReason 9 值，ART_DIRECTION/UX_CONTROLS 只列 6 类，本表已补全 9 个状态图标并记录 F-02/F-10（#164）。"
     },
     {
       "id": "F-11",
@@ -15321,26 +15515,26 @@
     {
       "id": "F-12",
       "title": "装备与兵种视觉范围待 P-4 锁定",
-      "status": "待确认",
-      "detail": "ART_DIRECTION 要求兵种轮廓可辨（长枪、弓、剑盾、骑兵等）并区分受击/倒地/溃退；v2.0 军事兵种动作集为 militaryMelee/militaryRanged/militaryCrossbow：walk / walk_arm / work（近战或射箭）/ spec（弩特殊射击）/ hit（原创扩展）/ rout（原创扩展）/ eat / die；原版 9 兵种（+ soldier/archer 兼容）已在 releaseScope.professions 逐项锁定；当前 core 只有通用战斗公式、兵营只产 base:soldier、archer/knight 不可达，兵种与装备外观待 #163/P-4。"
+      "status": "待确认（已列入 lockDecisions.items：P-4 装备数值 + #163/样张外观）",
+      "detail": "ART_DIRECTION 要求兵种轮廓可辨（长枪、弓、剑盾、骑兵等）并区分受击/倒地/溃退；v2.1 军事兵种动作集为 militaryMelee/militaryRanged/militaryCrossbow：walk / walk_arm / work（近战或射箭）/ spec（弩特殊射击）/ hit（原创扩展）/ rout（原创扩展）/ eat / die；原版 9 兵种（+ soldier/archer 兼容；中文名已区分：bowman=长弓手、archer=通用弓手）已在 releaseScope.professions 逐项锁定；当前 core 只有通用战斗公式、兵营只产 base:soldier、archer/knight 不可达，兵种与装备外观待 #163/P-4（已列入 lockDecisions.items）。"
     },
     {
       "id": "F-13",
       "title": "渲染层与快照未接入权威世界状态，正式资产无法使用",
       "status": "待确认",
-      "detail": "src/contracts/snapshot.ts 的 WorldSnapshot 只有 tick/seed/mapId/stock/alerts/events/mode 等，不含地图、建筑状态、单位、道路、资源点与权威可见性；src/app/world-view.tsx 的 createMapEntities(map) 只从静态 map.startingBuildings/resourceNodes 生成实体且全部 atlasId=placeholder-building，createMapFog(map) 由起始建筑距离推导迷雾而非读取 core world.domain.map.visibility；src/render/renderer.ts 只加载 placeholder-ground-tile/placeholder-building/placeholder-fog，SCENE_LAYERS 中的 road/unit 图层未使用，无建筑状态切换、单位动作/朝向、资源点状态与迷雾权威数据。资产计划中的建筑 7 基础贴图态与屋内工作/旗/火/烟叠加层、道路三态 16 掩码、角色 8 方向动作、资源点三态、9 类停工图标与迷雾三态目前都没有消费路径；需另立 Issue 在 M8-02/渲染接入前补齐。 已另立 Issue #162。"
+      "detail": "src/contracts/snapshot.ts 的 WorldSnapshot 只有 tick/seed/mapId/stock/alerts/events/mode 等，不含地图、建筑状态、单位、道路、资源点与权威可见性；src/app/world-view.tsx 的 createMapEntities(map) 只从静态 map.startingBuildings/resourceNodes 生成实体且全部 atlasId=placeholder-building，createMapFog(map) 由起始建筑距离推导迷雾而非读取 core world.domain.map.visibility；src/render/renderer.ts 只加载 placeholder-ground-tile/placeholder-building/placeholder-fog，SCENE_LAYERS 中的 road/unit 图层未使用，无建筑状态切换、单位动作/朝向、资源点状态与迷雾权威数据。资产计划中的建筑 6 基础贴图态与屋内工作/旗/烟叠加层（damaged/haFire 待 #164）、道路三态 16 掩码、角色 8 方向动作、资源点三态、9 类停工图标与迷雾三态目前都没有消费路径；需另立 Issue 在 M8-02/渲染接入前补齐。 已另立 Issue #162。"
     },
     {
       "id": "F-14",
       "title": "资源点生长态当前不可达",
-      "status": "待确认",
-      "detail": "core ResourceNodeState 支持 remaining/max/regrowPerTick 与生长逻辑，但 src/app/game.ts 的 createInitialDomain 把所有资源点 regrowPerTick 设为 0，当前运行时不会进入生长态；资产表仍按 3 态（full/depleted/growing）规划，待 P-4 采集/生长数值与接入后启用。"
+      "status": "待确认（已列入 lockDecisions.items：P-4 采集/生长数值）",
+      "detail": "core ResourceNodeState 支持 remaining/max/regrowPerTick 与生长逻辑，但 src/app/game.ts 的 createInitialDomain 把所有资源点 regrowPerTick 设为 0，当前运行时不会进入生长态；资产表仍按 3 态（full/depleted/growing）规划，待 P-4 采集/生长数值与接入后启用（已列入 lockDecisions.items 数值项）。"
     },
     {
       "id": "F-15",
       "title": "全部职业作业内容与代码/内容支撑审计",
       "status": "部分闭环（数据层已补；逐职业/逐建筑条目已拆分；核心行为待 #163）",
-      "detail": "逐职业/逐建筑可核对条目已拆分：职业 25 行见 releaseScope.professions、professionWorkflows、professionAudit（含原版 9 军事 + 2 兼容）；建筑 28 栋见 releaseScope.buildings、buildingWorkModel（原版 26 栋 + 我方 mint/smelter）；货物 30 项见 releaseScope.wares 与 §7。剩余缺口：#167 已登记全部内容键（8 个缺失平民、9 军事、15 栋建筑、28 货物、16 条配方），但 8 个新增平民（石匠/木匠/面包师/饲养员/屠夫/渔夫/冶炼工/铁匠）与矿工仍无职业到岗/屋内动画/专用任务（矿工仍为野外采集模型）、兵营仅产出 base:soldier 无 9 兵种换装链、工作脚本中仅 carrier/builder(2/6)/woodcutter(砍树)/farmer(采集) 部分接入；详见 professionWorkflows 与 #163。"
+      "detail": "逐职业/逐建筑可核对条目已拆分：职业 25 行见 releaseScope.professions、professionWorkflows、professionAudit（含原版 9 军事 + 2 兼容）；建筑 28 栋见 releaseScope.buildings、buildingWorkModel（原版 26 栋 + 我方 mint/smelter）；货物 30 项见 releaseScope.wares 与 §7。数据层：#167 新登记 8 平民 + 8 军事 + 15 建筑 + 18 货物 + 葡萄原料 + 16 配方（#178 再补 1 条长枪配方 base:pike_recipe 与 versus-01 煤资源点/矿工采集 base:coal），合计 25 单位 / 28 建筑 / 30 货物 / 24 配方。剩余缺口：8 个新增平民（石匠/木匠/面包师/饲养员/屠夫/渔夫/冶炼工/铁匠）与矿工仍无职业到岗/屋内动画/专用任务（矿工仍为野外采集模型）、兵营仅产出 base:soldier 无 9 兵种换装链、工作脚本中仅 carrier/builder(2/6)/woodcutter(砍树)/farmer(采集) 部分接入；详见 professionWorkflows 与 #163。"
     },
     {
       "id": "F-16",
@@ -15351,26 +15545,26 @@
     {
       "id": "F-17",
       "title": "首版范围锁定与 P-4 数值待定（A1/A6/A7）",
-      "status": "已锁定（2026-12-31，Issue #161；数值/耗时仍待 P-4）",
-      "detail": "releaseScope 已逐项锁定首版处置：原版 14 平民 + TSK 9 军事 + 2 兼容兵种、26 建筑 + mint/smelter 原创设计、28 货物 + weapon/grapes 均纳入首版资产计划，排除项 Town Hall/Vehicles Workshop/TPR 佣兵/攻城器械/Market/_Unused_；RS-01～RS-07 给出每项原因与 Issue 链接。仍待 P-4/M0-01 的仅为数值/耗时与样张校准（见 originalBaseline.lockDecisions.items）；核心行为缺口归 #163。"
+      "status": "已锁定（v2.1，2026-12-31；待确认项见 lockDecisions.items）",
+      "detail": "releaseScope 已逐项锁定首版处置：原版 14 平民 + TSK 9 军事 + 2 兼容兵种、26 建筑 + mint/smelter 原创设计、28 货物 + weapon/grapes 均纳入首版资产计划，排除项 Town Hall/Vehicles Workshop/TPR 佣兵/攻城器械/Market/_Unused_；RS-01～RS-07 给出每项原因与 Issue 链接。仍待确认项统一列于 originalBaseline.lockDecisions.items（数值/耗时、样张校准 F-19/F-20、#164 损毁/火叠加、#163 兵种外观与职业行为 F-12/F-14 等），不存在未列出的阻塞项；核心行为缺口归 #163。"
     },
     {
       "id": "F-18",
       "title": "建筑屋内工作动画与叠加态计帧（A5）",
-      "status": "已确认（v2.0 已计入首版帧数，2026-12-31）",
-      "detail": "v2.0 建筑基底由 6 贴图态扩为 7 贴图态（constructing 拆 hbsWood→hbsStone 对应 constructing_wood/constructing_stone；waiting_materials/stalled/damaged 为我方设计语义槽）；屋内工作动画为独立叠加行 building-<slug>-work（haWork1..5 所需子集，每子动作 4 帧、256×256）；附加动画为叠加行 building-<slug>-fx（旗杆 1 帧 + 旗 4 帧 + 火 8 帧；9 栋烟囱/炉火建筑加烟 4 帧）；haIdle 不单列（由旗/烟循环承载）；mint/smelter/barracks 屋内动画为我方设计模板。建筑族合计：基底 196 帧 + 屋内工作叠加 292 帧 + 附加叠加 400 帧 = 888 帧（其中基底 512×512，叠加 256×256）。"
+      "status": "已确认（v2.1：首版 6 贴图态 + 屋内工作/旗/烟叠加计入帧数；damaged/haFire 待 #164）",
+      "detail": "v2.1 首版建筑基底 6 贴图态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled；constructing 按原版拆 hbsWood→hbsStone；waiting_materials/stalled 为我方设计语义槽）；damaged（损毁）与 haFire（火 8 帧）按 #164 未决前首版不产出、不计帧（已写入 releaseScope RS-04 与 lockDecisions.items；若纳入需补 core 状态并加回 28 状态帧 + 224 火帧）。屋内工作动画为独立叠加行 building-<slug>-work（haWork1..5 所需子集，每子动作 4 帧、256×256）；附加动画为叠加行 building-<slug>-fx（旗杆 1 帧 + 旗 4 帧；9 栋烟囱/炉火建筑加烟 4 帧）；haIdle 不单列（由旗/烟循环承载）；mint/smelter/barracks 屋内动画为我方设计模板。建筑族合计：基底 168 帧 + 屋内工作叠加 292 帧 + 附加叠加（旗/烟）176 帧 = 636 帧（基底 512×512，叠加 256×256）。"
     },
     {
       "id": "F-19",
       "title": "建筑叠加层帧尺寸/帧数与施工阶段切分为计划基线估算",
-      "status": "待确认",
-      "detail": "叠加层 256×256、haWork 子动作 4 帧、火 8 帧、旗 4 帧、烟 4 帧，以及 constructing 按 progress 前半/后半映射 hbsWood/hbsStone 均为本计划基线估算；待 M8-02 首批样张（含 P0 仓库叠加）与 #163 渲染接入时校准/锁定；原版 ha* 实际帧数未做原版拆包核验。"
+      "status": "待确认（已列入 lockDecisions.items：样张校准）",
+      "detail": "叠加层 256×256、haWork 子动作 4 帧、旗 4 帧、烟 4 帧（haFire 8 帧随 damaged #164 暂不计入首版帧数）、以及 constructing 按 progress 前半/后半映射 hbsWood/hbsStone 均为本计划基线估算；待 M8-02 首批样张（含 P0 仓库叠加）与 #163 渲染接入时校准/锁定（已列入 lockDecisions.items）；原版 ha* 实际帧数未做原版拆包核验。"
     },
     {
       "id": "F-20",
       "title": "6 类全身搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍待样张确认",
-      "status": "待确认",
-      "detail": "原版仅有 WalkBooty/WalkBooty2 两种搬运行走（货物外观叠加）；本计划将旧 6 类全身搬运体态（carryLong/Plank/Heavy/Sack/Small/Ore，各 4 帧×8 方向）替换为 2 套搬运步态 + 30 个货物世界精灵叠加，每单位省 4 套全身动作帧；ART_DIRECTION 的货物区分由叠加外观表达；若 M8-02 样张评审认为可读性不足，再按原创扩展追加分类体态并重算帧数。"
+      "status": "待确认（已列入 lockDecisions.items：样张校准）",
+      "detail": "原版仅有 WalkBooty/WalkBooty2 两种搬运行走（货物外观叠加）；本计划将旧 6 类全身搬运体态（carryLong/Plank/Heavy/Sack/Small/Ore，各 4 帧×8 方向）替换为 2 套搬运步态 + 30 个货物世界精灵叠加，每单位省 4 套全身动作帧；ART_DIRECTION 的货物区分由叠加外观表达；若 M8-02 样张评审认为可读性不足，再按原创扩展追加分类体态并重算帧数（已列入 lockDecisions.items 样张校准项）。"
     }
   ],
   "professionAudit": [
@@ -15415,8 +15609,8 @@
       "contentId": "base:miner",
       "label": "矿工",
       "plannedActions": "动作集 indoorWorker：walk / eat / die（矿洞作业由金矿/铁矿/煤矿 haWork1+haWork2×23/24+haWork5 叠加表现）",
-      "codeSupport": "gather-task.ts ROLE_GOODS.miner=[base:stone, base:gold_ore, base:iron_ore]，阶段 to_node/harvesting/to_warehouse；学校可训练、AI 会招募",
-      "gaps": "原版矿工不走出建筑；core 仍为野外资源点采集模型（ROLE_GOODS.miner），与矿洞屋内动画模型不一致，待 #163 切换",
+      "codeSupport": "gather-task.ts ROLE_GOODS.miner=[base:stone, base:gold_ore, base:iron_ore, base:coal]，阶段 to_node/harvesting/to_warehouse；学校可训练、AI 会招募",
+      "gaps": "原版矿工不走出建筑；core 仍为野外资源点采集模型（#178 已补 versus-01 煤资源点与矿工采集 base:coal，供给 6 条含煤配方）；矿洞屋内动画模型切换待 #163",
       "status": "有缺口（模型待切换）"
     },
     {
@@ -15434,13 +15628,13 @@
       "label": "士兵",
       "plannedActions": "动作集 militaryMelee：walk / walk_arm / work（近战攻击）/ hit（原创扩展）/ rout（原创扩展）/ eat / die",
       "codeSupport": "training.ts 由兵营消耗 recruit+base:weapon 产出 base:soldier；combat-system.ts 以小队为单位确定性回合结算（FORM_SQUAD/ORDER_ATTACK）；短兵器/长枪等外观未细分",
-      "gaps": "战斗回合无单位移动/攻击/受击/溃退的表现状态字段；ORDER_ATTACK 只设 targetSquadId 并直接结算，无 MOVE/STOP 命令；routSquad 只清目标；士气/阵型在 SquadState 但未暴露给快照；hunger.ts 当前让小队士兵也去食堂进食，与 Q-25「军队由搬运工送粮」口径需确认（另见 Issue #162）",
+      "gaps": "战斗回合无单位移动/攻击/受击/溃退的表现状态字段；ORDER_ATTACK 只设 targetSquadId 并直接结算，无 MOVE/STOP 命令；routSquad 只清目标；士气/阵型在 SquadState 但未暴露给快照；hunger.ts 当前让小队士兵也去食堂进食，与 Q-25「军队由搬运工送粮」口径需确认（另见 Issue #163）",
       "status": "有缺口"
     },
     {
       "role": "archer",
       "contentId": "base:archer",
-      "label": "弓手",
+      "label": "通用弓手",
       "plannedActions": "动作集 militaryRanged：walk / walk_arm / work（射箭）/ hit（原创扩展）/ rout（原创扩展）/ eat / die",
       "codeSupport": "UNITS 定义了 base:archer（attack 5/defense 1/health 16/equipment base:weapon）；学校白名单拒绝军事兵种；training.ts 只产出 base:soldier；开局/地图/AI 均不生成 archer",
       "gaps": "正常玩法不可达（无招募/训练入口）；combat.ts 无远程/射程规则，attack 与近战同一公式；无独立射击动作与箭矢表现（Issue #163）",
@@ -15523,7 +15717,7 @@
       "contentId": "base:blacksmith",
       "label": "铁匠",
       "plannedActions": "动作集 indoorWorker：walk / eat / die（武器铁匠铺 11 步 / 盔甲铁匠铺 14 步 建筑叠加）",
-      "codeSupport": "units.ts/buildings.ts 已登记（#167）：武器/盔甲铁匠铺与配方；学堂可训练",
+      "codeSupport": "units.ts/buildings.ts 已登记（#167）：武器/盔甲铁匠铺与配方；学堂可训练；#178 补齐武器铁匠铺长枪配方 base:pike_recipe",
       "gaps": "原版完全不出门；core 生产系统无职业到岗与屋内动画；兵营仍只产出通用 base:soldier，无多兵种换装链（#163）",
       "status": "有缺口（数据层已登记）"
     },
@@ -15557,7 +15751,7 @@
     {
       "role": "bowman",
       "contentId": "base:bowman",
-      "label": "弓手",
+      "label": "长弓手",
       "plannedActions": "动作集 militaryRanged：walk / walk_arm / work（射箭）/ hit / rout / eat / die",
       "codeSupport": "UNITS 已登记（#167，长弓）；学校白名单拒绝军事兵种；training.ts 只产出 base:soldier；开局/地图/AI 均不生成 bowman",
       "gaps": "正常玩法不可达（无多兵种换装入口）；无独立兵种机制/装备外观（长弓）；见 Issue #163",

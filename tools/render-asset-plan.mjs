@@ -60,6 +60,72 @@ function computeRow(row) {
 }
 
 const rows = plan.assets.map(computeRow);
+
+/** 由序列公式复核作业步数：#177 要求 workSteps 与 workSequence 一致（小数向上取整）。 */
+function expectedWorkSteps(sequence) {
+  if (sequence.includes('累计 150 步')) return 150;
+  let src = sequence;
+  if (src.includes('：')) src = src.slice(src.indexOf('：') + 1);
+  src = src.replace(/（[^）]*）/g, '');
+  const match = src.match(/[A-Za-z0-9+×.()\s]+/);
+  const formula = (match ? match[0] : '').replace(/\s+/g, '');
+  if (formula.length === 0) return null;
+  const range = formula.match(/haWork(\d+)\.\.haWork(\d+)/);
+  if (range) return Number(range[2]) - Number(range[1]) + 1;
+  if (formula.includes('×N')) return null;
+  let index = 0;
+  const parseExpr = (stopAtParen) => {
+    let total = 0;
+    while (index < formula.length) {
+      if (formula[index] === ')') {
+        if (stopAtParen) break;
+        throw new Error(`workSequence 公式括号不匹配：${sequence}`);
+      }
+      if (formula[index] === '+') {
+        index += 1;
+        continue;
+      }
+      const rest = formula.slice(index);
+      const group = rest.match(/^(\d+(?:\.\d+)?)×\(/);
+      if (group) {
+        index += group[0].length;
+        const inner = parseExpr(true);
+        if (formula[index] !== ')') throw new Error(`workSequence 公式缺少右括号：${sequence}`);
+        index += 1;
+        total += Number(group[1]) * inner;
+        continue;
+      }
+      const term = rest.match(/^haWork\d+(?:×(\d+(?:\.\d+)?))?/);
+      if (!term) throw new Error(`无法解析 workSequence 公式：${sequence}`);
+      index += term[0].length;
+      if (term[1] === undefined) total += 1;
+      else {
+        const multiplier = Number(term[1]);
+        total += multiplier < 1 ? multiplier : 1;
+      }
+    }
+    return total;
+  };
+  return Math.ceil(parseExpr(false) - 1e-9);
+}
+if (plan.buildingWorkModel) {
+  for (const building of plan.buildingWorkModel) {
+    if (!building.workActions || building.workActions.length === 0) continue;
+    const expected = expectedWorkSteps(building.workSequence);
+    if (expected === null) {
+      if (building.workSteps !== null && building.workSteps !== undefined) {
+        throw new Error(
+          `建筑 ${building.contentId} 序列步数待定，但 workSteps=${building.workSteps}`,
+        );
+      }
+    } else if (building.workSteps !== expected) {
+      throw new Error(
+        `建筑 ${building.contentId} workSteps=${building.workSteps} 与序列 ${building.workSequence} 复算 ${expected} 不一致`,
+      );
+    }
+  }
+}
+
 const estimates = plan.estimates;
 const bytesPerPixel = estimates.vram.bytesPerPixelRgba;
 const compressedBytesPerPixel = estimates.vram.compressedBytesPerPixel;
@@ -80,19 +146,21 @@ function aggregate(selected) {
   };
 }
 
-const familyRows = plan.scope.families.map((family) => {
-  const stats = aggregate(rows.filter((row) => row.family === family.id));
-  return [
-    levelById.get(family.level).label,
-    family.label,
-    stats.entries,
-    stats.frames,
-    formatBytes(stats.rawBytes),
-    stats.pages,
-    formatBytes(stats.compressedBytes),
-  ];
-});
-const allStats = aggregate(rows);
+const familyStats = plan.scope.families.map((family) => ({
+  family,
+  stats: aggregate(rows.filter((row) => row.family === family.id)),
+}));
+const totalPages = familyStats.reduce((sum, item) => sum + item.stats.pages, 0);
+const familyRows = familyStats.map(({ family, stats }) => [
+  levelById.get(family.level).label,
+  family.label,
+  stats.entries,
+  stats.frames,
+  formatBytes(stats.rawBytes),
+  stats.pages,
+  formatBytes(stats.compressedBytes),
+]);
+const allStats = { ...aggregate(rows), pages: totalPages };
 familyRows.push([
   '合计',
   '全部资产族',
@@ -152,8 +220,22 @@ function axesText(row, verbose = false) {
     const values = axis.values.join('/');
     parts.push(`${axis.name}×${axis.values.length}${verbose ? `（${values}）` : ''}`);
   }
-  if (parts.length === 0) return '—（单帧）';
+  if (parts.length === 0) {
+    const frames = row.framesPerDirection * row.directions;
+    const outputs = (row.outputs ?? ['world-sprite']).length;
+    if (frames > 1) return `逐帧动画×${frames}`;
+    if (outputs > 1) return `单帧（${outputs} 输出）`;
+    return '—（单帧）';
+  }
   return parts.join('；');
+}
+
+function frameSizesFor(predicate) {
+  const sizes = new Set();
+  for (const row of rows.filter(predicate)) {
+    if (row.frameSize) sizes.add(`${row.frameSize.width}×${row.frameSize.height}`);
+  }
+  return [...sizes].sort().join('、') || '—';
 }
 
 function frameSizeText(row) {
@@ -231,7 +313,7 @@ lines.push(
   `> 状态：实时跟踪（机器可读单一真源：asset-plan.json）· 版本：v${plan.plan_version} · 更新：${plan.updated}`,
 );
 lines.push(
-  '> 关联：Issue `#161`（资产列表整理）、Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 分族依据：[美术方向](../ART_DIRECTION.md)、[路线图](../ROADMAP.md) 美术资产分族',
+  `> 关联：Issue \`#${plan.issue}\`（资产列表整理）、Issue \`#19\`、Issue \`#22\`、Issue \`#49\`、Issue \`#51\` · 分族依据：[美术方向](../ART_DIRECTION.md)、[路线图](../ROADMAP.md) 美术资产分族`,
 );
 lines.push(
   '> 本文件由 `node tools/render-asset-plan.mjs` 从 [asset-plan.json](asset-plan.json) 生成，请勿手改；修改计划请改 JSON 后重新运行生成命令。纯计划条目（0 文件）不写入 [assets.json](../../assets/manifest/assets.json)。',
@@ -272,7 +354,7 @@ lines.push(
   `- **建筑状态**：${plan.dimensions.buildingStates
     .map(
       (state) =>
-        `${state.label}（${state.id}；贴图态：${(state.spriteStates ?? []).map((value) => `\`${value}\``).join('/')}；core：${state.codeStatus ?? '无对应状态'}；原版映射：${state.originalMapping}；${state.designNote}）`,
+        `${state.label}（${state.id}；贴图态：${(state.spriteStates ?? []).map((value) => `\`${value}\``).join('/') || '—'}；core：${state.codeStatus ?? '无对应状态'}；原版映射：${state.originalMapping}；${state.designNote}${state.firstRelease === false ? '；首版不产出、不计帧' : ''}）`,
     )
     .join(' / ')}。`,
 );
@@ -646,6 +728,10 @@ if (plan.professionWorkflows) {
 if (plan.buildingWorkModel) {
   lines.push('**建筑作业与动画模型（buildingWorkModel，28 栋）**');
   lines.push('');
+  if (plan.dimensions.workStepsRule) {
+    lines.push(`> 步数规则：${plan.dimensions.workStepsRule}`);
+    lines.push('');
+  }
   lines.push(
     table(
       [
@@ -672,10 +758,14 @@ if (plan.buildingWorkModel) {
         building.constructionPhases,
         building.workSequence,
         building.workActions.length
-          ? `${building.workActions.join('+')}（${building.workSteps} 步${building.workOrigin === 'our-design' ? '，我方模板' : ''}）`
+          ? `${building.workActions.join('+')}（${
+              building.workSteps === null || building.workSteps === undefined
+                ? (building.workStepsFormula ?? '待定')
+                : `${building.workSteps} 步${building.workOrigin === 'our-design' ? '，我方模板' : ''}`
+            }）`
           : '—',
         `${building.frames.base}+${building.frames.work}+${building.frames.fx}=${building.frames.total}`,
-        `旗/火${building.smoke ? '/烟' : ''}；叠加行：${building.overlays.work ? `\`${building.overlays.work}\` + ` : ''}\`${building.overlays.fx}\``,
+        `旗${building.smoke ? '/烟' : ''}；叠加行：${building.overlays.work ? `\`${building.overlays.work}\` + ` : ''}\`${building.overlays.fx}\`（haFire/damaged 随 #164 不计帧）`,
         building.deviation || '原版同名',
       ]),
     ),
@@ -687,7 +777,7 @@ if (plan.buildingWorkModel) {
   const fxRows = buildingRows.filter((row) => row.overlayType === 'fx');
   const sumFrames = (list) => list.reduce((sum, row) => sum + row.frameCount, 0);
   lines.push(
-    `建筑族帧数构成：基底 ${baseRows.length} 行（每栋 7 贴图态，512×512）${sumFrames(baseRows)} 帧 + 屋内工作叠加 ${workRows.length} 行（256×256）${sumFrames(workRows)} 帧 + 附加叠加（旗/火/烟）${fxRows.length} 行（256×256）${sumFrames(fxRows)} 帧 = 合计 ${sumFrames(buildingRows)} 帧。`,
+    `建筑族帧数构成：基底 ${baseRows.length} 行（每栋 6 贴图态，512×512）${sumFrames(baseRows)} 帧 + 屋内工作叠加 ${workRows.length} 行（256×256）${sumFrames(workRows)} 帧 + 附加叠加（旗/烟）${fxRows.length} 行（256×256）${sumFrames(fxRows)} 帧 = 合计 ${sumFrames(buildingRows)} 帧；damaged（28 帧）与 haFire（28×8=224 帧）待 #164 决策，不计入首版帧数。`,
   );
   lines.push('');
 }
@@ -753,7 +843,7 @@ lines.push('');
 lines.push('## 5. 单帧尺寸、图集与显存粗算');
 lines.push('');
 lines.push(
-  `- **单帧尺寸基线**：地形/道路/迷雾 256×128（基准 128×64 px/格，2× 源尺寸）；资源点 256×256；建筑基底 512×512；建筑叠加层（屋内工作/旗/火/烟）256×256；角色 192×256；货物 128×128（世界精灵与 UI 图标同尺寸，双输出）；资源/建筑图标 128×128；命令/控制/状态图标 64×64；字体与文字样式非逐帧资产（帧数 0）。以上均为估算，待样张校准。`,
+  `- **单帧尺寸基线（由计划行 frameSize 动态汇总）**：地形与道路 ${frameSizesFor((row) => row.family === 'terrain-road')}（地形基准 128×64 px/格、2× 源尺寸 256×128）；建筑基底 ${frameSizesFor((row) => row.family === 'buildings' && !row.overlayType)}；建筑叠加层（屋内工作/旗/烟）${frameSizesFor((row) => row.family === 'buildings' && row.overlayType)}；角色 ${frameSizesFor((row) => row.family === 'characters')}；货物 ${frameSizesFor((row) => row.family === 'goods')}（世界精灵与 UI 图标同尺寸，双输出）；图标 ${frameSizesFor((row) => row.family === 'icons')}；字体与文字样式非逐帧资产（帧数 0）。以上为基线估算，待样张校准。`,
 );
 lines.push('');
 lines.push('**公式**');
@@ -778,9 +868,9 @@ lines.push(
 lines.push(
   `- 结果：全部 ${allStats.entries} 条、${allStats.frames} 输出帧；原始 RGBA 显存约 ${formatBytes(allStats.rawBytes)}（精确 ${allStats.rawBytes} B），${
     allStats.rawBytes > estimates.vram.budgetBytes ? '已超' : '低于'
-  } 512 MB 标签页预算；压缩粗算约 ${formatBytes(allStats.compressedBytes)}（精确 ${
+  } ${formatBytes(estimates.vram.budgetBytes)} 标签页预算；压缩粗算约 ${formatBytes(allStats.compressedBytes)}（精确 ${
     allStats.compressedBytes
-  } B）；图集页数合计 ${allStats.pages} 页（按族分包向上取整）。角色动画占原始显存约 ${(
+  } B）；图集页数合计 ${allStats.pages} 页（按族分包向上取整求和，各族分项之和见 §4）。角色动画占原始显存约 ${(
     (rows.filter((row) => row.family === 'characters').reduce((sum, row) => sum + row.rawBytes, 0) /
       allStats.rawBytes) *
     100
@@ -791,8 +881,18 @@ lines.push(
 lines.push('');
 lines.push('## 6. P0 首批样张完整明细');
 lines.push('');
+const p0List = rows.filter((row) => row.priority === 'P0');
+const p0Frames = p0List.reduce((sum, row) => sum + row.frameCount, 0);
+const p0Summary = plan.scope.families
+  .map((family) => {
+    const list = p0List.filter((row) => row.family === family.id);
+    if (list.length === 0) return null;
+    return `${family.label} ${list.length} 行（${list.reduce((sum, row) => sum + row.frameCount, 0)} 帧）`;
+  })
+  .filter(Boolean)
+  .join('、');
 lines.push(
-  '范围：1 栋建筑全状态（仓库 7 个基础贴图态 + 旗/火叠加 13 帧）、道路自动拼接全集（规划/施工中/完工 × 16 掩码）、搬运工与建筑工（v2.0 动作集：carrier 30 帧/方向、builder 32 帧/方向）、5 个货物图标（世界精灵 + UI 图标双输出）、菜单与文字样式（含字体待确认项）。锚点/挂点/单帧尺寸均为估算，标「待校准」。',
+  `范围（由 P0 资产行动态推导）：共 ${p0List.length} 行 / ${p0Frames} 帧：${p0Summary}。锚点/挂点/单帧尺寸均为估算，标「待校准」。`,
 );
 lines.push('');
 lines.push(
@@ -879,7 +979,7 @@ lines.push(
 );
 lines.push('');
 lines.push(
-  `**后续校验脚本（本 Issue 不实现）**：归 ${plan.reconciliation.followUpValidation.owner}。${plan.reconciliation.followUpValidation.note}。`,
+  `**后续校验脚本（本 Issue 不实现）**：归 ${plan.reconciliation.followUpValidation.owner}。${plan.reconciliation.followUpValidation.note.replace(/[。.]$/, '')}。`,
 );
 lines.push('');
 lines.push('## 9. 待确认与发现清单');
@@ -901,9 +1001,6 @@ lines.push(
 );
 lines.push(
   '- [资产清单登记说明](../../assets/manifest/README.md) · [命名、术语与本地化基线](../design/04-naming-i18n.md) · [共享样式 token](../../src/styles/token.css) · [占位图标雪碧图](../../mockups/shared/icons.svg)',
-);
-lines.push(
-  '- [美术方向](../ART_DIRECTION.md) · [素材政策](../ASSET_POLICY.md) · [资产清单](../../assets/manifest/README.md) · [资产工序手册](art-pipeline.md)',
 );
 lines.push(
   '- [计划审查意见（2026-12-28）](review-2026-12-28.md) · [计划第二轮审查意见（2026-12-28）](review-2026-12-28-round2.md)',

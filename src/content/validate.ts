@@ -222,3 +222,71 @@ export function validateReferences(pack: ContentPack): string[] {
   });
   return failures;
 }
+
+export interface ReachabilityMap {
+  readonly resourceNodes: readonly { readonly goodId: string }[];
+  readonly startingStock: readonly { readonly goodId: string }[];
+}
+
+/** 显式白名单：已跟踪的不可达货物（Issue #178）。新增条目须写明 Issue 与原因。 */
+export const REACHABILITY_ALLOWLIST: Readonly<Record<string, string>> = {
+  'base:grapes': 'Issue #163 / F-09：葡萄采集与种植周期未接入（已跟踪缺口，非首版已可达）',
+};
+
+/**
+ * 货物来源可达性校验（Issue #178）：每个配方输入与单位装备必须来自
+ * 「地图资源点 ∪ 初始库存 ∪ 配方产出」或显式白名单，防止新增煤/长枪等货物无获取路径。
+ */
+export function validateContentReachability(
+  pack: ContentPack,
+  map: ReachabilityMap,
+  allowUnreachable: Readonly<Record<string, string>> = REACHABILITY_ALLOWLIST,
+): string[] {
+  const failures: string[] = [];
+  if (!Array.isArray(pack.entries)) return failures;
+  const recipes = pack.entries.filter((entry) => entry.family === 'recipes') as unknown as {
+    id: string;
+    inputs?: unknown;
+    outputs?: unknown;
+  }[];
+  const units = pack.entries.filter((entry) => entry.family === 'units') as unknown as {
+    id: string;
+    equipment?: unknown;
+  }[];
+  const available = new Set<string>();
+  for (const node of map.resourceNodes) available.add(node.goodId);
+  for (const entry of map.startingStock) available.add(entry.goodId);
+  for (const recipe of recipes) {
+    if (!Array.isArray(recipe.outputs)) continue;
+    for (const item of recipe.outputs) {
+      const goodId = (item as Record<string, unknown>).goodId;
+      if (typeof goodId === 'string') available.add(goodId);
+    }
+  }
+  const reachable = (goodId: string): boolean =>
+    available.has(goodId) || allowUnreachable[goodId] !== undefined;
+  for (const recipe of recipes) {
+    if (!Array.isArray(recipe.inputs)) continue;
+    for (const item of recipe.inputs) {
+      const goodId = (item as Record<string, unknown>).goodId;
+      if (typeof goodId !== 'string') continue;
+      if (!reachable(goodId)) {
+        failures.push(
+          `配方 ${recipe.id} 的输入 ${goodId} 不可达：地图资源点/初始库存/配方产出均无来源，且未列入显式白名单`,
+        );
+      }
+    }
+  }
+  for (const unit of units) {
+    if (!Array.isArray(unit.equipment)) continue;
+    for (const item of unit.equipment) {
+      if (typeof item !== 'string') continue;
+      if (!reachable(item)) {
+        failures.push(
+          `单位 ${unit.id} 的装备 ${item} 不可达：地图资源点/初始库存/配方产出均无来源，且未列入显式白名单`,
+        );
+      }
+    }
+  }
+  return failures;
+}

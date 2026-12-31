@@ -202,7 +202,7 @@ export const RECIPES: readonly RecipeDef[] = [
     ticks: 15,
   },
   {
-    // 武器铁匠铺：铁×1 + 煤×1 → 长剑 / 长矛 / 弩（三选一）。
+    // 武器铁匠铺：铁×1 + 煤×1 → 长剑 / 长枪 / 弩（三选一）。
     id: 'base:longsword_recipe',
     family: 'recipes',
     nameKey: 'content.recipe.longsword_recipe',
@@ -224,6 +224,18 @@ export const RECIPES: readonly RecipeDef[] = [
       { goodId: 'base:coal', quantity: 1 },
     ],
     outputs: [{ goodId: 'base:crossbow', quantity: 1 }],
+    ticks: 15,
+  },
+  {
+    id: 'base:pike_recipe',
+    family: 'recipes',
+    nameKey: 'content.recipe.pike_recipe',
+    buildingId: 'base:weapon_smithy',
+    inputs: [
+      { goodId: 'base:iron', quantity: 1 },
+      { goodId: 'base:coal', quantity: 1 },
+    ],
+    outputs: [{ goodId: 'base:pike', quantity: 1 }],
     ticks: 15,
   },
   {
