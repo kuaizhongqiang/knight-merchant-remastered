@@ -49,6 +49,7 @@ export function selectRuntimeAssets(manifest, options = {}) {
     if (isRuntimeAssetAllowed(entry, mode)) {
       entries.push({
         id: entry.id,
+        kind: entry.kind ?? 'image',
         status: entry.status,
         stage: entry.stage ?? null,
         paths: [...entry.runtime_paths].map(normalizePath),

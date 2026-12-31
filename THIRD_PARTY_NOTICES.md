@@ -34,6 +34,15 @@
 | `vite` | 8.4.6 | MIT | 开发服务器与构建 |
 | `vitest` | 5.1.2 | MIT | 单元测试 |
 
+### 随包字体（运行时自托管）
+
+| 字体 | 版本 / 来源 | 许可证 | 用途与修改 |
+| --- | --- | --- | --- |
+| Noto Sans SC（可变字体 woff2） | `@fontsource-variable/noto-sans-sc@6.0.2`（上游 Noto CJK，SIL OFL 1.1） | OFL-1.1 | 正文/HUD 中文黑体；运行时副本仅重命名，见 `assets/manifest/licenses/noto-sans-sc-OFL.txt` |
+| Noto Serif SC（可变字体 woff2） | `@fontsource-variable/noto-serif-sc@6.0.2`（上游 Noto CJK，SIL OFL 1.1） | OFL-1.1 | 标题/数字中文衬线；运行时副本仅重命名，见 `assets/manifest/licenses/noto-serif-sc-OFL.txt` |
+
+许可证全文与来源记录：`assets/manifest/licenses/noto-fonts-source.md`。字体登记见 `assets/manifest/assets.json`（`font-noto-sans-sc`、`font-noto-serif-sc`）。
+
 ### 传递依赖快照
 
 `pnpm licenses list` 在 2026-12-27 的完整安装树（含直接与传递依赖）许可分布为：MIT 146、Apache-2.0 15、ISC 10、BSD-2-Clause 5、BSD-3-Clause 4、BlueOak-1.0.0 2、MPL-2.0 2、CC-BY-4.0 1。其中 MPL-2.0 为 `lightningcss` 及其平台包（Vite 构建期使用，不随运行时包分发），CC-BY-4.0 为 `caniuse-lite` 浏览器数据。完整依赖与版本以 [pnpm-lock.yaml](pnpm-lock.yaml) 为准；首版发布前执行完整许可证审计并随包附所需声明。本段是工程记录，不构成法律意见。

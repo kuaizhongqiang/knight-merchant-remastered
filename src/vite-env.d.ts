@@ -3,6 +3,7 @@
 declare module 'virtual:kmr-runtime-assets' {
   export interface RuntimeAssetEntry {
     readonly id: string;
+    readonly kind: string;
     readonly status: string;
     readonly stage: string | null;
     readonly paths: readonly string[];
