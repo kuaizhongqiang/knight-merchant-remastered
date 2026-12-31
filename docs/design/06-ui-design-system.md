@@ -134,6 +134,8 @@
 ## 7. 图标与质感
 
 - 图标统一用自绘 SVG 雪碧图 `mockups/shared/icons.svg`（`<use href="/mockups/shared/icons.svg#icon-*">`），
+  当前 95 个 symbol；30 货物 / 6 资源 / 28 建筑 role / 9 类停工原因的内容键映射见
+  [界面风格基线](05-ui-style-baseline.md) §6（Issue `#165` 对齐）。
   线性/浮雕语法；SVG 内只允许 `currentColor`、`none` 或 token 变量。
 - 木纹/纸纹/浮雕均用 CSS 渐变、阴影与 token 变量实现；不引外部图片、CDN 或网络字体。
 - 页面特有布局 CSS 放在各自 Mockup 目录，只用 token；共享组件优先复用，不复制样式。

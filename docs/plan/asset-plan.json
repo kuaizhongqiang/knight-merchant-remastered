@@ -97,7 +97,7 @@
   },
   "releaseScope": {
     "status": "已锁定（2026-12-31，asset-plan v2.1，Issue #161；经 #174/#175/#181 复核修订）：首版范围、动作基线与建筑首版贴图态/叠加动画计帧已锁定；仍待确认项统一列于 originalBaseline.lockDecisions.items（数值/耗时、样张校准 F-19/F-20、#164 损毁/火叠加、#163 职业/兵种行为与装备外观 F-12/F-14 等）；资产行 pending 仅保留具体剩余项，不再使用旧的统一 P-4 首版锁定文案",
-    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（样张校准、#165 mockup 图标对齐、金矿链数值待 P-4、#163 获取链、#164 损毁/火叠加决策）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
+    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（样张校准、金矿链数值待 P-4、#163 获取链、#164 损毁/火叠加决策）；#165 mockup 图标对齐已解决（F-02）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
     "decisions": [
       {
         "id": "RS-01",
@@ -2902,7 +2902,7 @@
         "样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
         "#164 建筑损毁/火叠加（F-10/F-18 延后项）：damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）首版不产出、不计首版帧数；若 #164 决定纳入，需先补 core damaged 状态/规则并重算总帧数与显存",
         "#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：8 个新增平民的到岗/屋内动画/专用任务、播种—收割周期、矿洞模型、渔夫/葡萄/鱼获取链、兵营 9 兵种换装链与装备外观；不影响已锁定的资产条目范围",
-        "关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决",
+        "关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 已于 #165 解决）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决",
         "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行"
       ]
     }
@@ -8360,10 +8360,9 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定",
-        "待确认（mockup 未对齐）"
+        "待 P-4 锁定"
       ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；金矿链中间产物命名/数值待 P-4 锁定；mockup icons.svg 缺 gold_ore 图标"
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；金矿链中间产物命名/数值待 P-4 锁定；mockup icons.svg 已补 icon-gold-ore（#165）"
     },
     {
       "id": "good-gold",
@@ -8445,10 +8444,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；mockup icons.svg 缺 iron_ore 图标"
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；mockup icons.svg 已补 icon-iron-ore（#165）"
     },
     {
       "id": "good-iron",
@@ -8565,7 +8563,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "资源点/资源图标；与货物图标区分；mockup 缺 gold_ore/iron_ore 对应符号；待样张校准"
+      "notes": "资源点/资源图标；与货物图标区分；mockup icons.svg 已补 icon-resource-wood（#165）；待样张校准"
     },
     {
       "id": "icon-resource-wheat",
@@ -8598,7 +8596,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "资源点/资源图标；与货物图标区分；mockup 缺 gold_ore/iron_ore 对应符号；待样张校准"
+      "notes": "资源点/资源图标；与货物图标区分；mockup icons.svg 已补 icon-resource-wheat（#165）；待样张校准"
     },
     {
       "id": "icon-resource-stone",
@@ -8631,7 +8629,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "资源点/资源图标；与货物图标区分；mockup 缺 gold_ore/iron_ore 对应符号；待样张校准"
+      "notes": "资源点/资源图标；与货物图标区分；mockup icons.svg 已补 icon-resource-stone（#165）；待样张校准"
     },
     {
       "id": "icon-resource-gold-ore",
@@ -8663,10 +8661,9 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定",
-        "待确认（mockup 未对齐）"
+        "待 P-4 锁定"
       ],
-      "notes": "资源点/资源图标；与货物图标区分；mockup 缺 gold_ore/iron_ore 对应符号；待样张校准"
+      "notes": "资源点/资源图标；与货物图标区分；mockup icons.svg 已补 icon-resource-gold-ore（#165）；待样张校准"
     },
     {
       "id": "icon-resource-iron-ore",
@@ -8697,10 +8694,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "资源点/资源图标；与货物图标区分；mockup 缺 gold_ore/iron_ore 对应符号；待样张校准"
+      "notes": "资源点/资源图标；与货物图标区分；mockup icons.svg 已补 icon-resource-iron-ore（#165）；待样张校准"
     },
     {
       "id": "icon-resource-coal",
@@ -8733,7 +8729,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "资源点/资源图标；#178 新增煤矿资源点图标；可复用 mockup icon-coal（待 #165 确认）；待样张校准"
+      "notes": "资源点/资源图标；#178 新增煤矿资源点图标；复用 mockup icon-resource-coal（#165 确认）；待样张校准"
     },
     {
       "id": "icon-building-warehouse",
@@ -8766,7 +8762,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有占位符号；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-storehouse（#165）；待样张校准"
     },
     {
       "id": "icon-building-sawmill",
@@ -8799,7 +8795,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有占位符号；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-sawmill（#165）；待样张校准"
     },
     {
       "id": "icon-building-mill",
@@ -8832,7 +8828,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有占位符号；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-mill（#165）；待样张校准"
     },
     {
       "id": "icon-building-bakery",
@@ -8865,7 +8861,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有占位符号；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-bakery（#165）；待样张校准"
     },
     {
       "id": "icon-building-mint",
@@ -8896,10 +8892,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 缺 mint 对应图标（Issue #161 发现清单）；待确认"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-gold（#165）；待样张校准"
     },
     {
       "id": "icon-building-woodcutter",
@@ -8930,10 +8925,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有 icon-woodcutter（树+斧）符号但未确认用于建筑 role 映射；待确认"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-woodcutter（#165）；待样张校准"
     },
     {
       "id": "icon-building-farm",
@@ -8964,10 +8958,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 缺 farm 对应图标（Issue #161 发现清单）；待确认"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-barn（#165）；待样张校准"
     },
     {
       "id": "icon-building-quarry",
@@ -9000,7 +8993,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有占位符号；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-quarry（#165）；待样张校准"
     },
     {
       "id": "icon-building-gold-mine",
@@ -9031,10 +9024,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 缺 gold_mine 专用图标（icon-mine/icon-gold 可作候选）；待确认"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-mine（#165）；待样张校准"
     },
     {
       "id": "icon-building-school",
@@ -9067,7 +9059,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有占位符号；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-school（#165）；待样张校准"
     },
     {
       "id": "icon-building-smelter",
@@ -9098,10 +9090,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 缺 smelter 对应图标（Issue #161 发现清单）；待确认"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-workshop（#165）；待样张校准"
     },
     {
       "id": "icon-building-barracks",
@@ -9134,7 +9125,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 已有占位符号；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-barracks（#165）；待样张校准"
     },
     {
       "id": "icon-building-canteen",
@@ -9165,10 +9156,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 缺 canteen 对应图标（Issue #161 发现清单）；待确认"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-inn（#165）；待样张校准"
     },
     {
       "id": "icon-control-pointer",
@@ -10387,10 +10377,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 no_materials：施工（waiting_materials）与生产缺料；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 no_materials：施工（waiting_materials）与生产缺料；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-no-materials（#165）；待样张校准"
     },
     {
       "id": "icon-status-no-road",
@@ -10421,10 +10410,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 no_road：施工/生产断路；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 no_road：施工/生产断路；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-no-road（#165）；待样张校准"
     },
     {
       "id": "icon-status-no-worker",
@@ -10455,10 +10443,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 no_worker：施工/生产缺工；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 no_worker：施工/生产缺工；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-no-worker（#165）；待样张校准"
     },
     {
       "id": "icon-status-workers-eating",
@@ -10489,10 +10476,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 workers_eating：建筑工/岗位工人用餐离岗；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 workers_eating：建筑工/岗位工人用餐离岗；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-workers-eating（#165）；待样张校准"
     },
     {
       "id": "icon-status-warehouse-full",
@@ -10523,10 +10509,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 warehouse_full：生产成品入仓/仓库已满；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 warehouse_full：生产成品入仓/仓库已满；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-warehouse-full（#165）；待样张校准"
     },
     {
       "id": "icon-status-no-input",
@@ -10557,10 +10542,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 no_input：生产缺少输入原料；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 no_input：生产缺少输入原料；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-no-input（#165）；待样张校准"
     },
     {
       "id": "icon-status-no-food",
@@ -10591,10 +10575,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 no_food：食堂食物供应不足；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 no_food：食堂食物供应不足；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-no-food（#165）；待样张校准"
     },
     {
       "id": "icon-status-no-equipment",
@@ -10625,10 +10608,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 no_equipment：兵营训练缺少装备；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 no_equipment：兵营训练缺少装备；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-no-equipment（#165）；待样张校准"
     },
     {
       "id": "icon-status-no-recruit",
@@ -10659,10 +10641,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
+        "待样张校准"
       ],
-      "notes": "停工原因 no_recruit：兵营训练缺少新兵；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+      "notes": "停工原因 no_recruit：兵营训练缺少新兵；形状+颜色区分，不只靠颜色；mockup icons.svg 已补 icon-status-no-recruit（#165）；待样张校准"
     },
     {
       "id": "font-noto-serif-sc",
@@ -14118,8 +14099,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14161,8 +14141,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14204,8 +14183,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14247,8 +14225,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14290,8 +14267,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14333,8 +14309,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（可复用符号待确认）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14376,8 +14351,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（可复用符号待确认）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14419,8 +14393,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14462,8 +14435,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14505,8 +14477,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（可复用符号待确认）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14548,8 +14519,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（可复用符号待确认）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14591,8 +14561,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14634,8 +14603,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14677,8 +14645,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（可复用符号待确认）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14720,8 +14687,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14763,8 +14729,7 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）"
+        "待样张校准"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
     },
@@ -14807,7 +14772,6 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 #165 mockup 图标对齐（缺专用符号）",
         "待 #163 渔业产出/采集链"
       ],
       "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
@@ -14884,10 +14848,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-workshop（#165）；待样张校准"
     },
     {
       "id": "icon-building-weapon-smithy",
@@ -14918,10 +14881,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-sword（#165）；待样张校准"
     },
     {
       "id": "icon-building-coal-mine",
@@ -14952,10 +14914,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-mine（#165）；待样张校准"
     },
     {
       "id": "icon-building-iron-mine",
@@ -14986,10 +14947,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-mine（#165）；待样张校准"
     },
     {
       "id": "icon-building-fisherman-hut",
@@ -15020,10 +14980,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-fisherman-hut（#165）；待样张校准"
     },
     {
       "id": "icon-building-armor-smithy",
@@ -15054,10 +15013,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-shield（#165）；待样张校准"
     },
     {
       "id": "icon-building-stables",
@@ -15088,10 +15046,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-barn（#165）；待样张校准"
     },
     {
       "id": "icon-building-metallurgist-shop",
@@ -15122,10 +15079,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-workshop（#165）；待样张校准"
     },
     {
       "id": "icon-building-swine-farm",
@@ -15156,10 +15112,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-barn（#165）；待样张校准"
     },
     {
       "id": "icon-building-watchtower",
@@ -15190,10 +15145,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-tower（#165）；待样张校准"
     },
     {
       "id": "icon-building-weapons-workshop",
@@ -15224,10 +15178,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-axe（#165）；待样张校准"
     },
     {
       "id": "icon-building-armory-workshop",
@@ -15258,10 +15211,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-shield（#165）；待样张校准"
     },
     {
       "id": "icon-building-butchery",
@@ -15292,10 +15244,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-butchery（#165）；待样张校准"
     },
     {
       "id": "icon-building-tannery",
@@ -15326,10 +15277,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-tannery（#165）；待样张校准"
     },
     {
       "id": "icon-building-vineyard",
@@ -15360,10 +15310,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待 #165 mockup 图标对齐"
+        "待样张校准"
       ],
-      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+      "notes": "建筑 role 图标；mockup icons.svg 已对齐 icon-grapes（#165）；待样张校准"
     }
   ],
   "reconciliation": {
@@ -15451,8 +15400,8 @@
     {
       "id": "F-02",
       "title": "mockups/shared/icons.svg 与当前数据不对齐",
-      "status": "待确认（v2.1 已逐项复核；#165 跟踪）",
-      "detail": "按 v2.1 复核（mockups/shared/icons.svg 共 63 个 symbol，对照 30 货物 / 28 建筑 / 9 类停工原因）：【货物 30】有专用符号 10：wood→icon-log、stone→icon-stone、plank→icon-plank、wheat→icon-wheat、flour→icon-flour、bread→icon-bread、gold→icon-gold、iron→icon-iron、coal→icon-coal、grapes→icon-grapes（coal/grapes 已有专用符号，此前 F-02 误记为缺失并已修正）；有可复用符号 6（用途待 #165 确认）：weapon→icon-sword/icon-swords、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield→icon-shield、long_shield→icon-shield；无任何符号需新增 14：gold_ore、iron_ore、wine、leather、sausage、pig、skin、leather_armor、iron_armament、lance、pike、crossbow、horse、fish。【建筑 role 28 栋】有专用符号 9：warehouse→icon-storehouse、sawmill→icon-sawmill、mill→icon-mill、bakery→icon-bakery、woodcutter_hut→icon-woodcutter、quarry→icon-quarry、school→icon-school、barracks→icon-barracks、canteen→icon-inn；有可复用符号 16（用途待 #165 逐项确认）：mint→icon-gold/icon-scales、farm→icon-barn/icon-wheat、gold_mine→icon-mine、smelter→icon-workshop/icon-hammer、iron_smithy→icon-workshop/icon-hammer、weapon_smithy→icon-workshop/icon-sword、coal_mine→icon-mine、iron_mine→icon-mine、armor_smithy→icon-workshop/icon-shield、stables→icon-barn、metallurgist_shop→icon-workshop/icon-hammer、swine_farm→icon-barn、watchtower→icon-tower、weapons_workshop→icon-workshop/icon-axe、armory_workshop→icon-workshop/icon-shield、vineyard→icon-grapes；无符号需新增 3：fisherman_hut、butchery、tannery。（旧基线 13 栋含 mint/smelter，不应再把这 2 栋重复计为新增 15 栋缺口。）【停工原因 9 类】icons.svg 无任何停工原因符号，9 类全部需新增（no_materials/no_road/no_worker/workers_eating/warehouse_full/no_input/no_food/no_equipment/no_recruit）。以上为 #165 范围（本表不改 icons.svg）。"
+      "status": "已解决（#165：icons.svg 95 symbols 对齐 30 货物 / 6 资源 / 28 建筑 role / 9 类停工原因）",
+      "detail": "Issue #165 已补齐 mockups/shared/icons.svg 并完成逐项对齐：symbol 由 63 增至 95。新增货物专用符号 14（gold-ore、iron-ore、wine、leather、sausage、pig、skin、leather-armor、iron-armament、lance、pike、crossbow、horse、fish）；确认复用 6（weapon→icon-sword、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield/long_shield→icon-shield）；新增建筑 role 专用符号 3（fisherman-hut、butchery、tannery），确认复用 16（mint→icon-gold、farm/swine_farm/stables→icon-barn、gold_mine/coal_mine/iron_mine→icon-mine、smelter/iron_smithy/metallurgist_shop→icon-workshop、weapon_smithy→icon-sword、armor_smithy/armory_workshop→icon-shield、watchtower→icon-tower、weapons_workshop→icon-axe、vineyard→icon-grapes）；原有 9 栋专用符号保留；新增 9 个停工原因状态图标 icon-status-*；新增 6 个资源图标 icon-resource-*（含 coal）。完整映射见 docs/design/05-ui-style-baseline.md §6，逐项测试见 tests/unit/icons.test.ts；styleguide 已展示新图标，提示词记录与 mockup 说明同步更新。"
     },
     {
       "id": "F-03",

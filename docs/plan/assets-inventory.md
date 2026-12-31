@@ -359,14 +359,14 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 - 仍待锁定：样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）
 - 仍待锁定：#164 建筑损毁/火叠加（F-10/F-18 延后项）：damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）首版不产出、不计首版帧数；若 #164 决定纳入，需先补 core damaged 状态/规则并重算总帧数与显存
 - 仍待锁定：#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：8 个新增平民的到岗/屋内动画/专用任务、播种—收割周期、矿洞模型、渔夫/葡萄/鱼获取链、兵营 9 兵种换装链与装备外观；不影响已锁定的资产条目范围
-- 仍待锁定：关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决
+- 仍待锁定：关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 已于 #165 解决）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决
 - 仍待锁定：兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行
 
 **首版范围锁定清单（releaseScope 逐项处置）**
 
 > 状态：已锁定（2026-12-31，asset-plan v2.1，Issue #161；经 #174/#175/#181 复核修订）：首版范围、动作基线与建筑首版贴图态/叠加动画计帧已锁定；仍待确认项统一列于 originalBaseline.lockDecisions.items（数值/耗时、样张校准 F-19/F-20、#164 损毁/火叠加、#163 职业/兵种行为与装备外观 F-12/F-14 等）；资产行 pending 仅保留具体剩余项，不再使用旧的统一 P-4 首版锁定文案
 >
-> 本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（样张校准、#165 mockup 图标对齐、金矿链数值待 P-4、#163 获取链、#164 损毁/火叠加决策）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。
+> 本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（样张校准、金矿链数值待 P-4、#163 获取链、#164 损毁/火叠加决策）；#165 mockup 图标对齐已解决（F-02）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。
 
 **锁定决定（RS-*）**
 
@@ -795,29 +795,29 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | `good-wheat` | 货物：小麦（世界精灵 + UI 图标） | 货物 | `base:wheat` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P0 | 计划 | 计划；待样张校准 |
 | `good-flour` | 货物：面粉（世界精灵 + UI 图标） | 货物 | `base:flour` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
 | `good-bread` | 货物：面包（世界精灵 + UI 图标） | 货物 | `base:bread` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P0 | 计划 | 计划；待样张校准 |
-| `good-gold-ore` | 货物：金矿石（世界精灵 + UI 图标） | 货物 | `base:gold_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 P-4 锁定；待确认（mockup 未对齐） |
+| `good-gold-ore` | 货物：金矿石（世界精灵 + UI 图标） | 货物 | `base:gold_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 P-4 锁定 |
 | `good-gold` | 货物：金币（世界精灵 + UI 图标） | 货物 | `base:gold` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-iron-ore` | 货物：铁矿石（世界精灵 + UI 图标） | 货物 | `base:iron_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
+| `good-iron-ore` | 货物：铁矿石（世界精灵 + UI 图标） | 货物 | `base:iron_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
 | `good-iron` | 货物：铁锭（世界精灵 + UI 图标） | 货物 | `base:iron` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
 | `good-weapon` | 货物：武器（世界精灵 + UI 图标） | 货物 | `base:weapon` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
 | `good-coal` | 货物：煤（世界精灵 + UI 图标） | 货物 | `base:coal` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-wine` | 货物：葡萄酒（世界精灵 + UI 图标） | 货物 | `base:wine` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-leather` | 货物：皮革（世界精灵 + UI 图标） | 货物 | `base:leather` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-sausage` | 货物：香肠（世界精灵 + UI 图标） | 货物 | `base:sausage` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-pig` | 货物：猪（世界精灵 + UI 图标） | 货物 | `base:pig` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-skin` | 货物：生皮（世界精灵 + UI 图标） | 货物 | `base:skin` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-wooden-shield` | 货物：木盾（世界精灵 + UI 图标） | 货物 | `base:wooden_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（可复用符号待确认） |
-| `good-long-shield` | 货物：长盾（世界精灵 + UI 图标） | 货物 | `base:long_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（可复用符号待确认） |
-| `good-leather-armor` | 货物：皮甲（世界精灵 + UI 图标） | 货物 | `base:leather_armor` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-iron-armament` | 货物：铁甲（世界精灵 + UI 图标） | 货物 | `base:iron_armament` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-handaxe` | 货物：手斧（世界精灵 + UI 图标） | 货物 | `base:handaxe` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（可复用符号待确认） |
-| `good-longsword` | 货物：长剑（世界精灵 + UI 图标） | 货物 | `base:longsword` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（可复用符号待确认） |
-| `good-lance` | 货物：长矛（世界精灵 + UI 图标） | 货物 | `base:lance` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-pike` | 货物：长枪（世界精灵 + UI 图标） | 货物 | `base:pike` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-longbow` | 货物：长弓（世界精灵 + UI 图标） | 货物 | `base:longbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（可复用符号待确认） |
-| `good-crossbow` | 货物：弩（世界精灵 + UI 图标） | 货物 | `base:crossbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-horse` | 货物：马（世界精灵 + UI 图标） | 货物 | `base:horse` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号） |
-| `good-fish` | 货物：鱼（世界精灵 + UI 图标） | 货物 | `base:fish` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐（缺专用符号）；待 #163 渔业产出/采集链 |
+| `good-wine` | 货物：葡萄酒（世界精灵 + UI 图标） | 货物 | `base:wine` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-leather` | 货物：皮革（世界精灵 + UI 图标） | 货物 | `base:leather` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-sausage` | 货物：香肠（世界精灵 + UI 图标） | 货物 | `base:sausage` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-pig` | 货物：猪（世界精灵 + UI 图标） | 货物 | `base:pig` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-skin` | 货物：生皮（世界精灵 + UI 图标） | 货物 | `base:skin` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-wooden-shield` | 货物：木盾（世界精灵 + UI 图标） | 货物 | `base:wooden_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-long-shield` | 货物：长盾（世界精灵 + UI 图标） | 货物 | `base:long_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-leather-armor` | 货物：皮甲（世界精灵 + UI 图标） | 货物 | `base:leather_armor` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-iron-armament` | 货物：铁甲（世界精灵 + UI 图标） | 货物 | `base:iron_armament` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-handaxe` | 货物：手斧（世界精灵 + UI 图标） | 货物 | `base:handaxe` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-longsword` | 货物：长剑（世界精灵 + UI 图标） | 货物 | `base:longsword` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-lance` | 货物：长矛（世界精灵 + UI 图标） | 货物 | `base:lance` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-pike` | 货物：长枪（世界精灵 + UI 图标） | 货物 | `base:pike` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-longbow` | 货物：长弓（世界精灵 + UI 图标） | 货物 | `base:longbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-crossbow` | 货物：弩（世界精灵 + UI 图标） | 货物 | `base:crossbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-horse` | 货物：马（世界精灵 + UI 图标） | 货物 | `base:horse` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-fish` | 货物：鱼（世界精灵 + UI 图标） | 货物 | `base:fish` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #163 渔业产出/采集链 |
 | `good-grapes` | 货物：葡萄（原创原料）（世界精灵 + UI 图标） | 货物 | `base:grapes` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 #163 葡萄采集/种植链 |
 
 ### 图标（icons，79 条）
@@ -827,22 +827,22 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | `icon-resource-wood` | 资源图标：木材 | 图标 | `base:wood` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-resource-wheat` | 资源图标：小麦 | 图标 | `base:wheat` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-resource-stone` | 资源图标：石料 | 图标 | `base:stone` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
-| `icon-resource-gold-ore` | 资源图标：金矿石 | 图标 | `base:gold_ore` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 P-4 锁定；待确认（mockup 未对齐） |
-| `icon-resource-iron-ore` | 资源图标：铁矿石 | 图标 | `base:iron_ore` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
+| `icon-resource-gold-ore` | 资源图标：金矿石 | 图标 | `base:gold_ore` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 P-4 锁定 |
+| `icon-resource-iron-ore` | 资源图标：铁矿石 | 图标 | `base:iron_ore` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-resource-coal` | 资源图标：煤 | 图标 | `base:coal` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-building-warehouse` | 建筑图标：仓库 | 图标 | `base:warehouse` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-building-sawmill` | 建筑图标：锯木厂 | 图标 | `base:sawmill` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-building-mill` | 建筑图标：磨坊 | 图标 | `base:mill` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-building-bakery` | 建筑图标：面包房 | 图标 | `base:bakery` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
-| `icon-building-mint` | 建筑图标：铸币厂 | 图标 | `base:mint` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-building-woodcutter` | 建筑图标：伐木屋 | 图标 | `base:woodcutter_hut` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-building-farm` | 建筑图标：农舍 | 图标 | `base:farm` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
+| `icon-building-mint` | 建筑图标：铸币厂 | 图标 | `base:mint` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-woodcutter` | 建筑图标：伐木屋 | 图标 | `base:woodcutter_hut` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-farm` | 建筑图标：农舍 | 图标 | `base:farm` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-building-quarry` | 建筑图标：采石场 | 图标 | `base:quarry` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
-| `icon-building-gold-mine` | 建筑图标：金矿 | 图标 | `base:gold_mine` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
+| `icon-building-gold-mine` | 建筑图标：金矿 | 图标 | `base:gold_mine` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-building-school` | 建筑图标：学堂 | 图标 | `base:school` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
-| `icon-building-smelter` | 建筑图标：冶炼厂 | 图标 | `base:smelter` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
+| `icon-building-smelter` | 建筑图标：冶炼厂 | 图标 | `base:smelter` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-building-barracks` | 建筑图标：兵营 | 图标 | `base:barracks` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
-| `icon-building-canteen` | 建筑图标：食堂 | 图标 | `base:canteen` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
+| `icon-building-canteen` | 建筑图标：食堂 | 图标 | `base:canteen` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-control-pointer` | UI 图标：指针/选择 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-control-hand` | UI 图标：手形/拖动 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-control-move` | UI 图标：移动 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
@@ -879,30 +879,30 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | `icon-control-pause` | UI 图标：暂停 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-control-play` | UI 图标：播放 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 | `icon-control-scroll` | UI 图标：卷轴/简报 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
-| `icon-status-no-materials` | 状态图标：停工·缺料 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-no-road` | 状态图标：停工·断路 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-no-worker` | 状态图标：停工·缺工 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-workers-eating` | 状态图标：停工·缺工（用餐） | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-warehouse-full` | 状态图标：停工·满仓 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-no-input` | 状态图标：停工·缺生产原料 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-no-food` | 状态图标：停工·缺食物（缺粮） | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-no-equipment` | 状态图标：停工·缺装备 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-status-no-recruit` | 状态图标：停工·缺新兵 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待确认（mockup 未对齐） |
-| `icon-building-iron-smithy` | 建筑图标：炼铁坊 | 图标 | `base:iron_smithy` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-weapon-smithy` | 建筑图标：武器铁匠铺 | 图标 | `base:weapon_smithy` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-coal-mine` | 建筑图标：煤矿 | 图标 | `base:coal_mine` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-iron-mine` | 建筑图标：铁矿 | 图标 | `base:iron_mine` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-fisherman-hut` | 建筑图标：渔夫小屋 | 图标 | `base:fisherman_hut` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-armor-smithy` | 建筑图标：盔甲铁匠铺 | 图标 | `base:armor_smithy` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-stables` | 建筑图标：马厩 | 图标 | `base:stables` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-metallurgist-shop` | 建筑图标：炼金厂 | 图标 | `base:metallurgist_shop` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-swine-farm` | 建筑图标：养猪场 | 图标 | `base:swine_farm` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-watchtower` | 建筑图标：瞭望塔 | 图标 | `base:watchtower` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-weapons-workshop` | 建筑图标：武器工坊 | 图标 | `base:weapons_workshop` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-armory-workshop` | 建筑图标：盔甲工坊 | 图标 | `base:armory_workshop` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-butchery` | 建筑图标：屠宰场 | 图标 | `base:butchery` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-tannery` | 建筑图标：制革坊 | 图标 | `base:tannery` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
-| `icon-building-vineyard` | 建筑图标：葡萄园 | 图标 | `base:vineyard` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准；待 #165 mockup 图标对齐 |
+| `icon-status-no-materials` | 状态图标：停工·缺料 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-no-road` | 状态图标：停工·断路 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-no-worker` | 状态图标：停工·缺工 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-workers-eating` | 状态图标：停工·缺工（用餐） | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-warehouse-full` | 状态图标：停工·满仓 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-no-input` | 状态图标：停工·缺生产原料 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-no-food` | 状态图标：停工·缺食物（缺粮） | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-no-equipment` | 状态图标：停工·缺装备 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-status-no-recruit` | 状态图标：停工·缺新兵 | 图标 | — | —（单帧） | 1 | 1 | 64×64 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-iron-smithy` | 建筑图标：炼铁坊 | 图标 | `base:iron_smithy` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-weapon-smithy` | 建筑图标：武器铁匠铺 | 图标 | `base:weapon_smithy` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-coal-mine` | 建筑图标：煤矿 | 图标 | `base:coal_mine` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-iron-mine` | 建筑图标：铁矿 | 图标 | `base:iron_mine` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-fisherman-hut` | 建筑图标：渔夫小屋 | 图标 | `base:fisherman_hut` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-armor-smithy` | 建筑图标：盔甲铁匠铺 | 图标 | `base:armor_smithy` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-stables` | 建筑图标：马厩 | 图标 | `base:stables` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-metallurgist-shop` | 建筑图标：炼金厂 | 图标 | `base:metallurgist_shop` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-swine-farm` | 建筑图标：养猪场 | 图标 | `base:swine_farm` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-watchtower` | 建筑图标：瞭望塔 | 图标 | `base:watchtower` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-weapons-workshop` | 建筑图标：武器工坊 | 图标 | `base:weapons_workshop` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-armory-workshop` | 建筑图标：盔甲工坊 | 图标 | `base:armory_workshop` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-butchery` | 建筑图标：屠宰场 | 图标 | `base:butchery` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-tannery` | 建筑图标：制革坊 | 图标 | `base:tannery` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
+| `icon-building-vineyard` | 建筑图标：葡萄园 | 图标 | `base:vineyard` | —（单帧） | 1 | 1 | 128×128 | 图标中心 (0.5,0.5) 待校准 | ui-icon | 1 | P1 | 计划 | 计划；待样张校准 |
 
 ### 字体与文字样式（typography，4 条）
 
@@ -948,7 +948,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | 编号 | 标题 | 状态 | 说明 |
 | --- | --- | --- | --- |
 | F-01 | 字体未落地 | 已解决（#166） | Issue #166 已落地：选择 SIL OFL 1.1 的 Noto Sans SC / Noto Serif SC 可变字体（@fontsource-variable/noto-*@6.0.2），源文件与运行时 woff2 存入 assets/source/fonts/ 与 assets/runtime/fonts/（Git LFS），许可证全文与来源记录见 assets/manifest/licenses/noto-{sans,serif}-sc-OFL.txt 与 noto-fonts-source.md；assets.json 登记 font-noto-sans-sc/font-noto-serif-sc（kind=font，status=approved）；src/styles/token.css 新增自托管 @font-face（不联网加载），字体族仍由 --km-font-family-* token 唯一引用；新增 tests/unit/fonts.test.ts 与 tests/e2e/fonts.spec.ts 冒烟。font-noto-serif-sc/font-noto-sans-sc 行状态改为已落地，text-style-menu/text-style-hud 仅剩样张校准。 |
-| F-02 | mockups/shared/icons.svg 与当前数据不对齐 | 待确认（v2.1 已逐项复核；#165 跟踪） | 按 v2.1 复核（mockups/shared/icons.svg 共 63 个 symbol，对照 30 货物 / 28 建筑 / 9 类停工原因）：【货物 30】有专用符号 10：wood→icon-log、stone→icon-stone、plank→icon-plank、wheat→icon-wheat、flour→icon-flour、bread→icon-bread、gold→icon-gold、iron→icon-iron、coal→icon-coal、grapes→icon-grapes（coal/grapes 已有专用符号，此前 F-02 误记为缺失并已修正）；有可复用符号 6（用途待 #165 确认）：weapon→icon-sword/icon-swords、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield→icon-shield、long_shield→icon-shield；无任何符号需新增 14：gold_ore、iron_ore、wine、leather、sausage、pig、skin、leather_armor、iron_armament、lance、pike、crossbow、horse、fish。【建筑 role 28 栋】有专用符号 9：warehouse→icon-storehouse、sawmill→icon-sawmill、mill→icon-mill、bakery→icon-bakery、woodcutter_hut→icon-woodcutter、quarry→icon-quarry、school→icon-school、barracks→icon-barracks、canteen→icon-inn；有可复用符号 16（用途待 #165 逐项确认）：mint→icon-gold/icon-scales、farm→icon-barn/icon-wheat、gold_mine→icon-mine、smelter→icon-workshop/icon-hammer、iron_smithy→icon-workshop/icon-hammer、weapon_smithy→icon-workshop/icon-sword、coal_mine→icon-mine、iron_mine→icon-mine、armor_smithy→icon-workshop/icon-shield、stables→icon-barn、metallurgist_shop→icon-workshop/icon-hammer、swine_farm→icon-barn、watchtower→icon-tower、weapons_workshop→icon-workshop/icon-axe、armory_workshop→icon-workshop/icon-shield、vineyard→icon-grapes；无符号需新增 3：fisherman_hut、butchery、tannery。（旧基线 13 栋含 mint/smelter，不应再把这 2 栋重复计为新增 15 栋缺口。）【停工原因 9 类】icons.svg 无任何停工原因符号，9 类全部需新增（no_materials/no_road/no_worker/workers_eating/warehouse_full/no_input/no_food/no_equipment/no_recruit）。以上为 #165 范围（本表不改 icons.svg）。 |
+| F-02 | mockups/shared/icons.svg 与当前数据不对齐 | 已解决（#165：icons.svg 95 symbols 对齐 30 货物 / 6 资源 / 28 建筑 role / 9 类停工原因） | Issue #165 已补齐 mockups/shared/icons.svg 并完成逐项对齐：symbol 由 63 增至 95。新增货物专用符号 14（gold-ore、iron-ore、wine、leather、sausage、pig、skin、leather-armor、iron-armament、lance、pike、crossbow、horse、fish）；确认复用 6（weapon→icon-sword、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield/long_shield→icon-shield）；新增建筑 role 专用符号 3（fisherman-hut、butchery、tannery），确认复用 16（mint→icon-gold、farm/swine_farm/stables→icon-barn、gold_mine/coal_mine/iron_mine→icon-mine、smelter/iron_smithy/metallurgist_shop→icon-workshop、weapon_smithy→icon-sword、armor_smithy/armory_workshop→icon-shield、watchtower→icon-tower、weapons_workshop→icon-axe、vineyard→icon-grapes）；原有 9 栋专用符号保留；新增 9 个停工原因状态图标 icon-status-*；新增 6 个资源图标 icon-resource-*（含 coal）。完整映射见 docs/design/05-ui-style-baseline.md §6，逐项测试见 tests/unit/icons.test.ts；styleguide 已展示新图标，提示词记录与 mockup 说明同步更新。 |
 | F-03 | 金矿链中间产物命名/数值与配方耗时待 P-4 锁定 | 待确认 | 按 Q-20a=A 两步链（金矿资源点→金矿→铸币厂→金币），当前 src/content 已有 base:gold_ore、base:gold_recipe（gold_ore→gold）；中间产物命名/数值、配方耗时由 P-4 锁定（已列入 lockDecisions.items 数值项）。mint 按 Q-20a=A 与 releaseScope RS-03 保留首版（我方原创替代）；涉及 good-gold-ore、resource-gold-ore、icon-resource-gold-ore、building-gold-mine、building-mint、icon-building-gold-mine、icon-building-mint 在 pending 中标记待样张校准/金矿链数值待 P-4。 |
 | F-04 | 2× 无压缩显存估算超 512 MB 标签页预算 | 待确认 | 按本表 v2.1 帧数与单帧尺寸估算：全部 232 条、6556 输出帧；原始 RGBA8 无压缩约 1376.0 MB，超过 512 MB 标签页预算；1 B/px 压缩粗算约 344.0 MB（低于 512 MB 预算）；图集页数按族分包向上取整求和 = 104 页（§4 分项之和；各族 ceil 后相加）。倾向 M8-01 落 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体压缩格式、压缩比与分包策略在 M8-01 实测锁定。 |
 | F-05 | 图集单页尺寸/格式与视觉回归阈值分阶段锁定 | 待确认 | 按 Q-15b=A：图集单页尺寸与格式在 M8-01 图集管线接入/首批占位时锁定；视觉回归阈值与基线管理在 M8-02 正式样张评审通过时定，正式基线只建一次、占位不复用；本表估算假设（2048×2048、85% 填充、约 1 B/px 压缩）均为暂定值。 |

@@ -112,6 +112,37 @@
   羊皮纸上的文字为深墨色（`--km-ink #2b241b`），不使用金光描边。
 - **图标**：原创自绘 SVG 线性/浮雕语言（见 `mockups/shared/icons.svg`），货物/建筑/单位用同一笔触与
   透视风格；石质按钮内图标采用深色刻线 + 浅色高光边，保证 3:1 非文本对比度。
+- **图标雪碧图与内容键对齐（Issue `#165`）**：`mockups/shared/icons.svg` 共 95 个 symbol，均为
+  `currentColor` / `none`，不含颜色字面量；`mockups/styleguide/index.html` 展示新增货物、建筑与
+  9 类停工原因图标。与 `src/content` 及 `StallReason` 的逐项映射如下（测试见
+  `tests/unit/icons.test.ts`）：
+  - **货物 30**：wood→`icon-log`、stone→`icon-stone`、plank→`icon-plank`、wheat→`icon-wheat`、
+    flour→`icon-flour`、bread→`icon-bread`、gold_ore→`icon-gold-ore`、gold→`icon-gold`、
+    iron_ore→`icon-iron-ore`、iron→`icon-iron`、weapon→`icon-sword`、coal→`icon-coal`、
+    wine→`icon-wine`、leather→`icon-leather`、sausage→`icon-sausage`、pig→`icon-pig`、
+    skin→`icon-skin`、wooden_shield→`icon-shield`、long_shield→`icon-shield`、
+    leather_armor→`icon-leather-armor`、iron_armament→`icon-iron-armament`、
+    handaxe→`icon-axe`、longsword→`icon-sword`、lance→`icon-lance`、pike→`icon-pike`、
+    longbow→`icon-bow`、crossbow→`icon-crossbow`、horse→`icon-horse`、fish→`icon-fish`、
+    grapes→`icon-grapes`。
+  - **资源 6**：wood→`icon-resource-wood`、wheat→`icon-resource-wheat`、stone→`icon-resource-stone`、
+    gold_ore→`icon-resource-gold-ore`、iron_ore→`icon-resource-iron-ore`、coal→`icon-resource-coal`。
+  - **建筑 role 28**：warehouse→`icon-storehouse`、sawmill→`icon-sawmill`、mill→`icon-mill`、
+    bakery→`icon-bakery`、woodcutter_hut→`icon-woodcutter`、quarry→`icon-quarry`、
+    school→`icon-school`、barracks→`icon-barracks`、canteen→`icon-inn`、mint→`icon-gold`、
+    farm→`icon-barn`、gold_mine→`icon-mine`、smelter→`icon-workshop`、iron_smithy→`icon-workshop`、
+    weapon_smithy→`icon-sword`、coal_mine→`icon-mine`、iron_mine→`icon-mine`、
+    armor_smithy→`icon-shield`、stables→`icon-barn`、metallurgist_shop→`icon-workshop`、
+    swine_farm→`icon-barn`、watchtower→`icon-tower`、weapons_workshop→`icon-axe`、
+    armory_workshop→`icon-shield`、vineyard→`icon-grapes`、fisherman_hut→`icon-fisherman-hut`、
+    butchery→`icon-butchery`、tannery→`icon-tannery`。
+  - **停工原因 9**：no_materials→`icon-status-no-materials`、no_road→`icon-status-no-road`、
+    no_worker→`icon-status-no-worker`、workers_eating→`icon-status-workers-eating`、
+    warehouse_full→`icon-status-warehouse-full`、no_input→`icon-status-no-input`、
+    no_food→`icon-status-no-food`、no_equipment→`icon-status-no-equipment`、
+    no_recruit→`icon-status-no-recruit`。
+  - 非内容装饰符号（`icon-church`、`icon-house`、`icon-knight`、`icon-helm`、`icon-tent` 等）保留供
+    Mockup 占位与通用界面使用；正式图标资产另按素材政策登记（`ui-mockup-icon-sprite` 仍为占位）。
 - **可读性**：正文/背景 ≥4.5:1、大字 ≥3:1、非文本控件/焦点环 ≥3:1；焦点环统一金色 3px。
 
 ## 7. 未知与后续验证
