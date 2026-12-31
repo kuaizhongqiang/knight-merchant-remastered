@@ -1,7 +1,7 @@
 /** 只读快照构建：按稳定 ID 排序并冻结，外部不得修改权威状态。 */
 
-import type { CommandRejectedEvent } from '../contracts/events.ts';
-import type { HudAlert, WorldSnapshot } from '../contracts/snapshot.ts';
+import type { CommandRejectedEvent, WorldNoticeEvent } from '../contracts/events.ts';
+import type { AlertSeverity, HudAlert, WorldSnapshot } from '../contracts/snapshot.ts';
 import { sortedHands } from '../contracts/world.ts';
 import { compareStock, type Simulation } from './simulation.ts';
 
@@ -24,11 +24,24 @@ export function buildSnapshot(simulation: Simulation): WorldSnapshot {
     .slice(-ALERT_MAX_COUNT)
     .map((event) => ({
       id: `reject:${event.rejection.commandId}:${event.rejection.tick}`,
-      severity: 'error',
+      severity: 'error' as AlertSeverity,
       messageKey: 'alert.command_rejected',
       handId: event.rejection.handId,
       tick: event.rejection.tick,
     }));
+  const notices: HudAlert[] = simulation.events
+    .filter((event): event is WorldNoticeEvent => event.type === 'world_notice')
+    .slice(-ALERT_MAX_COUNT)
+    .map((event) => ({
+      id: `notice:${event.code}:${event.tick}:${event.handId}`,
+      severity: (event.code.startsWith('no_') || event.code === 'warehouse_full'
+        ? 'warning'
+        : 'info') as AlertSeverity,
+      messageKey: event.messageKey,
+      handId: event.handId,
+      tick: event.tick,
+    }));
+  const combined = [...alerts, ...notices].slice(-ALERT_MAX_COUNT);
 
   return freezeDeep<WorldSnapshot>({
     tick: world.tick,
@@ -45,7 +58,7 @@ export function buildSnapshot(simulation: Simulation): WorldSnapshot {
       goodId: entry.goodId,
       quantity: entry.quantity,
     })),
-    alerts,
+    alerts: combined,
     events: [...simulation.events],
   });
 }

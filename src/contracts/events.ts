@@ -39,9 +39,19 @@ export interface TickCompletedEvent {
   readonly stateHash: string;
 }
 
+/** 领域运行提示（断路/缺料/完工/取消等可读原因），文案键来自本地化表。 */
+export interface WorldNoticeEvent {
+  readonly tick: number;
+  readonly type: 'world_notice';
+  readonly code: string;
+  readonly messageKey: string;
+  readonly handId: HandId;
+}
+
 export type DomainEvent =
   | CommandRejectedEvent
   | CheatModeChangedEvent
   | CheatCommandExecutedEvent
   | CheatCommandRejectedEvent
-  | TickCompletedEvent;
+  | TickCompletedEvent
+  | WorldNoticeEvent;
