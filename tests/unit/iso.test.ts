@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createCamera, MAX_ZOOM, MIN_ZOOM } from '../../src/render/camera.ts';
-import { DEFAULT_ISO, screenToTile, tileToScreen } from '../../src/render/iso.ts';
+import { DEFAULT_ISO, isTileWithinMap, screenToTile, tileToScreen } from '../../src/render/iso.ts';
 import { pickEntity, pickTile } from '../../src/render/picker.ts';
 import { attachLayer, createScene, detachLayer } from '../../src/render/scene.ts';
 
@@ -33,6 +33,13 @@ describe('等距网格与拾取', () => {
     const screenX = camera.x + center.x * camera.zoom;
     const screenY = camera.y + center.y * camera.zoom;
     expect(pickTile(screenX, screenY, camera)).toEqual({ x: 3, y: 2 });
+  });
+
+  it('地图边界外的地块不可选中（N5）', () => {
+    expect(isTileWithinMap({ x: 0, y: 0 }, 4, 4)).toBe(true);
+    expect(isTileWithinMap({ x: 3, y: 3 }, 4, 4)).toBe(true);
+    expect(isTileWithinMap({ x: -12, y: 1 }, 4, 4)).toBe(false);
+    expect(isTileWithinMap({ x: 4, y: 0 }, 4, 4)).toBe(false);
   });
 
   it('按画面最上层深度优先、同深度稳定 ID 拾取实体', () => {

@@ -2,7 +2,7 @@
 
 import { isCheatCommandType, type Command } from '../contracts/commands.ts';
 import type { DomainEvent } from '../contracts/events.ts';
-import { isValidContentId } from '../contracts/ids.ts';
+import { isValidContentId, type ContentId } from '../contracts/ids.ts';
 import {
   createDefaultHands,
   findHand,
@@ -14,7 +14,13 @@ import {
 import { MAX_STOCK_QUANTITY, type CommandQueue } from './command-queue.ts';
 import { assertNonNegativeInt } from './fixed.ts';
 import type { PrngState } from './prng.ts';
-import { createSimulation, SAVE_SCHEMA_VERSION, type Simulation } from './simulation.ts';
+import {
+  createSimulation,
+  MAX_EVENTS,
+  SAVE_SCHEMA_VERSION,
+  WORLD_SCHEMA_VERSION,
+  type Simulation,
+} from './simulation.ts';
 import {
   SYSTEM_SLOTS,
   type StockEntry,
@@ -32,6 +38,8 @@ export interface SaveSettings {
 
 export interface SaveGame {
   readonly schemaVersion: number;
+  /** 最近一次按权威状态全量计算的状态哈希（HASH_INTERVAL_TICKS 边界）。 */
+  readonly stateHash: string;
   readonly contentVersion: string;
   readonly mapId: string;
   readonly seed: number;
@@ -64,7 +72,8 @@ export class SaveValidationError extends Error {
 export function serialize(simulation: Simulation, settings: SaveSettings = { speed: 1 }): SaveGame {
   const { world } = simulation;
   return {
-    schemaVersion: world.schemaVersion,
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    stateHash: simulation.stateHash,
     contentVersion: world.contentVersion,
     mapId: world.mapId,
     seed: world.seed,
@@ -207,6 +216,9 @@ export function validateSave(value: unknown): SaveValidationResult {
     errors.push(
       `存档 schema 版本不匹配：期望 ${SAVE_SCHEMA_VERSION}，实际 ${String(value.schemaVersion)}`,
     );
+  }
+  if (typeof value.stateHash !== 'string' || !/^[0-9a-f]{16}$/.test(value.stateHash)) {
+    errors.push('stateHash 非法');
   }
   if (typeof value.contentVersion !== 'string' || value.contentVersion.length === 0) {
     errors.push('contentVersion 必须是非空字符串');
@@ -370,10 +382,34 @@ export function deserialize(input: string | unknown): SaveGame {
   return result.save;
 }
 
-export function restoreSimulation(save: SaveGame, slotRegistry?: SlotRegistry): Simulation {
+export interface RestoreOptions {
+  readonly slotRegistry?: SlotRegistry;
+  /** 由内容注册表注入的已登记货物集合，保证读档后命令校验与不中断运行一致。 */
+  readonly knownGoods?: readonly ContentId[];
+  /** 当前运行地图与内容版本；与存档不符时拒绝读档，防止跨内容分叉。 */
+  readonly mapId?: string;
+  readonly contentVersion?: string;
+}
+
+export function restoreSimulation(save: SaveGame, options: RestoreOptions = {}): Simulation {
   const validated = validateSave(save);
   if (!validated.ok) {
     throw new SaveValidationError(validated.errors);
+  }
+  const errors: string[] = [];
+  if (options.mapId !== undefined && validated.save.mapId !== options.mapId) {
+    errors.push(`存档 mapId 不匹配：期望 ${options.mapId}，实际 ${validated.save.mapId}`);
+  }
+  if (
+    options.contentVersion !== undefined &&
+    validated.save.contentVersion !== options.contentVersion
+  ) {
+    errors.push(
+      `存档 contentVersion 不匹配：期望 ${options.contentVersion}，实际 ${validated.save.contentVersion}`,
+    );
+  }
+  if (errors.length > 0) {
+    throw new SaveValidationError(errors);
   }
   assertNonNegativeInt(validated.save.tick, 'tick');
   let simulation = createSimulation({
@@ -382,10 +418,12 @@ export function restoreSimulation(save: SaveGame, slotRegistry?: SlotRegistry): 
     contentVersion: validated.save.contentVersion,
     hands: validated.save.hands,
     enabledSlots: validated.save.enabledSlots,
-    ...(slotRegistry !== undefined ? { slotRegistry } : {}),
+    ...(options.slotRegistry !== undefined ? { slotRegistry: options.slotRegistry } : {}),
+    ...(options.knownGoods !== undefined ? { knownGoods: options.knownGoods } : {}),
   });
   const world: WorldState = {
     ...simulation.world,
+    schemaVersion: WORLD_SCHEMA_VERSION,
     tick: validated.save.tick,
     rngState: { ...validated.save.rngState },
     cheatModeEnabled: validated.save.cheatModeEnabled,
@@ -401,9 +439,9 @@ export function restoreSimulation(save: SaveGame, slotRegistry?: SlotRegistry): 
     ...simulation,
     world,
     commandQueue: queue,
-    events: audit.filter((event) => event.type !== 'tick_completed'),
+    events: audit.filter((event) => event.type !== 'tick_completed').slice(-MAX_EVENTS),
     audit,
-    stateHash: hashWorld(world),
+    stateHash: validated.save.stateHash,
   };
   return simulation;
 }
@@ -423,8 +461,27 @@ function migrateV0ToV1(raw: Record<string, unknown>): Record<string, unknown> {
   };
 }
 
+/** v1 存档逐 tick 计算哈希且未保存 stateHash；迁移到 v2 时按权威字段补算一次。 */
+function migrateV1ToV2(raw: Record<string, unknown>): Record<string, unknown> {
+  const world = {
+    schemaVersion: WORLD_SCHEMA_VERSION,
+    contentVersion: raw.contentVersion,
+    mapId: raw.mapId,
+    seed: raw.seed,
+    tick: raw.tick,
+    hands: raw.hands,
+    cheatModeEnabled: raw.cheatModeEnabled,
+    rngState: raw.rngState,
+    enabledSlots: raw.enabledSlots,
+    stock: raw.stock,
+    nextEntityId: raw.nextEntityId,
+  };
+  return { ...raw, schemaVersion: SAVE_SCHEMA_VERSION, stateHash: hashWorld(world) };
+}
+
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   0: migrateV0ToV1,
+  1: migrateV1ToV2,
 };
 
 /** 读档统一走版本迁移链，再执行当前版本严格校验。 */

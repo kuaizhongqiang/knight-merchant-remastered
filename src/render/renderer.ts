@@ -277,6 +277,7 @@ export function renderFrame(state: RendererState, input: RenderFrameInput): Rend
       );
     }
     cache.fogCounts = fogCounts;
+    cache.fogVersion = fogVersion(fog);
   } else {
     Object.assign(fogCounts, cache.fogCounts);
   }
@@ -347,5 +348,5 @@ function fogChangedFrom(cache: RenderCache, fog: FogState, cameraChanged: boolea
 }
 
 function fogVersion(fog: FogState): string {
-  return `${fog.width}x${fog.height}:${fog.cells.join('')}`;
+  return `${fog.width}x${fog.height}:${fog.cells.join('|')}`;
 }

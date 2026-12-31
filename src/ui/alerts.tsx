@@ -1,4 +1,5 @@
 /** Alerts: text + icon + severity, never color alone (UX_CONTROLS section 3). */
+import { useState } from 'react';
 import type { AlertSeverity, HudAlert } from '../contracts/snapshot.ts';
 
 export interface AlertsProps {
@@ -18,11 +19,15 @@ const SEVERITY_LABEL_KEY: Record<AlertSeverity, string> = {
   error: 'ui.alert.severity_error',
 };
 
+/** Dismissible alerts keep the 1080p first screen uncluttered (N3). */
 export function Alerts({ alerts, translate }: AlertsProps) {
+  const [dismissed, setDismissed] = useState<readonly string[]>([]);
+  const visible = alerts.filter((alert) => !dismissed.includes(alert.id));
+
   return (
     <section className="hud__alerts" aria-label={translate('ui.hud.panel_label')}>
       <ul className="hud__alert-list" data-testid="hud-alerts">
-        {alerts.length === 0 ? (
+        {visible.length === 0 ? (
           <li className="hud__alert hud__alert--empty" data-severity="info">
             <span className="hud__alert-icon" aria-hidden="true">
               {translate('ui.alert.icon_info')}
@@ -30,7 +35,7 @@ export function Alerts({ alerts, translate }: AlertsProps) {
             <span className="hud__alert-text">{translate('ui.alert.empty')}</span>
           </li>
         ) : (
-          alerts.map((alert) => (
+          visible.map((alert) => (
             <li
               key={alert.id}
               className={`hud__alert hud__alert--${alert.severity}`}
@@ -45,6 +50,20 @@ export function Alerts({ alerts, translate }: AlertsProps) {
               </span>
               <span className="hud__alert-text">{translate(alert.messageKey)}</span>
               <span className="hud__alert-tick">#{alert.tick}</span>
+              <button
+                type="button"
+                className="hud__alert-dismiss"
+                aria-label={translate('ui.alert.dismiss')}
+                data-testid="hud-alert-dismiss"
+                onClick={() =>
+                  setDismissed((previous) => [
+                    ...previous.filter((id) => alerts.some((alert) => alert.id === id)),
+                    alert.id,
+                  ])
+                }
+              >
+                {translate('ui.alert.icon_error')}
+              </button>
             </li>
           ))
         )}

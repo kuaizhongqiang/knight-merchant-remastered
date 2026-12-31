@@ -40,8 +40,15 @@
 
 本记录补齐上述开放问题中已在 M1/M2 落地并锁定的两项口径，不修改已接受决策：
 
-- **状态哈希算法**：`serializeCanonical`（键按字典序、数组保序、undefined 视为 null）后逐 UTF-16 码元计算 FNV-1a 64 位哈希，输出 16 位小写十六进制。实现采用双 32 位通道（`Math.imul`）与 BigInt 参考实现逐位等价（见 `tests/unit/state-hash.test.ts`），黄金哈希保持不变；哈希只覆盖权威 `WorldState`，不含渲染/UI 状态，逐 tick 全量计算并纳入 B1 8 ms p95 预算。
-- **存档序列化格式**：明文 JSON（`SaveGame` 纯数据快照，schemaVersion 当前为 1）；`events` 字段保存完整审计事件流（含 `tick_completed`），`deserialize` 先按版本迁移链升级再严格逐项校验，`restoreSimulation` 可接收 `slotRegistry` 以复原已注册系统。
+- **状态哈希算法**：`serializeCanonical`（键按字典序、数组保序、undefined 视为 null）后逐 UTF-16 码元计算 FNV-1a 64 位哈希，输出 16 位小写十六进制。实现采用双 32 位通道（`Math.imul`）与 BigInt 参考实现逐位等价（见 `tests/unit/state-hash.test.ts`），黄金哈希保持不变；哈希只覆盖权威 `WorldState`，不含渲染/UI 状态，纳入 B1 8 ms p95 预算（Issue #124 起改为每 32 tick 全量重算并由存档持久化，见下文「实现口径更新」）。
+- **存档序列化格式**：明文 JSON（`SaveGame` 纯数据快照，schemaVersion 当前为 2；`WorldState.schemaVersion` 独立保持 1）；`events` 字段保存审计事件流（不含 `tick_completed`，`tick_completed` 仅作旧存档兼容事件类型校验），`deserialize` 先按版本迁移链升级再严格逐项校验，`restoreSimulation` 可接收 `{ slotRegistry, knownGoods, mapId, contentVersion }` 以复原已注册系统并校验内容一致性。
+
+## 实现口径更新（2026-12-31，Issue #124）
+
+第二轮复审后细化两项实现口径，不修改已接受决策：
+
+- **状态哈希计算频率与持久化**：`hashWorld` 算法不变，但由逐 tick 全量计算改为每 `HASH_INTERVAL_TICKS = 32` tick 计算一次；相邻 tick 的 `stateHash` 反映最近一次哈希边界。为避免存读档改变哈希，`SaveGame` 新增 `stateHash` 字段，schemaVersion 由 1 升为 2，并提供 `v1 → v2` 迁移（按 v1 权威字段补算精确哈希）；`WorldState.schemaVersion` 仍为 1，黄金场景在哈希边界上的哈希不变。
+- **审计与 HUD 事件分离**：`tick_completed` 不再写入审计缓冲与存档，审计流只保留真实领域事件（`MAX_AUDIT_EVENTS = 1024`），HUD 事件缓冲独立有界（`MAX_EVENTS = 256`）；读档后 HUD 事件由审计流尾部重建，长跑及存读档不再丢失早期告警。
 
 ## 后果（已接受）
 

@@ -39,6 +39,7 @@ export function buildSnapshot(simulation: Simulation): WorldSnapshot {
     cheatModeEnabled: world.cheatModeEnabled,
     stateHash: simulation.stateHash,
     enabledSlots: [...world.enabledSlots],
+    pendingCommands: simulation.commandQueue.pending.length,
     stock: [...world.stock].sort(compareStock).map((entry) => ({
       handId: entry.handId,
       goodId: entry.goodId,

@@ -20,19 +20,27 @@ test('1080p 统一 PixiJS 视口平移缩放、精确点选与取消选择', asy
   const cameraX = Number(await canvas.getAttribute('data-camera-x'));
   const cameraY = Number(await canvas.getAttribute('data-camera-y'));
   const zoom = Number(await canvas.getAttribute('data-zoom'));
-  // Tile (3,4) projects to ((3-4)*32, (3+4)*16); off-center samples must still pick (3,4).
-  const centerX = cameraX + (3 - 4) * 32 * zoom;
-  const centerY = cameraY + (3 + 4) * 16 * zoom;
+  // Tile (3,3) projects to ((3-3)*32, (3+3)*16); off-center samples must still pick (3,3).
+  const centerX = cameraX + (3 - 3) * 32 * zoom;
+  const centerY = cameraY + (3 + 3) * 16 * zoom;
   await canvas.click({ position: { x: centerX + 8, y: centerY + 3 } });
-  await expect(canvas).toHaveAttribute('data-selected-tile', '3,4');
+  await expect(canvas).toHaveAttribute('data-selected-tile', '3,3');
   await canvas.click({ position: { x: centerX - 8, y: centerY - 3 } });
-  await expect(canvas).toHaveAttribute('data-selected-tile', '3,4');
+  await expect(canvas).toHaveAttribute('data-selected-tile', '3,3');
 
   await page.keyboard.press('Escape');
   await expect(canvas).toHaveAttribute('data-selected-tile', '');
   await canvas.click({ position: { x: centerX, y: centerY } });
-  await expect(canvas).toHaveAttribute('data-selected-tile', '3,4');
+  await expect(canvas).toHaveAttribute('data-selected-tile', '3,3');
   await canvas.click({ position: { x: centerX, y: centerY }, button: 'right' });
+  await expect(canvas).toHaveAttribute('data-selected-tile', '');
+
+  // Out-of-map tiles (N5) must not become selected.
+  await canvas.click({ position: { x: centerX, y: centerY } });
+  await expect(canvas).toHaveAttribute('data-selected-tile', '3,3');
+  const outsideX = cameraX + (3 - 4) * 32 * zoom;
+  const outsideY = cameraY + (3 + 4) * 16 * zoom;
+  await canvas.click({ position: { x: outsideX, y: outsideY } });
   await expect(canvas).toHaveAttribute('data-selected-tile', '');
 
   await page.keyboard.press('Home');

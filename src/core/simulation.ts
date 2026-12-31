@@ -23,10 +23,15 @@ import {
   type WorldState,
 } from './systems/slots.ts';
 
-export const SAVE_SCHEMA_VERSION = 1;
+/** 权威世界状态自身版本（写入 WorldState.schemaVersion 并参与哈希）。 */
+export const WORLD_SCHEMA_VERSION = 1;
+/** 存档格式版本（与 WorldState 解耦，便于独立迁移）。 */
+export const SAVE_SCHEMA_VERSION = 2;
 export const DEFAULT_CONTENT_VERSION = 'base-0.1.0';
 export const MAX_EVENTS = 256;
 export const MAX_AUDIT_EVENTS = 1024;
+/** 全量状态哈希重算间隔（tick）：20 Hz 下约每 1.6 秒一次，存档保存最近一次哈希以保持存读档一致。 */
+export const HASH_INTERVAL_TICKS = 32;
 
 export interface SimulationConfig {
   readonly seed?: number;
@@ -44,7 +49,7 @@ export interface Simulation {
   readonly commandQueue: CommandQueue;
   /** 面向 HUD 的领域事件（不含逐 tick 完成事件），避免高频事件挤掉告警与审计。 */
   readonly events: readonly DomainEvent[];
-  /** 完整审计事件流（含 tick_completed），与 HUD 事件缓冲分离。 */
+  /** 完整审计事件流（不含逐 tick 完成事件），与 HUD 事件缓冲分离。 */
   readonly audit: readonly DomainEvent[];
   readonly slotRegistry: SlotRegistry;
   readonly stateHash: string;
@@ -123,6 +128,8 @@ function mergeRegistry(custom?: SlotRegistry): SlotRegistry {
   if (custom !== undefined) {
     for (const slot of SYSTEM_SLOTS) {
       for (const handler of custom.handlers[slot]) {
+        // 传入已包含默认应用器的注册表（如 simulation.slotRegistry）时不重复注册。
+        if (registry.handlers[slot].includes(handler)) continue;
         registry = registerSystem(registry, slot, handler);
       }
     }
@@ -136,7 +143,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
   const enabledSlots = config.enabledSlots ? [...config.enabledSlots] : [...SYSTEM_SLOTS];
   const knownGoods = config.knownGoods === undefined ? undefined : new Set(config.knownGoods);
   const world: WorldState = {
-    schemaVersion: SAVE_SCHEMA_VERSION,
+    schemaVersion: WORLD_SCHEMA_VERSION,
     contentVersion: config.contentVersion ?? DEFAULT_CONTENT_VERSION,
     mapId: config.mapId ?? 'versus-01',
     seed,
@@ -190,10 +197,9 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
       };
       runSystemSlots(this.slotRegistry, draft.enabledSlots, draft, context);
       draft.rngState = rngState;
-      const stateHash = hashWorld(draft);
-      const tickCompleted: DomainEvent = { tick: draft.tick, type: 'tick_completed', stateHash };
+      const stateHash = draft.tick % HASH_INTERVAL_TICKS === 0 ? hashWorld(draft) : this.stateHash;
       const events = [...this.events, ...context.events].slice(-MAX_EVENTS);
-      const audit = [...this.audit, ...context.events, tickCompleted].slice(-MAX_AUDIT_EVENTS);
+      const audit = [...this.audit, ...context.events].slice(-MAX_AUDIT_EVENTS);
       return {
         ...this,
         world: draft,

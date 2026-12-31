@@ -41,3 +41,7 @@ export function screenToTile(
     y: Math.round((b - a) / 2) + 0,
   };
 }
+/** 地图边界内的地块才允许选中（N5）。 */
+export function isTileWithinMap(tile: TileCoordinate, width: number, height: number): boolean {
+  return tile.x >= 0 && tile.x < width && tile.y >= 0 && tile.y < height;
+}

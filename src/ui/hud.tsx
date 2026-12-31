@@ -88,6 +88,12 @@ export function Hud({
         </span>
       </div>
 
+      {speed === 0 && snapshot.pendingCommands > 0 && (
+        <p className="hud__pending" data-testid="hud-pending">
+          {translate('ui.hud.pending_commands')} ({snapshot.pendingCommands})
+        </p>
+      )}
+
       <div className="hud__stock" data-testid="hud-stock">
         <h2 className="hud__label">{translate('ui.hud.stock_label')}</h2>
         {snapshot.stock.length === 0 ? (

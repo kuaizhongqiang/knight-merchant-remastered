@@ -53,6 +53,21 @@ export function resetZoom(camera: CameraState): CameraState {
   return { ...camera, zoom: DEFAULT_ZOOM };
 }
 
+/** 视口尺寸变化时按中心位移平移相机，保留用户已有的平移与缩放（N5）。 */
+export function resizeCamera(
+  camera: CameraState,
+  previousWidth: number,
+  previousHeight: number,
+  width: number,
+  height: number,
+): CameraState {
+  return {
+    ...camera,
+    x: camera.x + (width - previousWidth) / 2,
+    y: camera.y + (height - previousHeight) / 2,
+  };
+}
+
 /** 屏幕坐标 → 世界坐标：screen = camera + world * zoom。 */
 export function screenToWorld(
   camera: CameraState,

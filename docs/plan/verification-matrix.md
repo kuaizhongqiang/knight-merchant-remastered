@@ -1,11 +1,12 @@
 # 逐层验收矩阵与证据状态
 
 > 状态：实时跟踪 · 版本：v0.6 · 更新：2026-12-30
-> 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51`、Issue `#122` · 口径依据：[测试与基准基线](../TEST_AND_BENCHMARK.md)、[架构](../ARCHITECTURE.md)、[路线图](../ROADMAP.md)
+> 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51`、Issue `#122`、Issue `#124` · 口径依据：[测试与基准基线](../TEST_AND_BENCHMARK.md)、[架构](../ARCHITECTURE.md)、[路线图](../ROADMAP.md)
 > 规则：每条证据必须指向真实命令、测试文件、报告或截图；未运行的检查标 `未运行`，不得标为通过；证据记录最近验证日期与实测值，不使用永不过期的下界写法。
 > 2026-12-28 第三轮修订（Issue `#51`）：按 Q-06/Q-10/Q-15a/Q-15b/Q-17a/Q-17b/Q-20/Q-21/Q-23/Q-24/Q-25 裁决同步验收口径。
 > 2026-12-28 第四轮修订（Issue `#51`）：ADR-0006/0007/0008 已接受（2026-12-28）并生效，同步 B1 阵营/作弊开关、官方修改器与 S3 金币两步链验收口径。
 > 2026-12-30 第五轮修订（Issue `#122`）：按 M1/M2 评审反馈撤回 2026-12-29 的 B1 旧基准数据（步长未推进模拟），以实体入状态且真实推进 220 tick 的重测数据替换；同步 B1/B2/B3 证据状态。
+> 2026-12-31 第六轮修订（Issue `#124`）：按第二轮复审修复读档分叉（N1）、审计保留（N2）、告警限高可关闭（N3）与状态哈希预算（N4），B1 存读档一致性恢复通过并补黄金场景回归。
 
 ## 1. 全局门禁
 
@@ -22,7 +23,7 @@
 | 层 | 验收项 | 测试层级 | 状态 | 证据入口 |
 | --- | --- | --- | --- | --- |
 | B0 | 全新克隆一次安装并运行 `pnpm check` | 工程检查 | 已落地（增量维护） | [scripts/check-repo.mjs](../../scripts/check-repo.mjs) 必需文件清单、[package.json](../../package.json)、[CHANGELOG](../../CHANGELOG.md) 基线记录（PR #20，`97b7938`） |
-| B1 | 同初始状态、种子、命令序列得到同状态哈希（含阵营表/`HandId` 归属与作弊开关状态，ADR-0008/ADR-0006 Accepted，Issue `#51`）；存读档继续与不中断一致 | 单元 + 黄金场景 + 存读档一致性 | 已通过（Issue `#122` 实测） | [simulation-core](../design/systems/simulation-core.md)、§5 2026-12-30 实测记录 |
+| B1 | 同初始状态、种子、命令序列得到同状态哈希（含阵营表/`HandId` 归属与作弊开关状态，ADR-0008/ADR-0006 Accepted，Issue `#51`）；存读档继续与不中断一致（含被拒命令与内容注册表校验，Issue `#124`） | 单元 + 黄金场景 + 存读档一致性 | 已通过（Issue `#122`、`#124` 实测） | [simulation-core](../design/systems/simulation-core.md)、§5 2026-12-30 / 2026-12-31 实测记录 |
 | B2 | 本体内容、对战地图与任务数据经注册表加载并校验；引用完整性 | 单元 + 内容校验 | 已通过（Issue `#122` 实测） | [content-registry](../design/systems/content-registry.md)、§5 2026-12-30 实测记录 |
 | B3 | 1080p 平移缩放、拾取准确、HUD 节流、资产来源登记 | 浏览器冒烟 + 基准 | 已通过（Issue `#122` 实测） | [UX_CONTROLS](../UX_CONTROLS.md)、§5 2026-12-30 实测记录 |
 | S1 | 道路连通/断路可辨（4 向连接与斜向阶梯式、自动拼接；Q-23=A 工人施工：规划→施工中→完工，完工后才并入可通行道路图与连通分量）；窄路效率差异归 S4a（M3-06），不在 S1 验收 | 单元 + 浏览器冒烟 | 未运行 | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) |
@@ -75,6 +76,8 @@
 
 | 2026-12-30（M1/M2 评审修复，Issue `#122`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；1000 单位、150 建筑、2000 道路共 3150 个简化实体进入权威状态并参与每 tick 哈希，600 库存条目；预热 20 + 实测 200 tick，结束 tick=220；单 tick p50 约 4.3–4.5 ms、p95 约 6.5–6.7 ms、p99 约 7.6–9.4 ms（预算 ≤ 8 ms，通过）；堆增量约 65 MB；最终哈希 `fbbfe25f1d73c127` |
 | 2026-12-30（M1/M2 评审修复，Issue `#122`） | `pnpm check` | 全绿：`check:repo`、lint、format:check、typecheck、单元与黄金场景测试、`vite build`、Playwright 4 用例（含 1080p 无滚动、精确点选、右键/Esc 取消、暂停不入队推进、内容包开局库存）；`node tools/validate-content.mjs` 校验 7 条目 4 引用通过 |
+| 2026-12-31（第二轮复审修复，Issue `#124`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；3150 实体、600 库存条目，预热 20 + 实测 200 tick，结束 tick=220；每 32 tick 全量哈希，单 tick p50 0.035 ms、p95 0.157 ms、p99 5.746 ms（预算 ≤ 8 ms，通过）；堆增量约 10 MB；最终哈希 `3657058fb1a32a3b`（tick 192 哈希边界，详见 ADR-0004 实现口径更新） |
+| 2026-12-31（第二轮复审修复，Issue `#124`） | `pnpm check` | 全绿：`check:repo`、lint、format:check、typecheck、25 个测试文件 160 用例、`vite build`、Playwright 5 用例（含 8 条告警 1080p 无滚动与关闭、暂停排队反馈、地图边界外不可选中）；黄金场景新增含被拒命令的中途存读档一致性回归 |
 
 ## 相关文档
 
