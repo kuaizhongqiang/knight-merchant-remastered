@@ -3,7 +3,9 @@
 import type { GameData } from '../data.ts';
 import type { BuildingState } from '../domain.ts';
 import { isEntranceConnected } from '../buildings/entrance.ts';
-import { idleWithoutTask } from '../logistics/serf.ts';
+import { addGoods } from '../inventory/inventory.ts';
+import { warehouseCapacity } from '../inventory/warehouse.ts';
+import { idleWithoutTask, replaceUnit } from '../logistics/serf.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 import { completeConstruction, transitionConstruction } from './construction-state.ts';
 import {
@@ -98,16 +100,59 @@ export function cancelConstruction(
   if (building.status === 'complete') return { world, reason: 'already_complete' };
   const refunded = refundDeliveredMaterials(world, building);
   if (refunded.reason !== null) return { world, reason: refunded.reason };
-  const released = releaseConstructionReservations(refunded.world, buildingEntityId);
-  const releasedDomain = released.domain ?? domain;
-  const removed = releasedDomain.buildings.filter((item) => item.id !== buildingEntityId);
-  const units = releasedDomain.units.map((unit) =>
-    unit.status !== 'dead' && unit.task?.kind === 'build' && unit.task.targetId === buildingEntityId
-      ? idleWithoutTask(unit)
-      : unit,
+  const reservationTarget = `building:${buildingEntityId}`;
+  const affectedReservations = new Set<string>(
+    domain.reservations
+      .filter(
+        (reservation) =>
+          reservation.target === reservationTarget && reservation.status === 'reserved',
+      )
+      .map((reservation) => reservation.id),
   );
+  const released = releaseConstructionReservations(refunded.world, buildingEntityId);
+  let nextWorld = released;
+  const unitIds = (released.domain ?? domain).units
+    .map((unit) => unit.id)
+    .sort((left, right) => left - right);
+  for (const unitId of unitIds) {
+    const unit = nextWorld.domain?.units.find((item) => item.id === unitId);
+    if (unit === undefined || unit.status === 'dead' || unit.task === null) continue;
+    const task = unit.task;
+    const affectedByReservation =
+      task.reservationId !== null && affectedReservations.has(task.reservationId);
+    const affectedByTarget =
+      (task.kind === 'build' && task.targetId === buildingEntityId) ||
+      (task.kind === 'haul' && task.targetId === buildingEntityId);
+    if (!affectedByReservation && !affectedByTarget) continue;
+    if (unit.carriedGood !== null && unit.carriedQuantity > 0) {
+      const returned = addGoods(
+        nextWorld,
+        unit.handId,
+        unit.carriedGood,
+        unit.carriedQuantity,
+        warehouseCapacity(),
+      );
+      if (returned.reason === null) {
+        nextWorld = returned.world;
+        nextWorld = replaceUnit(nextWorld, {
+          ...idleWithoutTask(unit),
+          carriedGood: null,
+          carriedQuantity: 0,
+        });
+      } else {
+        nextWorld = replaceUnit(nextWorld, {
+          ...idleWithoutTask(unit),
+          lastNoticeCode: returned.reason,
+        });
+      }
+    } else {
+      nextWorld = replaceUnit(nextWorld, idleWithoutTask(unit));
+    }
+  }
+  const releasedDomain = nextWorld.domain ?? domain;
+  const removed = releasedDomain.buildings.filter((item) => item.id !== buildingEntityId);
   return {
-    world: { ...released, domain: { ...releasedDomain, buildings: removed, units } },
+    world: { ...nextWorld, domain: { ...releasedDomain, buildings: removed } },
     reason: null,
   };
 }

@@ -10,6 +10,7 @@
 > 2026-12-31 第七轮修订（Issue `#78`–`#83`，M3）：S1/S2/S4a 核心实现与单元/黄金场景落地；存档 schema 升至 v3（`domain` 可选字段，v2→v3 迁移不改写既有权威哈希）；M1/M2 黄金哈希保持不变。
 > 2026-12-31 第八轮修订（Issue `#90`–`#94`，M5）：S5/S6 招募、饱食/饿死、军备训练、小队阵型士气与确定性战斗落地；新增单元测试与黄金场景 `starvation`/`equipment-chain`/`battle-seed`/`military-economy`（全系统子集槽位）。
 > 2026-12-31 第九轮修订（Issue `#129`–`#142`，M3–M5 评审修复）：存档 schema 升级到 v3 并补齐 v2 样本；`domain` 读档逐项校验；组合根自动派工（道路/施工）；学堂白名单与军队送粮消耗；预留守恒与可用库存；阵营权限与占位互斥；修路任务释放；满仓通知节流；侧身延迟/显式交换状态机；`ticks<=1` 配方边界；施工侧 `warehouse_full` 移除并独立取消返还原因。
+> 2026-12-31 第十轮修订（Issue `#143`–`#146`，M3–M5 评审修复复审）：进食移动不再被 movement 槽位二次推进；取消在建建筑释放关联搬运任务与携带货物；`bench:sim` 补全 M5 领域字段并恢复可复现基准（新增 `--smoke` 冒烟测试接入 `pnpm check`）；取货后退款失败进入 `refunding` 等待且空路径不得提前交付。
 
 ## 1. 全局门禁
 
@@ -84,9 +85,11 @@
 | 2026-12-31（M3，Issue `#78`–`#83`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、42 个测试文件 192 用例（含 `map-terrain`/`visibility`/`roads`/`connectivity`/`placement`/`entrance`/`unlock`/`inventory`/`inventory-invariants`/`<｜begin▁of▁sentence｜>
 construction`/`construction-invariants`/`movement`/`hauling`/`builder-task` 与黄金场景 `roads`/`construction`/`construction-delivery`）、`vite build`、Playwright 5 用例；M1/M2 黄金哈希保持不变 |
 | 2026-12-31（M4，Issue `#84`–`#89`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、54 个测试文件 212 用例（新增 `production`/`hauling-invariants`/`reservation`/`reservation-invariants`/`crowd`/`pathfinding`/`cache`/`gather` 与黄金场景 `production-chain`/`hauling`/`crowd`/`gather-chain`）、`vite build`、Playwright 5 用例 |
-| 2026-12-31（M4，Issue `#88`） | `pnpm run bench:sim` | Node v24.19.0 / Windows 11 Pro；1,000 活动单位 / 150 建筑 / 2,000 格道路（7,246 实体入状态），预热 10 + 实测 60 tick，结束 tick=70；单 tick p50 1.907 ms、p95 3.723 ms、p99 20.415 ms（预算 ≤ 8 ms，通过；p99 落在每 32 tick 全量哈希边界）；堆增量 3,784 KB；流场/路径缓存命中 1,330 次、未命中 140 次；最终哈希 `0409879082e2a3eb` |
+| 2026-12-31（M4，Issue `#88`，**已失效**） | `pnpm run bench:sim` | 旧数据不可复现：M5 新增 `recruitQueue`/`trainingQueue`/`squads` 领域字段后 `tools/bench-sim.mjs` 未同步导致崩溃（Issue `#145`）；以 2026-12-31 Issue `#145` 重测数据为准 |
+| 2026-12-31（M4-05 复审修复，Issue `#145`） | `pnpm run bench:sim` | Node v24.19.0 / Windows 11 Pro；1,000 活动单位 / 150 建筑 / 2,000 格道路（7,246 实体入状态），预热 10 + 实测 60 tick，结束 tick=70；单 tick p50 1.898 ms、p95 3.076 ms、p99 20.943 ms（预算 ≤ 8 ms，通过；p99 落在每 32 tick 全量哈希边界）；堆增量 28,424 KB；流场/路径缓存命中 1,330 次、未命中 140 次；最终哈希 `f12f4889514ef413` |
 | 2026-12-31（M5，Issue `#90`–`#94`） | `pnpm check` | 全绿：`check:repo`（323 个文件/314 个文本文件/1577 个本地链接）、`lint`、`format:check`、`typecheck`、66 个测试文件 233 用例（新增 `recruit`/`recruit-queue`/`hunger`/`starvation`/`equipment`/`training`/`combat`/`morale` 与黄金场景 `starvation`/`equipment-chain`/`battle-seed`/`military-economy`）、`vite build`、Playwright 5 用例 |
 | 2026-12-31（M3–M5 评审修复，Issue `#129`–`#142`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、67 个测试文件 257 用例（新增 `review-m3-m5-fixes` 覆盖组合根派工、学堂白名单、军队送粮、双向士气、预留生命周期、阵营权限、占位互斥、任务释放、满仓节流、侧身轨迹、配方边界，以及 `save.test` domain 严格校验与 v2 样本迁移）、`vite build`、Playwright 5 用例 |
+| 2026-12-31（M3–M5 评审修复复审，Issue `#143`–`#146`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、69 个测试文件 263 用例（新增 `review-followup-fixes` 覆盖进食移动槽位去重、取消施工释放搬运任务与携带货物、断路退款等待/空路径不交付，新增 `bench-sim-smoke` 校验 `pnpm run bench:sim --smoke`）、`vite build`、Playwright 5 用例；`military-economy` 黄金场景因进食单位不再被 movement 二次推进，行动时序自首次进食移动起变化（该场景只校验确定性与关键结果，不刷新固定哈希） |
 
 ## 相关文档
 

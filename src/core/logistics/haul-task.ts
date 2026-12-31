@@ -176,12 +176,39 @@ export function advanceHaulTask(
   const { task } = unit;
   if (task.goodId === null || task.quantity !== 1) return world;
 
-  // 断路校验与中断恢复：当前格或下一格不再是完工道路时重算路径，无法抵达则安全退回。
+  // 退款等待：取货后目的地断路且仓库已满时留在取货点，容量恢复后把货物退回仓库再结束。
+  if (task.phase === 'refunding') {
+    if (unit.carriedGood !== task.goodId || unit.carriedQuantity !== 1) {
+      return replaceUnit(world, idleWithoutTask(unit));
+    }
+    const refunded = addGoods(world, unit.handId, task.goodId, 1, warehouseCapacity());
+    if (refunded.reason !== null) {
+      const waiting = withNotice(unit, context, refunded.reason, unit.handId);
+      return replaceUnit(world, waiting);
+    }
+    context?.events.push({
+      tick: context.tick,
+      type: 'world_notice',
+      code: 'haul_interrupted',
+      messageKey: 'alert.haul_interrupted',
+      handId: unit.handId,
+    });
+    return replaceUnit(releaseReservation(refunded.world, task.reservationId, 'cancelled'), {
+      ...idleWithoutTask(unit),
+      carriedGood: null,
+      carriedQuantity: 0,
+    });
+  }
+
+  // 断路校验与中断恢复：当前格或下一格不再是完工道路、或路径结束却未到目标格时重算路径，无法抵达则安全退回。
   const target = task.phase === 'to_source' ? task.origin : task.destination;
   const nextPoint = unit.path[unit.pathIndex];
+  const pathEnded = unit.path.length === 0 || unit.pathIndex >= unit.path.length;
+  const atTarget = target !== null && unit.x === target.x && unit.y === target.y;
   const pathInvalid =
     !isCompleteRoad(world, { x: unit.x, y: unit.y }) ||
-    (nextPoint !== undefined && !isCompleteRoad(world, nextPoint));
+    (nextPoint !== undefined && !isCompleteRoad(world, nextPoint)) ||
+    (pathEnded && !atTarget);
   if (pathInvalid) {
     const replanned =
       target === null ? null : findRoadPath(domain.roads, { x: unit.x, y: unit.y }, target);
@@ -222,7 +249,7 @@ export function advanceHaulTask(
             path: [],
             pathIndex: 0,
             waitTicks: 0,
-            task: { ...task, phase: 'to_destination' },
+            task: { ...task, phase: 'refunding' },
           },
           context,
           refunded.reason,
@@ -257,6 +284,13 @@ export function advanceHaulTask(
 
   if (task.phase === 'to_destination') {
     if (unit.carriedGood !== task.goodId || unit.carriedQuantity !== 1) return world;
+    if (
+      task.destination === null ||
+      moved.unit.x !== task.destination.x ||
+      moved.unit.y !== task.destination.y
+    ) {
+      return interruptHaul(world, moved.unit, task, context);
+    }
     const reservation =
       task.reservationId === null
         ? undefined

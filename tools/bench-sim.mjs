@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** M4-05 物流性能与长稳基准：1,000 活动单位 / 150 建筑 / 2,000 格道路（ADR-0007 直接 import core 公开入口）。 */
 import {
+  computeRoadConnectivity,
   createFlowCache,
   createSimulation,
   createSlotRegistry,
@@ -12,15 +13,16 @@ import {
 } from '../src/core/index.ts';
 import { LOCAL_PLAYER_HAND_ID } from '../src/contracts/index.ts';
 
+const SMOKE = process.argv.includes('--smoke');
 const SCENARIO = {
   seed: 20261229,
   width: 64,
   height: 64,
-  units: 1000,
-  buildings: 150,
-  roads: 2000,
-  warmupTicks: 10,
-  measuredTicks: 60,
+  units: SMOKE ? 50 : 1000,
+  buildings: SMOKE ? 10 : 150,
+  roads: SMOKE ? 100 : 2000,
+  warmupTicks: SMOKE ? 33 : 10,
+  measuredTicks: SMOKE ? 5 : 60,
   p95BudgetMs: 8,
 };
 
@@ -108,14 +110,14 @@ function buildDomain(roads) {
     },
     roads: {
       cells: roadCells,
-      components: [],
-      componentCount: 0,
+      ...computeRoadConnectivity(SCENARIO.width, SCENARIO.height, roadCells),
       version: 0,
     },
     buildings,
     units,
     reservations: [],
     recruitQueue: [],
+    trainingQueue: [],
     squads: [],
   };
 }

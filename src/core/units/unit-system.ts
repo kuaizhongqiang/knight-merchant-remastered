@@ -1,4 +1,4 @@
-/** 单位任务编排：每 tick 按稳定 ID 顺序推进搬运/施工/修路任务，预留饱食扣减。 */
+/** 单位任务编排：每 tick 按稳定 ID 顺序推进搬运/施工/修路/采集任务；进食与编队移动分别在 hunger/combat 处理。 */
 
 import type { GameData } from '../data.ts';
 import type { UnitState } from '../domain.ts';
@@ -106,8 +106,12 @@ export function advanceUnits(
       case 'gather':
         next = advanceGatherTask(next, unitId, data, context);
         break;
+      case 'eat':
+      case 'squad':
+        // 进食移动由 logistics 槽位的 hunger 系统推进，此处不得二次 stepMovement。
+        break;
       default:
-        if (unit.path.length > unit.pathIndex) {
+        if (unit.task === null && unit.path.length > unit.pathIndex) {
           next = replaceUnit(next, stepMovement(unit, domain.roads, data).unit);
         }
         break;

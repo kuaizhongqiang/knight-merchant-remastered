@@ -84,7 +84,11 @@ export function resolveCrowdBeforeMove(world: WorldState, unit: UnitState): Crow
   if (unit.waitTicks < 0) {
     return { world, unit, blocked: false, sidestep: false, rerouted: false };
   }
-  const occupied = new Set(occupants.map((other) => `${other.x}:${other.y}`));
+  const occupied = new Set(
+    (domain.units ?? [])
+      .filter((other) => other.id !== unit.id && other.status !== 'dead')
+      .map((other) => `${other.x}:${other.y}`),
+  );
   const alternate = findRoadPathAvoiding(domain.roads, { x: unit.x, y: unit.y }, target, occupied);
   const headOnUnit = occupants.find((other) => {
     const otherNext = nextPointOf(other);
