@@ -122,7 +122,7 @@ export function AppRoot({ controller }: AppRootProps) {
           onFormSquad={() => app.formSquad()}
           onOrderAttack={() => app.orderAttack()}
         />
-        <WorldView translate={getMessage} map={app.map()} onCancel={handleCancel} />
+        <WorldView translate={getMessage} snapshot={snapshot} onCancel={handleCancel} />
       </section>
 
       <footer className="footer">

@@ -1,12 +1,10 @@
-/** Unified PixiJS game viewport: camera, picking, map entities, fog and selection share one canvas. */
+/** Unified PixiJS game viewport: camera, picking, authoritative snapshot entities, fog and selection. */
 import { useEffect, useRef } from 'react';
 import { runtimeAssets } from 'virtual:kmr-runtime-assets';
-import type { MapDef } from '../content/index.ts';
+import type { WorldSnapshot } from '../contracts/snapshot.ts';
 import {
-  BUILDING_ATLAS_ID,
   createAtlasManifest,
   createCamera,
-  createMapFog,
   createRenderer,
   DEFAULT_ISO,
   isTileWithinMap,
@@ -19,44 +17,33 @@ import {
   resizeCamera,
   zoomAt,
   type CameraState,
-  type RenderEntity,
-  type RendererState,
   type RenderFrameStats,
+  type RendererState,
   type TileCoordinate,
 } from '../render/index.ts';
 import { resolveKeyAction, resolveMouseAction } from './input.ts';
+import { createWorldEntities, createWorldFog, type WorldRenderEntity } from './world-entities.ts';
 
 const PAN_STEP = 48;
 
 export interface WorldViewProps {
   readonly translate: (key: string) => string;
-  readonly map: MapDef;
+  readonly snapshot: WorldSnapshot;
   readonly onCancel?: () => void;
 }
 
-export { createMapFog };
-
-/** Generate render entities from map data instead of a hardcoded warehouse tile. */
-export function createMapEntities(map: MapDef): readonly RenderEntity[] {
-  return [
-    ...map.startingBuildings.map((building, index) => ({
-      id: `building:${building.buildingId}:${index}`,
-      tile: { x: building.x, y: building.y },
-      atlasId: BUILDING_ATLAS_ID,
-    })),
-    ...map.resourceNodes.map((node, index) => ({
-      id: `resource:${node.goodId}:${index}`,
-      tile: { x: node.x, y: node.y },
-      atlasId: BUILDING_ATLAS_ID,
-    })),
-  ];
+function centeredCamera(
+  width: number,
+  height: number,
+  mapWidth: number,
+  mapHeight: number,
+): CameraState {
+  const centerDepth = ((mapWidth - 1 + mapHeight - 1) * DEFAULT_ISO.halfHeight) / 2;
+  return { x: width / 2, y: height / 2 - centerDepth, zoom: 1 };
 }
 
-export { isTileWithinMap };
-
-function centeredCamera(width: number, height: number, map: MapDef): CameraState {
-  const centerDepth = ((map.width - 1 + map.height - 1) * DEFAULT_ISO.halfHeight) / 2;
-  return { x: width / 2, y: height / 2 - centerDepth, zoom: 1 };
+function uniqueSorted(values: readonly string[]): string {
+  return [...new Set(values)].sort().join(',');
 }
 
 function publishStats(
@@ -65,7 +52,10 @@ function publishStats(
   camera: CameraState,
   selected: string,
   atlasIds: string,
+  snapshot: WorldSnapshot,
+  entities: readonly WorldRenderEntity[],
 ): void {
+  const world = snapshot.world;
   canvas.dataset.renderer = 'pixi';
   canvas.dataset.renderFrame = String(stats.frame);
   canvas.dataset.spriteCount = String(stats.spriteCount);
@@ -81,24 +71,53 @@ function publishStats(
   canvas.dataset.cameraX = String(camera.x);
   canvas.dataset.cameraY = String(camera.y);
   canvas.dataset.selectedTile = selected;
+  canvas.dataset.worldSource = world === null ? 'none' : 'snapshot';
+  canvas.dataset.fogSource = 'core-visibility';
+  canvas.dataset.buildingCount = String(world?.buildings.length ?? 0);
+  canvas.dataset.buildingStates = uniqueSorted((world?.buildings ?? []).map((b) => b.visualState));
+  canvas.dataset.roadCount = String(world?.roads.length ?? 0);
+  canvas.dataset.roadStatuses = uniqueSorted((world?.roads ?? []).map((road) => road.status));
+  canvas.dataset.roadMasks = uniqueSorted((world?.roads ?? []).map((road) => String(road.mask)));
+  canvas.dataset.unitCount = String(world?.units.length ?? 0);
+  canvas.dataset.unitActions = uniqueSorted(
+    (world?.units ?? []).map((unit) => `${unit.action}:${unit.direction}`),
+  );
+  canvas.dataset.resourceCount = String(world?.resourceNodes.length ?? 0);
+  canvas.dataset.resourceStages = uniqueSorted(
+    (world?.resourceNodes ?? []).map((node) => node.stage),
+  );
+  canvas.dataset.overlayCount = String(
+    entities.filter((entity) => entity.layer === 'overlay').length,
+  );
+  canvas.dataset.entityKinds = uniqueSorted(entities.map((entity) => entity.kind));
 }
 
-export function WorldView({ translate, map, onCancel }: WorldViewProps) {
+export function WorldView({ translate, snapshot, onCancel }: WorldViewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<RendererState | null>(null);
   const cameraRef = useRef<CameraState>(createCamera());
   const selectedRef = useRef<string>('');
   const dirtyRef = useRef(true);
   const atlasIdsRef = useRef('');
+  const snapshotRef = useRef<WorldSnapshot>(snapshot);
+
+  useEffect(() => {
+    snapshotRef.current = snapshot;
+    dirtyRef.current = true;
+  }, [snapshot]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let disposed = false;
     let frameId = 0;
-    const fog = createMapFog(map);
-    const entities = createMapEntities(map);
+    const initial = snapshotRef.current.world;
+    const mapWidth = initial?.width ?? 0;
+    const mapHeight = initial?.height ?? 0;
     const manifest = createAtlasManifest(runtimeAssets);
+    let renderedSnapshot: WorldSnapshot | null = null;
+    let fog = createWorldFog(snapshotRef.current);
+    let entities: readonly WorldRenderEntity[] = [];
 
     void loadAtlas(manifest)
       .then((atlas) => {
@@ -106,7 +125,7 @@ export function WorldView({ translate, map, onCancel }: WorldViewProps) {
         const rect = canvas.getBoundingClientRect();
         const width = Math.max(1, Math.round(rect.width));
         const height = Math.max(1, Math.round(rect.height));
-        cameraRef.current = centeredCamera(width, height, map);
+        cameraRef.current = centeredCamera(width, height, mapWidth, mapHeight);
         atlasIdsRef.current = [...atlas.textures.keys()].join(',');
         return createRenderer({ canvas, width, height, atlas }).then((state) => {
           if (disposed) {
@@ -118,25 +137,35 @@ export function WorldView({ translate, map, onCancel }: WorldViewProps) {
           const loop = () => {
             if (dirtyRef.current && rendererRef.current !== null) {
               dirtyRef.current = false;
-              const stats = renderFrame(rendererRef.current, {
-                camera: cameraRef.current,
-                fog,
-                entities,
-                selectedTile:
-                  selectedRef.current === ''
-                    ? null
-                    : (() => {
-                        const [x, y] = selectedRef.current.split(',').map(Number);
-                        return x !== undefined && y !== undefined ? { x, y } : null;
-                      })(),
-              });
-              publishStats(
-                canvas,
-                stats,
-                cameraRef.current,
-                selectedRef.current,
-                atlasIdsRef.current,
-              );
+              const current = snapshotRef.current;
+              if (renderedSnapshot !== current) {
+                renderedSnapshot = current;
+                fog = createWorldFog(current);
+                entities = createWorldEntities(current);
+              }
+              if (current.world !== null) {
+                const stats = renderFrame(rendererRef.current, {
+                  camera: cameraRef.current,
+                  fog,
+                  entities,
+                  selectedTile:
+                    selectedRef.current === ''
+                      ? null
+                      : (() => {
+                          const [x, y] = selectedRef.current.split(',').map(Number);
+                          return x !== undefined && y !== undefined ? { x, y } : null;
+                        })(),
+                });
+                publishStats(
+                  canvas,
+                  stats,
+                  cameraRef.current,
+                  selectedRef.current,
+                  atlasIdsRef.current,
+                  current,
+                  entities,
+                );
+              }
             }
             frameId = requestAnimationFrame(loop);
           };
@@ -191,7 +220,7 @@ export function WorldView({ translate, map, onCancel }: WorldViewProps) {
       rendererRef.current?.app.destroy(true, { children: true });
       rendererRef.current = null;
     };
-  }, [map]);
+  }, []);
 
   useEffect(() => {
     const cancelSelection = () => {
@@ -251,7 +280,7 @@ export function WorldView({ translate, map, onCancel }: WorldViewProps) {
         ref={canvasRef}
         id="world-view"
         data-testid="world-view"
-        data-map-id={map.mapId}
+        data-map-id={snapshot.mapId}
         width={960}
         height={540}
         onMouseDown={(event) => {
@@ -266,9 +295,11 @@ export function WorldView({ translate, map, onCancel }: WorldViewProps) {
           if (resolveMouseAction(event.button) !== 'select') return;
           const point = localPoint(event.clientX, event.clientY);
           const tile: TileCoordinate = pickTile(point.x, point.y, cameraRef.current);
-          selectedRef.current = isTileWithinMap(tile, map.width, map.height)
-            ? `${tile.x},${tile.y}`
-            : '';
+          const world = snapshotRef.current.world;
+          selectedRef.current =
+            world !== null && isTileWithinMap(tile, world.width, world.height)
+              ? `${tile.x},${tile.y}`
+              : '';
           dirtyRef.current = true;
         }}
       />
