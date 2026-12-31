@@ -26,6 +26,7 @@
 | [06-ui-design-system.md](06-ui-design-system.md) | 界面设计系统：token 分层/唯一来源、共享 CSS 文件职责、对比度与硬编码守卫规则（Issue #54–#57） |
 | [07-ui-mockup-review.md](07-ui-mockup-review.md) | 界面 Mockup 自检评审记录：状态矩阵、原版结构还原与偏离、可读性/守卫结果与待确认项（Issue #59–#64） |
 | [systems/](systems/simulation-core.md) | 13 份系统规格（B1/B2、S1–S6、P 层与官方修改器页面），按 [路线图](../ROADMAP.md) 分层与[覆盖矩阵](../reference/kam-remake/coverage.md) 建立，状态随开发更新 |
+| [systems/ai-capability-framework.md](systems/ai-capability-framework.md) | AI 能力等级（行为成熟度）框架：L0–L3 等级、五轴行为签名、工具数量与操作数量两把尺子、等级与难度档位分离（草案，Issue #171） |
 | [_template-system-spec.md](_template-system-spec.md) | 后续系统规格模板（含原版对照与开放问题） |
 | [原版资料库](../reference/README.md) | KaM Remake 仓库与 Wiki 的来源地图、快照、覆盖矩阵与资料条目规范 |
 | [01-game-design.md](01-game-design.md) | 已确认规则、体验支柱、机制草案、范围与待决项 |
