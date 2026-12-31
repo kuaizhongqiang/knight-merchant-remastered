@@ -279,35 +279,31 @@ function buildWorldView(domain: DomainState, tick: number): SnapshotWorld {
 export function buildSnapshot(simulation: Simulation): WorldSnapshot {
   const { world } = simulation;
   const alerts: HudAlert[] = simulation.events
-    .map((event, index) => ({ event, index }))
-    .filter(
-      (entry): entry is { event: CommandRejectedEvent; index: number } =>
-        entry.event.type === 'command_rejected',
-    )
-    .slice(-ALERT_MAX_COUNT)
-    .map(({ event, index }) => ({
-      id: `reject:${event.rejection.commandId}:${event.rejection.tick}:${index}`,
+    .filter((event): event is CommandRejectedEvent => event.type === 'command_rejected')
+    .map((event) => ({
+      id: `reject:${event.rejection.commandId}:${event.rejection.tick}`,
       severity: 'error' as AlertSeverity,
       messageKey: 'alert.command_rejected',
       handId: event.rejection.handId,
       tick: event.rejection.tick,
     }));
+  const noticeOccurrences = new Map<string, number>();
   const notices: HudAlert[] = simulation.events
-    .map((event, index) => ({ event, index }))
-    .filter(
-      (entry): entry is { event: WorldNoticeEvent; index: number } =>
-        entry.event.type === 'world_notice',
-    )
-    .slice(-ALERT_MAX_COUNT)
-    .map(({ event, index }) => ({
-      id: `notice:${event.code}:${event.tick}:${event.handId}:${index}`,
-      severity: (event.code.startsWith('no_') || event.code === 'warehouse_full'
-        ? 'warning'
-        : 'info') as AlertSeverity,
-      messageKey: event.messageKey,
-      handId: event.handId,
-      tick: event.tick,
-    }));
+    .filter((event): event is WorldNoticeEvent => event.type === 'world_notice')
+    .map((event) => {
+      const key = `${event.code}:${event.tick}:${event.handId}:${event.messageKey}`;
+      const occurrence = noticeOccurrences.get(key) ?? 0;
+      noticeOccurrences.set(key, occurrence + 1);
+      return {
+        id: `notice:${key}:${occurrence}`,
+        severity: (event.code.startsWith('no_') || event.code === 'warehouse_full'
+          ? 'warning'
+          : 'info') as AlertSeverity,
+        messageKey: event.messageKey,
+        handId: event.handId,
+        tick: event.tick,
+      };
+    });
   // 错误类拒绝事件优先保留，避免被高频普通提示挤出告警区。
   const keptAlerts = alerts.slice(-ALERT_MAX_COUNT);
   const remaining = ALERT_MAX_COUNT - keptAlerts.length;

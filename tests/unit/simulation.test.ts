@@ -162,6 +162,26 @@ describe('tick 编排与只读快照', () => {
     expect(simulation.audit.some((event) => event.type === 'tick_completed')).toBe(false);
   });
 
+  it('告警 ID 在事件窗口滚动裁剪时保持稳定', () => {
+    let registry = createSlotRegistry();
+    registry = registerSystem(registry, 'production', (_world, context) => {
+      context.events.push({
+        tick: context.tick,
+        type: 'world_notice',
+        code: 'no_road',
+        messageKey: 'alert.no_road',
+        handId: LOCAL_PLAYER_HAND_ID,
+      });
+    });
+    let simulation = createSimulation({ seed: 5, slotRegistry: registry });
+    for (let tick = 0; tick < 300; tick += 1) simulation = simulation.step();
+    const before = buildSnapshot(simulation).alerts.map((alert) => alert.id);
+    expect(before).toHaveLength(8);
+    simulation = simulation.step();
+    const after = buildSnapshot(simulation).alerts.map((alert) => alert.id);
+    expect(after.slice(0, -1)).toEqual(before.slice(1));
+  });
+
   it('确定性 PRNG 状态随 tick 推进', () => {
     let registry = createSlotRegistry();
     registry = registerSystem(registry, 'production', (world: WorldState, context) => {
