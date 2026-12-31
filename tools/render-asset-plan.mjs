@@ -142,9 +142,10 @@ function axesText(row, verbose = false) {
   const parts = [];
   if (row.actions) {
     const actions = Object.entries(row.actions)
-      .map(([name, count]) => `${name}${count}`)
+      .map(([name, count]) => `${name}×${count}`)
       .join('/');
-    parts.push(`动作集 ${row.variantAxes?.[0]?.values.join('/') ?? 'base'}（${actions}）`);
+    const setLabel = row.variantAxes?.[0]?.values.join('/');
+    parts.push(setLabel ? `动作集 ${setLabel}（${actions}）` : `动作（${actions}）`);
   }
   for (const axis of row.variantAxes ?? []) {
     if (row.actions && axis.name === 'actionSet') continue;
@@ -271,7 +272,7 @@ lines.push(
   `- **建筑状态**：${plan.dimensions.buildingStates
     .map(
       (state) =>
-        `${state.label}（${state.id}${state.codeStatus ? `；core：${state.codeStatus}` : '；core 无对应状态'}）`,
+        `${state.label}（${state.id}；贴图态：${(state.spriteStates ?? []).map((value) => `\`${value}\``).join('/')}；core：${state.codeStatus ?? '无对应状态'}；原版映射：${state.originalMapping}；${state.designNote}）`,
     )
     .join(' / ')}。`,
 );
@@ -284,45 +285,103 @@ lines.push(
   `- **道路自动拼接**：${plan.dimensions.roadMasks.count} 个 4 向掩码（${plan.dimensions.roadMasks.bits}），${plan.dimensions.roadMasks.note}；规划/施工中/完工三态各 16 掩码。`,
 );
 lines.push('');
-lines.push('**工人动作（每方向帧数，方向数 8）**');
-lines.push('');
-lines.push(
-  table(
-    ['动作键', '中文', '每方向帧数'],
-    Object.entries(plan.dimensions.workerBaseActions).map(([key, value]) => [
-      `\`${key}\``,
-      value.label,
-      value.framesPerDirection,
-    ]),
-  ),
-);
-lines.push('');
-lines.push('**职业专属动作（工人动作集之上追加）**');
-lines.push('');
-lines.push(
-  table(
-    ['动作键', '中文', '每方向帧数'],
-    Object.entries(plan.dimensions.workerJobActions).map(([key, value]) => [
-      `\`${key}\``,
-      value.label,
-      value.framesPerDirection,
-    ]),
-  ),
-);
-lines.push('');
-lines.push('**战斗动作（每方向帧数，方向数 8）**');
-lines.push('');
-lines.push(
-  table(
-    ['动作键', '中文', '每方向帧数'],
-    Object.entries(plan.dimensions.combatActions).map(([key, value]) => [
-      `\`${key}\``,
-      value.label,
-      value.framesPerDirection,
-    ]),
-  ),
-);
-lines.push('');
+if (plan.dimensions.actionBaseline) {
+  const actionBaseline = plan.dimensions.actionBaseline;
+  lines.push('**原版动作基线（Unit.dat 13 种动作类型，每方向帧数；方向数 8）**');
+  lines.push('');
+  lines.push(actionBaseline.note);
+  lines.push('');
+  lines.push(
+    table(
+      ['索引', '动作键', '原版名称', '每方向帧数', '说明'],
+      actionBaseline.originalActions.map((action) => [
+        action.index,
+        `\`${action.key}\``,
+        action.originalName,
+        action.framesPerDirection,
+        action.note,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**派生动作（不单独出帧）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['动作键', '派生来源', '每方向帧数', '适用', '说明'],
+      actionBaseline.derivedActions.map((action) => [
+        `\`${action.key}\``,
+        action.from,
+        action.framesPerDirection,
+        action.appliesTo,
+        action.note,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**原创扩展动作（非原版 1:1，计额外帧）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['动作键', '每方向帧数', '适用', '理由与说明'],
+      actionBaseline.extensionActions.map((action) => [
+        `\`${action.key}\``,
+        action.framesPerDirection,
+        action.appliesTo,
+        action.rationale,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**移除 / 替换 / 并入的旧动作键**');
+  lines.push('');
+  lines.push(
+    table(
+      ['旧动作键', '处置', '替代/去向', '说明'],
+      actionBaseline.removedOrReplaced.map((item) => [
+        `\`${item.key}\``,
+        item.disposition,
+        item.replacement,
+        item.note,
+      ]),
+    ),
+  );
+  lines.push('');
+}
+if (plan.dimensions.actionSetsByRole) {
+  lines.push('**职业动作集（按职业取原版动作子集，actionSetsByRole）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['动作集', '适用', '动作（每方向帧数）', '每方向合计', '说明'],
+      Object.entries(plan.dimensions.actionSetsByRole).map(([name, set]) => [
+        `\`${name}\``,
+        set.label,
+        Object.entries(set.actions)
+          .map(([key, value]) => `${key} ${value}`)
+          .join(' / '),
+        set.framesPerDirection,
+        set.note,
+      ]),
+    ),
+  );
+  lines.push('');
+}
+if (plan.dimensions.carryPoseByGood) {
+  lines.push('**货物搬运叠加映射（30 货物 → walk_booty / walk_booty2）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['货物 content ID', '搬运步态', '说明'],
+      plan.dimensions.carryPoseByGood.map((item) => [
+        `\`${item.goodId}\``,
+        `\`${item.pose}\``,
+        item.poseLabel,
+      ]),
+    ),
+  );
+  lines.push('');
+}
 if (plan.dimensions.actionBindings) {
   lines.push('**代码状态/任务阶段 → 动作映射**');
   lines.push('');
@@ -367,11 +426,12 @@ if (plan.originalBaseline) {
   lines.push('');
   lines.push(
     table(
-      ['索引', '动作键', '原版名称', '说明'],
+      ['索引', '动作键', '原版名称', '每方向帧数', '说明'],
       baseline.actionTypes.map((action) => [
         action.index,
         `\`${action.id}\``,
         action.name,
+        action.framesPerDirection ?? '—',
         action.note,
       ]),
     ),
@@ -381,11 +441,13 @@ if (plan.originalBaseline) {
   lines.push('');
   lines.push(
     table(
-      ['我方动作键', '原版基线', '类型', '说明'],
+      ['我方动作键', '原版基线', '类型', '每方向帧数', '处置', '说明'],
       baseline.dictionaryMapping.map((item) => [
         `\`${item.currentKey}\``,
         item.original,
         item.kind,
+        item.framesPerDirection ?? '—',
+        item.disposition ?? '—',
         item.note,
       ]),
     ),
@@ -395,11 +457,12 @@ if (plan.originalBaseline) {
   lines.push('');
   lines.push(
     table(
-      ['职业', '原版名称', 'content ID', '作业建筑', '作业脚本', '首版/数据状态'],
+      ['职业', '原版名称', 'content ID', '动作集', '作业建筑', '作业脚本', '首版/数据状态'],
       baseline.civilianProfessions.map((profession) => [
         `\`${profession.role}\``,
         profession.originalName,
         profession.contentId ? `\`${profession.contentId}\`` : '—',
+        profession.actionSet ? `\`${profession.actionSet}\`` : '—',
         profession.buildings.length
           ? profession.buildings.map((building) => `\`${building}\``).join('、')
           : '无固定建筑',
@@ -413,11 +476,12 @@ if (plan.originalBaseline) {
   lines.push('');
   lines.push(
     table(
-      ['角色', '原版名称', 'content ID', '说明'],
+      ['角色', '原版名称', 'content ID', '动作集', '说明'],
       baseline.militaryUnits.map((unit) => [
         `\`${unit.role}\``,
         unit.originalName,
         unit.contentId ? `\`${unit.contentId}\`` : '—',
+        unit.actionSet ? `\`${unit.actionSet}\`` : '—',
         unit.note,
       ]),
     ),
@@ -465,24 +529,168 @@ if (plan.originalBaseline) {
   lines.push('');
   lines.push(baseline.lockDecisions.note);
   lines.push('');
+  for (const locked of baseline.lockDecisions.locked ?? []) {
+    lines.push(`- 已锁定 · ${locked.topic}：${locked.decision}`);
+  }
   for (const item of baseline.lockDecisions.items) {
-    lines.push(`- ${item}`);
+    lines.push(`- 仍待锁定：${item}`);
   }
   lines.push('');
 }
-lines.push('**6 类搬运体态与货物映射**');
-lines.push('');
-lines.push(
-  table(
-    ['体态', '中文', '对应货物'],
-    plan.dimensions.carryPostures.map((posture) => [
-      `\`${posture.id}\``,
-      posture.label,
-      posture.goods.map((goodId) => `\`${goodId}\``).join('、'),
-    ]),
-  ),
-);
-lines.push('');
+if (plan.releaseScope) {
+  const scope = plan.releaseScope;
+  lines.push('**首版范围锁定清单（releaseScope 逐项处置）**');
+  lines.push('');
+  lines.push(`> 状态：${scope.status}`);
+  lines.push('>');
+  lines.push(`> ${scope.note}`);
+  lines.push('');
+  lines.push('**锁定决定（RS-*）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['编号', '议题', '决定', '原因', 'Issue'],
+      scope.decisions.map((decision) => [
+        decision.id,
+        decision.topic,
+        decision.decision,
+        decision.reason,
+        decision.issue,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**职业逐项处置（原版 14 平民 + TSK 9 军事 + 2 兼容 = 25 单位）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['职业', 'content ID', '分组', '原版名称', '首版处置', '原因', 'Issue'],
+      scope.professions.map((item) => [
+        `${item.label}（\`${item.role}\`）`,
+        `\`${item.contentId}\``,
+        item.group,
+        item.originalName,
+        item.disposition,
+        item.reason,
+        item.issue,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**建筑逐项处置（原版 26 栋 + 我方设计 2 栋 = 28 栋）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['索引', '建筑', 'content ID', '资产 ID', '首版处置', '原因', 'Issue'],
+      scope.buildings.map((item) => [
+        item.originalIndex ?? '—',
+        item.originalName,
+        `\`${item.contentId}\``,
+        `\`${item.assetId}\``,
+        item.disposition,
+        item.reason,
+        item.issue,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**货物逐项处置（原版 28 货物 + 我方原创 2 货物 = 30 货物）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['索引', '货物', 'content ID', '首版处置', '原因', 'Issue'],
+      scope.wares.map((item) => [
+        item.originalIndex ?? '—',
+        item.originalName,
+        `\`${item.contentId}\``,
+        item.disposition,
+        item.reason,
+        item.issue,
+      ]),
+    ),
+  );
+  lines.push('');
+}
+if (plan.professionWorkflows) {
+  lines.push('**逐职业动作子集与作业脚本（professionWorkflows，25 单位）**');
+  lines.push('');
+  lines.push(
+    table(
+      [
+        '职业',
+        '分组',
+        '动作集',
+        '动作键',
+        '作业脚本（状态序列→动作；core 可触发）',
+        '触发状态',
+        '备注与 core 支撑',
+      ],
+      plan.professionWorkflows.map((workflow) => [
+        `${workflow.label}（\`${workflow.role}\`）`,
+        workflow.group,
+        `\`${workflow.actionSet}\``,
+        workflow.actions.join(' / '),
+        workflow.workScripts
+          .map(
+            (script) =>
+              `${script.label}${script.building ? `〔${script.building}〕` : ''}：${script.steps}（动作：${script.actions.join('/')}；core：${script.coreStatus}）`,
+          )
+          .join('；') + `；用餐：${workflow.goEat}`,
+        workflow.triggerStatus,
+        `${workflow.notes || ''}；core：${workflow.coreTrigger}`,
+      ]),
+    ),
+  );
+  lines.push('');
+}
+if (plan.buildingWorkModel) {
+  lines.push('**建筑作业与动画模型（buildingWorkModel，28 栋）**');
+  lines.push('');
+  lines.push(
+    table(
+      [
+        '索引',
+        '原版/建筑名',
+        'content ID',
+        '来源',
+        '工人',
+        '运行态映射',
+        '建造阶段',
+        '屋内工作序列',
+        '子动作（步数）',
+        '帧数（基底+工作+附加）',
+        '附加动画叠加',
+        '偏离/备注',
+      ],
+      plan.buildingWorkModel.map((building) => [
+        building.originalIndex ?? '—',
+        building.originalName,
+        `\`${building.contentId}\``,
+        building.origin === 'our-design' ? '我方设计' : '原版基线',
+        building.workerLabel,
+        building.runStates,
+        building.constructionPhases,
+        building.workSequence,
+        building.workActions.length
+          ? `${building.workActions.join('+')}（${building.workSteps} 步${building.workOrigin === 'our-design' ? '，我方模板' : ''}）`
+          : '—',
+        `${building.frames.base}+${building.frames.work}+${building.frames.fx}=${building.frames.total}`,
+        `旗/火${building.smoke ? '/烟' : ''}；叠加行：${building.overlays.work ? `\`${building.overlays.work}\` + ` : ''}\`${building.overlays.fx}\``,
+        building.deviation || '原版同名',
+      ]),
+    ),
+  );
+  lines.push('');
+  const buildingRows = rows.filter((row) => row.family === 'buildings');
+  const baseRows = buildingRows.filter((row) => !row.overlayType);
+  const workRows = buildingRows.filter((row) => row.overlayType === 'work');
+  const fxRows = buildingRows.filter((row) => row.overlayType === 'fx');
+  const sumFrames = (list) => list.reduce((sum, row) => sum + row.frameCount, 0);
+  lines.push(
+    `建筑族帧数构成：基底 ${baseRows.length} 行（每栋 7 贴图态，512×512）${sumFrames(baseRows)} 帧 + 屋内工作叠加 ${workRows.length} 行（256×256）${sumFrames(workRows)} 帧 + 附加叠加（旗/火/烟）${fxRows.length} 行（256×256）${sumFrames(fxRows)} 帧 = 合计 ${sumFrames(buildingRows)} 帧。`,
+  );
+  lines.push('');
+}
 lines.push('**优先级分期**');
 lines.push('');
 lines.push(
@@ -545,7 +753,7 @@ lines.push('');
 lines.push('## 5. 单帧尺寸、图集与显存粗算');
 lines.push('');
 lines.push(
-  `- **单帧尺寸基线**：地形/道路/迷雾 256×128（基准 128×64 px/格，2× 源尺寸）；资源点 256×256；建筑 512×512；角色 192×256；货物 128×128（世界精灵与 UI 图标同尺寸，双输出）；资源/建筑图标 128×128；命令/控制/状态图标 64×64；字体与文字样式非逐帧资产（帧数 0）。以上均为估算，待样张校准。`,
+  `- **单帧尺寸基线**：地形/道路/迷雾 256×128（基准 128×64 px/格，2× 源尺寸）；资源点 256×256；建筑基底 512×512；建筑叠加层（屋内工作/旗/火/烟）256×256；角色 192×256；货物 128×128（世界精灵与 UI 图标同尺寸，双输出）；资源/建筑图标 128×128；命令/控制/状态图标 64×64；字体与文字样式非逐帧资产（帧数 0）。以上均为估算，待样张校准。`,
 );
 lines.push('');
 lines.push('**公式**');
@@ -584,7 +792,7 @@ lines.push('');
 lines.push('## 6. P0 首批样张完整明细');
 lines.push('');
 lines.push(
-  '范围：1 栋建筑全状态（仓库 6 视觉态）、道路自动拼接全集（规划/施工中/完工 × 16 掩码）、搬运工与建筑工、5 个货物图标（世界精灵 + UI 图标双输出）、菜单与文字样式（含字体待确认项）。锚点/挂点/单帧尺寸均为估算，标「待校准」。',
+  '范围：1 栋建筑全状态（仓库 7 个基础贴图态 + 旗/火叠加 13 帧）、道路自动拼接全集（规划/施工中/完工 × 16 掩码）、搬运工与建筑工（v2.0 动作集：carrier 30 帧/方向、builder 32 帧/方向）、5 个货物图标（世界精灵 + UI 图标双输出）、菜单与文字样式（含字体待确认项）。锚点/挂点/单帧尺寸均为估算，标「待校准」。',
 );
 lines.push('');
 lines.push(
