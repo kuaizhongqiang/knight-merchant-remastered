@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-首版开发已登记 M2-04 的 3 条**程序化原创临时占位**（`placeholder-ground-tile`、`placeholder-building`、`placeholder-fog`，均为 `status: planned`、`stage: placeholder`，由 `assets/source/placeholder/generate-placeholders.mjs` 确定性生成，许可记录见 `licenses/project-original-placeholder.md`），尚未登记任何正式美术、音频或字体资产。`assets.json` 只登记文件已实际存在于仓库的条目（含已登记的临时占位与待评审样张）；尚未产出文件的纯计划只保留在 [资产清单计划](../../docs/plan/assets-inventory.md)。
+首版开发已登记 M2-04 的 3 条**程序化原创临时占位**（`placeholder-ground-tile`、`placeholder-building`、`placeholder-fog`，均为 `status: planned`、`stage: placeholder`，由 `assets/source/placeholder/generate-placeholders.mjs` 确定性生成，许可记录见 `licenses/project-original-placeholder.md`）；Issue `#166` 已登记 2 条 **SIL OFL 1.1 正式字体**（`font-noto-sans-sc`、`font-noto-serif-sc`，`status: approved`，源文件与运行时 woff2 均走 Git LFS，来源与许可证见 `licenses/noto-fonts-source.md`），尚未登记正式美术或音频资产。`assets.json` 只登记文件已实际存在于仓库的条目（含已登记的临时占位与待评审样张）；尚未产出文件的纯计划只保留在 [资产清单计划](../../docs/plan/assets-inventory.md)。
 
 ## 文件约定
 

@@ -2902,7 +2902,7 @@
         "样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
         "#164 建筑损毁/火叠加（F-10/F-18 延后项）：damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）首版不产出、不计首版帧数；若 #164 决定纳入，需先补 core damaged 状态/规则并重算总帧数与显存",
         "#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：8 个新增平民的到岗/屋内动画/专用任务、播种—收割周期、矿洞模型、渔夫/葡萄/鱼获取链、兵营 9 兵种换装链与装备外观；不影响已锁定的资产条目范围",
-        "关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、#166 字体落地（F-01）、地形范围（F-11，见 #163 与内容扩展）",
+        "关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决",
         "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行"
       ]
     }
@@ -10692,13 +10692,12 @@
       "anchor": null,
       "hangPoints": [],
       "priority": "P0",
-      "phase": "计划",
-      "status": "待确认（字体未落地）",
+      "phase": "已落地",
+      "status": "已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）",
       "pending": [
-        "待确认：许可证与版本",
         "待样张校准"
       ],
-      "notes": "src/styles/token.css 引用 Noto Serif SC（标题/数字）；仓库无字体文件、无 @font-face、无 assets.json 登记；非逐帧资产（帧数 0）；需 OFL 许可证全文、版本与来源登记"
+      "notes": "src/styles/token.css 引用 Noto Serif SC（标题/数字）并新增自托管 @font-face；assets/runtime/fonts/noto-serif-sc.woff2（@fontsource-variable/noto-serif-sc@6.0.2，SIL OFL 1.1）已登记 assets.json（font-noto-serif-sc，approved）；来源与许可证证据见 assets/manifest/licenses/noto-fonts-source.md；非逐帧资产（帧数 0）"
     },
     {
       "id": "font-noto-sans-sc",
@@ -10728,13 +10727,12 @@
       "anchor": null,
       "hangPoints": [],
       "priority": "P0",
-      "phase": "计划",
-      "status": "待确认（字体未落地）",
+      "phase": "已落地",
+      "status": "已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）",
       "pending": [
-        "待确认：许可证与版本",
         "待样张校准"
       ],
-      "notes": "src/styles/token.css 引用 Noto Sans SC（正文）；仓库无字体文件、无 @font-face、无 assets.json 登记；非逐帧资产（帧数 0）；需 OFL 许可证全文、版本与来源登记"
+      "notes": "src/styles/token.css 引用 Noto Sans SC（正文）并新增自托管 @font-face；assets/runtime/fonts/noto-sans-sc.woff2（@fontsource-variable/noto-sans-sc@6.0.2，SIL OFL 1.1）已登记 assets.json（font-noto-sans-sc，approved）；来源与许可证证据见 assets/manifest/licenses/noto-fonts-source.md；非逐帧资产（帧数 0）"
     },
     {
       "id": "text-style-menu",
@@ -10765,12 +10763,11 @@
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
-      "status": "计划",
+      "status": "待样张校准",
       "pending": [
-        "待样张校准",
-        "待确认：依赖字体落地"
+        "待样张校准"
       ],
-      "notes": "P0 首批样张的菜单与文字样式；字号/行高/字距以 src/styles/token.css 为唯一来源；仅样式规格，不产出面板与控件（React + DOM/CSS 已实现）；非逐帧资产（帧数 0）"
+      "notes": "P0 首批样张的菜单与文字样式；字号/行高/字距以 src/styles/token.css 为唯一来源；字体已随 #166 落地；仅样式规格，不产出面板与控件（React + DOM/CSS 已实现）；非逐帧资产（帧数 0）"
     },
     {
       "id": "text-style-hud",
@@ -10801,12 +10798,11 @@
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
-      "status": "计划",
+      "status": "待样张校准",
       "pending": [
-        "待样张校准",
-        "待确认：依赖字体落地"
+        "待样张校准"
       ],
-      "notes": "HUD 与正文文字样式；以 src/styles/token.css 为唯一来源；仅样式规格，不产出面板与控件；非逐帧资产（帧数 0）"
+      "notes": "HUD 与正文文字样式；以 src/styles/token.css 为唯一来源；字体已随 #166 落地；仅样式规格，不产出面板与控件；非逐帧资产（帧数 0）"
     },
     {
       "id": "building-iron-smithy",
@@ -15449,8 +15445,8 @@
     {
       "id": "F-01",
       "title": "字体未落地",
-      "status": "待确认",
-      "detail": "src/styles/token.css 引用 Noto Serif SC（标题/数字）与 Noto Sans SC（正文），仓库无字体文件（未发现 ttf/otf/woff）、无 @font-face、assets.json 无字体登记；计划行为 font-noto-serif-sc 与 font-noto-sans-sc（P0，状态待确认）。需在 M8-01/M8-02 选择 OFL 字体版本、补许可证全文、自托管 @font-face 并登记；涉及 token 改动需单独 Issue/评审。 已另立 Issue #166。"
+      "status": "已解决（#166）",
+      "detail": "Issue #166 已落地：选择 SIL OFL 1.1 的 Noto Sans SC / Noto Serif SC 可变字体（@fontsource-variable/noto-*@6.0.2），源文件与运行时 woff2 存入 assets/source/fonts/ 与 assets/runtime/fonts/（Git LFS），许可证全文与来源记录见 assets/manifest/licenses/noto-{sans,serif}-sc-OFL.txt 与 noto-fonts-source.md；assets.json 登记 font-noto-sans-sc/font-noto-serif-sc（kind=font，status=approved）；src/styles/token.css 新增自托管 @font-face（不联网加载），字体族仍由 --km-font-family-* token 唯一引用；新增 tests/unit/fonts.test.ts 与 tests/e2e/fonts.spec.ts 冒烟。font-noto-serif-sc/font-noto-sans-sc 行状态改为已落地，text-style-menu/text-style-hud 仅剩样张校准。"
     },
     {
       "id": "F-02",

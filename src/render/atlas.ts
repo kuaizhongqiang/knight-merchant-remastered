@@ -17,12 +17,17 @@ export interface Atlas {
 export type TextureLoader = (url: string) => Promise<Texture>;
 
 export function createAtlasManifest(
-  entries: readonly { readonly id: string; readonly paths: readonly string[] }[],
+  entries: readonly {
+    readonly id: string;
+    readonly kind?: string;
+    readonly paths: readonly string[];
+  }[],
   base = './',
 ): AtlasManifest {
   return {
     entries: entries
-      .filter((entry) => entry.paths.length > 0)
+      // 字体等非纹理资产由 CSS @font-face 加载，不进入 PixiJS 纹理图集（Issue #166）。
+      .filter((entry) => entry.kind !== 'font' && entry.paths.length > 0)
       .map((entry) => ({
         id: entry.id,
         url: `${base}${entry.paths[0]}`,

@@ -359,7 +359,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 - 仍待锁定：样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）
 - 仍待锁定：#164 建筑损毁/火叠加（F-10/F-18 延后项）：damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）首版不产出、不计首版帧数；若 #164 决定纳入，需先补 core damaged 状态/规则并重算总帧数与显存
 - 仍待锁定：#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：8 个新增平民的到岗/屋内动画/专用任务、播种—收割周期、矿洞模型、渔夫/葡萄/鱼获取链、兵营 9 兵种换装链与装备外观；不影响已锁定的资产条目范围
-- 仍待锁定：关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、#166 字体落地（F-01）、地形范围（F-11，见 #163 与内容扩展）
+- 仍待锁定：关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决
 - 仍待锁定：兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行
 
 **首版范围锁定清单（releaseScope 逐项处置）**
@@ -593,7 +593,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 | 制作阶段 | 条目数 | 输出帧数 | 说明 |
 | --- | --- | --- | --- |
-| 计划 | 232 | 6556 | 本表全部为纯计划条目（文件尚未产出，不登记 assets.json） |
+| 计划 | 230 | 6556 | 本表全部为纯计划条目（文件尚未产出，不登记 assets.json） |
 | 占位 | 0 | 0 | 本表暂无 |
 | 样张 | 0 | 0 | 本表暂无 |
 | 正式 | 0 | 0 | 本表暂无 |
@@ -603,9 +603,10 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 | 状态 | 条目数 | 输出帧数 |
 | --- | --- | --- |
-| 计划 | 229 | 6552 |
+| 计划 | 227 | 6552 |
 | 待样张校准（可选） | 1 | 4 |
-| 待确认（字体未落地） | 2 | 0 |
+| 已落地（Issue #166：自托管 woff2 + OFL 1.1 登记） | 2 | 0 |
+| 待样张校准 | 2 | 0 |
 
 ## 5. 单帧尺寸、图集与显存粗算
 
@@ -644,9 +645,9 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | `good-plank` | 货物 | `base:plank` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
 | `good-wheat` | 货物 | `base:wheat` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
 | `good-bread` | 货物 | `base:bread` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
-| `font-noto-serif-sc` | 字体与文字样式 | — | weight×4（regular-400/medium-600/bold-700/black-900） | — | — | — | — | font-file | 0 | 计划 | 待确认（字体未落地）；待确认：许可证与版本；待样张校准 |
-| `font-noto-sans-sc` | 字体与文字样式 | — | weight×4（regular-400/medium-600/bold-700/black-900） | — | — | — | — | font-file | 0 | 计划 | 待确认（字体未落地）；待确认：许可证与版本；待样张校准 |
-| `text-style-menu` | 字体与文字样式 | — | role×4（menu-title/menu-item/button/caption） | — | — | — | — | style-spec | 0 | 计划 | 计划；待样张校准；待确认：依赖字体落地 |
+| `font-noto-serif-sc` | 字体与文字样式 | — | weight×4（regular-400/medium-600/bold-700/black-900） | — | — | — | — | font-file | 0 | 已落地 | 已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）；待样张校准 |
+| `font-noto-sans-sc` | 字体与文字样式 | — | weight×4（regular-400/medium-600/bold-700/black-900） | — | — | — | — | font-file | 0 | 已落地 | 已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）；待样张校准 |
+| `text-style-menu` | 字体与文字样式 | — | role×4（menu-title/menu-item/button/caption） | — | — | — | — | style-spec | 0 | 计划 | 待样张校准；待样张校准 |
 
 ## 7. 全量计划表（骨架与估算）
 
@@ -907,10 +908,10 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 | 资产 ID | 名称 | 族 | content ID | 变体轴 | 每方向帧数 | 方向数 | 单帧尺寸 | 锚点（待校准） | 输出 | 帧数合计 | 优先级 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `font-noto-serif-sc` | 字体：Noto Serif SC（标题与数字） | 字体与文字样式 | — | weight×4 | — | — | — | — | font-file | 0 | P0 | 计划 | 待确认（字体未落地）；待确认：许可证与版本；待样张校准 |
-| `font-noto-sans-sc` | 字体：Noto Sans SC（正文） | 字体与文字样式 | — | weight×4 | — | — | — | — | font-file | 0 | P0 | 计划 | 待确认（字体未落地）；待确认：许可证与版本；待样张校准 |
-| `text-style-menu` | 文字样式：菜单与按钮 | 字体与文字样式 | — | role×4 | — | — | — | — | style-spec | 0 | P0 | 计划 | 计划；待样张校准；待确认：依赖字体落地 |
-| `text-style-hud` | 文字样式：HUD 与正文 | 字体与文字样式 | — | role×4 | — | — | — | — | style-spec | 0 | P1 | 计划 | 计划；待样张校准；待确认：依赖字体落地 |
+| `font-noto-serif-sc` | 字体：Noto Serif SC（标题与数字） | 字体与文字样式 | — | weight×4 | — | — | — | — | font-file | 0 | P0 | 已落地 | 已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）；待样张校准 |
+| `font-noto-sans-sc` | 字体：Noto Sans SC（正文） | 字体与文字样式 | — | weight×4 | — | — | — | — | font-file | 0 | P0 | 已落地 | 已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）；待样张校准 |
+| `text-style-menu` | 文字样式：菜单与按钮 | 字体与文字样式 | — | role×4 | — | — | — | — | style-spec | 0 | P0 | 计划 | 待样张校准；待样张校准 |
+| `text-style-hud` | 文字样式：HUD 与正文 | 字体与文字样式 | — | role×4 | — | — | — | — | style-spec | 0 | P1 | 计划 | 待样张校准；待样张校准 |
 
 ## 8. 计划表与 assets.json 对账规则
 
@@ -946,7 +947,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 | 编号 | 标题 | 状态 | 说明 |
 | --- | --- | --- | --- |
-| F-01 | 字体未落地 | 待确认 | src/styles/token.css 引用 Noto Serif SC（标题/数字）与 Noto Sans SC（正文），仓库无字体文件（未发现 ttf/otf/woff）、无 @font-face、assets.json 无字体登记；计划行为 font-noto-serif-sc 与 font-noto-sans-sc（P0，状态待确认）。需在 M8-01/M8-02 选择 OFL 字体版本、补许可证全文、自托管 @font-face 并登记；涉及 token 改动需单独 Issue/评审。 已另立 Issue #166。 |
+| F-01 | 字体未落地 | 已解决（#166） | Issue #166 已落地：选择 SIL OFL 1.1 的 Noto Sans SC / Noto Serif SC 可变字体（@fontsource-variable/noto-*@6.0.2），源文件与运行时 woff2 存入 assets/source/fonts/ 与 assets/runtime/fonts/（Git LFS），许可证全文与来源记录见 assets/manifest/licenses/noto-{sans,serif}-sc-OFL.txt 与 noto-fonts-source.md；assets.json 登记 font-noto-sans-sc/font-noto-serif-sc（kind=font，status=approved）；src/styles/token.css 新增自托管 @font-face（不联网加载），字体族仍由 --km-font-family-* token 唯一引用；新增 tests/unit/fonts.test.ts 与 tests/e2e/fonts.spec.ts 冒烟。font-noto-serif-sc/font-noto-sans-sc 行状态改为已落地，text-style-menu/text-style-hud 仅剩样张校准。 |
 | F-02 | mockups/shared/icons.svg 与当前数据不对齐 | 待确认（v2.1 已逐项复核；#165 跟踪） | 按 v2.1 复核（mockups/shared/icons.svg 共 63 个 symbol，对照 30 货物 / 28 建筑 / 9 类停工原因）：【货物 30】有专用符号 10：wood→icon-log、stone→icon-stone、plank→icon-plank、wheat→icon-wheat、flour→icon-flour、bread→icon-bread、gold→icon-gold、iron→icon-iron、coal→icon-coal、grapes→icon-grapes（coal/grapes 已有专用符号，此前 F-02 误记为缺失并已修正）；有可复用符号 6（用途待 #165 确认）：weapon→icon-sword/icon-swords、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield→icon-shield、long_shield→icon-shield；无任何符号需新增 14：gold_ore、iron_ore、wine、leather、sausage、pig、skin、leather_armor、iron_armament、lance、pike、crossbow、horse、fish。【建筑 role 28 栋】有专用符号 9：warehouse→icon-storehouse、sawmill→icon-sawmill、mill→icon-mill、bakery→icon-bakery、woodcutter_hut→icon-woodcutter、quarry→icon-quarry、school→icon-school、barracks→icon-barracks、canteen→icon-inn；有可复用符号 16（用途待 #165 逐项确认）：mint→icon-gold/icon-scales、farm→icon-barn/icon-wheat、gold_mine→icon-mine、smelter→icon-workshop/icon-hammer、iron_smithy→icon-workshop/icon-hammer、weapon_smithy→icon-workshop/icon-sword、coal_mine→icon-mine、iron_mine→icon-mine、armor_smithy→icon-workshop/icon-shield、stables→icon-barn、metallurgist_shop→icon-workshop/icon-hammer、swine_farm→icon-barn、watchtower→icon-tower、weapons_workshop→icon-workshop/icon-axe、armory_workshop→icon-workshop/icon-shield、vineyard→icon-grapes；无符号需新增 3：fisherman_hut、butchery、tannery。（旧基线 13 栋含 mint/smelter，不应再把这 2 栋重复计为新增 15 栋缺口。）【停工原因 9 类】icons.svg 无任何停工原因符号，9 类全部需新增（no_materials/no_road/no_worker/workers_eating/warehouse_full/no_input/no_food/no_equipment/no_recruit）。以上为 #165 范围（本表不改 icons.svg）。 |
 | F-03 | 金矿链中间产物命名/数值与配方耗时待 P-4 锁定 | 待确认 | 按 Q-20a=A 两步链（金矿资源点→金矿→铸币厂→金币），当前 src/content 已有 base:gold_ore、base:gold_recipe（gold_ore→gold）；中间产物命名/数值、配方耗时由 P-4 锁定（已列入 lockDecisions.items 数值项）。mint 按 Q-20a=A 与 releaseScope RS-03 保留首版（我方原创替代）；涉及 good-gold-ore、resource-gold-ore、icon-resource-gold-ore、building-gold-mine、building-mint、icon-building-gold-mine、icon-building-mint 在 pending 中标记待样张校准/金矿链数值待 P-4。 |
 | F-04 | 2× 无压缩显存估算超 512 MB 标签页预算 | 待确认 | 按本表 v2.1 帧数与单帧尺寸估算：全部 232 条、6556 输出帧；原始 RGBA8 无压缩约 1376.0 MB，超过 512 MB 标签页预算；1 B/px 压缩粗算约 344.0 MB（低于 512 MB 预算）；图集页数按族分包向上取整求和 = 104 页（§4 分项之和；各族 ceil 后相加）。倾向 M8-01 落 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体压缩格式、压缩比与分包策略在 M8-01 实测锁定。 |

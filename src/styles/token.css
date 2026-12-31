@@ -7,6 +7,23 @@
  * 其余 CSS / HTML / TSX 必须使用 var(--km-*）。
  */
 
+/* Issue #166：自托管 OFL 字体（不联网加载），字体族仍由下方 token 统一引用。 */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../assets/runtime/fonts/noto-sans-sc.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../assets/runtime/fonts/noto-serif-sc.woff2') format('woff2');
+}
+
 :root {
   color-scheme: dark;
 
