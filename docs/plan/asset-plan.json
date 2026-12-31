@@ -97,7 +97,7 @@
   },
   "releaseScope": {
     "status": "已锁定（2026-12-31，asset-plan v2.1，Issue #161；经 #174/#175/#181 复核修订）：首版范围、动作基线与建筑首版贴图态/叠加动画计帧已锁定；仍待确认项统一列于 originalBaseline.lockDecisions.items（数值/耗时、样张校准 F-19/F-20、#164 损毁/火叠加、#163 职业/兵种几何/外观与数值 F-12/F-14 等）；资产行 pending 仅保留具体剩余项，不再使用旧的统一 P-4 首版锁定文案",
-    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（样张校准、金矿链数值待 P-4、#163 职业缺口已解决、#164 损毁/火叠加决策）；#165 mockup 图标对齐已解决（F-02）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
+    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（#162 渲染接入已解决 F-13）（样张校准、金矿链数值待 P-4、#163 职业缺口已解决、#164 损毁/火叠加决策）；#165 mockup 图标对齐已解决（F-02）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
     "decisions": [
       {
         "id": "RS-01",
@@ -2902,7 +2902,7 @@
         "样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
         "#164 建筑损毁/火叠加（F-10/F-18）：已决定首版不纳入、列为后续范围——damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）不产出、不计首版帧数；若后续纳入，需先补 core damaged 状态/规则并重算总帧数与显存；9 类 StallReason 与文档/图标已对齐（#164/#165）",
         "#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：已解决——葡萄/渔场资源与播种—收割周期、兵营 11 兵种训练入口（含 archer/knight）、远程/骑兵规则、combatStatus/lastHitTick 与 Q-25 军队送粮口径已落地；剩余外观/专属动画细节归样张与 P-4 数值项",
-        "关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 已于 #165 解决）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决",
+        "关联缺口跟踪：渲染层与快照接入已随 #162 解决（F-13）；#165 mockup 图标对齐（#165）与 #166 字体（F-01）已解决；剩余地形范围（F-11，见 #163 与内容扩展）",
         "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行"
       ]
     }
@@ -15420,8 +15420,8 @@
     {
       "id": "F-13",
       "title": "渲染层与快照未接入权威世界状态，正式资产无法使用",
-      "status": "待确认",
-      "detail": "src/contracts/snapshot.ts 的 WorldSnapshot 只有 tick/seed/mapId/stock/alerts/events/mode 等，不含地图、建筑状态、单位、道路、资源点与权威可见性；src/app/world-view.tsx 的 createMapEntities(map) 只从静态 map.startingBuildings/resourceNodes 生成实体且全部 atlasId=placeholder-building，createMapFog(map) 由起始建筑距离推导迷雾而非读取 core world.domain.map.visibility；src/render/renderer.ts 只加载 placeholder-ground-tile/placeholder-building/placeholder-fog，SCENE_LAYERS 中的 road/unit 图层未使用，无建筑状态切换、单位动作/朝向、资源点状态与迷雾权威数据。资产计划中的建筑 6 基础贴图态与屋内工作/旗/烟叠加层（damaged/haFire 待 #164）、道路三态 16 掩码、角色 8 方向动作、资源点三态、9 类停工图标与迷雾三态目前都没有消费路径；需另立 Issue 在 M8-02/渲染接入前补齐。 已另立 Issue #162。"
+      "status": "已解决（#162：WorldSnapshot.world 权威视图 + 分层实体 + 资产 ID 选择与占位回退）",
+      "detail": "Issue #162 已实现：src/contracts/snapshot.ts 的 WorldSnapshot 新增 world 只读视图（本地玩家可见的 tiles/visibility/roads（16 掩码+3 态）/buildings（6 基础贴图态 visualState + stallReason + progress）/units（8 方向、动作、携货、装备、squadId）/resourceNodes（full/growing/depleted 三态）/squads）；核心 buildSnapshot 从 world.domain 与 LOCAL_PLAYER_HAND_ID 权威可见性构建并冻结，不再由起始建筑距离推导。src/render/fog.ts 改为 createFogFromVisibility；场景层扩为 ground/road/building/unit/fog/overlay；renderer.ts 按 layer 分容器绘制、稳定深度排序、精灵池复用、视口与迷雾剔除，并优先按资产计划 assetId 取纹理、缺失正式资产时回退占位纹理。src/app/world-entities.ts 将快照映射为道路（road-<status>-<mask>）、建筑（building-<slug>-<visualState> + work/fx 叠加）、资源点（resource-<good>-<stage>）、单位（unit-<slug>-<action>-<direction> + 携带货物叠加）实体；world-view 改用快照驱动并暴露世界数据属性供 e2e 断言。与 M8-01/M8-02 关系：本 Issue 仅完成渲染消费侧接入，不产出正式美术；M8-01 图集元数据/校验与 M8-02 首批样张仍按原计划产出正式纹理并以 assetId 替换占位回退，不阻塞本 Issue。新增 tests/unit/snapshot-world.test.ts 与更新 tests/unit/fog.test.ts、tests/e2e/render-smoke.spec.ts。"
     },
     {
       "id": "F-14",

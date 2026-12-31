@@ -19,9 +19,23 @@ export const GROUND_ATLAS_ID = 'placeholder-ground-tile';
 export const BUILDING_ATLAS_ID = 'placeholder-building';
 export const FOG_ATLAS_ID = 'placeholder-fog';
 
+export type RenderEntityLayer = 'road' | 'building' | 'unit' | 'overlay';
+
 export interface RenderEntity extends DepthEntry {
+  /** 占位/回退纹理 id（正式纹理缺失时使用）。 */
   readonly atlasId: string;
+  /** 资产计划 ID（按状态/动作/方向等选择的纹理优先使用它，缺失时回退 atlasId）。 */
+  readonly assetId?: string;
+  readonly layer?: RenderEntityLayer;
 }
+
+/** 场景中的实体图层顺序（低于 fog，overlay 在最上）。 */
+export const RENDER_ENTITY_LAYERS: readonly RenderEntityLayer[] = [
+  'road',
+  'building',
+  'unit',
+  'overlay',
+];
 
 export interface RenderFrameInput {
   readonly camera: CameraState;
@@ -60,7 +74,7 @@ interface RenderCache {
   fogCounts: Record<FogVisibility, number>;
   fogVersion: string;
   lastSpriteSource: 'none' | 'ground';
-  lastEntitySource: 'none' | 'building';
+  lastEntitySource: 'none' | 'entities';
   entitiesForSprites: readonly RenderEntity[] | null;
 }
 
@@ -86,11 +100,11 @@ function resetSprite(sprite: Sprite): void {
 }
 
 function clearLayer(layer: Container, pool: SpritePool<Sprite>): void {
-  for (const child of layer.removeChildren()) {
+  // 仅回收精灵；保留雾层/选择框 Graphics 等常驻绘制对象。
+  for (const child of [...layer.children]) {
     if (child instanceof Sprite) {
+      layer.removeChild(child);
       pool.release(child);
-    } else if (!(child instanceof Graphics)) {
-      child.destroy();
     }
   }
 }
@@ -309,26 +323,41 @@ export function renderFrame(state: RendererState, input: RenderFrameInput): Rend
   }
 
   const orderedEntities = sortByDepth(entities);
-  const visibleEntities = orderedEntities.filter(
-    (entity) => getFogCell(fog, entity.tile.x, entity.tile.y) !== 'unexplored',
-  );
+  const cullBounds = visibleBounds(camera, state.width, state.height, state.iso);
+  const visibleEntities = orderedEntities.filter((entity) => {
+    const tile = entity.tile;
+    if (
+      tile.x < cullBounds.minX - 3 ||
+      tile.x > cullBounds.maxX + 3 ||
+      tile.y < cullBounds.minY - 3 ||
+      tile.y > cullBounds.maxY + 3
+    ) {
+      return false;
+    }
+    return getFogCell(fog, tile.x, tile.y) !== 'unexplored';
+  });
   if (
     cameraChanged ||
     cache.entitiesForSprites !== entities ||
-    cache.lastEntitySource !== 'building'
+    cache.lastEntitySource !== 'entities'
   ) {
-    clearLayer(state.layers.building, state.spritePool);
+    for (const layer of RENDER_ENTITY_LAYERS) {
+      clearLayer(state.layers[layer], state.spritePool);
+    }
     for (const entity of visibleEntities) {
+      const layer = entity.layer ?? 'building';
       const sprite = state.spritePool.acquire();
-      sprite.texture = getTexture(state.atlas, entity.atlasId) ?? Texture.EMPTY;
+      const primary =
+        entity.assetId === undefined ? undefined : getTexture(state.atlas, entity.assetId);
+      sprite.texture = primary ?? getTexture(state.atlas, entity.atlasId) ?? Texture.EMPTY;
       sprite.visible = true;
       sprite.scale.set(camera.zoom);
       const center = tileToScreen(entity.tile.x, entity.tile.y, state.iso);
       sprite.position.set(camera.x + center.x * camera.zoom, camera.y + center.y * camera.zoom);
-      state.layers.building.addChild(sprite);
+      state.layers[layer].addChild(sprite);
     }
     cache.entitiesForSprites = entities;
-    cache.lastEntitySource = 'building';
+    cache.lastEntitySource = 'entities';
   }
 
   const stats: RenderFrameStats = {
