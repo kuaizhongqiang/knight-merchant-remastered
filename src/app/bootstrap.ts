@@ -2,7 +2,7 @@
 import type { Command } from '../contracts/commands.ts';
 import type { ContentId } from '../contracts/ids.ts';
 import type { WorldSnapshot } from '../contracts/snapshot.ts';
-import { LOCAL_PLAYER_HAND_ID } from '../contracts/world.ts';
+import { createDefaultHands, LOCAL_PLAYER_HAND_ID } from '../contracts/world.ts';
 import {
   createRegistryFromEntries,
   findMap,
@@ -19,6 +19,7 @@ import {
   createSimulation,
   restoreSimulation,
   setClockSpeed,
+  SYSTEM_SLOTS,
   type Simulation,
   type SimulationSpeed,
   type SlotRegistry,
@@ -27,6 +28,12 @@ import {
 import { createSnapshotThrottle } from '../ui/index.ts';
 import type { AudioAdapter } from './audio.ts';
 import { createSilentAudioAdapter } from './audio.ts';
+import {
+  createGameData,
+  createGameSlotRegistry,
+  createInitialDomain,
+  initialNextEntityId,
+} from './game.ts';
 import { createLocalStorageAdapter, saveSimulation, type StorageAdapter } from './storage.ts';
 
 /** Max catch-up ticks per frame: drop backlog after background-tab resume (P1-8). */
@@ -84,16 +91,26 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       quantity: entry.quantity,
       locked: false,
     }));
-  const slotRegistry = options.slotRegistry;
+  const hands = createDefaultHands();
+  const gameData = createGameData(contentPack);
+  const initialDomain = createInitialDomain(
+    map,
+    gameData,
+    hands.map((hand) => hand.id),
+  );
+  const slotRegistry = options.slotRegistry ?? createGameSlotRegistry(gameData);
 
   let simulation: Simulation = createSimulation({
     seed: options.seed ?? 20261229,
     mapId: map.mapId,
     contentVersion: contentPack.contentVersion,
-    enabledSlots: ['command_validation'],
+    hands,
+    enabledSlots: [...SYSTEM_SLOTS],
     initialStock,
     knownGoods,
-    ...(slotRegistry !== undefined ? { slotRegistry } : {}),
+    domain: initialDomain,
+    nextEntityId: initialNextEntityId(initialDomain),
+    slotRegistry,
   });
   let clock = createClock(1);
   let currentSnapshot = buildSnapshot(simulation);

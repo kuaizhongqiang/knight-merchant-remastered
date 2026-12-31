@@ -12,22 +12,38 @@ describe('本体最小内容包与地图/任务纯数据', () => {
   });
 
   it('登记开局库存所需的 base:wood 货物与最小集合', () => {
-    expect(
-      listByFamily(createRegistryFromEntries(baseContentPack.entries), 'goods').map(
-        (entry) => entry.id,
-      ),
-    ).toEqual(['base:wood']);
-    expect(listByFamily(createRegistryFromEntries(baseContentPack.entries), 'recipes')).toEqual([]);
-    expect(
-      listByFamily(createRegistryFromEntries(baseContentPack.entries), 'units').map(
-        (entry) => entry.id,
-      ),
-    ).toEqual(['base:carrier', 'base:builder']);
-    expect(
-      listByFamily(createRegistryFromEntries(baseContentPack.entries), 'buildings').map(
-        (entry) => entry.id,
-      ),
-    ).toEqual(['base:warehouse']);
+    const registry = createRegistryFromEntries(baseContentPack.entries);
+    expect(listByFamily(registry, 'goods').map((entry) => entry.id)).toEqual([
+      'base:wood',
+      'base:stone',
+      'base:plank',
+      'base:wheat',
+      'base:flour',
+      'base:bread',
+      'base:gold_ore',
+      'base:gold',
+    ]);
+    expect(listByFamily(registry, 'recipes').map((entry) => entry.id)).toEqual([
+      'base:plank_recipe',
+      'base:flour_recipe',
+      'base:bread_recipe',
+      'base:gold_recipe',
+    ]);
+    expect(listByFamily(registry, 'units').map((entry) => entry.id)).toEqual([
+      'base:carrier',
+      'base:builder',
+    ]);
+    expect(listByFamily(registry, 'buildings').map((entry) => entry.id)).toEqual([
+      'base:warehouse',
+      'base:sawmill',
+      'base:mill',
+      'base:bakery',
+      'base:mint',
+      'base:woodcutter',
+      'base:farm',
+      'base:quarry',
+      'base:gold_mine',
+    ]);
     expect(versus01Map.tiles).toHaveLength(versus01Map.width * versus01Map.height);
     expect(tutorial01Mission.mapId).toBe(versus01Map.mapId);
   });

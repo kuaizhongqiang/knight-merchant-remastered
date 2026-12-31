@@ -19,9 +19,9 @@ export const TERRAIN: readonly TerrainDef[] = [
     buildable: true,
   },
   {
-    id: 'base:stone',
+    id: 'base:rock',
     family: 'terrain',
-    nameKey: 'content.terrain.stone',
+    nameKey: 'content.terrain.rock',
     walkable: true,
     buildable: true,
   },

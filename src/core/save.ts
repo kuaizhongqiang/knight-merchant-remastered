@@ -129,6 +129,7 @@ function validateCommand(
       type !== 'REMOVE_ROAD' &&
       type !== 'PLACE_BUILDING' &&
       type !== 'CANCEL_CONSTRUCTION' &&
+      type !== 'DISPATCH_HAUL' &&
       !isCheatCommandType(type))
   ) {
     errors.push(`${path}.type 未知：${String(type)}`);
@@ -162,6 +163,17 @@ function validateCommand(
       (payload.buildingEntityId as number) < 1
     ) {
       errors.push(`${path}.payload.buildingEntityId 必须是正整数`);
+    }
+    return;
+  }
+  if (type === 'DISPATCH_HAUL') {
+    if (!isValidContentId(String(payload.goodId))) {
+      errors.push(`${path}.payload.goodId 不是合法内容 ID`);
+    }
+    for (const field of ['fromX', 'fromY', 'toX', 'toY'] as const) {
+      if (!Number.isSafeInteger(payload[field]) || (payload[field] as number) < 0) {
+        errors.push(`${path}.payload.${field} 必须是非负安全整数`);
+      }
     }
     return;
   }

@@ -19,7 +19,7 @@ export const minimalMapSource: MapDataSource = {
     'base:grass',
     'base:grass',
     'base:grass',
-    'base:stone',
+    'base:rock',
     'base:grass',
     'base:grass',
     'base:grass',

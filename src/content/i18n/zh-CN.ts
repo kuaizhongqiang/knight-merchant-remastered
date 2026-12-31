@@ -84,6 +84,13 @@ export const zhCN = {
     already_complete: '建筑已经完工。',
     construction_complete: '建筑施工完成。',
     construction_cancelled: '施工已取消，已送达材料返还仓库。',
+    no_input: '缺少生产原料，生产已暂停。',
+    production_complete: '生产完成。',
+    no_food: '食物供应不足，生产已暂停。',
+    workers_eating: '工人在用餐，生产已暂停。',
+    haul_completed: '搬运送达完成。',
+    haul_interrupted: '道路中断，搬运任务已退回。',
+    gather_completed: '采集完成并入仓。',
   },
   mission: {
     tutorial_01: {
@@ -93,17 +100,36 @@ export const zhCN = {
   content: {
     building: {
       warehouse: '仓库',
+      sawmill: '锯木厂',
+      mill: '磨坊',
+      bakery: '面包房',
+      mint: '铸币厂',
+      woodcutter: '伐木屋',
+      farm: '农舍',
+      quarry: '采石场',
+      gold_mine: '金矿',
     },
     terrain: {
       grass: '草地',
-      stone: '石地',
+      rock: '石地',
       water: '水域',
       forest: '林地',
     },
     good: {
       wood: '木材',
       stone: '石料',
+      plank: '木板',
+      wheat: '小麦',
+      flour: '面粉',
       bread: '面包',
+      gold_ore: '金矿石',
+      gold: '金币',
+    },
+    recipe: {
+      plank_recipe: '木板配方',
+      flour_recipe: '面粉配方',
+      bread_recipe: '面包配方',
+      gold_recipe: '金币配方',
     },
     unit: {
       carrier: '搬运工',

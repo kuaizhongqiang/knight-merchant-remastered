@@ -20,6 +20,7 @@ const KNOWN_COMMAND_TYPES = new Set<string>([
   'REMOVE_ROAD',
   'PLACE_BUILDING',
   'CANCEL_CONSTRUCTION',
+  'DISPATCH_HAUL',
 ]);
 
 /** 库存数量的业务上限，防止安全整数溢出破坏定点与存档一致性。 */
@@ -134,6 +135,20 @@ function validatePayload(
         command.payload.buildingEntityId > 0
         ? null
         : 'INVALID_PAYLOAD';
+    case 'DISPATCH_HAUL': {
+      if (!isValidContentId(command.payload.goodId)) return 'INVALID_PAYLOAD';
+      if (knownGoods !== undefined && !knownGoods.has(command.payload.goodId))
+        return 'UNKNOWN_GOOD';
+      const coords = [
+        command.payload.fromX,
+        command.payload.fromY,
+        command.payload.toX,
+        command.payload.toY,
+      ];
+      return coords.every((value) => Number.isSafeInteger(value) && value >= 0)
+        ? null
+        : 'INVALID_PAYLOAD';
+    }
   }
 }
 

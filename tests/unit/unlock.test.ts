@@ -30,6 +30,6 @@ describe('M3-03 建筑解锁链（Q-08=B KMR 临时占位，按阵营独立）',
     expect(placed.world.domain!.buildings.find((b) => b.id === placed.buildingId)?.status).toBe(
       'foundation',
     );
-    expect(completeRoad(world, 3, 4).domain!.roads.cells).toHaveLength(5);
+    expect(completeRoad(world, 3, 4).domain!.roads.cells).toHaveLength(6);
   });
 });

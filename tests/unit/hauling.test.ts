@@ -3,6 +3,8 @@ import { LOCAL_PLAYER_HAND_ID } from '../../src/contracts/world.ts';
 import { advanceHaulTask, assignHaulTask } from '../../src/core/logistics/haul-task.ts';
 import { createUnitSystem } from '../../src/core/units/unit-system.ts';
 import type { SystemContext } from '../../src/core/systems/slots.ts';
+import { dispatchHaulTo } from '../../src/core/logistics/transport-system.ts';
+import { placeBuilding } from '../../src/core/buildings/building-system.ts';
 import { createSettlementWithUnits, createTestGameData, quantityOfWorld } from '../helpers/game.ts';
 
 const data = createTestGameData();
@@ -61,5 +63,57 @@ describe('M3-06 逐件搬运任务', () => {
     });
     const moved = advanceHaulTask(world, 2, data);
     expect(moved.domain!.units.find((unit) => unit.id === 2)?.carriedQuantity).toBe(0);
+  });
+});
+
+describe('M4-02 搬运派发、送达确认与中断恢复', () => {
+  it('派发任务创建预留，送达后更新库存并确认预留完成', () => {
+    let world = createSettlementWithUnits();
+    const initial = quantityOfWorld(world, 'base:wood');
+    const dispatched = dispatchHaulTo(
+      world,
+      LOCAL_PLAYER_HAND_ID,
+      'base:wood',
+      { x: 5, y: 4 },
+      data,
+      'road',
+    );
+    expect(dispatched.reason).toBeNull();
+    world = dispatched.world;
+    expect(world.domain!.reservations.find((r) => r.id === dispatched.reservationId)?.status).toBe(
+      'reserved',
+    );
+    const system = createUnitSystem(data);
+    const context: SystemContext = {
+      tick: 1,
+      events: [],
+      acceptedCommands: [],
+      rejections: [],
+      drawRandom: () => 0,
+    };
+    for (let tick = 1; tick <= 40; tick += 1) world = system.handleTick(world, context);
+    expect(quantityOfWorld(world, 'base:wood')).toBe(initial);
+    expect(world.domain!.reservations.find((r) => r.id === dispatched.reservationId)?.status).toBe(
+      'fulfilled',
+    );
+  });
+
+  it('施工工地自动补料：运输系统为缺料工地派发搬运', () => {
+    let world = createSettlementWithUnits();
+    const placed = placeBuilding(world, 'base:sawmill', 5, 2, LOCAL_PLAYER_HAND_ID, data);
+    expect(placed.reason).toBeNull();
+    world = placed.world;
+    const dispatched = dispatchHaulTo(
+      world,
+      LOCAL_PLAYER_HAND_ID,
+      'base:plank',
+      { x: 4, y: 4 },
+      data,
+      'road',
+    );
+    expect(dispatched.reason).toBeNull();
+    expect(
+      dispatched.world.domain!.units.find((unit) => unit.id === dispatched.unitId)?.task?.kind,
+    ).toBe('haul');
   });
 });

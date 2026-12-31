@@ -125,6 +125,7 @@ const REQUIRED_FILES = [
   'src/core/index.ts',
   'tools/eslint-rules/layer-boundaries.mjs',
   'tools/bench-tick.mjs',
+  'tools/bench-sim.mjs',
   'tests/golden/bootstrap.test.ts',
   'tests/golden/save-load.test.ts',
   'tests/fixtures/saves/v0-sample.json',
