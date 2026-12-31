@@ -357,6 +357,119 @@ if (plan.professionAudit) {
   );
   lines.push('');
 }
+if (plan.originalBaseline) {
+  const baseline = plan.originalBaseline;
+  lines.push('### 2.1 原版基线与首版锁定对照');
+  lines.push('');
+  lines.push(baseline.evidence);
+  lines.push('');
+  lines.push('**原版单位动作类型（Unit.dat，13 种）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['索引', '动作键', '原版名称', '说明'],
+      baseline.actionTypes.map((action) => [
+        action.index,
+        `\`${action.id}\``,
+        action.name,
+        action.note,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**我方动作字典 → 原版基线映射**');
+  lines.push('');
+  lines.push(
+    table(
+      ['我方动作键', '原版基线', '类型', '说明'],
+      baseline.dictionaryMapping.map((item) => [
+        `\`${item.currentKey}\``,
+        item.original,
+        item.kind,
+        item.note,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**原版可招募平民职业全集（14 种）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['职业', '原版名称', 'content ID', '作业建筑', '作业脚本', '首版/数据状态'],
+      baseline.civilianProfessions.map((profession) => [
+        `\`${profession.role}\``,
+        profession.originalName,
+        profession.contentId ? `\`${profession.contentId}\`` : '—',
+        profession.buildings.length
+          ? profession.buildings.map((building) => `\`${building}\``).join('、')
+          : '无固定建筑',
+        profession.scripts,
+        profession.releaseStatus,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**原版军事兵种全集（TSK 9 种 + 我方兼容兵种）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['角色', '原版名称', 'content ID', '说明'],
+      baseline.militaryUnits.map((unit) => [
+        `\`${unit.role}\``,
+        unit.originalName,
+        unit.contentId ? `\`${unit.contentId}\`` : '—',
+        unit.note,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**原版建筑全集（26 栋首版口径，排除项见下）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['原版索引', '原版名称', 'content ID', '工人', '屋内动画/表现序列', '输入→产出', '状态'],
+      baseline.buildings.map((building) => [
+        building.originalIndex,
+        building.originalName,
+        `\`${building.contentId}\``,
+        building.worker,
+        building.animation,
+        building.chain,
+        building.note,
+      ]),
+    ),
+  );
+  lines.push('');
+  lines.push('**原版货物表（Ware Types，28 种）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['索引', '原版名称', 'content ID'],
+      baseline.wares.map((ware) => [ware.index, ware.originalName, `\`${ware.contentId}\``]),
+    ),
+  );
+  lines.push('');
+  lines.push('**排除的原版项**');
+  lines.push('');
+  for (const excluded of baseline.excludedOriginal) {
+    lines.push(`- ${excluded.originalName}：${excluded.reason}`);
+  }
+  lines.push('');
+  lines.push('**我方原创替代与偏离（非原版 1:1）**');
+  lines.push('');
+  for (const deviation of baseline.customDeviations) {
+    lines.push(`- \`${deviation.contentId}\`：${deviation.note}`);
+  }
+  lines.push('');
+  lines.push(`**首版范围锁定（${baseline.lockDecisions.status}）**`);
+  lines.push('');
+  lines.push(baseline.lockDecisions.note);
+  lines.push('');
+  for (const item of baseline.lockDecisions.items) {
+    lines.push(`- ${item}`);
+  }
+  lines.push('');
+}
 lines.push('**6 类搬运体态与货物映射**');
 lines.push('');
 lines.push(

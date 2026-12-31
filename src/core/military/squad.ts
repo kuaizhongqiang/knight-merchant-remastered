@@ -1,11 +1,9 @@
 /** 小队编组与稳定 ID：军事单位按阵营编入小队，位置取存活成员整数重心。 */
 
 import type { HandId } from '../../contracts/world.ts';
-import type { GameData } from '../data.ts';
+import { isMilitaryRole, type GameData } from '../data.ts';
 import type { DomainState, GridPoint, SquadState, UnitState } from '../domain.ts';
 import type { WorldState } from '../systems/slots.ts';
-
-const MILITARY_ROLES = new Set(['soldier', 'archer', 'knight']);
 
 export type SquadRejection =
   | 'not_military'
@@ -16,8 +14,7 @@ export type SquadRejection =
   | 'unknown_squad';
 
 export function isMilitaryUnit(unit: UnitState, data: GameData): boolean {
-  const role = data.units.get(unit.unitId)?.role;
-  return role !== undefined && MILITARY_ROLES.has(role);
+  return isMilitaryRole(data.units.get(unit.unitId)?.role);
 }
 
 export function squadAnchor(units: readonly UnitState[], unitIds: readonly number[]): GridPoint {

@@ -22,6 +22,7 @@ import {
   createMissionModeState,
   createModeState,
   createSimulation,
+  isMilitaryRole,
   isVisibleTo,
   MAX_STOCK_QUANTITY,
   restartSimulation,
@@ -98,8 +99,6 @@ export interface AppController {
   readonly subscribe: (listener: () => void) => () => void;
   readonly dispose: () => void;
 }
-
-const MILITARY_ROLES: ReadonlySet<string> = new Set(['soldier', 'archer', 'knight']);
 
 export function createBootstrap(options: BootstrapOptions = {}): AppController {
   const contentPack = options.contentPack ?? getContentPack();
@@ -383,7 +382,7 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
           )
             return false;
           const role = gameData.units.get(unit.unitId)?.role;
-          return role !== undefined && MILITARY_ROLES.has(role);
+          return isMilitaryRole(role);
         })
         .map((unit) => unit.id)
         .sort((left, right) => left - right);

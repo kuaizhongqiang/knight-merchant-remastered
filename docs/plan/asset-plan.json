@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "1.1",
+  "plan_version": "1.2",
   "issue": 161,
   "updated": "2026-12-31",
   "title": "首版美术资产计划表（世界/界面两级结构与维度字典）",
@@ -15,15 +15,15 @@
     ],
     "contentCounts": {
       "terrain": 4,
-      "buildings": 13,
-      "goods": 11,
-      "units": 9,
+      "buildings": 28,
+      "goods": 30,
+      "units": 25,
       "resourceNodes": 5,
-      "recipes": 7,
+      "recipes": 23,
       "maps": 1,
       "missions": 1
     },
-    "note": "terrain/buildings/goods/units/resource-node 全部内容主键纳入计划；recipes/maps/missions 为不可渲染内容键，不进入资产行"
+    "note": "terrain/buildings/goods/units/resource-node 全部内容主键纳入计划；recipes/maps/missions 为不可渲染内容键，不进入资产行；#167 起 buildings/goods/units 含原版全集（26 建筑口径 + mint/smelter 我方设计；28 货物 + weapon/grapes 原创；14 平民 + 9 军事 + 既有 soldier/archer 兼容）"
   },
   "scope": {
     "levels": [
@@ -57,25 +57,25 @@
         "id": "buildings",
         "level": "world",
         "label": "建筑",
-        "scope": "13 类建筑，固定朝向，6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁）"
+        "scope": "28 类内容键（原版 26 栋口径含 15 栋补登记 + 我方 mint/smelter）；固定朝向，6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁）"
       },
       {
         "id": "characters",
         "level": "world",
         "label": "人物",
-        "scope": "9 个职业单位，8 方向不镜像；工人动作集与战斗动作集"
+        "scope": "25 个职业单位（原版 14 平民 + 9 军事兵种 + 既有 soldier/archer 兼容），8 方向不镜像；工人动作集、职业动作集与战斗动作集"
       },
       {
         "id": "goods",
         "level": "world",
         "label": "货物",
-        "scope": "11 种货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）"
+        "scope": "30 种货物（原版 28 货物表 + 我方 weapon/grapes 原创）；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）"
       },
       {
         "id": "icons",
         "level": "ui",
         "label": "图标",
-        "scope": "资源图标（5）、建筑 role 图标（13）、命令/控制/状态图标；货物图标随 goods 行双输出"
+        "scope": "资源图标（5）、建筑 role 图标（28）、命令/控制/状态图标；货物图标随 goods 行双输出"
       },
       {
         "id": "typography",
@@ -189,6 +189,10 @@
       "harvestGrapes": {
         "framesPerDirection": 6,
         "label": "采葡萄（farmer）"
+      },
+      "workFish": {
+        "framesPerDirection": 6,
+        "label": "捕鱼（fisherman；原版对应 Work1/Work2/Work 收线/WorkEnd）"
       }
     },
     "combatActions": {
@@ -423,8 +427,8 @@
       {
         "source": "UnitStatus",
         "value": "gathering",
-        "action": "按职业：woodcutter→workChop；farmer→sowSeeds/harvest/pickGrapes/harvestGrapes；miner→workMine",
-        "note": "core 当前只有 gather.harvesting 阶段，farmer 仅采集 base:wheat（F-09）"
+        "action": "按职业：woodcutter→workChop；farmer→sowSeeds/harvest/pickGrapes/harvestGrapes；miner→workMine；stonemason→workMine；fisherman→workFish",
+        "note": "core 当前只有 gather.harvesting 阶段，farmer 可采集 base:wheat/base:grapes、stonemason 可采集 base:stone（#167 数据层），但无播种/葡萄/捕鱼阶段（F-09/F-15）"
       },
       {
         "source": "UnitStatus",
@@ -448,7 +452,7 @@
         "source": "UnitTask",
         "value": "gather.harvesting",
         "action": "职业工作动作",
-        "note": "core 无撒种/葡萄阶段；farmer 动作需内容扩展后接入"
+        "note": "core 无撒种/葡萄/捕鱼阶段；farmer/fisherman 动作需核心阶段扩展后接入（#163/#167）"
       },
       {
         "source": "UnitTask",
@@ -1561,9 +1565,9 @@
       "status": "计划",
       "pending": [
         "待样张校准",
-        "待 P-4 锁定"
+        "待确认：我方原创替代（原版无此建筑/合并多栋，P-4 决定去留）"
       ],
-      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准；我方原创设计：原版金币由 Metallurgist's 用金矿石+煤炼成（无铸币厂），原版 Iron/Weapon Smithy 为独立建筑（smelter 合并且无煤输入），偏离说明见 §2 原版基线",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1976,9 +1980,10 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准"
+        "待样张校准",
+        "待确认：我方原创替代（原版无此建筑/合并多栋，P-4 决定去留）"
       ],
-      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准；我方原创设计：原版金币由 Metallurgist's 用金矿石+煤炼成（无铸币厂），原版 Iron/Weapon Smithy 为独立建筑（smelter 合并且无煤输入），偏离说明见 §2 原版基线",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -2409,10 +2414,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
-        "待确认：葡萄/葡萄园未进入 src/content"
+        "待样张校准"
       ],
-      "notes": "8 方向不镜像；worker-base 动作集 + 农夫职业动作（撒种子/收割/摘葡萄/采葡萄）；当前 core gather-task 仅支持 farmer 对 base:wheat 的 harvesting 阶段（无撒种/葡萄内容与阶段），待内容与逻辑扩展（F-09）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；worker-base 动作集 + 农夫职业动作（撒种子/收割/摘葡萄/采葡萄）；#167 已登记 base:grapes 与 base:vineyard，core gather-task 仍只走 harvesting 阶段、无播种/葡萄阶段与地图资源点（F-09）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-miner",
@@ -5447,6 +5451,3496 @@
         "待确认：依赖字体落地"
       ],
       "notes": "HUD 与正文文字样式；以 src/styles/token.css 为唯一来源；仅样式规格，不产出面板与控件；非逐帧资产（帧数 0）"
+    },
+    {
+      "id": "building-iron-smithy",
+      "title": "建筑：炼铁坊",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:iron_smithy",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 1 Iron Smithy，工人 冶炼工（metallurgist），屋内动画 4×(haWork2+haWork3)+haWork2+haWork3×0.25（10 步），产出 铁矿石×1 + 煤×1→铁×1（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=iron_smithy，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "iron_smithy"
+      }
+    },
+    {
+      "id": "building-weapon-smithy",
+      "title": "建筑：武器铁匠铺",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:weapon_smithy",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 2 Weapon Smithy，工人 铁匠（blacksmith），屋内动画 haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步），产出 铁×1 + 煤×1→长剑/长矛/弩（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=weapon_smithy，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "weapon_smithy"
+      }
+    },
+    {
+      "id": "building-coal-mine",
+      "title": "建筑：煤矿",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:coal_mine",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 3 Coal Mine，工人 矿工（miner），屋内动画 haWork1+haWork2×23+haWork5（3 步），产出 矿藏→煤（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=coal_mine，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "coal_mine"
+      }
+    },
+    {
+      "id": "building-iron-mine",
+      "title": "建筑：铁矿",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:iron_mine",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 4 Iron Mine，工人 矿工（miner），屋内动画 haWork1+haWork2×24+haWork5（3 步），产出 矿藏→铁矿石（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=iron_mine，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "iron_mine"
+      }
+    },
+    {
+      "id": "building-fisherman-hut",
+      "title": "建筑：渔夫小屋",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:fisherman_hut",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 6 Fisherman's Hut，工人 渔夫（fisherman），屋内动画 无屋内工作动画（外部捕鱼：Work1 抛线/Work2×10 钓鱼/Work 收线/WorkEnd），产出 水域→鱼（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=fisherman_hut，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "fisherman_hut"
+      }
+    },
+    {
+      "id": "building-armor-smithy",
+      "title": "建筑：盔甲铁匠铺",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:armor_smithy",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 10 Armor Smithy，工人 铁匠（blacksmith），屋内动画 4×(haWork2+haWork3+haWork4)+haWork2+haWork5（14 步），产出 铁×1 + 煤×1→长盾/铁甲（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=armor_smithy，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "armor_smithy"
+      }
+    },
+    {
+      "id": "building-stables",
+      "title": "建筑：马厩",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:stables",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 12 Stables，工人 饲养员（animal_breeder），屋内动画 haWork1..haWork5（5 步），产出 小麦（玉米）×1→马×1（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=stables，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "stables"
+      }
+    },
+    {
+      "id": "building-metallurgist-shop",
+      "title": "建筑：炼金厂",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:metallurgist_shop",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 15 Metallurgist's，工人 冶炼工（metallurgist），屋内动画 4×(haWork2+haWork3+haWork4)+haWork2+haWork3×0.1（14 步），产出 金矿石×1 + 煤×1→金币×1（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=metallurgist_shop，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "metallurgist_shop"
+      }
+    },
+    {
+      "id": "building-swine-farm",
+      "title": "建筑：养猪场",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:swine_farm",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 16 Swine farm，工人 饲养员（animal_breeder），屋内动画 4×(haWork2+haWork3)+haWork2（9 步），产出 小麦（玉米）×1→猪×1 + 生皮×1（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=swine_farm，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "swine_farm"
+      }
+    },
+    {
+      "id": "building-watchtower",
+      "title": "建筑：瞭望塔",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:watchtower",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 17 Watch Tower，工人 新兵（recruit），屋内动画 haWork2（露出新兵背影，投射物表现投石），产出 射程内敌人→投石（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=watchtower，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "watchtower"
+      }
+    },
+    {
+      "id": "building-weapons-workshop",
+      "title": "建筑：武器工坊",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:weapons_workshop",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 19 Weapons Workshop，工人 木匠（carpenter），屋内动画 haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步），产出 木板×2→手斧/长矛/弓（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=weapons_workshop，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "weapons_workshop"
+      }
+    },
+    {
+      "id": "building-armory-workshop",
+      "title": "建筑：盔甲工坊",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:armory_workshop",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 20 Armory Workshop，工人 木匠（carpenter），屋内动画 4×(haWork2+haWork3+haWork4)+haWork2×0.25（13 步），产出 木板×1→木盾；皮革×1→皮甲（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=armory_workshop，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "armory_workshop"
+      }
+    },
+    {
+      "id": "building-butchery",
+      "title": "建筑：屠宰场",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:butchery",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 24 Butcher's，工人 屠夫（butcher），屋内动画 haWork1+6×(haWork2+haWork4+haWork3)（19 步），产出 猪×1→香肠（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=butchery，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "butchery"
+      }
+    },
+    {
+      "id": "building-tannery",
+      "title": "建筑：制革坊",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:tannery",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 25 Tannery，工人 屠夫（butcher），屋内动画 haWork1+haWork2×29（2 步），产出 生皮×1→皮革×1（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=tannery，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "tannery"
+      }
+    },
+    {
+      "id": "building-vineyard",
+      "title": "建筑：葡萄园",
+      "level": "world",
+      "family": "buildings",
+      "kind": "sprite",
+      "contentId": "base:vineyard",
+      "contentSource": "buildings",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "foundation",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
+            "damaged"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.88,
+        "label": "占地底部中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "entrance",
+          "x": 0.5,
+          "y": 0.96,
+          "label": "入口（content entranceOffset=0,2）",
+          "status": "待校准"
+        },
+        {
+          "name": "sign",
+          "x": 0.5,
+          "y": 0.35,
+          "label": "状态/队伍标识挂点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "固定朝向；原版房屋 KMR House 28 Vineyard，工人 农夫（farmer），屋内动画 haWork1+haWork2×11+haWork5（3 步），产出 葡萄×1→葡萄酒×1（原版动画未计入本行 1 帧，见 §2 原版基线）；6 视觉态为我方 UI 语义（damaged 无 core 状态）；占地 2×2，role=vineyard，入口偏移 (0,2)；待样张校准",
+      "contentMeta": {
+        "width": 2,
+        "height": 2,
+        "entranceOffset": {
+          "x": 0,
+          "y": 2
+        },
+        "role": "vineyard"
+      }
+    },
+    {
+      "id": "unit-stonemason",
+      "title": "角色：石匠",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:stonemason",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4,
+        "workMine": 6
+      },
+      "framesPerDirection": 56,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 石匠），worker-base 动作集；采石表现映射 workMine；矿场屋内加工 haWork1+haWork2×9+haWork5；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-carpenter",
+      "title": "角色：木匠",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:carpenter",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 50,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 木匠），worker-base 动作集；原版完全不出门，屋内加工由锯木厂/武器工坊/盔甲工坊 ha* 动画表现；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-baker",
+      "title": "角色：面包师",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:baker",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 50,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 面包师），worker-base 动作集；原版完全不出门，屋内加工由磨坊/面包房 ha* 动画表现；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-animal-breeder",
+      "title": "角色：饲养员",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:animal_breeder",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 50,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 饲养员），worker-base 动作集；原版完全不出门，屋内加工由养猪场/马厩 ha* 动画表现；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-butcher",
+      "title": "角色：屠夫",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:butcher",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 50,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 屠夫），worker-base 动作集；原版完全不出门，屋内加工由屠宰场/制革坊 ha* 动画表现；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-fisherman",
+      "title": "角色：渔夫",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:fisherman",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4,
+        "workFish": 6
+      },
+      "framesPerDirection": 56,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 渔夫），worker-base 动作集；原版外部捕鱼（Work1 抛线/Work2×10 钓鱼/Work 收线），WorkEnd 仅渔夫使用；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-metallurgist",
+      "title": "角色：冶炼工",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:metallurgist",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 50,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 冶炼工），worker-base 动作集；原版完全不出门，屋内加工由炼金厂/炼铁坊 ha* 动画表现；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-blacksmith",
+      "title": "角色：铁匠",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:blacksmith",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "worker-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "carryLong": 4,
+        "carryPlank": 4,
+        "carryHeavy": 4,
+        "carrySack": 4,
+        "carrySmall": 4,
+        "carryOre": 4,
+        "load": 4,
+        "unload": 4,
+        "eat": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 50,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版职业（KMR Unit 铁匠），worker-base 动作集；原版完全不出门，屋内加工由武器/盔甲铁匠铺 ha* 动画表现；原版动作类型仅 13 类（见 §2 原版基线，idle/6 类搬运体态/load/unload 为原创扩展）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-militia",
+      "title": "角色：民兵",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:militia",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 民兵），combat-base 动作集；近战基础兵种（原版 TSK 9 兵种；装备/数值为占位，待 P-4）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-axe-fighter",
+      "title": "角色：斧兵",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:axe_fighter",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 斧兵），combat-base 动作集；近战，装备手斧（原版 TSK 兵种；数值占位）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-sword-fighter",
+      "title": "角色：剑士",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:sword_fighter",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 剑士），combat-base 动作集；近战，装备长剑（原版 TSK 兵种；数值占位）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-bowman",
+      "title": "角色：弓手",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:bowman",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 弓手），combat-base 动作集；远程，装备长弓；原版射箭复用 Work（attack 为扩展表现）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-crossbowman",
+      "title": "角色：弩手",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:crossbowman",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 弩手），combat-base 动作集；远程，装备弩；原版特殊射击复用 Spec（attack 为扩展表现）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-lance-carrier",
+      "title": "角色：长矛兵",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:lance_carrier",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 长矛兵），combat-base 动作集；反骑兵长矛，装备长矛（原版 TSK 兵种；数值占位）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-pikeman",
+      "title": "角色：长枪兵",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:pikeman",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 长枪兵），combat-base 动作集；长枪兵，装备长枪（原版 TSK 兵种；数值占位）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "unit-scout",
+      "title": "角色：斥候",
+      "level": "world",
+      "family": "characters",
+      "kind": "sprite",
+      "contentId": "base:scout",
+      "contentSource": "units",
+      "variantAxes": [
+        {
+          "name": "actionSet",
+          "values": [
+            "combat-base"
+          ]
+        }
+      ],
+      "actions": {
+        "idle": 4,
+        "walk": 6,
+        "attack": 6,
+        "hit": 4,
+        "eat": 4,
+        "rout": 4,
+        "collapse": 4
+      },
+      "framesPerDirection": 32,
+      "directions": 8,
+      "directionMode": "8-dir-no-mirror",
+      "frameSize": {
+        "width": 192,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.92,
+        "label": "脚底中心",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "carry",
+          "x": 0.5,
+          "y": 0.48,
+          "label": "背负/手持挂点",
+          "status": "待校准"
+        },
+        {
+          "name": "head",
+          "x": 0.5,
+          "y": 0.12,
+          "label": "头顶（状态标识）",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "8 方向不镜像；原版军事兵种（KMR Unit 斥候），combat-base 动作集；侦察/骑兵，装备马（原版 TSK 兵种；数值占位）；原版动作仅 Walk/Work/Spec/Die/Eat 等 13 类（attack/hit/rout 为原创扩展，见 §2 原版基线）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+    },
+    {
+      "id": "good-coal",
+      "title": "货物：煤（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:coal",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-wine",
+      "title": "货物：葡萄酒（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:wine",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-leather",
+      "title": "货物：皮革（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:leather",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-sausage",
+      "title": "货物：香肠（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:sausage",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-pig",
+      "title": "货物：猪（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:pig",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-skin",
+      "title": "货物：生皮（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:skin",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-wooden-shield",
+      "title": "货物：木盾（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:wooden_shield",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-long-shield",
+      "title": "货物：长盾（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:long_shield",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-leather-armor",
+      "title": "货物：皮甲（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:leather_armor",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-iron-armament",
+      "title": "货物：铁甲（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:iron_armament",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-handaxe",
+      "title": "货物：手斧（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:handaxe",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-longsword",
+      "title": "货物：长剑（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:longsword",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-lance",
+      "title": "货物：长矛（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:lance",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-pike",
+      "title": "货物：长枪（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:pike",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-longbow",
+      "title": "货物：长弓（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:longbow",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-crossbow",
+      "title": "货物：弩（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:crossbow",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-horse",
+      "title": "货物：马（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:horse",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-fish",
+      "title": "货物：鱼（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:fish",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+    },
+    {
+      "id": "good-grapes",
+      "title": "货物：葡萄（原创原料）（世界精灵 + UI 图标）",
+      "level": "world",
+      "family": "goods",
+      "kind": "sprite",
+      "contentId": "base:grapes",
+      "contentSource": "goods",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "world-sprite",
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.45,
+        "y": 0.82,
+        "label": "世界精灵底部居中",
+        "status": "待校准"
+      },
+      "outputAnchorOverrides": {
+        "ui-icon": {
+          "x": 0.5,
+          "y": 0.5,
+          "label": "图标中心",
+          "status": "待校准"
+        }
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围"
+      ],
+      "notes": "原创原料货物（原版仓库货物表无此项，供葡萄园配方）；一条资产两个输出（世界精灵 + UI 图标）；待样张校准"
+    },
+    {
+      "id": "icon-building-iron-smithy",
+      "title": "建筑图标：炼铁坊",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:iron_smithy",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-weapon-smithy",
+      "title": "建筑图标：武器铁匠铺",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:weapon_smithy",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-coal-mine",
+      "title": "建筑图标：煤矿",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:coal_mine",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-iron-mine",
+      "title": "建筑图标：铁矿",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:iron_mine",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-fisherman-hut",
+      "title": "建筑图标：渔夫小屋",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:fisherman_hut",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-armor-smithy",
+      "title": "建筑图标：盔甲铁匠铺",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:armor_smithy",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-stables",
+      "title": "建筑图标：马厩",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:stables",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-metallurgist-shop",
+      "title": "建筑图标：炼金厂",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:metallurgist_shop",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-swine-farm",
+      "title": "建筑图标：养猪场",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:swine_farm",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-watchtower",
+      "title": "建筑图标：瞭望塔",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:watchtower",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-weapons-workshop",
+      "title": "建筑图标：武器工坊",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:weapons_workshop",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-armory-workshop",
+      "title": "建筑图标：盔甲工坊",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:armory_workshop",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-butchery",
+      "title": "建筑图标：屠宰场",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:butchery",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-tannery",
+      "title": "建筑图标：制革坊",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:tannery",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
+    },
+    {
+      "id": "icon-building-vineyard",
+      "title": "建筑图标：葡萄园",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:vineyard",
+      "contentSource": "buildings",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待 P-4 锁定首版范围",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "建筑 role 图标；mockup icons.svg 未含该 role 符号（#165）；待样张校准"
     }
   ],
   "reconciliation": {
@@ -5576,8 +9070,8 @@
     {
       "id": "F-09",
       "title": "农民葡萄作业与 src/content 缺口",
-      "status": "待确认",
-      "detail": "农民（base:farmer）职业动作已细分为撒种子（sowSeeds）、收割（harvest）、摘葡萄（pickGrapes）、采葡萄（harvestGrapes）；但当前 src/content/goods.ts 无 base:grapes、src/content/buildings.ts 无葡萄园/葡萄架建筑，仅 mockups 有葡萄园/葡萄占位（icons.svg 有 icon-grapes），属于非货物/非内容占位。src/core/units/gather-task.ts 的 ROLE_GOODS.farmer 只有 [base:wheat]，阶段只有 to_node/harvesting/to_warehouse，无撒种/摘葡萄/采葡萄阶段；地图 resourceNodes 也无葡萄点。需由策划/P-4 或后续内容 Issue 决定葡萄与葡萄园是否进入首版内容；进入时同步 goods/buildings、gather-task 阶段与对应资产行（当前无 contentId 行），本 Issue 不改 src/content。 已另立 Issue #163。"
+      "status": "待确认（数据层已补，核心未接）",
+      "detail": "农民（base:farmer）职业动作细分为撒种子（sowSeeds）、收割（harvest）、摘葡萄（pickGrapes）、采葡萄（harvestGrapes）；#167 已登记 base:grapes（原创原料货物）与 base:vineyard（葡萄园）及 wine_recipe，gather-task.ts ROLE_GOODS.farmer 已含 base:grapes；但 core 仍只有 to_node/harvesting/to_warehouse 阶段，无播种—收割周期、无葡萄采摘阶段、地图无葡萄资源点，4 个职业动作仍不可达；需由 P-4/核心系统 Issue（#163）决定并实现。"
     },
     {
       "id": "F-10",
@@ -5612,8 +9106,26 @@
     {
       "id": "F-15",
       "title": "全部职业作业内容与代码/内容支撑审计",
+      "status": "部分闭环（数据层已补，核心行为待扩展）",
+      "detail": "#167 已将原版全集登记进 src/content：原版 8 个缺失平民职业（石匠/木匠/面包师/饲养员/屠夫/渔夫/冶炼工/铁匠）、原版 9 军事兵种（含既有 knight，另保留 soldier/archer 兼容）、原版 26 栋建筑口径中缺失的 15 栋（另保留 mint/smelter 我方设计）、原版 28 货物表（另保留 weapon/grapes 原创）与 16 条新配方、zh-CN 文案；并将军事/学堂可训练角色集合收口到 core/data.ts 共享（isMilitaryRole / isSchoolTrainableRole），gather-task 增加 stonemason/base:grapes。剩余缺口：室内职业（木匠/面包师/饲养员/屠夫/冶炼工/铁匠/渔夫）仍无到岗与屋内 ha* 动画/专用任务、矿工仍为野外资源点模型、兵营仅产出 base:soldier 无 9 兵种装备换装链、新职业/兵种数值与配方投入产出/耗时为占位待 P-4；逐职业详见 professionAudit 与 originalBaseline。"
+    },
+    {
+      "id": "F-16",
+      "title": "原版动作字典与我方动作字典差异（A3）",
       "status": "待确认",
-      "detail": "对 src/content/units.ts 全部 9 个角色逐一对照文档与代码：carrier/builder/woodcutter/miner 基本对齐（load/unload 无独立阶段；采集建筑未与 gather-task 绑定；miner 单一 workMine 未分矿种）；farmer 缺葡萄/葡萄园/播种—收割周期（F-09）；recruit 无前往兵营/换装过程表现；soldier 战斗回合无移动/攻击/受击/溃退状态字段且军队进食路径需确认；archer 与 knight 在正常玩法中不可达（学校白名单拒绝、兵营只产出 soldier、地图/AI 不生成），且无远程/骑兵等兵种机制；手册与 construction.md 附录提到的石匠、木匠、面包师、饲养员、屠夫、渔夫、冶炼工、铁匠等 8 类职业及对应建筑未进入 src/content，首版范围待 P-4 锁定。明细见本文件 §2 职业审计表。已另立 Issue #163。"
+      "detail": "原版 Unit.dat 仅有 13 种 TUnitActionType（Walk/Work/Spec/Die/Work1/Work2/WorkEnd/Eat/WalkArm/WalkTool/WalkBooty/WalkTool2/WalkBooty2）；我方资产字典含独立 idle、6 类搬运体态、load/unload、hit、rout 等原创扩展，并新增 workFish。完整映射见 §2.1 原版基线的 dictionaryMapping；原创扩展帧数已计入角色行，若 P-4 决定严格对齐原版需重算人物帧数。"
+    },
+    {
+      "id": "F-17",
+      "title": "P-4 首版范围仍未锁定（A1/A6/A7）",
+      "status": "待确认",
+      "detail": "原版 14 平民 + 9 军事、26 栋建筑（排除市政厅/车辆工坊/市场）、28 货物已登记进 src/content（#167）；但首版纳入/排除/原创替代清单仍待 P-4 锁定：mint/smelter 为我方原创替代（原版金币由 Metallurgist's 炼成、Iron/Weapon Smithy 独立且需煤）、兵营仍绑定通用 base:soldier、8 个室内职业的核心作业链未实现。锁定前不得以内容全集宣告首版覆盖完整。清单见 §2.1 originalBaseline.lockDecisions。"
+    },
+    {
+      "id": "F-18",
+      "title": "建筑屋内工作动画与叠加态未计入资产帧数（A5）",
+      "status": "待确认",
+      "detail": "原版房屋运行态为 hstEmpty/hstIdle/hstWork 叠加热作子动作 haWork1..haWork5（含各建筑步数序列），另有 haIdle/haSmoke/haFlagpole/haFlag1..3/haFire1..8；当前资产表每栋建筑仅按我方 6 视觉态 ×1 静态帧计 78 帧（现 28 行 = 168 帧），未计屋内动画与烟/旗/火叠加。序列事实见 §2.1 originalBaseline.buildings；是否纳入首版由 P-4/样张锁定后重算。"
     }
   ],
   "professionAudit": [
@@ -5649,8 +9161,8 @@
       "contentId": "base:farmer",
       "label": "农夫",
       "plannedActions": "worker-base + sowSeeds（撒种子）/ harvest（收割）/ pickGrapes（摘葡萄）/ harvestGrapes（采葡萄）",
-      "codeSupport": "gather-task.ts ROLE_GOODS.farmer=[base:wheat]，阶段只有 to_node/harvesting/to_warehouse；无撒种/葡萄阶段；地图无葡萄资源点；学校可训练、AI 会招募",
-      "gaps": "缺 base:grapes、葡萄园/葡萄架建筑与资源点；缺播种—收割周期与葡萄采摘/采集阶段；4 个职业动作当前不可触发（F-09，Issue #163）",
+      "codeSupport": "gather-task.ts ROLE_GOODS.farmer=[base:wheat, base:grapes]；阶段 to_node/harvesting/to_warehouse；base:grapes 与 base:vineyard 已登记（#167）；学校可训练、AI 会招募",
+      "gaps": "core 仍无播种—收割周期与葡萄采摘阶段，地图无葡萄资源点；base:grapes 与 vineyard 已登记但采集/加工链未接入；4 个职业动作仍不可触发（F-09，Issue #163）",
       "status": "有缺口"
     },
     {
@@ -5699,13 +9211,871 @@
       "status": "不可达 + 兵种定义缺口"
     },
     {
-      "role": "manual-professions",
-      "contentId": null,
-      "label": "手册/设计提及但未进入首版 src/content 的职业",
-      "plannedActions": "未列计划行（无内容键）",
-      "codeSupport": "docs/plan/open-questions.md 2026-12-29 记录手册职业依次为搬运工、建筑工、石匠、伐木工、木匠、农夫、面包师、饲养员、屠夫、渔夫、冶炼工、铁匠、矿工、新兵；首版开放由 P-4 按建筑清单锁定；当前 units.ts 仅 9 个角色",
-      "gaps": "石匠、木匠、面包师、饲养员、屠夫、渔夫、冶炼工、铁匠 8 类未进入 src/content；construction.md 附录还列有葡萄园、养猪场、屠宰场、渔屋、制革坊、武器工坊、盔甲工坊、炼铁厂、武器铁匠铺、盔甲铁匠铺、马厩等未登记建筑；若进入首版需补内容键、作业动作与资产行",
-      "status": "范围待 P-4 锁定"
+      "role": "stonemason",
+      "contentId": "base:stonemason",
+      "label": "石匠",
+      "plannedActions": "worker-base + workMine（采石）",
+      "codeSupport": "units.ts 已登记（#167）；gather-task ROLE_GOODS.stonemason=[base:stone]；共享学堂可训练角色（core/data.ts）",
+      "gaps": "原版应在采石场工作并回矿场加工 haWork1+haWork2×9+haWork5；core 仍走通用 gather 资源点路线，采集建筑未绑定；待 P-4/核心阶段扩展",
+      "status": "有缺口（数据层已登记）"
+    },
+    {
+      "role": "carpenter",
+      "contentId": "base:carpenter",
+      "label": "木匠",
+      "plannedActions": "worker-base（室内，不外出作业）",
+      "codeSupport": "units.ts/buildings.ts 已登记（#167）：锯木厂/武器工坊/盔甲工坊与对应配方；学堂可训练",
+      "gaps": "原版完全不出门，产出由房屋 haWork1..5 动画表现；core 生产按建筑配方运行，不绑定职业工人与屋内动画；待 P-4/核心阶段扩展",
+      "status": "有缺口（数据层已登记）"
+    },
+    {
+      "role": "baker",
+      "contentId": "base:baker",
+      "label": "面包师",
+      "plannedActions": "worker-base（室内，不外出作业）",
+      "codeSupport": "units.ts/buildings.ts 已登记（#167）：磨坊/面包房与配方；学堂可训练",
+      "gaps": "原版完全不出门；core 生产系统无职业到岗与屋内动画（磨坊 haWork2×47 / 面包房 14 步）；待 P-4/核心阶段扩展",
+      "status": "有缺口（数据层已登记）"
+    },
+    {
+      "role": "animal_breeder",
+      "contentId": "base:animal_breeder",
+      "label": "饲养员",
+      "plannedActions": "worker-base（室内，不外出作业）",
+      "codeSupport": "units.ts/buildings.ts 已登记（#167）：养猪场/马厩与配方；学堂可训练",
+      "gaps": "原版完全不出门；core 生产系统无职业到岗与屋内动画（养猪场 9 步 / 马厩 5 步）；待 P-4/核心阶段扩展",
+      "status": "有缺口（数据层已登记）"
+    },
+    {
+      "role": "butcher",
+      "contentId": "base:butcher",
+      "label": "屠夫",
+      "plannedActions": "worker-base（室内，不外出作业）",
+      "codeSupport": "units.ts/buildings.ts 已登记（#167）：屠宰场/制革坊与配方；学堂可训练",
+      "gaps": "原版完全不出门；core 生产系统无职业到岗与屋内动画（屠宰场 19 步 / 制革坊 2 步）；待 P-4/核心阶段扩展",
+      "status": "有缺口（数据层已登记）"
+    },
+    {
+      "role": "fisherman",
+      "contentId": "base:fisherman",
+      "label": "渔夫",
+      "plannedActions": "worker-base + workFish（捕鱼）",
+      "codeSupport": "units.ts/buildings.ts/goods.ts（fish）已登记（#167）；学堂可训练",
+      "gaps": "core 无捕鱼任务/水域资源点/fisherman 采集绑定，workFish 不可触发；原版 WorkEnd 仅渔夫使用；待 P-4/核心阶段扩展",
+      "status": "有缺口（数据层已登记）"
+    },
+    {
+      "role": "metallurgist",
+      "contentId": "base:metallurgist",
+      "label": "冶炼工",
+      "plannedActions": "worker-base（室内，不外出作业）",
+      "codeSupport": "units.ts/buildings.ts 已登记（#167）：炼金厂/炼铁坊与配方；学堂可训练",
+      "gaps": "原版完全不出门；core 生产系统无职业到岗与屋内动画；我方 mint/smelter 仍保留兼容，待 P-4 决定去留与配方链切换",
+      "status": "有缺口（数据层已登记）"
+    },
+    {
+      "role": "blacksmith",
+      "contentId": "base:blacksmith",
+      "label": "铁匠",
+      "plannedActions": "worker-base（室内，不外出作业）",
+      "codeSupport": "units.ts/buildings.ts 已登记（#167）：武器/盔甲铁匠铺与配方；学堂可训练",
+      "gaps": "原版完全不出门；core 生产系统无职业到岗与屋内动画；兵营仍只产出通用 base:soldier，无多兵种换装链（#163）",
+      "status": "有缺口（数据层已登记）"
     }
-  ]
+  ],
+  "originalBaseline": {
+    "evidence": "证据口径：1998 原版 TSK/TPR 源码未公开，本节依据仓库 KMR 参考快照（.reference/kam-remake，KMR 5a192b5 / Wiki b6302ab）、KMR Wiki 与 knightsandmerchants.net 公开资料（访问 2026-12-31）互证；原版 vs KMR vs 我方原创分栏标注，Q-18 合法实机核验仍待进行。KMR 改动（Dismiss、Market 等）不当作原版事实。",
+    "actionTypes": [
+      {
+        "index": 1,
+        "id": "walk",
+        "name": "Walk",
+        "note": "行走；首帧静止被用作 idle"
+      },
+      {
+        "index": 2,
+        "id": "work",
+        "name": "Work",
+        "note": "常规工作；近战/射击复用，渔夫收线"
+      },
+      {
+        "index": 3,
+        "id": "spec",
+        "name": "Spec",
+        "note": "特殊射击"
+      },
+      {
+        "index": 4,
+        "id": "die",
+        "name": "Die",
+        "note": "死亡倒地并保持"
+      },
+      {
+        "index": 5,
+        "id": "work1",
+        "name": "Work1",
+        "note": "工作第一段"
+      },
+      {
+        "index": 6,
+        "id": "work2",
+        "name": "Work2",
+        "note": "工作第二段"
+      },
+      {
+        "index": 7,
+        "id": "work_end",
+        "name": "WorkEnd",
+        "note": "收尾动作（仅渔夫使用）"
+      },
+      {
+        "index": 8,
+        "id": "eat",
+        "name": "Eat",
+        "note": "进食（食堂 29×4 tick）"
+      },
+      {
+        "index": 9,
+        "id": "walk_arm",
+        "name": "WalkArm",
+        "note": "着甲行走"
+      },
+      {
+        "index": 10,
+        "id": "walk_tool",
+        "name": "WalkTool",
+        "note": "携带工具行走"
+      },
+      {
+        "index": 11,
+        "id": "walk_booty",
+        "name": "WalkBooty",
+        "note": "搬运货物行走（货物外观叠加）"
+      },
+      {
+        "index": 12,
+        "id": "walk_tool2",
+        "name": "WalkTool2",
+        "note": "携带工具行走（第二套）"
+      },
+      {
+        "index": 13,
+        "id": "walk_booty2",
+        "name": "WalkBooty2",
+        "note": "搬运货物行走（第二套）"
+      }
+    ],
+    "dictionaryMapping": [
+      {
+        "currentKey": "idle",
+        "original": "Walk（首帧静止）",
+        "kind": "derive",
+        "note": "我方独立 idle 属表现拆帧，不额外代表原版动作类型"
+      },
+      {
+        "currentKey": "walk",
+        "original": "Walk",
+        "kind": "original",
+        "note": ""
+      },
+      {
+        "currentKey": "eat",
+        "original": "Eat",
+        "kind": "original",
+        "note": ""
+      },
+      {
+        "currentKey": "collapse",
+        "original": "Die",
+        "kind": "rename",
+        "note": "原版动作名为 Die"
+      },
+      {
+        "currentKey": "carryLong / carryPlank / carryHeavy / carrySack / carrySmall / carryOre",
+        "original": "WalkBooty / WalkBooty2（货物外观叠加）",
+        "kind": "extension",
+        "note": "6 类全身搬运体态为原创扩展，计入额外帧；原版无分货物搬运动画"
+      },
+      {
+        "currentKey": "load / unload",
+        "original": "无对应动作类型",
+        "kind": "extension",
+        "note": "原创装卸表现；core 在到达时原子取放"
+      },
+      {
+        "currentKey": "workBuild / workChop / workMine / sowSeeds / harvest / pickGrapes / harvestGrapes / workFish",
+        "original": "Work / Work1 / Work2 / WorkEnd",
+        "kind": "mapping",
+        "note": "按职业作业脚本映射到原版工作动作类型"
+      },
+      {
+        "currentKey": "attack",
+        "original": "Work / Spec",
+        "kind": "mapping",
+        "note": "原版无独立 attack 类型，近战/射击复用工作或特殊射击"
+      },
+      {
+        "currentKey": "hit / rout",
+        "original": "无独立动画类型",
+        "kind": "extension",
+        "note": "原创战斗反馈；原版无 rout 独立动画"
+      }
+    ],
+    "civilianProfessions": [
+      {
+        "role": "carrier",
+        "originalName": "Serf",
+        "contentId": "base:carrier",
+        "buildings": [],
+        "scripts": "交付任务 Deliver（入库/工地/食堂/军粮/自身取食），9 阶段",
+        "releaseStatus": "已登记，按当前 core 基础搬运实现"
+      },
+      {
+        "role": "builder",
+        "originalName": "Laborer",
+        "contentId": "base:builder",
+        "buildings": [],
+        "scripts": "修路/葡萄园/麦田/平整地基/建房/修房 6 类",
+        "releaseStatus": "已登记，core 仅 build/road 两类"
+      },
+      {
+        "role": "stonemason",
+        "originalName": "Stone Mason",
+        "contentId": "base:stonemason",
+        "buildings": [
+          "base:quarry"
+        ],
+        "scripts": "出屋→走到石头→采石 Work×8→WalkTool 回矿场→haWork1+haWork2×9+haWork5→产石料",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "woodcutter",
+        "originalName": "Woodcutter",
+        "contentId": "base:woodcutter",
+        "buildings": [
+          "base:woodcutter_hut"
+        ],
+        "scripts": "砍树 Work×15 / 种树 Work×12（WalkTool 去程）",
+        "releaseStatus": "已登记，core 仅采集砍树"
+      },
+      {
+        "role": "carpenter",
+        "originalName": "Carpenter",
+        "contentId": "base:carpenter",
+        "buildings": [
+          "base:sawmill",
+          "base:weapons_workshop",
+          "base:armory_workshop"
+        ],
+        "scripts": "完全不出门；按建筑分支锯木/武器/盔甲 haWork1..5",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "farmer",
+        "originalName": "Farmer",
+        "contentId": "base:farmer",
+        "buildings": [
+          "base:farm",
+          "base:vineyard"
+        ],
+        "scripts": "收玉米 Work×6 / 播玉米 Work1×10 / 采葡萄 Work2×5 + 葡萄园加工 11 步",
+        "releaseStatus": "已登记；core 仅采小麦，缺播种/葡萄阶段"
+      },
+      {
+        "role": "baker",
+        "originalName": "Baker",
+        "contentId": "base:baker",
+        "buildings": [
+          "base:mill",
+          "base:bakery"
+        ],
+        "scripts": "完全不出门；磨坊 haWork2×47 / 面包房 7×(haWork2+haWork3)",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "animal_breeder",
+        "originalName": "Animal Breeder",
+        "contentId": "base:animal_breeder",
+        "buildings": [
+          "base:swine_farm",
+          "base:stables"
+        ],
+        "scripts": "完全不出门；养猪场 9 步 / 马厩 haWork1..5",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "butcher",
+        "originalName": "Butcher",
+        "contentId": "base:butcher",
+        "buildings": [
+          "base:butchery",
+          "base:tannery"
+        ],
+        "scripts": "完全不出门；屠宰场 19 步 / 制革坊 2 步",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "fisherman",
+        "originalName": "Fisherman（TPR）",
+        "contentId": "base:fisherman",
+        "buildings": [
+          "base:fisherman_hut"
+        ],
+        "scripts": "出屋→水边→抛线 Work1 13 tick→钓鱼 Work2×10→收线 Work 15 tick→WorkEnd→带鱼回",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "metallurgist",
+        "originalName": "Metallurgist",
+        "contentId": "base:metallurgist",
+        "buildings": [
+          "base:metallurgist_shop",
+          "base:iron_smithy"
+        ],
+        "scripts": "完全不出门；炼金厂 14 步 / 铁工坊 10 步",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "blacksmith",
+        "originalName": "Blacksmith",
+        "contentId": "base:blacksmith",
+        "buildings": [
+          "base:weapon_smithy",
+          "base:armor_smithy"
+        ],
+        "scripts": "完全不出门；武器铁匠铺 11 步 / 盔甲铁匠铺 14 步",
+        "releaseStatus": "内容已登记（#167），核心行为待扩展"
+      },
+      {
+        "role": "miner",
+        "originalName": "Miner",
+        "contentId": "base:miner",
+        "buildings": [
+          "base:gold_mine",
+          "base:coal_mine",
+          "base:iron_mine"
+        ],
+        "scripts": "不出建筑：待命→取工单→矿洞内 haWork1+haWork2×23/24+haWork5→产矿→休息",
+        "releaseStatus": "已登记；core 仍为野外资源点采集模型"
+      },
+      {
+        "role": "recruit",
+        "originalName": "Recruit",
+        "contentId": "base:recruit",
+        "buildings": [
+          "base:school",
+          "base:barracks",
+          "base:watchtower"
+        ],
+        "scripts": "学堂训练（1 金币/人、队列 1+5、150 步）→兵营凭装备转兵种；瞭望塔投石",
+        "releaseStatus": "已登记；core 无学堂内训练/兵营站位/投石表现"
+      }
+    ],
+    "militaryUnits": [
+      {
+        "role": "militia",
+        "originalName": "Militia",
+        "contentId": "base:militia",
+        "note": "TSK 兵营转化兵种；装备/数值占位待 P-4"
+      },
+      {
+        "role": "axe_fighter",
+        "originalName": "Axe Fighter",
+        "contentId": "base:axe_fighter",
+        "note": "手斧"
+      },
+      {
+        "role": "sword_fighter",
+        "originalName": "Sword Fighter",
+        "contentId": "base:sword_fighter",
+        "note": "长剑"
+      },
+      {
+        "role": "bowman",
+        "originalName": "Bowman",
+        "contentId": "base:bowman",
+        "note": "长弓；原版射箭复用 Work"
+      },
+      {
+        "role": "crossbowman",
+        "originalName": "Crossbowman",
+        "contentId": "base:crossbowman",
+        "note": "弩；原版特殊射击复用 Spec"
+      },
+      {
+        "role": "lance_carrier",
+        "originalName": "Lance Carrier",
+        "contentId": "base:lance_carrier",
+        "note": "长矛（反骑兵）"
+      },
+      {
+        "role": "pikeman",
+        "originalName": "Pikeman",
+        "contentId": "base:pikeman",
+        "note": "长枪"
+      },
+      {
+        "role": "scout",
+        "originalName": "Scout",
+        "contentId": "base:scout",
+        "note": "骑兵/侦察，装备马"
+      },
+      {
+        "role": "knight",
+        "originalName": "Knight",
+        "contentId": "base:knight",
+        "note": "既有内容；原版 TSK 兵种"
+      },
+      {
+        "role": "soldier",
+        "originalName": "（非原版，我方通用兵种）",
+        "contentId": "base:soldier",
+        "note": "保留兼容（兵营当前产物）"
+      },
+      {
+        "role": "archer",
+        "originalName": "（非原版，我方通用兵种）",
+        "contentId": "base:archer",
+        "note": "保留兼容"
+      }
+    ],
+    "excludedOriginal": [
+      {
+        "kind": "unit",
+        "originalName": "TPR 佣兵（Barbarian/Rebel/Rogue/Warrior/Vagabond）",
+        "reason": "2026-12-29 决定排除市政厅与佣兵"
+      },
+      {
+        "kind": "unit",
+        "originalName": "TPR 攻城器械",
+        "reason": "2026-12-29 决定排除车辆工坊与攻城器械"
+      },
+      {
+        "kind": "building",
+        "originalName": "Town Hall（House 18）",
+        "reason": "2026-12-29 决定首版排除"
+      },
+      {
+        "kind": "building",
+        "originalName": "Vehicles Workshop（House 23）",
+        "reason": "2026-12-29 决定首版排除"
+      },
+      {
+        "kind": "building",
+        "originalName": "Market（House 29）",
+        "reason": "KMR 新增非原版，首版排除"
+      }
+    ],
+    "buildings": [
+      {
+        "originalIndex": 0,
+        "originalName": "Sawmill",
+        "contentId": "base:sawmill",
+        "worker": "carpenter",
+        "animation": "haWork1+haWork2×25+haWork5（3 步）",
+        "chain": "原木×1→木板×1",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 1,
+        "originalName": "Iron Smithy",
+        "contentId": "base:iron_smithy",
+        "worker": "metallurgist",
+        "animation": "4×(haWork2+haWork3)+haWork2+haWork3×0.25（10 步）",
+        "chain": "铁矿石×1+煤×1→铁×1",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 2,
+        "originalName": "Weapon Smithy",
+        "contentId": "base:weapon_smithy",
+        "worker": "blacksmith",
+        "animation": "haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步）",
+        "chain": "铁×1+煤×1→长剑/长矛/弩",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 3,
+        "originalName": "Coal Mine",
+        "contentId": "base:coal_mine",
+        "worker": "miner",
+        "animation": "haWork1+haWork2×23+haWork5（3 步）",
+        "chain": "矿藏→煤",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 4,
+        "originalName": "Iron Mine",
+        "contentId": "base:iron_mine",
+        "worker": "miner",
+        "animation": "haWork1+haWork2×24+haWork5（3 步）",
+        "chain": "矿藏→铁矿石",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 5,
+        "originalName": "Gold Mine",
+        "contentId": "base:gold_mine",
+        "worker": "miner",
+        "animation": "haWork1+haWork2×24+haWork5（3 步）",
+        "chain": "矿藏→金矿石",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 6,
+        "originalName": "Fisherman's Hut",
+        "contentId": "base:fisherman_hut",
+        "worker": "fisherman",
+        "animation": "无屋内工作动画（外部捕鱼 Work1/Work2/Work/WorkEnd）",
+        "chain": "水域→鱼",
+        "note": "内容已登记（#167）；TPR 建筑"
+      },
+      {
+        "originalIndex": 7,
+        "originalName": "Bakery",
+        "contentId": "base:bakery",
+        "worker": "baker",
+        "animation": "7×(haWork2+haWork3)（14 步）",
+        "chain": "面粉×1→面包×1",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 8,
+        "originalName": "Farm",
+        "contentId": "base:farm",
+        "worker": "farmer",
+        "animation": "外部种植/收割（Work1×10 播种 / Work×6 收割）",
+        "chain": "小麦（玉米）",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 9,
+        "originalName": "Woodcutter's",
+        "contentId": "base:woodcutter_hut",
+        "worker": "woodcutter",
+        "animation": "外部砍/种树（Work×15 / Work×12）",
+        "chain": "原木",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 10,
+        "originalName": "Armor Smithy",
+        "contentId": "base:armor_smithy",
+        "worker": "blacksmith",
+        "animation": "4×(haWork2+haWork3+haWork4)+haWork2+haWork5（14 步）",
+        "chain": "铁×1+煤×1→长盾/铁甲",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 11,
+        "originalName": "Storehouse",
+        "contentId": "base:warehouse",
+        "worker": "无工人",
+        "animation": "无工作动画（仓储/运输节点）",
+        "chain": "仓储",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 12,
+        "originalName": "Stables",
+        "contentId": "base:stables",
+        "worker": "animal_breeder",
+        "animation": "haWork1..haWork5（5 步）",
+        "chain": "小麦（玉米）×1→马×1",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 13,
+        "originalName": "School House",
+        "contentId": "base:school",
+        "worker": "无工人",
+        "animation": "haWork2..haWork5 累计 150 步训练进度",
+        "chain": "1 金币→训练职业（队列 1+5）",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 14,
+        "originalName": "Quarry",
+        "contentId": "base:quarry",
+        "worker": "stonemason",
+        "animation": "haWork1+haWork2×9+haWork5（3 步）",
+        "chain": "石料",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 15,
+        "originalName": "Metallurgist's",
+        "contentId": "base:metallurgist_shop",
+        "worker": "metallurgist",
+        "animation": "4×(haWork2+haWork3+haWork4)+haWork2+haWork3×0.1（14 步）",
+        "chain": "金矿石×1+煤×1→金币×1",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 16,
+        "originalName": "Swine farm",
+        "contentId": "base:swine_farm",
+        "worker": "animal_breeder",
+        "animation": "4×(haWork2+haWork3)+haWork2（9 步）",
+        "chain": "小麦（玉米）×1→猪×1+生皮×1",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 17,
+        "originalName": "Watch Tower",
+        "contentId": "base:watchtower",
+        "worker": "recruit",
+        "animation": "haWork2（露出新兵背影，投射物表现投石）",
+        "chain": "射程内敌人→投石",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 19,
+        "originalName": "Weapons Workshop",
+        "contentId": "base:weapons_workshop",
+        "worker": "carpenter",
+        "animation": "haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步）",
+        "chain": "木板×2→手斧/长矛/弓",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 20,
+        "originalName": "Armory Workshop",
+        "contentId": "base:armory_workshop",
+        "worker": "carpenter",
+        "animation": "4×(haWork2+haWork3+haWork4)+haWork2×0.25（13 步）",
+        "chain": "木板×1→木盾；皮革×1→皮甲",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 21,
+        "originalName": "Barracks",
+        "contentId": "base:barracks",
+        "worker": "新兵/士兵",
+        "animation": "换装/训练表现待定义（当前内容/文档未定义）",
+        "chain": "新兵+装备→军事兵种",
+        "note": "已登记（原版同名）；兵种链待 P-4/核心扩展"
+      },
+      {
+        "originalIndex": 22,
+        "originalName": "Mill",
+        "contentId": "base:mill",
+        "worker": "baker",
+        "animation": "haWork2×47（1 步长循环）",
+        "chain": "小麦×1→面粉×1",
+        "note": "已登记（原版同名）"
+      },
+      {
+        "originalIndex": 24,
+        "originalName": "Butcher's",
+        "contentId": "base:butchery",
+        "worker": "butcher",
+        "animation": "haWork1+6×(haWork2+haWork4+haWork3)（19 步）",
+        "chain": "猪×1→香肠",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 25,
+        "originalName": "Tannery",
+        "contentId": "base:tannery",
+        "worker": "butcher",
+        "animation": "haWork1+haWork2×29（2 步）",
+        "chain": "生皮×1→皮革×1",
+        "note": "内容已登记（#167）"
+      },
+      {
+        "originalIndex": 27,
+        "originalName": "Inn",
+        "contentId": "base:canteen",
+        "worker": "无工人（6 就餐位）",
+        "animation": "无工作动画；Eat 是单位动作",
+        "chain": "4 种食物：面包/香肠/葡萄酒/鱼",
+        "note": "已登记（内容 ID 为 canteen）"
+      },
+      {
+        "originalIndex": 28,
+        "originalName": "Vineyard",
+        "contentId": "base:vineyard",
+        "worker": "farmer",
+        "animation": "haWork1+haWork2×11+haWork5（3 步）",
+        "chain": "葡萄×1→葡萄酒×1",
+        "note": "内容已登记（#167）"
+      }
+    ],
+    "customDeviations": [
+      {
+        "contentId": "base:mint",
+        "note": "我方原创建筑（铸币厂）：原版金币由 Metallurgist's 用金矿石+煤直接炼成，无铸币厂；当前 core/AI/黄金场景仍依赖 mint，保留兼容，去留待 P-4/ADR 决定"
+      },
+      {
+        "contentId": "base:smelter",
+        "note": "我方原创合并冶炼厂：原版 Iron Smithy（炼铁）与 Weapon Smithy（造武器）为独立建筑且需煤输入；当前 smelter 无煤输入，保留兼容"
+      },
+      {
+        "contentId": "base:weapon",
+        "note": "我方通用武器货物：原版为手斧/长剑/长矛/长枪/长弓/弩等独立货物，保留兼容"
+      },
+      {
+        "contentId": "base:grapes",
+        "note": "我方原创原料货物（原版仓库货物表无葡萄，葡萄园由农夫外部采摘直接加工）；用于串联葡萄园配方"
+      },
+      {
+        "contentId": "base:soldier / base:archer",
+        "note": "我方通用兵种（非原版兵种名），保留兼容；原版九兵种已登记，兵营多兵种换装链待 P-4/#163"
+      }
+    ],
+    "wares": [
+      {
+        "index": 0,
+        "originalName": "Tree trunk",
+        "contentId": "base:wood"
+      },
+      {
+        "index": 1,
+        "originalName": "Stone",
+        "contentId": "base:stone"
+      },
+      {
+        "index": 2,
+        "originalName": "Timber",
+        "contentId": "base:plank"
+      },
+      {
+        "index": 3,
+        "originalName": "Iron ore",
+        "contentId": "base:iron_ore"
+      },
+      {
+        "index": 4,
+        "originalName": "Gold ore",
+        "contentId": "base:gold_ore"
+      },
+      {
+        "index": 5,
+        "originalName": "Coal",
+        "contentId": "base:coal"
+      },
+      {
+        "index": 6,
+        "originalName": "Iron",
+        "contentId": "base:iron"
+      },
+      {
+        "index": 7,
+        "originalName": "Gold",
+        "contentId": "base:gold"
+      },
+      {
+        "index": 8,
+        "originalName": "Wine",
+        "contentId": "base:wine"
+      },
+      {
+        "index": 9,
+        "originalName": "Corn",
+        "contentId": "base:wheat"
+      },
+      {
+        "index": 10,
+        "originalName": "Loaves",
+        "contentId": "base:bread"
+      },
+      {
+        "index": 11,
+        "originalName": "Flour",
+        "contentId": "base:flour"
+      },
+      {
+        "index": 12,
+        "originalName": "Leather",
+        "contentId": "base:leather"
+      },
+      {
+        "index": 13,
+        "originalName": "Sausages",
+        "contentId": "base:sausage"
+      },
+      {
+        "index": 14,
+        "originalName": "Pig",
+        "contentId": "base:pig"
+      },
+      {
+        "index": 15,
+        "originalName": "Skin",
+        "contentId": "base:skin"
+      },
+      {
+        "index": 16,
+        "originalName": "Wooden Shield",
+        "contentId": "base:wooden_shield"
+      },
+      {
+        "index": 17,
+        "originalName": "Long Shield",
+        "contentId": "base:long_shield"
+      },
+      {
+        "index": 18,
+        "originalName": "Leather Armor",
+        "contentId": "base:leather_armor"
+      },
+      {
+        "index": 19,
+        "originalName": "Iron Armament",
+        "contentId": "base:iron_armament"
+      },
+      {
+        "index": 20,
+        "originalName": "Handaxe",
+        "contentId": "base:handaxe"
+      },
+      {
+        "index": 21,
+        "originalName": "Longsword",
+        "contentId": "base:longsword"
+      },
+      {
+        "index": 22,
+        "originalName": "Lance",
+        "contentId": "base:lance"
+      },
+      {
+        "index": 23,
+        "originalName": "Pike",
+        "contentId": "base:pike"
+      },
+      {
+        "index": 24,
+        "originalName": "Longbow",
+        "contentId": "base:longbow"
+      },
+      {
+        "index": 25,
+        "originalName": "Crossbow",
+        "contentId": "base:crossbow"
+      },
+      {
+        "index": 26,
+        "originalName": "Horse",
+        "contentId": "base:horse"
+      },
+      {
+        "index": 27,
+        "originalName": "Fish",
+        "contentId": "base:fish"
+      }
+    ],
+    "lockDecisions": {
+      "status": "待 P-4 锁定",
+      "note": "原版职业/建筑/货物/动作已登记到数据层（#167），但首版纳入/排除/原创替代范围仍由 P-4 按建筑清单锁定；锁定前不得以 25 个单位 / 28 栋建筑宣告首版覆盖完成。",
+      "items": [
+        "首版开放职业清单（14 平民全部或裁剪；8 新增室内职业的核心作业状态机优先级）",
+        "原版 26 栋建筑首版纳入/排除；mint/smelter 原创替代去留与配方链切换（是否改用 Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy）",
+        "兵营产出兵种清单与装备链（9 原版兵种 vs 既有 soldier/archer；多兵种训练入口）",
+        "屋内工作动画 haWork1..5 与烟/旗/火叠加态是否纳入首版帧数（当前资产行仅计 6 视觉态 ×1 帧）",
+        "配方投入产出数量与耗时、建造/解锁顺序、单位攻防/装备数值（当前为占位）"
+      ]
+    }
+  }
 }

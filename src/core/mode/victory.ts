@@ -1,11 +1,9 @@
 /** 胜负判定统一接口（M7-01）：对战与任务共用结束状态写入，评估逻辑按模式分派。 */
 
-import type { GameData } from '../data.ts';
+import { isMilitaryRole, type GameData } from '../data.ts';
 import type { DomainState } from '../domain.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 import { finalizeVictory, type GameModeState, type VictoryOutcome } from './game-mode.ts';
-
-const MILITARY_ROLES: ReadonlySet<string> = new Set(['soldier', 'archer', 'knight']);
 
 export interface VictoryEvaluation {
   readonly outcome: Exclude<VictoryOutcome, 'playing'>;
@@ -28,7 +26,7 @@ function summarizeHand(domain: DomainState, data: GameData): Map<string, HandMil
   >();
   for (const unit of domain.units) {
     const role = data.units.get(unit.unitId)?.role;
-    const military = role !== undefined && MILITARY_ROLES.has(role);
+    const military = isMilitaryRole(role);
     const entry = byHand.get(unit.handId) ?? { aliveUnits: 0, aliveMilitary: 0, deadMilitary: 0 };
     if (unit.status === 'dead') {
       if (military) entry.deadMilitary += 1;

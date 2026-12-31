@@ -39,6 +39,7 @@
 - 新增 `mockups/` 界面 Mockup 基座（固定 1920×1080 画框、状态切换、截图模式、自绘场景占位）与页面：组件样张、游戏内 HUD、建造/施工/生产、仓库/物流/招募/军队、流程页面、官方修改器与通用浮层；通过 `pnpm dev` 的 `/mockups/` 访问，工程与 Mockup 共用同一份 token 与组件样式（Issue #56/#58–#63）。
 - 新增自绘 SVG 图标雪碧图占位 `mockups/shared/icons.svg`，按素材政策登记为 `planned` / `placeholder`（`assets/manifest/assets.json` 与提示词记录）。
 - 新增美术资产机器可读计划表 [docs/plan/asset-plan.json](docs/plan/asset-plan.json) 与生成视图 [docs/plan/assets-inventory.md](docs/plan/assets-inventory.md)（Issue `#161`）：世界/界面两级结构、维度字典（含建筑 6 视觉态与 9 类停工原因、角色动作与代码阶段映射）与命名规则、P0 首批样张明细、114 条计划行的帧数/图集/显存估算、与 `assets.json` 的对账规则，以及字体未落地、mockup 图标不对齐、农民葡萄作业链、建筑状态与渲染层缺口等待确认清单；生成命令 `pnpm run assets:plan`。
+- 内容与核心数据层对齐原版全集（Issue `#167`，关联 `#161`/`#163`）：`src/content` 追加原版 18 种货物 + 葡萄原料、15 栋建筑（原版 26 栋口径）、8 个平民职业与 8 个军事兵种、16 条配方及 zh-CN 文案，保留 `mint`/`smelter`/`weapon`/`soldier`/`archer` 兼容；`core/data.ts` 集中导出 `MILITARY_ROLES`/`SCHOOL_TRAINABLE_ROLES`/`GATHER_GOODS_BY_ROLE` 与判断函数并替换 5 处硬编码角色列表；`asset-plan.json`（v1.2）新增 179 条计划行、原版 13 动作/14 平民/9 兵种/26 建筑/28 货物基线、职业↔建筑作业矩阵、我方原创偏离与 P-4 待锁定清单，`render-asset-plan.mjs` 渲染新章节并重建视图。
 
 ### Changed
 
