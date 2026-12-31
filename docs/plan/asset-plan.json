@@ -4,7 +4,7 @@
   "issue": 161,
   "updated": "2026-12-31",
   "title": "首版美术资产计划表（世界/界面两级结构与维度字典）",
-  "summary": "美术生产路线：Blender 离线 3D 建模 → 风格化渲染 → 2D 精灵图集（AI 仅用于纹理/静态关键图精修，不用于动画帧）；运行时保留 TypeScript + PixiJS。本表是纯计划；assets.json 仍只登记文件已存在的条目。v2.1（2026-12-31，Issue #161；复核修复 #174～#181）：首版范围/原创替代/排除逐项锁定（releaseScope）；动作字典以原版 13 动作类型为基线按职业取子集；建筑首版 6 基础贴图态（damaged 与 haFire 待 #164，不计首版帧数）+ 屋内工作叠加（haWork1..5）+ 旗/烟叠加；重算 232 条计划行 / 6556 帧。",
+  "summary": "美术生产路线：Blender 离线 3D 建模 → 风格化渲染 → 2D 精灵图集（AI 仅用于纹理/静态关键图精修，不用于动画帧）；运行时保留 TypeScript + PixiJS。本表是纯计划；assets.json 仍只登记文件已存在的条目。v2.1（2026-12-31，Issue #161；复核修复 #174～#181）：首版范围/原创替代/排除逐项锁定（releaseScope）；动作字典以原版 13 动作类型为基线按职业取子集；建筑首版 6 基础贴图态（damaged 与 haFire 经 #164 决定为后续范围、首版不产出不计帧）+ 屋内工作叠加（haWork1..5）+ 旗/烟叠加；重算 232 条计划行 / 6556 帧。",
   "source": {
     "contentFiles": [
       "src/content/terrain.ts",
@@ -57,7 +57,7 @@
         "id": "buildings",
         "level": "world",
         "label": "建筑",
-        "scope": "28 类内容键（原版 26 栋口径 + 我方 mint/smelter 原创设计）；固定朝向；6 个首版基础贴图态（constructing 拆 hbsWood/hbsStone；damaged/haFire 待 #164、不产出不计帧）+ 屋内工作叠加（haWork1..5 所需子集）+ 附加叠加（旗/烟）"
+        "scope": "28 类内容键（原版 26 栋口径 + 我方 mint/smelter 原创设计）；固定朝向；6 个首版基础贴图态（constructing 拆 hbsWood/hbsStone；damaged/haFire 经 #164 决定为后续范围、首版不产出不计帧）+ 屋内工作叠加（haWork1..5 所需子集）+ 附加叠加（旗/烟）"
       },
       {
         "id": "characters",
@@ -123,22 +123,22 @@
       {
         "id": "RS-04",
         "topic": "建筑动画计帧",
-        "decision": "计入首版：基底 6 贴图态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled，512×512×1）、屋内工作叠加（haWork1..5 所需子集，每子动作 4 帧、256×256）、附加叠加（旗杆 1 帧+旗 4 帧+烟 4 帧〔仅 9 栋烟囱/炉火建筑〕，256×256）；haIdle 不单列（由旗/烟循环承载）；施工阶段 hbsWood/hbsStone 映射为 constructing_wood/constructing_stone（progress 前半/后半）。damaged（损毁）与 haFire（火 8 帧）与 #164 联动，因 core 无 damaged 状态，首版不产出、不计帧（待 #164 决策，若纳入需加回 28 状态帧 + 224 火帧并重算）。",
-        "reason": "原版房屋动画是运转可读性的核心；叠加层独立成行避免整栋 512×512 重绘导致显存爆炸；6 语义态与 9 停工图标为我方设计，原版以 hstEmpty/hstIdle/hstWork + ha* 叠加表达；damaged/haFire 在 #164 未拍板前不预分配美术量（#175）。",
+        "decision": "计入首版：基底 6 贴图态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled，512×512×1）、屋内工作叠加（haWork1..5 所需子集，每子动作 4 帧、256×256）、附加叠加（旗杆 1 帧+旗 4 帧+烟 4 帧〔仅 9 栋烟囱/炉火建筑〕，256×256）；haIdle 不单列（由旗/烟循环承载）；施工阶段 hbsWood/hbsStone 映射为 constructing_wood/constructing_stone（progress 前半/后半）。damaged（损毁）与 haFire（火 8 帧）已由 #164 决定列为后续范围：core 无 damaged 状态与修复/废弃规则，首版不产出、不计帧；若后续纳入需先补 core 状态/规则并加回 28 状态帧 + 224 火帧重算。",
+        "reason": "原版房屋动画是运转可读性的核心；叠加层独立成行避免整栋 512×512 重绘导致显存爆炸；6 语义态与 9 停工图标为我方设计，原版以 hstEmpty/hstIdle/hstWork + ha* 叠加表达；damaged/haFire 已由 #164 决定列为后续范围、不预分配首版美术量（#175/#164）。",
         "issue": "#161、#164、F-18、F-19"
       },
       {
         "id": "RS-05",
         "topic": "首版货物与图标",
         "decision": "原版 28 货物全部纳入首版（世界精灵 + UI 图标双输出）；我方原创 base:weapon 与 base:grapes 保留兼容；9 类停工原因图标与 28 建筑 role 图标随表纳入。",
-        "reason": "#167 已登记 30 货物；mockup 图标对齐归 #165。",
+        "reason": "#167 已登记 30 货物；mockup 图标对齐已随 #165 完成。",
         "issue": "#161、#165、#167"
       },
       {
         "id": "RS-06",
         "topic": "数值与耗时（未锁定，不阻塞资产计划）",
-        "decision": "配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期、资源点采集/生长数值（F-14）、兵种装备外观与轮廓（F-12）、样张帧尺寸/锚点/挂点校准（F-19/F-20）以及 #164 损毁/火叠加决策仍待 P-4（M0-01）或样张评审锁定，均显式列于 lockDecisions.items。",
-        "reason": "属数值/平衡、样张校准与 #164 决策范围，不影响已锁定的资产条目与动作/建筑首版维度清单。",
+        "decision": "配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期、资源点采集/生长数值（F-14）、兵种装备外观与轮廓（F-12）、样张帧尺寸/锚点/挂点校准（F-19/F-20）以及 #164 损毁/火叠加已决定列为后续范围、不再阻塞首版；其余项仍待 P-4（M0-01）或样张评审锁定，均显式列于 lockDecisions.items。",
+        "reason": "属数值/平衡、样张校准范围（#164 已决定列为后续范围），不影响已锁定的资产条目与动作/建筑首版维度清单。",
         "issue": "P-4、M0-01、F-03、F-19"
       },
       {
@@ -1422,7 +1422,7 @@
           "complete"
         ],
         "originalMapping": "hbsDone + hstIdle / hstWork（+ haWork* 叠加）",
-        "designNote": "原版运行态映射；屋内工作/旗/烟为叠加层行（haFire 随 damaged 待 #164）",
+        "designNote": "原版运行态映射；屋内工作/旗/烟为叠加层行（haFire 随 damaged 经 #164 列为后续范围（首版不计帧））",
         "firstRelease": true
       },
       {
@@ -1442,7 +1442,7 @@
         "codeStatus": null,
         "spriteStates": [],
         "originalMapping": "原版无静态损毁态：haFire1..8 叠加表现受损（haFire 随 damaged 一并不进入首版帧数）",
-        "designNote": "我方设计；core 无 damaged 状态；待 #164 决策（F-10/F-18）",
+        "designNote": "我方设计；#164 已决定首版不纳入、列为后续范围；core 无 damaged 状态（F-10/F-18）",
         "firstRelease": false
       }
     ],
@@ -1515,7 +1515,7 @@
     "priorityPhases": {
       "P0": {
         "label": "首批样张",
-        "note": "1 栋建筑全状态（仓库 6 基础贴图态 + 旗叠加 5 帧；damaged/haFire 待 #164 不计帧）、道路自动拼接全集（含施工中）、搬运工与建筑工（按 v2.1 动作集 30/32 帧每方向）、5 个货物图标、菜单与文字样式；评审通过后进入量产"
+        "note": "1 栋建筑全状态（仓库 6 基础贴图态 + 旗叠加 5 帧；damaged/haFire 经 #164 决定为后续范围、首版不计帧）、道路自动拼接全集（含施工中）、搬运工与建筑工（按 v2.1 动作集 30/32 帧每方向）、5 个货物图标、菜单与文字样式；评审通过后进入量产"
       },
       "P1": {
         "label": "首版量产",
@@ -2894,13 +2894,13 @@
         },
         {
           "topic": "建筑屋内工作动画/旗/烟是否计帧（damaged/haFire 延后）",
-          "decision": "首版基底 6 态 + 屋内工作叠加 + 旗/烟叠加计入帧数；damaged 与 haFire 待 #164，不产出不计帧（RS-04、F-10、F-18）"
+          "decision": "首版基底 6 态 + 屋内工作叠加 + 旗/烟叠加计入帧数；damaged 与 haFire 经 #164 决定列为后续范围，首版不产出、不计帧（RS-04、F-10、F-18）"
         }
       ],
       "items": [
         "数值/耗时（P-4 / M0-01）：配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例、金币链数值（F-03）、资源点采集/生长数值（F-14）；兵种装备外观与轮廓的 P-4 确认（F-12）",
         "样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
-        "#164 建筑损毁/火叠加（F-10/F-18 延后项）：damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）首版不产出、不计首版帧数；若 #164 决定纳入，需先补 core damaged 状态/规则并重算总帧数与显存",
+        "#164 建筑损毁/火叠加（F-10/F-18）：已决定首版不纳入、列为后续范围——damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）不产出、不计首版帧数；若后续纳入，需先补 core damaged 状态/规则并重算总帧数与显存；9 类 StallReason 与文档/图标已对齐（#164/#165）",
         "#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：8 个新增平民的到岗/屋内动画/专用任务、播种—收割周期、矿洞模型、渔夫/葡萄/鱼获取链、兵营 9 兵种换装链与装备外观；不影响已锁定的资产条目范围",
         "关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue #162）、#165 mockup 图标对齐（F-02 已于 #165 解决）、地形范围（F-11，见 #163 与内容扩展）；#166 字体已于 F-01 解决",
         "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行"
@@ -4012,7 +4012,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4049,7 +4049,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4084,7 +4084,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4120,7 +4120,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4158,7 +4158,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4191,7 +4191,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4224,7 +4224,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4261,7 +4261,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4298,7 +4298,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4336,7 +4336,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4375,7 +4375,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4413,7 +4413,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4446,7 +4446,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4482,7 +4482,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4521,7 +4521,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4558,7 +4558,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4595,7 +4595,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4628,7 +4628,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4666,7 +4666,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4705,7 +4705,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4742,7 +4742,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4778,7 +4778,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4813,7 +4813,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4852,7 +4852,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4889,7 +4889,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4927,7 +4927,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -4963,7 +4963,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     },
     {
@@ -5000,7 +5000,7 @@
       "deferredFrames": {
         "damaged": 1,
         "fire": 8,
-        "note": "待 #164 决策，首版不产出、不计帧"
+        "note": "后续范围（#164 已决定首版不产出、不计帧）"
       }
     }
   ],
@@ -5762,7 +5762,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=warehouse，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=warehouse，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -5808,10 +5808,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-sawmill",
@@ -5871,7 +5870,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-sawmill-work；附加叠加 building-sawmill-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=sawmill，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-sawmill-work；附加叠加 building-sawmill-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=sawmill，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -5957,10 +5956,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-mill",
@@ -6020,7 +6018,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-mill-work；附加叠加 building-mill-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=mill，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-mill-work；附加叠加 building-mill-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=mill，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6104,10 +6102,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-bakery",
@@ -6167,7 +6164,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-bakery-work；附加叠加 building-bakery-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=bakery，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-bakery-work；附加叠加 building-bakery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=bakery，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6253,10 +6250,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-mint",
@@ -6317,7 +6313,7 @@
         "待样张校准",
         "待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03）"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-mint-work；附加叠加 building-mint-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-mint-work；附加叠加 building-mint-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6405,10 +6401,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-woodcutter",
@@ -6468,7 +6463,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-woodcutter-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=woodcutter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-woodcutter-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=woodcutter，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6514,10 +6509,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-farm",
@@ -6577,7 +6571,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=farm，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=farm，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6623,10 +6617,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-quarry",
@@ -6686,7 +6679,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-quarry-work；附加叠加 building-quarry-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=quarry，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-quarry-work；附加叠加 building-quarry-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=quarry，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6772,10 +6765,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-gold-mine",
@@ -6835,7 +6827,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-gold-mine-work；附加叠加 building-gold-mine-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=gold_mine，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-gold-mine-work；附加叠加 building-gold-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=gold_mine，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6921,10 +6913,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-school",
@@ -6984,7 +6975,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-school-work；附加叠加 building-school-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=school，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-school-work；附加叠加 building-school-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=school，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7071,10 +7062,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-smelter",
@@ -7135,7 +7125,7 @@
         "待样张校准",
         "待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03）"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-smelter-work；附加叠加 building-smelter-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-smelter-work；附加叠加 building-smelter-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7224,10 +7214,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-barracks",
@@ -7288,7 +7277,7 @@
         "待样张校准",
         "待确认：训练/换装动画为我方设计模板（#163）"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-barracks-work；附加叠加 building-barracks-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=barracks，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-barracks-work；附加叠加 building-barracks-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=barracks，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7374,10 +7363,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-canteen",
@@ -7437,7 +7425,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-canteen-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=canteen，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-canteen-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=canteen，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7484,10 +7472,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "unit-carrier",
@@ -10844,7 +10831,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-iron-smithy-work；附加叠加 building-iron-smithy-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=iron_smithy，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-iron-smithy-work；附加叠加 building-iron-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=iron_smithy，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -10930,10 +10917,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-weapon-smithy",
@@ -10994,7 +10980,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-weapon-smithy-work；附加叠加 building-weapon-smithy-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=weapon_smithy，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-weapon-smithy-work；附加叠加 building-weapon-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=weapon_smithy，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11083,10 +11069,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-coal-mine",
@@ -11147,7 +11132,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-coal-mine-work；附加叠加 building-coal-mine-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=coal_mine，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-coal-mine-work；附加叠加 building-coal-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=coal_mine，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11233,10 +11218,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-iron-mine",
@@ -11297,7 +11281,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-iron-mine-work；附加叠加 building-iron-mine-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=iron_mine，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-iron-mine-work；附加叠加 building-iron-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=iron_mine，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11383,10 +11367,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-fisherman-hut",
@@ -11447,7 +11430,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 无；附加叠加 building-fisherman-hut-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=fisherman_hut，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-fisherman-hut-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=fisherman_hut，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11493,10 +11476,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-armor-smithy",
@@ -11557,7 +11539,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-armor-smithy-work；附加叠加 building-armor-smithy-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=armor_smithy，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-armor-smithy-work；附加叠加 building-armor-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=armor_smithy，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11645,10 +11627,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-stables",
@@ -11709,7 +11690,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-stables-work；附加叠加 building-stables-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=stables，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-stables-work；附加叠加 building-stables-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=stables，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11797,10 +11778,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-metallurgist-shop",
@@ -11861,7 +11841,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-metallurgist-shop-work；附加叠加 building-metallurgist-shop-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=metallurgist_shop，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-metallurgist-shop-work；附加叠加 building-metallurgist-shop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=metallurgist_shop，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11948,10 +11928,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-swine-farm",
@@ -12012,7 +11991,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-swine-farm-work；附加叠加 building-swine-farm-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=swine_farm，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-swine-farm-work；附加叠加 building-swine-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=swine_farm，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12097,10 +12076,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-watchtower",
@@ -12161,7 +12139,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-watchtower-work；附加叠加 building-watchtower-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=watchtower，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-watchtower-work；附加叠加 building-watchtower-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=watchtower，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12245,10 +12223,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-weapons-workshop",
@@ -12309,7 +12286,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-weapons-workshop-work；附加叠加 building-weapons-workshop-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=weapons_workshop，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-weapons-workshop-work；附加叠加 building-weapons-workshop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=weapons_workshop，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12397,10 +12374,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-armory-workshop",
@@ -12461,7 +12437,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-armory-workshop-work；附加叠加 building-armory-workshop-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=armory_workshop，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-armory-workshop-work；附加叠加 building-armory-workshop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=armory_workshop，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12547,10 +12523,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-butchery",
@@ -12611,7 +12586,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-butchery-work；附加叠加 building-butchery-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=butchery，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-butchery-work；附加叠加 building-butchery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=butchery，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12699,10 +12674,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07） + haSmoke（4 帧循环；烟囱/炉火建筑）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-tannery",
@@ -12763,7 +12737,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-tannery-work；附加叠加 building-tannery-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=tannery，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-tannery-work；附加叠加 building-tannery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=tannery，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12848,10 +12822,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "building-vineyard",
@@ -12912,7 +12885,7 @@
         "待样张校准",
         "待确认：核心配方/工人/屋内动画行为待 #163"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 待 #164 首版不产出、不计帧）；屋内工作叠加 building-vineyard-work；附加叠加 building-vineyard-fx（旗/烟；haFire 随 damaged 待 #164，不计首版帧数）；占地 2×2，role=vineyard，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-vineyard-work；附加叠加 building-vineyard-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=vineyard，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12998,10 +12971,9 @@
       "overlayType": "fx",
       "pending": [
         "待样张校准",
-        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）",
-        "待 #164 损毁/火叠加决策（首版不计帧）"
+        "待确认：叠加层帧尺寸/帧数为本计划估算（F-19）"
       ],
-      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图随 #164 待决策，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
+      "notes": "haFlagpole（1 帧）+ haFlag（4 帧循环；队伍色经调色板替换，不按 4 阵营重复绘制，F-07）；haFire（8 帧）与 damaged 贴图经 #164 决定列为后续范围，首版不产出、不计帧；haIdle 不单列（由旗/烟循环承载）；叠加在对应建筑状态之上；待样张校准"
     },
     {
       "id": "unit-stonemason",
@@ -15448,8 +15420,8 @@
     {
       "id": "F-10",
       "title": "建筑状态与停工原因映射（core / 文档 / 资产表）",
-      "status": "待确认（damaged 首版不产出、不计帧；#164 跟踪）",
-      "detail": "core domain.ts 的 BuildingStatus 为 foundation/waiting_materials/constructing/complete/stalled 共 5 值，生产/食堂/兵营停工以 complete + stallReason 非空表达；v2.1 首版建筑基础贴图态为 6 个（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，按 progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽）。damaged（损毁）与 haFire 火叠加因 core 无 damaged 状态/触发与修复规则，按 #164 未决前首版不产出、不计帧（已写入 releaseScope RS-04 与 lockDecisions.items；若 #164 纳入需重算）。core StallReason 9 值，ART_DIRECTION/UX_CONTROLS 只列 6 类，本表已补全 9 个状态图标并记录 F-02/F-10（#164）。"
+      "status": "已解决（#164：首版 6 基础贴图态 + 9 类停工原因与图标对齐；damaged/haFire 后续范围）",
+      "detail": "Issue #164 已决策并同步：首版建筑状态与贴图态为 6 个基础态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled；constructing 按 progress 前半/后半拆 hbsWood/hbsStone；waiting_materials/stalled 为我方语义槽），core 以 stalled 或 complete + stallReason 表达停工；核心 BuildingStatus 保持 5 值，不加入 damaged，受损/废弃与 haFire 列为后续范围（首版不产出、不计帧；若后续纳入需补核心状态/规则并重算 +28 状态帧 +224 火帧）。9 类 StallReason 已写入 docs/ART_DIRECTION.md、docs/design/systems/construction.md 与 docs/UX_CONTROLS.md §3.1，并全部由 mockups/shared/icons.svg 的 icon-status-* 覆盖（#165 落地）。"
     },
     {
       "id": "F-11",
@@ -15496,8 +15468,8 @@
     {
       "id": "F-18",
       "title": "建筑屋内工作动画与叠加态计帧（A5）",
-      "status": "已确认（v2.1：首版 6 贴图态 + 屋内工作/旗/烟叠加计入帧数；damaged/haFire 待 #164）",
-      "detail": "v2.1 首版建筑基底 6 贴图态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled；constructing 按原版拆 hbsWood→hbsStone；waiting_materials/stalled 为我方设计语义槽）；damaged（损毁）与 haFire（火 8 帧）按 #164 未决前首版不产出、不计帧（已写入 releaseScope RS-04 与 lockDecisions.items；若纳入需补 core 状态并加回 28 状态帧 + 224 火帧）。屋内工作动画为独立叠加行 building-<slug>-work（haWork1..5 所需子集，每子动作 4 帧、256×256）；附加动画为叠加行 building-<slug>-fx（旗杆 1 帧 + 旗 4 帧；9 栋烟囱/炉火建筑加烟 4 帧）；haIdle 不单列（由旗/烟循环承载）；mint/smelter/barracks 屋内动画为我方设计模板。建筑族合计：基底 168 帧 + 屋内工作叠加 292 帧 + 附加叠加（旗/烟）176 帧 = 636 帧（基底 512×512，叠加 256×256）。"
+      "status": "已确认（v2.1 + #164：首版 6 贴图态 + 屋内工作/旗/烟叠加；damaged/haFire 后续范围不计帧）",
+      "detail": "v2.1 首版建筑基底 6 贴图态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled；constructing 按原版拆 hbsWood→hbsStone；waiting_materials/stalled 为我方设计语义槽）；damaged（损毁）与 haFire（火 8 帧）经 #164 决定首版不产出、不计帧（已写入 releaseScope RS-04 与 lockDecisions.items；若纳入需补 core 状态并加回 28 状态帧 + 224 火帧）。屋内工作动画为独立叠加行 building-<slug>-work（haWork1..5 所需子集，每子动作 4 帧、256×256）；附加动画为叠加行 building-<slug>-fx（旗杆 1 帧 + 旗 4 帧；9 栋烟囱/炉火建筑加烟 4 帧）；haIdle 不单列（由旗/烟循环承载）；mint/smelter/barracks 屋内动画为我方设计模板。建筑族合计：基底 168 帧 + 屋内工作叠加 292 帧 + 附加叠加（旗/烟）176 帧 = 636 帧（基底 512×512，叠加 256×256）。"
     },
     {
       "id": "F-19",
