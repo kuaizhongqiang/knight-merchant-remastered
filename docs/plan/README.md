@@ -1,7 +1,7 @@
 # 实时开发计划总览
 
-> 状态：实时跟踪 · 版本：v0.6 · 更新：2026-12-31
-> 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 权威依据：[路线图](../ROADMAP.md)、[游戏概念](../GAME_CONCEPT.md)、[架构](../ARCHITECTURE.md)
+> 状态：实时跟踪 · 版本：v0.7 · 更新：2026-12-31
+> 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51`、Issue `#161` · 权威依据：[路线图](../ROADMAP.md)、[游戏概念](../GAME_CONCEPT.md)、[架构](../ARCHITECTURE.md)
 > 更新规则：每个相关 PR 同步状态、证据与阻塞；仅记录已核实事实，未查证写“未知/待验证”，不预填未实测数值。
 
 本目录是三阶段路线的**执行与状态层**，与静态基线文档分工：[ROADMAP](../ROADMAP.md) 定方向与退出标准，本目录与 [系统规格](../design/systems/) 记录工作包、规则状态、资产状态、验收证据和开放问题。
@@ -42,7 +42,8 @@
 - [versus-mode.md](../design/systems/versus-mode.md) · [mission-mode.md](../design/systems/mission-mode.md) · [cheat-console.md](../design/systems/cheat-console.md)
 
 **资产与制作执行**
-- [assets-inventory.md](assets-inventory.md) — 首版资产逐件清单与状态
+- [asset-plan.json](asset-plan.json) — 首版美术资产机器可读计划表（世界/界面两级结构、维度字典、帧数/图集/显存估算的单一真源）
+- [assets-inventory.md](assets-inventory.md) — 由 `asset-plan.json` 生成的首版资产逐件清单与计划视图（P0 明细、全量骨架、对账规则与发现清单）
 - [art-pipeline.md](art-pipeline.md) — 资产必经工序执行手册
 
 **验证与开放问题**

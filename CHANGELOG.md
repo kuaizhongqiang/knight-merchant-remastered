@@ -38,6 +38,7 @@
 - 新增共享样式底座 `src/styles/token.css`、`base.css`、`components.css`、`app.css`、`index.css`；现有工程起始页迁移到统一 token 与共享 CSS，并新增 `tests/unit/style-tokens.test.ts` 守卫（锁定 1920×1080 画布，禁止 token 之外的颜色/字体硬编码）（Issue #54–#57）。
 - 新增 `mockups/` 界面 Mockup 基座（固定 1920×1080 画框、状态切换、截图模式、自绘场景占位）与页面：组件样张、游戏内 HUD、建造/施工/生产、仓库/物流/招募/军队、流程页面、官方修改器与通用浮层；通过 `pnpm dev` 的 `/mockups/` 访问，工程与 Mockup 共用同一份 token 与组件样式（Issue #56/#58–#63）。
 - 新增自绘 SVG 图标雪碧图占位 `mockups/shared/icons.svg`，按素材政策登记为 `planned` / `placeholder`（`assets/manifest/assets.json` 与提示词记录）。
+- 新增美术资产机器可读计划表 [docs/plan/asset-plan.json](docs/plan/asset-plan.json) 与生成视图 [docs/plan/assets-inventory.md](docs/plan/assets-inventory.md)（Issue `#161`）：世界/界面两级结构、维度字典与命名规则、P0 首批样张明细、111 条计划行的帧数/图集/显存估算、与 `assets.json` 的对账规则，以及字体未落地与 mockup 图标不对齐等待确认清单；生成命令 `pnpm run assets:plan`。
 
 ### Changed
 
