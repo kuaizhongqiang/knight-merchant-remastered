@@ -55,6 +55,24 @@ export const RECIPES: readonly RecipeDef[] = [
     outputs: [{ goodId: 'base:gold', quantity: 1 }],
     ticks: 10,
   },
+  {
+    id: 'base:iron_recipe',
+    family: 'recipes',
+    nameKey: 'content.recipe.iron_recipe',
+    buildingId: 'base:smelter',
+    inputs: [{ goodId: 'base:iron_ore', quantity: 1 }],
+    outputs: [{ goodId: 'base:iron', quantity: 1 }],
+    ticks: 10,
+  },
+  {
+    id: 'base:weapon_recipe',
+    family: 'recipes',
+    nameKey: 'content.recipe.weapon_recipe',
+    buildingId: 'base:smelter',
+    inputs: [{ goodId: 'base:iron', quantity: 1 }],
+    outputs: [{ goodId: 'base:weapon', quantity: 1 }],
+    ticks: 10,
+  },
 ];
 
 export function getRecipe(id: ContentId): RecipeDef | undefined {

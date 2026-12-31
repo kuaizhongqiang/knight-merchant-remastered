@@ -13,6 +13,8 @@ export interface Demand {
   readonly target: string;
   readonly destination: GridPoint;
   readonly remaining: number;
+  /** 建筑类需求的送达目标实体 ID（食堂补货/生产输入/工地）；军队送粮为 0。 */
+  readonly buildingId?: number;
 }
 
 const DEMAND_PRIORITY: Readonly<Record<DemandKind, number>> = {

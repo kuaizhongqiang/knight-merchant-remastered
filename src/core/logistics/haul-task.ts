@@ -3,7 +3,7 @@
 import type { ContentId } from '../../contracts/ids.ts';
 import type { HandId } from '../../contracts/world.ts';
 import type { GameData } from '../data.ts';
-import type { GridPoint, UnitState, UnitTask } from '../domain.ts';
+import type { BuildingState, GridPoint, UnitState, UnitTask } from '../domain.ts';
 import { addGoods, removeGoods } from '../inventory/inventory.ts';
 import { warehouseCapacity } from '../inventory/warehouse.ts';
 import { findRoadPath } from '../units/pathfinding.ts';
@@ -18,6 +18,19 @@ export interface HaulRequest {
   readonly destination: GridPoint;
   readonly handId: HandId;
   readonly reservationId?: string;
+  readonly targetBuildingId?: number;
+}
+
+function replaceBuilding(world: WorldState, building: BuildingState): WorldState {
+  const domain = world.domain;
+  if (domain === undefined) return world;
+  return {
+    ...world,
+    domain: {
+      ...domain,
+      buildings: domain.buildings.map((item) => (item.id === building.id ? building : item)),
+    },
+  };
 }
 
 function samePoint(a: GridPoint, b: GridPoint): boolean {
@@ -114,7 +127,7 @@ export function assignHaulTask(
       quantity: 1,
       origin: request.source,
       destination: request.destination,
-      targetId: 0,
+      targetId: request.targetBuildingId ?? 0,
       reservationId: request.reservationId ?? null,
     },
   });
@@ -186,6 +199,7 @@ export function advanceHaulTask(
       ...moved.unit,
       carriedGood: task.goodId,
       carriedQuantity: 1,
+      status: 'hauling',
       path: returnPath,
       pathIndex: 0,
       waitTicks: 0,
@@ -196,13 +210,53 @@ export function advanceHaulTask(
 
   if (task.phase === 'to_destination') {
     if (unit.carriedGood !== task.goodId || unit.carriedQuantity !== 1) return world;
-    const added = addGoods(world, unit.handId, task.goodId, 1, warehouseCapacity());
-    if (added.reason !== null) {
+    const targetBuilding =
+      task.targetId > 0
+        ? world.domain?.buildings.find((building) => building.id === task.targetId)
+        : undefined;
+    let deliveredWorld = world;
+    let failure: string | null = null;
+    if (targetBuilding !== undefined) {
+      const info = data.buildings.get(targetBuilding.buildingId);
+      if (info?.role === 'canteen') {
+        if (targetBuilding.foodStock >= targetBuilding.foodCapacity) {
+          failure = 'warehouse_full';
+        } else {
+          deliveredWorld = replaceBuilding(world, {
+            ...targetBuilding,
+            foodStock: targetBuilding.foodStock + 1,
+          });
+        }
+      } else if (targetBuilding.status !== 'complete') {
+        const delivered = [...targetBuilding.delivered];
+        const index = delivered.findIndex((item) => item.goodId === task.goodId);
+        if (index >= 0) {
+          delivered[index] = { ...delivered[index]!, quantity: delivered[index]!.quantity + 1 };
+        } else {
+          delivered.push({ goodId: task.goodId, quantity: 1 });
+        }
+        deliveredWorld = replaceBuilding(world, { ...targetBuilding, delivered });
+      } else {
+        const inputStock = [...targetBuilding.inputStock];
+        const index = inputStock.findIndex((item) => item.goodId === task.goodId);
+        if (index >= 0) {
+          inputStock[index] = { ...inputStock[index]!, quantity: inputStock[index]!.quantity + 1 };
+        } else {
+          inputStock.push({ goodId: task.goodId, quantity: 1 });
+        }
+        deliveredWorld = replaceBuilding(world, { ...targetBuilding, inputStock });
+      }
+    } else {
+      const added = addGoods(world, unit.handId, task.goodId, 1, warehouseCapacity());
+      if (added.reason !== null) failure = added.reason;
+      else deliveredWorld = added.world;
+    }
+    if (failure !== null) {
       context?.events.push({
         tick: context.tick,
         type: 'world_notice',
-        code: added.reason,
-        messageKey: `alert.${added.reason}`,
+        code: failure,
+        messageKey: `alert.${failure}`,
         handId: unit.handId,
       });
       return replaceUnit(world, moved.unit);
@@ -221,7 +275,10 @@ export function advanceHaulTask(
       messageKey: 'alert.haul_completed',
       handId: unit.handId,
     });
-    return replaceUnit(releaseReservation(added.world, task.reservationId, 'fulfilled'), delivered);
+    return replaceUnit(
+      releaseReservation(deliveredWorld, task.reservationId, 'fulfilled'),
+      delivered,
+    );
   }
   return world;
 }

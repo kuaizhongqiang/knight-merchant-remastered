@@ -48,6 +48,8 @@ export interface CrowdResolution {
   readonly sidestep: boolean;
   /** 是否已改道。 */
   readonly rerouted: boolean;
+  /** 迎面相遇无法改道时需与之交换位置的对方单位 ID（侧身后通过）。 */
+  readonly swapWith?: number;
 }
 
 /** 处理单步前的拥堵：迎面相遇加 10 tick 并尝试改道；静止占位则等待或改道。 */
@@ -64,6 +66,10 @@ export function resolveCrowdBeforeMove(world: WorldState, unit: UnitState): Crow
   if (domain === undefined || index >= unit.path.length) {
     return { world, unit, blocked: false, sidestep: false, rerouted: false };
   }
+  // 侧身延迟进行中（含延迟结束但尚未迈出下一步）：不再重复叠加惩罚，防止原地活锁。
+  if (unit.sidestepPending === true) {
+    return { world, unit, blocked: false, sidestep: false, rerouted: false };
+  }
   const next = unit.path[index]!;
   const target = unit.path[unit.path.length - 1]!;
   // 到达目标格视为可进入（送达/抵达不被占用格阻断）。
@@ -74,12 +80,17 @@ export function resolveCrowdBeforeMove(world: WorldState, unit: UnitState): Crow
   if (occupants.length === 0) {
     return { world, unit, blocked: false, sidestep: false, rerouted: false };
   }
+  // 已处于侧身延迟中的单位不再叠加惩罚，等待 stepMovement 自然推进。
+  if (unit.waitTicks < 0) {
+    return { world, unit, blocked: false, sidestep: false, rerouted: false };
+  }
   const occupied = new Set(occupants.map((other) => `${other.x}:${other.y}`));
   const alternate = findRoadPathAvoiding(domain.roads, { x: unit.x, y: unit.y }, target, occupied);
-  const headOn = occupants.some((other) => {
+  const headOnUnit = occupants.find((other) => {
     const otherNext = nextPointOf(other);
     return otherNext !== undefined && otherNext.x === unit.x && otherNext.y === unit.y;
   });
+  const headOn = headOnUnit !== undefined;
   const alternateNext = alternate?.[1];
   const usefulAlternate =
     alternate !== null &&
@@ -91,6 +102,7 @@ export function resolveCrowdBeforeMove(world: WorldState, unit: UnitState): Crow
       path: alternate,
       pathIndex: 1,
       waitTicks: headOn ? unit.waitTicks - CROWD_SIDESTEP_TICKS : unit.waitTicks,
+      ...(headOn ? { sidestepPending: true } : {}),
     };
     return { world, unit: rerouted, blocked: false, sidestep: headOn, rerouted: true };
   }
@@ -98,8 +110,16 @@ export function resolveCrowdBeforeMove(world: WorldState, unit: UnitState): Crow
     const waiting: UnitState = {
       ...unit,
       waitTicks: unit.waitTicks - CROWD_SIDESTEP_TICKS,
+      sidestepPending: true,
     };
-    return { world, unit: waiting, blocked: false, sidestep: true, rerouted: false };
+    return {
+      world,
+      unit: waiting,
+      blocked: false,
+      sidestep: true,
+      rerouted: false,
+      ...(headOnUnit !== undefined ? { swapWith: headOnUnit.id } : {}),
+    };
   }
   return { world, unit, blocked: true, sidestep: false, rerouted: false };
 }

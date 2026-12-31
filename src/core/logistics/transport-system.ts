@@ -6,11 +6,10 @@ import type { HandId } from '../../contracts/world.ts';
 import type { GameData } from '../data.ts';
 import type { BuildingState, GridPoint } from '../domain.ts';
 import { entranceRoadCells } from '../buildings/entrance.ts';
-import { remainingMaterials } from '../construction/material-reservation.ts';
 import { assignHaulTask, type HaulRequest } from './haul-task.ts';
 import { warehouseCapacity } from '../inventory/warehouse.ts';
 import { getStockQuantity } from '../inventory/inventory.ts';
-import { getRecipeForBuilding, stockQuantity } from '../production/recipe-runner.ts';
+import { distributePendingDemands } from './distribution.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 
 function completeWarehouses(
@@ -32,10 +31,6 @@ function warehousePoint(world: WorldState, handId: HandId, data: GameData): Grid
     if (roads.length > 0) return roads[0]!;
   }
   return null;
-}
-
-function buildingPoint(world: WorldState, building: BuildingState): GridPoint | null {
-  return entranceRoadCells(world, building)[0] ?? null;
 }
 
 function idleCarrier(world: WorldState, handId: HandId, data: GameData): number | null {
@@ -67,7 +62,9 @@ function createReservationRecord(
     quantity: 1,
     handId,
     source: `road:${source.x}:${source.y}`,
-    target: `${targetKind}:${destination.x}:${destination.y}`,
+    target: targetKind.startsWith('army_food:')
+      ? targetKind
+      : `${targetKind}:${destination.x}:${destination.y}`,
     status: 'reserved',
     createdTick: 0,
   };
@@ -104,6 +101,7 @@ export function dispatchHaulTo(
   data: GameData,
   targetKind = 'road',
   unitId?: number,
+  targetBuildingId = 0,
 ): DispatchedHaul {
   const domain = world.domain;
   if (domain === undefined)
@@ -125,6 +123,7 @@ export function dispatchHaulTo(
     destination,
     handId,
     reservationId: reserved.reservation.id,
+    ...(targetBuildingId > 0 ? { targetBuildingId } : {}),
   };
   const assigned = assignHaulTask(reserved.world, carrier, request);
   if (assigned === reserved.world) {
@@ -134,71 +133,9 @@ export function dispatchHaulTo(
   return { world: assigned, unitId: carrier, reservationId: reserved.reservation.id, reason: null };
 }
 
-/** 自动补货：为工地待料与生产建筑输入缺口派发搬运任务。 */
+/** 自动补货：按优先级为工地待料、生产输入与食堂补货派发搬运任务（委托 distribution）。 */
 export function dispatchNeededHauls(world: WorldState, data: GameData): WorldState {
-  const domain = world.domain;
-  if (domain === undefined) return world;
-  let next = world;
-  const buildingIds = domain.buildings.map((building) => building.id).sort((a, b) => a - b);
-  for (const id of buildingIds) {
-    const building = next.domain?.buildings.find((item) => item.id === id);
-    if (building === undefined || building.status === 'complete') continue;
-    const destination = buildingPoint(next, building);
-    if (destination === null) continue;
-    for (const need of remainingMaterials(building, data)) {
-      const alreadyReserved = (next.domain?.reservations ?? []).some(
-        (reservation) =>
-          reservation.status === 'reserved' &&
-          reservation.goodId === need.goodId &&
-          reservation.target === `road:${destination.x}:${destination.y}`,
-      );
-      if (alreadyReserved) continue;
-      const dispatched = dispatchHaulTo(
-        next,
-        building.handId,
-        need.goodId,
-        destination,
-        data,
-        'road',
-      );
-      if (dispatched.reason === null) next = dispatched.world;
-    }
-  }
-  const productionIds = (next.domain?.buildings ?? [])
-    .filter((building) => building.status === 'complete')
-    .map((building) => building.id)
-    .sort((a, b) => a - b);
-  for (const id of productionIds) {
-    const building = next.domain?.buildings.find((item) => item.id === id);
-    if (building === undefined) continue;
-    const recipe = getRecipeForBuilding(building, data);
-    if (recipe === undefined) continue;
-    const destination = buildingPoint(next, building);
-    if (destination === null) continue;
-    for (const input of recipe.inputs) {
-      const have =
-        stockQuantity(building.inputStock, input.goodId) +
-        (next.domain?.reservations ?? [])
-          .filter(
-            (reservation) =>
-              reservation.status === 'reserved' &&
-              reservation.goodId === input.goodId &&
-              reservation.target === `road:${destination.x}:${destination.y}`,
-          )
-          .reduce((sum, reservation) => sum + reservation.quantity, 0);
-      if (have >= input.quantity) continue;
-      const dispatched = dispatchHaulTo(
-        next,
-        building.handId,
-        input.goodId,
-        destination,
-        data,
-        'road',
-      );
-      if (dispatched.reason === null) next = dispatched.world;
-    }
-  }
-  return next;
+  return distributePendingDemands(world, data).world;
 }
 
 export function createTransportSystem(data: GameData) {

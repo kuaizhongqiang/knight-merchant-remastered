@@ -130,6 +130,10 @@ function validateCommand(
       type !== 'PLACE_BUILDING' &&
       type !== 'CANCEL_CONSTRUCTION' &&
       type !== 'DISPATCH_HAUL' &&
+      type !== 'RECRUIT' &&
+      type !== 'CANCEL_RECRUIT' &&
+      type !== 'FORM_SQUAD' &&
+      type !== 'ORDER_ATTACK' &&
       !isCheatCommandType(type))
   ) {
     errors.push(`${path}.type 未知：${String(type)}`);
@@ -174,6 +178,45 @@ function validateCommand(
       if (!Number.isSafeInteger(payload[field]) || (payload[field] as number) < 0) {
         errors.push(`${path}.payload.${field} 必须是非负安全整数`);
       }
+    }
+    return;
+  }
+  if (type === 'RECRUIT') {
+    if (!isValidContentId(String(payload.unitId))) {
+      errors.push(`${path}.payload.unitId 不是合法内容 ID`);
+    }
+    if (!Number.isSafeInteger(payload.schoolEntityId) || (payload.schoolEntityId as number) < 1) {
+      errors.push(`${path}.payload.schoolEntityId 必须是正整数`);
+    }
+    return;
+  }
+  if (type === 'CANCEL_RECRUIT') {
+    if (!Number.isSafeInteger(payload.entryId) || (payload.entryId as number) < 1) {
+      errors.push(`${path}.payload.entryId 必须是正整数`);
+    }
+    return;
+  }
+  if (type === 'FORM_SQUAD') {
+    if (
+      !Array.isArray(payload.unitIds) ||
+      payload.unitIds.length === 0 ||
+      payload.unitIds.some((id) => !Number.isSafeInteger(id) || (id as number) < 1)
+    ) {
+      errors.push(`${path}.payload.unitIds 必须是正整数数组`);
+    }
+    if (payload.formation !== 'line' && payload.formation !== 'wedge') {
+      errors.push(`${path}.payload.formation 必须是 line 或 wedge`);
+    }
+    return;
+  }
+  if (type === 'ORDER_ATTACK') {
+    if (
+      !Number.isSafeInteger(payload.squadId) ||
+      (payload.squadId as number) < 1 ||
+      !Number.isSafeInteger(payload.targetSquadId) ||
+      (payload.targetSquadId as number) < 1
+    ) {
+      errors.push(`${path}.payload squadId/targetSquadId 必须是正整数`);
     }
     return;
   }

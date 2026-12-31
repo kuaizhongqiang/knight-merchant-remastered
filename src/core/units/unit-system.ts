@@ -6,7 +6,26 @@ import { advanceRoadTask } from '../construction/road-task.ts';
 import { advanceHaulTask } from '../logistics/haul-task.ts';
 import { advanceGatherTask } from './gather-task.ts';
 import { replaceUnit } from '../logistics/serf.ts';
-import { resolveCrowdBeforeMove } from './crowd.ts';
+import { CROWD_SIDESTEP_TICKS, nextPointOf, resolveCrowdBeforeMove } from './crowd.ts';
+import { clearSidestepPending } from './movement.ts';
+import type { GridPoint, UnitState } from '../domain.ts';
+
+function advanceTo(unit: UnitState, point: GridPoint): UnitState {
+  let index = unit.pathIndex;
+  while (
+    index < unit.path.length &&
+    (unit.path[index]!.x !== point.x || unit.path[index]!.y !== point.y)
+  ) {
+    index += 1;
+  }
+  return {
+    ...clearSidestepPending(unit),
+    x: point.x,
+    y: point.y,
+    pathIndex: index < unit.path.length ? index + 1 : unit.pathIndex,
+    waitTicks: unit.waitTicks - CROWD_SIDESTEP_TICKS,
+  };
+}
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 
 export function advanceUnits(
@@ -25,6 +44,16 @@ export function advanceUnits(
     if (crowd.sidestep || crowd.rerouted) {
       unit = crowd.unit;
       next = replaceUnit(next, unit);
+    }
+    if (crowd.sidestep && crowd.swapWith !== undefined) {
+      const other = next.domain?.units.find((candidate) => candidate.id === crowd.swapWith);
+      const targetPoint = nextPointOf(unit);
+      if (other !== undefined && targetPoint !== undefined) {
+        const origin = { x: unit.x, y: unit.y };
+        next = replaceUnit(next, advanceTo(unit, targetPoint));
+        next = replaceUnit(next, advanceTo(other, origin));
+        continue;
+      }
     }
     // 静止占位在最小实现里等待由调度错峰处理（生成/任务派发不强制同格抢占），不阻断任务推进。
     switch (unit.task?.kind) {

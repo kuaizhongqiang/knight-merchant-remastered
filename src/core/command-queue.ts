@@ -21,6 +21,10 @@ const KNOWN_COMMAND_TYPES = new Set<string>([
   'PLACE_BUILDING',
   'CANCEL_CONSTRUCTION',
   'DISPATCH_HAUL',
+  'RECRUIT',
+  'CANCEL_RECRUIT',
+  'FORM_SQUAD',
+  'ORDER_ATTACK',
 ]);
 
 /** 库存数量的业务上限，防止安全整数溢出破坏定点与存档一致性。 */
@@ -149,6 +153,30 @@ function validatePayload(
         ? null
         : 'INVALID_PAYLOAD';
     }
+    case 'RECRUIT':
+      return isValidContentId(command.payload.unitId) &&
+        Number.isSafeInteger(command.payload.schoolEntityId) &&
+        command.payload.schoolEntityId > 0
+        ? null
+        : 'INVALID_PAYLOAD';
+    case 'CANCEL_RECRUIT':
+      return Number.isSafeInteger(command.payload.entryId) && command.payload.entryId > 0
+        ? null
+        : 'INVALID_PAYLOAD';
+    case 'FORM_SQUAD':
+      return Array.isArray(command.payload.unitIds) &&
+        command.payload.unitIds.length > 0 &&
+        command.payload.unitIds.every((id) => Number.isSafeInteger(id) && id > 0) &&
+        (command.payload.formation === 'line' || command.payload.formation === 'wedge')
+        ? null
+        : 'INVALID_PAYLOAD';
+    case 'ORDER_ATTACK':
+      return Number.isSafeInteger(command.payload.squadId) &&
+        command.payload.squadId > 0 &&
+        Number.isSafeInteger(command.payload.targetSquadId) &&
+        command.payload.targetSquadId > 0
+        ? null
+        : 'INVALID_PAYLOAD';
   }
 }
 

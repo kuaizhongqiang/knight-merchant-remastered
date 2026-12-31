@@ -13,7 +13,11 @@ export type CommandType =
   | 'REMOVE_ROAD'
   | 'PLACE_BUILDING'
   | 'CANCEL_CONSTRUCTION'
-  | 'DISPATCH_HAUL';
+  | 'DISPATCH_HAUL'
+  | 'RECRUIT'
+  | 'CANCEL_RECRUIT'
+  | 'FORM_SQUAD'
+  | 'ORDER_ATTACK';
 
 /** 命令类型级静态白名单：仅官方修改器页面定义的命令类型带可作弊标记。 */
 export const CHEAT_COMMAND_TYPES: readonly CommandType[] = [
@@ -96,6 +100,26 @@ export interface DispatchHaulCommand extends CommandBase {
   };
 }
 
+export interface RecruitCommand extends CommandBase {
+  readonly type: 'RECRUIT';
+  readonly payload: { readonly schoolEntityId: number; readonly unitId: ContentId };
+}
+
+export interface CancelRecruitCommand extends CommandBase {
+  readonly type: 'CANCEL_RECRUIT';
+  readonly payload: { readonly entryId: number };
+}
+
+export interface FormSquadCommand extends CommandBase {
+  readonly type: 'FORM_SQUAD';
+  readonly payload: { readonly unitIds: readonly number[]; readonly formation: 'line' | 'wedge' };
+}
+
+export interface OrderAttackCommand extends CommandBase {
+  readonly type: 'ORDER_ATTACK';
+  readonly payload: { readonly squadId: number; readonly targetSquadId: number };
+}
+
 export type Command =
   | NoopCommand
   | SystemSetCheatModeCommand
@@ -106,7 +130,11 @@ export type Command =
   | RemoveRoadCommand
   | PlaceBuildingCommand
   | CancelConstructionCommand
-  | DispatchHaulCommand;
+  | DispatchHaulCommand
+  | RecruitCommand
+  | CancelRecruitCommand
+  | FormSquadCommand
+  | OrderAttackCommand;
 
 export type CommandRejectionReason =
   | 'UNKNOWN_HAND'

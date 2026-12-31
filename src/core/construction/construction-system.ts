@@ -11,16 +11,23 @@ import {
   releaseConstructionReservations,
 } from './material-reservation.ts';
 
-function hasAvailableBuilder(world: WorldState, building: BuildingState, data: GameData): boolean {
+function builderStatus(
+  world: WorldState,
+  building: BuildingState,
+  data: GameData,
+): 'ok' | 'eating' | 'none' {
   const units = world.domain?.units ?? [];
-  if (units.length === 0) return true; // M3-04 独立状态机验证：尚未有单位实体时不阻断
-  return units.some((unit) => {
-    if (unit.handId !== building.handId || unit.status === 'dead' || unit.status === 'eating') {
-      return false;
-    }
-    const role = data.units.get(unit.unitId)?.role;
-    return role === 'builder' && unit.task?.kind !== 'eat';
-  });
+  if (units.length === 0) return 'ok'; // M3-04 independent state-machine verification: no unit entities yet
+  const builders = units.filter(
+    (unit) =>
+      unit.handId === building.handId &&
+      unit.status !== 'dead' &&
+      data.units.get(unit.unitId)?.role === 'builder',
+  );
+  if (builders.some((unit) => unit.status !== 'eating' && unit.task?.kind !== 'eat')) return 'ok';
+  if (builders.some((unit) => unit.status === 'eating' || unit.task?.kind === 'eat'))
+    return 'eating';
+  return builders.length > 0 ? 'ok' : 'none';
 }
 
 export function advanceConstruction(
@@ -35,10 +42,12 @@ export function advanceConstruction(
   for (let index = 0; index < buildings.length; index += 1) {
     const building = buildings[index]!;
     if (building.status === 'complete') continue;
+    const status = builderStatus(world, building, data);
     const next = transitionConstruction(building, {
       materialsComplete: materialsComplete(building, data),
       roadConnected: isEntranceConnected(world, building, data),
-      workerAvailable: hasAvailableBuilder(world, building, data),
+      workerAvailable: status === 'ok',
+      workersEating: status === 'eating',
       warehouseFull: false,
     });
     let updated = next;

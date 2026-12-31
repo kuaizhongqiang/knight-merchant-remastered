@@ -22,16 +22,28 @@ describe('本体最小内容包与地图/任务纯数据', () => {
       'base:bread',
       'base:gold_ore',
       'base:gold',
+      'base:iron_ore',
+      'base:iron',
+      'base:weapon',
     ]);
     expect(listByFamily(registry, 'recipes').map((entry) => entry.id)).toEqual([
       'base:plank_recipe',
       'base:flour_recipe',
       'base:bread_recipe',
       'base:gold_recipe',
+      'base:iron_recipe',
+      'base:weapon_recipe',
     ]);
     expect(listByFamily(registry, 'units').map((entry) => entry.id)).toEqual([
       'base:carrier',
       'base:builder',
+      'base:woodcutter',
+      'base:farmer',
+      'base:miner',
+      'base:soldier',
+      'base:archer',
+      'base:knight',
+      'base:recruit',
     ]);
     expect(listByFamily(registry, 'buildings').map((entry) => entry.id)).toEqual([
       'base:warehouse',
@@ -39,10 +51,14 @@ describe('本体最小内容包与地图/任务纯数据', () => {
       'base:mill',
       'base:bakery',
       'base:mint',
-      'base:woodcutter',
+      'base:woodcutter_hut',
       'base:farm',
       'base:quarry',
       'base:gold_mine',
+      'base:school',
+      'base:smelter',
+      'base:barracks',
+      'base:canteen',
     ]);
     expect(versus01Map.tiles).toHaveLength(versus01Map.width * versus01Map.height);
     expect(tutorial01Mission.mapId).toBe(versus01Map.mapId);

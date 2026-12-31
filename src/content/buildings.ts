@@ -17,7 +17,8 @@ export type BuildingRole =
   | 'quarry'
   | 'gold_mine'
   | 'iron_mine'
-  | 'watchtower';
+  | 'watchtower'
+  | 'smelter';
 
 export interface BuildingCostItem {
   readonly goodId: ContentId;
@@ -117,7 +118,7 @@ export const BUILDINGS: readonly BuildingDef[] = [
     visionRadius: 3,
   },
   {
-    id: 'base:woodcutter',
+    id: 'base:woodcutter_hut',
     family: 'buildings',
     nameKey: 'content.building.woodcutter',
     width: 2,
@@ -179,6 +180,71 @@ export const BUILDINGS: readonly BuildingDef[] = [
     unlockAfter: ['base:warehouse'],
     role: 'gold_mine',
     visionRadius: 3,
+  },
+  {
+    id: 'base:school',
+    family: 'buildings',
+    nameKey: 'content.building.school',
+    width: 2,
+    height: 2,
+    entranceOffset: { x: 0, y: 2 },
+    cost: [
+      { goodId: 'base:plank', quantity: 6 },
+      { goodId: 'base:stone', quantity: 5 },
+    ],
+    buildTicks: 20,
+    unlockAfter: ['base:warehouse'],
+    role: 'school',
+    visionRadius: 3,
+  },
+  {
+    id: 'base:smelter',
+    family: 'buildings',
+    nameKey: 'content.building.smelter',
+    width: 2,
+    height: 2,
+    entranceOffset: { x: 0, y: 2 },
+    cost: [
+      { goodId: 'base:plank', quantity: 4 },
+      { goodId: 'base:stone', quantity: 3 },
+    ],
+    buildTicks: 15,
+    unlockAfter: ['base:warehouse'],
+    role: 'smelter',
+    visionRadius: 3,
+  },
+  {
+    id: 'base:barracks',
+    family: 'buildings',
+    nameKey: 'content.building.barracks',
+    width: 2,
+    height: 2,
+    entranceOffset: { x: 0, y: 2 },
+    cost: [
+      { goodId: 'base:plank', quantity: 6 },
+      { goodId: 'base:stone', quantity: 6 },
+    ],
+    buildTicks: 20,
+    unlockAfter: ['base:school'],
+    role: 'barracks',
+    visionRadius: 3,
+  },
+  {
+    id: 'base:canteen',
+    family: 'buildings',
+    nameKey: 'content.building.canteen',
+    width: 2,
+    height: 2,
+    entranceOffset: { x: 0, y: 2 },
+    cost: [
+      { goodId: 'base:plank', quantity: 6 },
+      { goodId: 'base:stone', quantity: 5 },
+    ],
+    buildTicks: 20,
+    unlockAfter: ['base:warehouse'],
+    role: 'canteen',
+    visionRadius: 3,
+    foodCapacity: 100,
   },
 ];
 

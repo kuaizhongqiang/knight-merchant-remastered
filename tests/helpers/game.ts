@@ -136,7 +136,7 @@ export const TEST_BUILDINGS: readonly BuildingInfo[] = [
     visionRadius: 3,
   },
   {
-    id: 'base:woodcutter',
+    id: 'base:woodcutter_hut',
     width: 2,
     height: 2,
     entranceOffset: { x: 0, y: 2 },
@@ -191,6 +191,20 @@ export const TEST_BUILDINGS: readonly BuildingInfo[] = [
     role: 'gold_mine',
     visionRadius: 3,
   },
+  {
+    id: 'base:smelter',
+    width: 2,
+    height: 2,
+    entranceOffset: { x: 0, y: 2 },
+    cost: [
+      { goodId: 'base:plank', quantity: 4 },
+      { goodId: 'base:stone', quantity: 3 },
+    ],
+    buildTicks: 15,
+    unlockAfter: ['base:warehouse'],
+    role: 'smelter',
+    visionRadius: 3,
+  },
 ];
 
 export const TEST_RECIPES: readonly RecipeInfo[] = [
@@ -223,8 +237,15 @@ export const TEST_RECIPES: readonly RecipeInfo[] = [
     ticks: 10,
   },
   {
+    id: 'base:iron_recipe',
+    buildingId: 'base:smelter',
+    inputs: [{ goodId: 'base:iron_ore', quantity: 1 }],
+    outputs: [{ goodId: 'base:iron', quantity: 1 }],
+    ticks: 10,
+  },
+  {
     id: 'base:weapon_recipe',
-    buildingId: 'base:barracks',
+    buildingId: 'base:smelter',
     inputs: [{ goodId: 'base:iron', quantity: 1 }],
     outputs: [{ goodId: 'base:weapon', quantity: 1 }],
     ticks: 10,
@@ -247,6 +268,28 @@ export const TEST_UNITS: readonly UnitInfo[] = [
     attack: 4,
     defense: 2,
     health: 20,
+    equipment: ['base:weapon'],
+  },
+  {
+    id: 'base:archer',
+    role: 'archer',
+    recruitCost: 1,
+    ticksPerTile: 2,
+    visionRadius: 4,
+    attack: 5,
+    defense: 1,
+    health: 16,
+    equipment: ['base:weapon'],
+  },
+  {
+    id: 'base:knight',
+    role: 'knight',
+    recruitCost: 1,
+    ticksPerTile: 2,
+    visionRadius: 3,
+    attack: 7,
+    defense: 4,
+    health: 24,
     equipment: ['base:weapon'],
   },
 ];
@@ -332,6 +375,7 @@ export function createTestDomain(
     units: [],
     reservations: [],
     recruitQueue: [],
+    trainingQueue: [],
     squads: [],
   };
 }

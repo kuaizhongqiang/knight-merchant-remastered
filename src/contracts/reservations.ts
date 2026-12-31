@@ -4,7 +4,7 @@ import type { ContentId } from './ids.ts';
 import type { HandId } from './world.ts';
 
 export type ReservationId = `res:${number}`;
-export type ReservationStatus = 'pending' | 'reserved' | 'fulfilled' | 'cancelled';
+export type ReservationStatus = 'pending' | 'reserved' | 'fulfilled' | 'cancelled' | 'consumed';
 
 export interface Reservation {
   readonly id: ReservationId;
