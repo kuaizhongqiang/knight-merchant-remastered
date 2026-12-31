@@ -59,6 +59,11 @@ describe('Issue #166 字体落地', () => {
     }
   });
 
+  it('中文文案不使用自托管字体未覆盖的箭头字符 U+2192', () => {
+    const i18n = readFileSync(join(root, 'src/content/i18n/zh-CN.ts'), 'utf8');
+    expect(i18n).not.toContain('\u2192');
+  });
+
   it('字体不进入 PixiJS 纹理图集清单', () => {
     const manifest = createAtlasManifest([
       { id: 'font-noto-sans-sc', kind: 'font', paths: ['assets/runtime/fonts/noto-sans-sc.woff2'] },

@@ -55,6 +55,12 @@ function diff(expected, actual) {
   };
 }
 
+function findDuplicates(values) {
+  const counts = new Map();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  return [...counts.entries()].filter(([, count]) => count > 1);
+}
+
 function assertSetMatch(failures, label, expected, actual) {
   const { missing, extra } = diff(expected, actual);
   if (missing.length === 0 && extra.length === 0) return;
@@ -78,10 +84,19 @@ export function validateAssetPlan({ plan, iconsSvg, derived = deriveContentSumma
   }
 
   const assets = Array.isArray(plan?.assets) ? plan.assets : [];
+  for (const [id, count] of findDuplicates(assets.map((row) => row.id))) {
+    failures.push(`重复行: ${id} ×${count}`);
+  }
   const resourceRows = assets.filter((row) => row.id.startsWith('resource-'));
   const resourceIconRows = assets.filter((row) => row.id.startsWith('icon-resource-'));
   const resourceRowContentIds = resourceRows.map((row) => row.contentId);
   const resourceIconContentIds = resourceIconRows.map((row) => row.contentId);
+  for (const [contentId, count] of findDuplicates(resourceRowContentIds)) {
+    failures.push(`资源计划行 contentId 重复: ${contentId} ×${count}`);
+  }
+  for (const [contentId, count] of findDuplicates(resourceIconContentIds)) {
+    failures.push(`资源图标计划行 contentId 重复: ${contentId} ×${count}`);
+  }
   assertSetMatch(
     failures,
     'resource-* 计划行 contentId 集合',

@@ -75,7 +75,7 @@
         "id": "icons",
         "level": "ui",
         "label": "图标",
-        "scope": "资源图标（6，随资源点内容键；含 icon-resource-coal）、建筑 role 图标（28）、命令/控制/状态图标；货物图标随 goods 行双输出"
+        "scope": "资源图标（8，随资源点内容键；含 icon-resource-coal）、建筑 role 图标（28）、命令/控制/状态图标；货物图标随 goods 行双输出"
       },
       {
         "id": "typography",
@@ -3522,7 +3522,7 @@
             "eat",
             "die"
           ],
-          "coreStatus": "core 当前用野外 gather（不一致，见 professionAudit 与 #163）"
+          "coreStatus": "首版使用 miner 资源点采集动作集；原版矿洞 indoorWorker 模型列为后续样张迭代（与 professionAudit 一致）"
         }
       ],
       "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（已按 Q-25 核对：编入小队由搬运工送粮，未编组按平民规则（#163 首版口径））",
@@ -5053,10 +5053,10 @@
         {
           "name": "variation",
           "values": [
-            "grass-a",
-            "grass-b",
-            "grass-c",
-            "grass-d"
+            "a",
+            "b",
+            "c",
+            "d"
           ]
         }
       ],
@@ -5096,8 +5096,8 @@
         {
           "name": "variation",
           "values": [
-            "rock-a",
-            "rock-b"
+            "a",
+            "b"
           ]
         }
       ],
@@ -5170,8 +5170,8 @@
         {
           "name": "variation",
           "values": [
-            "forest-a",
-            "forest-b"
+            "a",
+            "b"
           ]
         }
       ],

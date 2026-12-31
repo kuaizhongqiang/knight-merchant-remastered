@@ -4,6 +4,7 @@ import type { ContentId } from '../../src/contracts/ids.ts';
 import { createBootstrap } from '../../src/app/bootstrap.ts';
 import { createMemoryStorageAdapter } from '../../src/app/storage.ts';
 import { advanceHunger } from '../../src/core/population/hunger.ts';
+import { dispatchArmyFood } from '../../src/core/population/meal.ts';
 import { advanceHaulTask } from '../../src/core/logistics/haul-task.ts';
 import { formSquad, setSquadTarget } from '../../src/core/military/squad.ts';
 import {
@@ -111,6 +112,79 @@ describe('Issue #163 复审修复：Q-25 军队送粮与离路/分散小队', ()
       expect(unit.status).not.toBe('dead');
       expect(unit.satiety).toBeGreaterThan(SATIETY_EAT_THRESHOLD);
     }
+  });
+
+  it('小队附近仅有他方完工道路时不得以它为目标，仍选择己方道路送粮', () => {
+    let world = createSettlementWithUnits();
+    world = addCompleteBuilding(world, 'base:canteen', 5, 2, data, {
+      foodStock: 10,
+      foodCapacity: 100,
+    });
+    world = {
+      ...world,
+      nextEntityId: 300,
+      stock: [
+        ...world.stock.filter(
+          (entry) => !(entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:bread'),
+        ),
+        {
+          handId: LOCAL_PLAYER_HAND_ID,
+          goodId: 'base:bread' as ContentId,
+          quantity: 20,
+          locked: false,
+        },
+      ],
+      domain: {
+        ...world.domain!,
+        units: [
+          ...world.domain!.units,
+          {
+            ...createUnit(101, 'base:soldier', LOCAL_PLAYER_HAND_ID, 12, 9),
+            satiety: SATIETY_EAT_THRESHOLD - 5,
+          },
+          {
+            ...createUnit(102, 'base:soldier', LOCAL_PLAYER_HAND_ID, 14, 9),
+            satiety: SATIETY_EAT_THRESHOLD - 5,
+          },
+        ],
+      },
+    };
+    const formed = formSquad(world, LOCAL_PLAYER_HAND_ID, [101, 102], 'line', data);
+    world = formed.world;
+    const squadId = world.domain!.squads[0]!.id;
+    const enemyRoad = {
+      x: 13,
+      y: 9,
+      handId: AI_HAND_ID,
+      status: 'complete' as const,
+      progress: data.roadTicks,
+      requiredTicks: data.roadTicks,
+      materials: [],
+    };
+    world = {
+      ...world,
+      domain: {
+        ...world.domain!,
+        roads: {
+          ...world.domain!.roads,
+          cells: [...world.domain!.roads.cells, enemyRoad],
+        },
+      },
+    };
+    const dispatched = dispatchArmyFood(world, squadId, data);
+    const carrier = dispatched.domain!.units.find((unit) => unit.id === 2)!;
+    expect(carrier.task?.kind).toBe('haul');
+    const destination = carrier.task?.kind === 'haul' ? carrier.task.destination : null;
+    expect(destination).not.toBeNull();
+    expect(destination).not.toEqual({ x: enemyRoad.x, y: enemyRoad.y });
+    const destinationCell = dispatched.domain!.roads.cells.find(
+      (cell) => cell.x === destination!.x && cell.y === destination!.y,
+    );
+    expect(destinationCell?.handId).toBe(LOCAL_PLAYER_HAND_ID);
+    expect(
+      dispatched.domain!.reservations.find((item) => item.target === `army_food:${squadId}`)
+        ?.status,
+    ).toBe('reserved');
   });
 
   it('无法送达军队送粮（无可用道路）时回退平民进食规则，不无声饿死', () => {

@@ -424,6 +424,61 @@ describe('Issue #190 资产计划与实体映射自动对账', () => {
     ]);
   });
 
+  it('validateAssetPlan 检测重复计划行 ID 与重复资源/图标 contentId', () => {
+    const iconsSvg = readFileSync(join(root, 'mockups/shared/icons.svg'), 'utf8');
+    const duplicateRowPlan = structuredClone(plan);
+    const coalRow = duplicateRowPlan.assets.find((row) => row.id === 'resource-coal')!;
+    duplicateRowPlan.assets.push({ ...coalRow });
+    expect(validateAssetPlan({ plan: duplicateRowPlan, iconsSvg }).join('\n')).toContain(
+      '重复行: resource-coal ×2',
+    );
+
+    const duplicateIconPlan = structuredClone(plan);
+    const coalIconRow = duplicateIconPlan.assets.find((row) => row.id === 'icon-resource-coal')!;
+    duplicateIconPlan.assets.push({ ...coalIconRow });
+    expect(validateAssetPlan({ plan: duplicateIconPlan, iconsSvg }).join('\n')).toContain(
+      '重复行: icon-resource-coal ×2',
+    );
+
+    const duplicateContentPlan = structuredClone(plan);
+    const iconRow = duplicateContentPlan.assets.find((row) => row.id === 'icon-resource-coal')!;
+    duplicateContentPlan.assets.push({ ...iconRow, id: 'icon-resource-coal-clone' });
+    const contentFailures = validateAssetPlan({
+      plan: duplicateContentPlan,
+      iconsSvg,
+    }).join('\n');
+    expect(contentFailures).toContain('资源图标计划行 contentId 重复: base:coal ×2');
+  });
+
+  it('计划变体值不重复行 slug 前缀，地形 assetId 使用规范命名', () => {
+    for (const row of plan.assets) {
+      const slug = row.id.replace(/^[a-z]+-/, '');
+      for (const axis of row.variantAxes ?? []) {
+        for (const value of axis.values) {
+          expect(
+            value === row.id || value.startsWith(`${row.id}-`) || value.startsWith(`${slug}-`),
+            `${row.id} 变体 ${axis.name}=${value} 重复行 slug 前缀`,
+          ).toBe(false);
+        }
+      }
+    }
+    const snapshot = buildSnapshot();
+    const groundIds = [
+      ...new Set(createWorldGround(snapshot).map((entity) => entity.assetId)),
+    ].sort();
+    expect(groundIds).toEqual([
+      'terrain-forest-a',
+      'terrain-forest-b',
+      'terrain-grass-a',
+      'terrain-grass-b',
+      'terrain-grass-c',
+      'terrain-grass-d',
+      'terrain-rock-a',
+      'terrain-rock-b',
+      'terrain-water',
+    ]);
+  });
+
   it('枚举全部职业/动作/方向、建筑状态与叠加、道路掩码、资源三态与地形生成的 assetId 均命中计划', () => {
     const snapshot = buildSnapshot();
     const entities = createWorldEntities(snapshot);

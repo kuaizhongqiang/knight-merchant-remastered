@@ -272,9 +272,7 @@ export function createWorldGround(snapshot: WorldSnapshot): readonly WorldGround
       const slug = contentSlug(contentId);
       const variationCount = TERRAIN_VARIATION_COUNT[slug] ?? 0;
       const variation =
-        variationCount > 0
-          ? `${slug}-${TERRAIN_VARIATION_LETTERS[(x * 7 + y * 13) % variationCount]}`
-          : null;
+        variationCount > 0 ? TERRAIN_VARIATION_LETTERS[(x * 7 + y * 13) % variationCount] : null;
       entities.push({
         id: `ground:${x},${y}`,
         tile: { x, y },

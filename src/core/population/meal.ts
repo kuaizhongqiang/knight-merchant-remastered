@@ -59,7 +59,7 @@ export function dispatchArmyFood(world: WorldState, squadId: number, data: GameD
   // 优先使用小队重心所在道路格；重心不在路格（离路/分散）时选择最近的完工道路格，
   // 使军队送粮在非道路格小队也能送达，而不是无声断粮。
   const destinations = domain.roads.cells
-    .filter((cell) => cell.status === 'complete')
+    .filter((cell) => cell.status === 'complete' && cell.handId === squad.handId)
     .map((cell) => ({ x: cell.x, y: cell.y }))
     .sort((left, right) => {
       const leftDistance = Math.abs(left.x - squad.x) + Math.abs(left.y - squad.y);

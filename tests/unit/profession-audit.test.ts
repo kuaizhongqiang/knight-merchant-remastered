@@ -53,7 +53,11 @@ describe('Issue #163 资产计划职业审计回写', () => {
     ) as {
       findings: { id: string; status: string }[];
       professionAudit: { role: string; status: string; gaps: string }[];
-      professionWorkflows: { role: string; coreTrigger: string }[];
+      professionWorkflows: {
+        role: string;
+        coreTrigger: string;
+        workScripts?: { coreStatus?: string }[];
+      }[];
       assets: { pending?: string[]; notes?: string }[];
     };
     for (const id of ['F-09', 'F-12', 'F-15']) {
@@ -66,6 +70,7 @@ describe('Issue #163 资产计划职业审计回写', () => {
     }
     for (const workflow of plan.professionWorkflows) {
       expect(workflow.coreTrigger, workflow.role).not.toContain('待 #163');
+      expect(JSON.stringify(workflow), workflow.role).not.toContain('不一致，见 professionAudit');
     }
     for (const asset of plan.assets) {
       expect(asset.pending ?? [], asset.notes ?? '').not.toContain('待 #163');

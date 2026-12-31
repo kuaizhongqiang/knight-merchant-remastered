@@ -11,7 +11,7 @@ test('自托管 Noto Sans/Serif SC 字体加载并实际渲染中英文与数字
       {
         id: 'font-probe-sans',
         family: 'Noto Sans SC',
-        sample: '搬运工建筑工地仓库食物 120 +5 ABCabc0123',
+        sample: '搬运工建筑工地仓库食物 120 +5 规划 > 施工中 > 完工 ABCabc0123',
       },
       {
         id: 'font-probe-serif',
