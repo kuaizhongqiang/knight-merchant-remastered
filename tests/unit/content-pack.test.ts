@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { baseContentPack, getContentPack } from '../../src/content/index.ts';
+import {
+  baseContentPack,
+  findMap,
+  getContentPack,
+  getRecipe,
+  validateContentReachability,
+} from '../../src/content/index.ts';
 import { createRegistryFromEntries, listByFamily } from '../../src/content/registry.ts';
 import { validateContentPack, type ContentPack } from '../../src/content/validate.ts';
 import { versus01Map } from '../../src/content/maps/versus-01.ts';
@@ -74,6 +80,7 @@ describe('本体最小内容包与地图/任务纯数据', () => {
       'base:metallurgist_recipe',
       'base:longsword_recipe',
       'base:crossbow_recipe',
+      'base:pike_recipe',
       'base:long_shield_recipe',
       'base:iron_armament_recipe',
       'base:wine_recipe',
@@ -195,5 +202,29 @@ describe('本体最小内容包与地图/任务纯数据', () => {
     expect(gatherGoodsForRole('stonemason')).toEqual(['base:stone']);
     expect(gatherGoodsForRole('farmer')).toEqual(['base:wheat', 'base:grapes']);
     expect(gatherGoodsForRole('baker')).toEqual([]);
+  });
+
+  it('货物来源可达性：#178 煤与长枪可达且配方输入/装备无未声明缺口', () => {
+    const pack = getContentPack();
+    const map = findMap(pack, 'versus-01');
+    expect(map).toBeDefined();
+    expect(validateContentReachability(pack, map!)).toEqual([]);
+    expect(map!.resourceNodes.filter((node) => node.goodId === 'base:coal').length).toBeGreaterThan(
+      0,
+    );
+    expect(gatherGoodsForRole('miner')).toEqual([
+      'base:stone',
+      'base:gold_ore',
+      'base:iron_ore',
+      'base:coal',
+    ]);
+    expect(getRecipe('base:pike_recipe')?.buildingId).toBe('base:weapon_smithy');
+    expect(getRecipe('base:pike_recipe')?.outputs).toEqual([{ goodId: 'base:pike', quantity: 1 }]);
+    const withoutCoal = {
+      ...map!,
+      resourceNodes: map!.resourceNodes.filter((node) => node.goodId !== 'base:coal'),
+    };
+    const failures = validateContentReachability(pack, withoutCoal);
+    expect(failures.join('\n')).toContain('base:coal 不可达');
   });
 });

@@ -105,6 +105,8 @@ export const versus01Map: MapDef = {
     { x: 7, y: 3, goodId: 'base:stone' },
     { x: 2, y: 7, goodId: 'base:gold_ore' },
     { x: 4, y: 7, goodId: 'base:iron_ore' },
+    // 煤矿资源点（Issue #178）：供矿工采集 base:coal，支撑 6 条含煤配方。
+    { x: 7, y: 7, goodId: 'base:coal' },
     // AI 资源点：金矿点最靠近基地便于首轮采集。
     { x: 12, y: 3, goodId: 'base:gold_ore' },
     { x: 14, y: 3, goodId: 'base:wheat' },
@@ -113,6 +115,7 @@ export const versus01Map: MapDef = {
     { x: 13, y: 7, goodId: 'base:iron_ore' },
     { x: 17, y: 7, goodId: 'base:wood' },
     { x: 15, y: 7, goodId: 'base:stone' },
+    { x: 16, y: 7, goodId: 'base:coal' },
   ],
   startingRoads: [...corridor('hand:player', 1, 8, 8), ...corridor('hand:ai', 11, 18, 11)],
   startingUnits: [],
