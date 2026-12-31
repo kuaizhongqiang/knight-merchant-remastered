@@ -4,6 +4,7 @@ import { isCheatCommandType, type Command } from '../contracts/commands.ts';
 import type { DomainEvent } from '../contracts/events.ts';
 import type { MissionDefinition } from '../contracts/mission.ts';
 import { isValidContentId, type ContentId } from '../contracts/ids.ts';
+import type { AiCommanderSavedState } from './ai/commander.ts';
 import {
   createDefaultHands,
   findHand,
@@ -62,6 +63,8 @@ export interface SaveGame {
   readonly nextEntityId: number;
   readonly domain?: DomainState;
   readonly mode?: GameModeState;
+  /** AI 指挥官反馈记忆（Issue #159）：阻塞选址/道路格与未结算的待验证下令。 */
+  readonly ai?: AiCommanderSavedState;
   readonly commandQueue: { pending: Command[]; nextCommandId: number };
   readonly events: DomainEvent[];
   readonly settings: SaveSettings;
@@ -81,7 +84,26 @@ export class SaveValidationError extends Error {
   }
 }
 
-export function serialize(simulation: Simulation, settings: SaveSettings = { speed: 1 }): SaveGame {
+export interface SaveSerializeOptions {
+  /** AI 指挥官反馈记忆；仅运行中的 AI 指挥官存在时写入。 */
+  readonly ai?: AiCommanderSavedState;
+}
+
+function cloneAiSavedState(ai: AiCommanderSavedState): AiCommanderSavedState {
+  return {
+    handId: ai.handId,
+    blockedSites: [...ai.blockedSites],
+    blockedRoadTiles: [...ai.blockedRoadTiles],
+    pendingPlacement: ai.pendingPlacement !== null ? { ...ai.pendingPlacement } : null,
+    pendingRoad: ai.pendingRoad !== null ? { ...ai.pendingRoad } : null,
+  };
+}
+
+export function serialize(
+  simulation: Simulation,
+  settings: SaveSettings = { speed: 1 },
+  options: SaveSerializeOptions = {},
+): SaveGame {
   const { world } = simulation;
   return {
     schemaVersion: SAVE_SCHEMA_VERSION,
@@ -98,6 +120,7 @@ export function serialize(simulation: Simulation, settings: SaveSettings = { spe
     nextEntityId: world.nextEntityId,
     ...(world.domain !== undefined ? { domain: cloneDomainState(world.domain) } : {}),
     ...(world.mode !== undefined ? { mode: cloneModeState(world.mode) } : {}),
+    ...(options.ai !== undefined ? { ai: cloneAiSavedState(options.ai) } : {}),
     commandQueue: {
       pending: simulation.commandQueue.pending.map((command) => structuredClone(command)),
       nextCommandId: simulation.commandQueue.nextCommandId,
@@ -1206,6 +1229,85 @@ export interface SaveValidationOptions {
   readonly missions?: readonly MissionDefinition[];
 }
 
+const COORDINATE_KEY_PATTERN = /^(?:0|[1-9]\d*):(?:0|[1-9]\d*)$/;
+
+function validateCoordinateKeys(value: unknown, errors: string[], path: string): void {
+  if (!Array.isArray(value)) {
+    errors.push(`${path} 必须是数组`);
+    return;
+  }
+  const seen = new Set<string>();
+  value.forEach((item, index) => {
+    if (typeof item !== 'string' || !COORDINATE_KEY_PATTERN.test(item)) {
+      errors.push(`${path}[${index}] 必须是 x:y 坐标键`);
+      return;
+    }
+    if (seen.has(item)) errors.push(`${path}[${index}] 重复坐标键 ${item}`);
+    seen.add(item);
+  });
+}
+
+function validatePendingTick(
+  value: unknown,
+  saveTick: unknown,
+  path: string,
+  errors: string[],
+): void {
+  if (!isNonNegativeSafeInt(value)) {
+    errors.push(`${path} 必须是非负安全整数`);
+    return;
+  }
+  if (isNonNegativeSafeInt(saveTick) && value > saveTick) {
+    errors.push(`${path} 不得晚于存档 tick`);
+  }
+}
+
+function validateAiState(
+  value: unknown,
+  hands: readonly Hand[],
+  saveTick: unknown,
+  errors: string[],
+): void {
+  if (!isObject(value)) {
+    errors.push('ai 必须是对象');
+    return;
+  }
+  if (
+    typeof value.handId !== 'string' ||
+    !isHandId(value.handId) ||
+    findHand(hands, value.handId as Hand['id']) === undefined
+  ) {
+    errors.push('ai.handId 未知或非法');
+  }
+  validateCoordinateKeys(value.blockedSites, errors, 'ai.blockedSites');
+  validateCoordinateKeys(value.blockedRoadTiles, errors, 'ai.blockedRoadTiles');
+  const placement = value.pendingPlacement;
+  if (placement !== null) {
+    if (!isObject(placement)) {
+      errors.push('ai.pendingPlacement 必须是对象或 null');
+    } else {
+      if (typeof placement.buildingId !== 'string' || !isValidContentId(placement.buildingId)) {
+        errors.push('ai.pendingPlacement.buildingId 不是合法内容 ID');
+      }
+      if (!isNonNegativeSafeInt(placement.x) || !isNonNegativeSafeInt(placement.y)) {
+        errors.push('ai.pendingPlacement.x/y 必须是非负安全整数');
+      }
+      validatePendingTick(placement.tick, saveTick, 'ai.pendingPlacement.tick', errors);
+    }
+  }
+  const road = value.pendingRoad;
+  if (road !== null) {
+    if (!isObject(road)) {
+      errors.push('ai.pendingRoad 必须是对象或 null');
+    } else {
+      if (!isNonNegativeSafeInt(road.x) || !isNonNegativeSafeInt(road.y)) {
+        errors.push('ai.pendingRoad.x/y 必须是非负安全整数');
+      }
+      validatePendingTick(road.tick, saveTick, 'ai.pendingRoad.tick', errors);
+    }
+  }
+}
+
 export function validateSave(
   value: unknown,
   options: SaveValidationOptions = {},
@@ -1347,6 +1449,9 @@ export function validateSave(
   }
   if (value.mode !== undefined) {
     validateMode(value.mode, hands, value.mapId, value.tick, errors, options.missions);
+  }
+  if (value.ai !== undefined) {
+    validateAiState(value.ai, hands, value.tick, errors);
   }
   if (value.domain !== undefined) {
     const maxDomainId = isObject(value.domain) ? validateDomain(value.domain, hands, errors) : 0;
@@ -1533,11 +1638,17 @@ function migrateV3ToV4(raw: Record<string, unknown>): Record<string, unknown> {
   return { ...raw, schemaVersion: 4 };
 }
 
+/** v4 无 AI 指挥官反馈记忆；Issue #159 起 ai 为可选字段，旧存档迁移后由空记忆重新开始。 */
+function migrateV4ToV5(raw: Record<string, unknown>): Record<string, unknown> {
+  return { ...raw, schemaVersion: 5 };
+}
+
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   0: migrateV0ToV1,
   1: migrateV1ToV2,
   2: migrateV2ToV3,
   3: migrateV3ToV4,
+  4: migrateV4ToV5,
 };
 
 /** 读档统一走版本迁移链，再执行当前版本严格校验。 */

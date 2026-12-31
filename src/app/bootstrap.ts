@@ -29,6 +29,7 @@ import {
   setClockSpeed,
   SYSTEM_SLOTS,
   type AiCommander,
+  type AiCommanderSavedState,
   type GameModeKind,
   type Simulation,
   type SimulationSpeed,
@@ -164,9 +165,12 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     });
   }
 
-  function createCommander(mode: GameModeKind): AiCommander | null {
+  function createCommander(
+    mode: GameModeKind,
+    savedAi: AiCommanderSavedState | null = null,
+  ): AiCommander | null {
     if (mode !== 'versus' || options.aiEnabled === false) return null;
-    return createAiCommander(AI_HAND_ID, gameData);
+    return createAiCommander(AI_HAND_ID, gameData, savedAi);
   }
 
   let simulation: Simulation = createInitial(currentMode, currentMission);
@@ -443,7 +447,8 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
         notify();
         return;
       }
-      saveSimulation(simulation, storage, { speed: clock.speed });
+      const aiMemory = aiCommander === null ? null : aiCommander.snapshotMemory();
+      saveSimulation(simulation, storage, { speed: clock.speed }, aiMemory);
       saveStatus = 'ui.hud.save_status_saved';
       notify();
     },
@@ -481,6 +486,8 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
                 defaultMission ??
                 null)
               : null;
+          aiCommander = createCommander(currentMode, result.save.ai ?? null);
+        } else {
           aiCommander = createCommander(currentMode);
         }
         clock = setClockSpeed(clock, result.save.settings.speed);

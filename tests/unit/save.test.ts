@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Command } from '../../src/contracts/commands.ts';
-import { LOCAL_PLAYER_HAND_ID } from '../../src/contracts/world.ts';
+import { AI_HAND_ID, LOCAL_PLAYER_HAND_ID } from '../../src/contracts/world.ts';
 import {
   deserialize,
   migrateSave,
@@ -135,12 +135,12 @@ describe('存档序列化与校验', () => {
     ).toThrow(SaveValidationError);
   });
 
-  it('deserialize 自动应用 v0→v1→v2→v3→v4 迁移链', () => {
+  it('deserialize 自动应用 v0→v1→v2→v3→v4→v5 迁移链', () => {
     const raw = JSON.parse(
       readFileSync(resolve(process.cwd(), 'tests/fixtures/saves/v0-sample.json'), 'utf8'),
     );
     const save = deserialize(JSON.stringify(raw));
-    expect(save.schemaVersion).toBe(4);
+    expect(save.schemaVersion).toBe(5);
     expect(restoreSimulation(save).world.stock[0]?.quantity).toBe(8);
   });
 
@@ -160,7 +160,7 @@ describe('存档序列化与校验', () => {
     const result = migrateSave(raw);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.save.schemaVersion).toBe(4);
+    expect(result.save.schemaVersion).toBe(5);
     expect(result.save.cheatModeEnabled).toBe(false);
     expect(result.save.hands.map((hand) => hand.id)).toContain(LOCAL_PLAYER_HAND_ID);
     expect(restoreSimulation(result.save).world.stock[0]?.quantity).toBe(8);
@@ -168,23 +168,23 @@ describe('存档序列化与校验', () => {
   });
 });
 describe('N1 读档内容校验与 v1→v2 迁移', () => {
-  it('v1 存档迁移到当前 v4 并保留原状态与哈希', () => {
+  it('v1 存档迁移到当前 v5 并保留原状态与哈希', () => {
     const valid = serialize(createSimulation({ seed: 13 }));
     const v1 = { ...valid, schemaVersion: 1 };
     delete (v1 as Partial<typeof v1>).stateHash;
     const migrated = deserialize(JSON.stringify(v1));
-    expect(migrated.schemaVersion).toBe(4);
+    expect(migrated.schemaVersion).toBe(5);
     expect(migrated.stateHash).toMatch(/^[0-9a-f]{16}$/);
     expect(migrated.stateHash).toBe(valid.stateHash);
     expect(restoreSimulation(migrated).stateHash).toBe(valid.stateHash);
   });
 
-  it('v2 无 domain 旧存档迁移到 v4 后可继续运行且与不中断运行一致', () => {
+  it('v2 无 domain 旧存档迁移到 v5 后可继续运行且与不中断运行一致', () => {
     const raw = JSON.parse(
       readFileSync(resolve(process.cwd(), 'tests/fixtures/saves/v2-sample.json'), 'utf8'),
     );
     const save = deserialize(JSON.stringify(raw));
-    expect(save.schemaVersion).toBe(4);
+    expect(save.schemaVersion).toBe(5);
     expect(save.domain).toBeUndefined();
     let restored = restoreSimulation(save);
     let fresh = createSimulation({
@@ -567,5 +567,55 @@ describe('M6/M7 评审修复：存档校验（Issue #149/#156/#157）', () => {
       commandQueue: { pending: [pendingResign], nextCommandId: 2 },
     };
     expect(validateSave(versusWithResign).ok).toBe(true);
+  });
+
+  it('AI 指挥官反馈记忆随存档写入并校验；v4 存档迁移到 v5 保留既有状态哈希', () => {
+    const base = serialize(createSimulation({ seed: 21, mapId: 'versus-01' }).step());
+    const ai = {
+      handId: AI_HAND_ID,
+      blockedSites: ['11:1', '12:1'],
+      blockedRoadTiles: ['13:5'],
+      pendingPlacement: { buildingId: 'base:sawmill', x: 13, y: 1, tick: 1 },
+      pendingRoad: { x: 13, y: 5, tick: 0 },
+    };
+    const withAi = serialize(createSimulation({ seed: 21, mapId: 'versus-01' }).step(), undefined, {
+      ai,
+    });
+    expect(withAi.ai).toEqual(ai);
+    expect(validateSave(withAi).ok).toBe(true);
+    const loaded = deserialize(JSON.stringify(withAi));
+    expect(loaded.ai).toEqual(ai);
+    expect(restoreSimulation(loaded).stateHash).toBe(withAi.stateHash);
+
+    const tampered = (patch: Record<string, unknown>) => ({
+      ...withAi,
+      ai: { ...ai, ...patch },
+    });
+    for (const [patch, expected] of [
+      [{ handId: 'hand:ghost' }, 'ai.handId'],
+      [{ blockedSites: 'bad' }, 'ai.blockedSites'],
+      [{ blockedSites: ['abc'] }, 'ai.blockedSites[0]'],
+      [{ blockedSites: ['11:1', '11:1'] }, '重复坐标键'],
+      [{ blockedRoadTiles: ['1:-1'] }, 'ai.blockedRoadTiles[0]'],
+      [{ pendingPlacement: { buildingId: 'bad id', x: 13, y: 1, tick: 1 } }, 'buildingId'],
+      [{ pendingPlacement: { buildingId: 'base:sawmill', x: -1, y: 1, tick: 1 } }, 'x/y'],
+      [
+        { pendingPlacement: { buildingId: 'base:sawmill', x: 13, y: 1, tick: 9 } },
+        '不得晚于存档 tick',
+      ],
+      [{ pendingRoad: { x: 13, y: 5, tick: -1 } }, 'pendingRoad.tick'],
+      [{ pendingRoad: { x: 13, y: 5 } }, 'pendingRoad.tick'],
+    ] as const) {
+      const result = validateSave(tampered(patch as Record<string, unknown>));
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.errors.join('\n')).toContain(expected);
+    }
+
+    const v4 = { ...base, schemaVersion: 4 } as Record<string, unknown>;
+    delete v4.ai;
+    const migrated = deserialize(JSON.stringify(v4));
+    expect(migrated.schemaVersion).toBe(5);
+    expect(migrated.ai).toBeUndefined();
+    expect(migrated.stateHash).toBe(base.stateHash);
   });
 });

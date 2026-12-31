@@ -27,6 +27,8 @@ function replaceBuilding(world: WorldState, building: BuildingState): WorldState
 interface IncomingToBuilding {
   readonly affectedUnitIds: readonly number[];
   readonly carriedByGood: ReadonlyMap<ContentId, number>;
+  /** refunding 等待退回仓库的携带货物：不得抵作施工材料，必须作为 excess 退回。 */
+  readonly refundableByGood: ReadonlyMap<ContentId, number>;
 }
 
 /**
@@ -38,6 +40,7 @@ function collectIncoming(world: WorldState, building: BuildingState): IncomingTo
   const reservationTarget = `building:${building.id}`;
   const affectedUnitIds: number[] = [];
   const carriedByGood = new Map<ContentId, number>();
+  const refundableByGood = new Map<ContentId, number>();
   for (const unit of domain?.units ?? []) {
     if (unit.handId !== building.handId || unit.status === 'dead' || unit.task === null) continue;
     const task = unit.task;
@@ -51,19 +54,21 @@ function collectIncoming(world: WorldState, building: BuildingState): IncomingTo
       reservation?.target === reservationTarget;
     if (!referencesTarget) continue;
     affectedUnitIds.push(unit.id);
-    if (
-      task.kind === 'haul' &&
-      task.phase === 'to_destination' &&
-      unit.carriedGood !== null &&
-      unit.carriedQuantity > 0
-    ) {
-      carriedByGood.set(
-        unit.carriedGood,
-        (carriedByGood.get(unit.carriedGood) ?? 0) + unit.carriedQuantity,
-      );
+    if (task.kind === 'haul' && unit.carriedGood !== null && unit.carriedQuantity > 0) {
+      if (task.phase === 'to_destination') {
+        carriedByGood.set(
+          unit.carriedGood,
+          (carriedByGood.get(unit.carriedGood) ?? 0) + unit.carriedQuantity,
+        );
+      } else if (task.phase === 'refunding') {
+        refundableByGood.set(
+          unit.carriedGood,
+          (refundableByGood.get(unit.carriedGood) ?? 0) + unit.carriedQuantity,
+        );
+      }
     }
   }
-  return { affectedUnitIds, carriedByGood };
+  return { affectedUnitIds, carriedByGood, refundableByGood };
 }
 
 /** 计算在途货物中可抵作施工材料的部分与超出的需退回部分。 */
@@ -128,11 +133,16 @@ export function instantCompleteConstruction(
       building.delivered,
       incoming.carriedByGood,
     );
+    // refunding 携带货物已在取货时扣离仓库但尚未送达，必须原数退回；与超出的在途货物一起先入仓，
+    // 满仓则本次跳过并保持世界不变，等仓库腾出空间。
+    const refunds: StockItem[] = [
+      ...excess,
+      ...[...incoming.refundableByGood].map(([goodId, quantity]) => ({ goodId, quantity })),
+    ];
 
-    // 超出的在途货物先退回仓库；满仓则本次跳过，保持世界不变，等仓库腾出空间。
     let staged = next;
     let excessFailed = false;
-    for (const item of excess) {
+    for (const item of refunds) {
       const added = addGoods(
         staged,
         building.handId,

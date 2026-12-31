@@ -36,30 +36,48 @@ export function decideAi(
   ];
 }
 
-export interface AiCommander {
-  readonly handId: HandId;
-  observe(world: WorldState): AiObservation;
-  decide(world: WorldState, nextCommandId: number): readonly Command[];
-}
-
-interface PendingPlacement {
+export interface AiPendingPlacement {
   readonly buildingId: string;
   readonly x: number;
   readonly y: number;
   readonly tick: number;
 }
 
-interface PendingRoad {
+export interface AiPendingRoad {
   readonly x: number;
   readonly y: number;
   readonly tick: number;
 }
 
-export function createAiCommander(handId: HandId, data: GameData): AiCommander {
-  const blockedSites = new Set<string>();
-  const blockedRoadTiles = new Set<string>();
-  let pendingPlacement: PendingPlacement | null = null;
-  let pendingRoad: PendingRoad | null = null;
+/** 随存档保存的 AI 指挥官反馈记忆（Issue #159）：阻塞格与未结算的待验证下令。 */
+export interface AiCommanderSavedState {
+  readonly handId: HandId;
+  readonly blockedSites: readonly string[];
+  readonly blockedRoadTiles: readonly string[];
+  readonly pendingPlacement: AiPendingPlacement | null;
+  readonly pendingRoad: AiPendingRoad | null;
+}
+
+export interface AiCommander {
+  readonly handId: HandId;
+  observe(world: WorldState): AiObservation;
+  decide(world: WorldState, nextCommandId: number): readonly Command[];
+  /** 导出可直接序列化进存档的反馈记忆；仅依据己方观察与权威反馈。 */
+  snapshotMemory(): AiCommanderSavedState;
+}
+
+export function createAiCommander(
+  handId: HandId,
+  data: GameData,
+  saved: AiCommanderSavedState | null = null,
+): AiCommander {
+  const restore = saved !== null && saved.handId === handId ? saved : null;
+  const blockedSites = new Set<string>(restore?.blockedSites ?? []);
+  const blockedRoadTiles = new Set<string>(restore?.blockedRoadTiles ?? []);
+  let pendingPlacement: AiPendingPlacement | null =
+    restore?.pendingPlacement != null ? { ...restore.pendingPlacement } : null;
+  let pendingRoad: AiPendingRoad | null =
+    restore?.pendingRoad != null ? { ...restore.pendingRoad } : null;
   const observe = (world: WorldState): AiObservation => createAiObservation(world, handId, data);
   return {
     handId,
@@ -108,6 +126,15 @@ export function createAiCommander(handId: HandId, data: GameData): AiCommander {
         }
       }
       return actions.map((action, index) => actionToCommand(action, handId, nextCommandId + index));
+    },
+    snapshotMemory() {
+      return {
+        handId,
+        blockedSites: [...blockedSites].sort(),
+        blockedRoadTiles: [...blockedRoadTiles].sort(),
+        pendingPlacement: pendingPlacement !== null ? { ...pendingPlacement } : null,
+        pendingRoad: pendingRoad !== null ? { ...pendingRoad } : null,
+      };
     },
   };
 }

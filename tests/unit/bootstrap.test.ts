@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOCAL_PLAYER_HAND_ID } from '../../src/contracts/world.ts';
+import { AI_HAND_ID, LOCAL_PLAYER_HAND_ID } from '../../src/contracts/world.ts';
 import { createBootstrap, MAX_CATCH_UP_TICKS } from '../../src/app/bootstrap.ts';
 import { createMemoryStorageAdapter } from '../../src/app/storage.ts';
 
@@ -266,5 +266,52 @@ describe('M7 评审修复：任务模式控制器认输（Issue #157）', () => 
     ).toBe(true);
     expect(app.snapshot().alerts.some((alert) => alert.severity === 'error')).toBe(true);
     app.dispose();
+  });
+});
+
+describe('M6/M7 最终复审修复：AI 指挥官记忆存读档（Issue #159）', () => {
+  it('bootstrap 存档携带 AI 记忆，load 恢复后与不中断运行的哈希和通知计数一致', () => {
+    const storageA = createMemoryStorageAdapter();
+    const appA = createBootstrap({ storage: storageA, throttleMs: 0, mode: 'versus' });
+    // 玩家在 AI 不可见的迷雾内放置两条未连通道路：占据 AI 前两个首选工地但不进入其观察。
+    appA.placeRoad(11, 1);
+    appA.placeRoad(12, 1);
+    for (let index = 0; index < 20; index += 1) appA.advance(50);
+    expect(appA.snapshot().tick).toBe(20);
+    appA.save();
+    const saved = storageA.load();
+    expect(saved?.ai?.handId).toBe(AI_HAND_ID);
+    expect(saved?.ai?.blockedSites).toEqual(['11:1']);
+    expect(saved?.ai?.pendingPlacement).not.toBeNull();
+
+    const appB = createBootstrap({ storage: null, throttleMs: 0, mode: 'versus' });
+    appB.placeRoad(11, 1);
+    appB.placeRoad(12, 1);
+    for (let index = 0; index < 20; index += 1) appB.advance(50);
+
+    appA.load();
+    expect(appA.saveStatus()).toBe('ui.hud.save_status_loaded');
+    for (let index = 0; index < 20; index += 1) {
+      appA.advance(50);
+      appB.advance(50);
+    }
+    expect(appA.snapshot().tick).toBe(40);
+    expect(appA.snapshot().stateHash).toBe(appB.snapshot().stateHash);
+    const occupancyConflicts = (app: ReturnType<typeof createBootstrap>): ReadonlyArray<unknown> =>
+      app
+        .snapshot()
+        .events.filter(
+          (event) =>
+            event.type === 'world_notice' &&
+            event.code === 'occupancy_conflict' &&
+            event.handId === AI_HAND_ID,
+        );
+    expect(occupancyConflicts(appA)).toHaveLength(occupancyConflicts(appB).length);
+    expect(occupancyConflicts(appA)).toHaveLength(2);
+    expect(appA.snapshot().alerts.map((alert) => alert.messageKey)).toEqual(
+      appB.snapshot().alerts.map((alert) => alert.messageKey),
+    );
+    appA.dispose();
+    appB.dispose();
   });
 });

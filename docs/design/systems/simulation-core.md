@@ -1,6 +1,6 @@
 # 系统规格：权威模拟核心与存档
 
-> 状态：草案骨架（ADR-0004/0006/0008 已接受）· 版本：v0.8 · 更新：2026-12-31
+> 状态：草案骨架（ADR-0004/0006/0008 已接受）· 版本：v0.9 · 更新：2026-12-31
 > 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 阶段/层：首版开发 B1 · 体验支柱：见 [游戏概念](../../GAME_CONCEPT.md) · 关联 ADR：[ADR-0003](../../adr/0003-runtime-memory-and-ai.md)、[ADR-0004（Accepted）](../../adr/0004-simulation-and-save.md)、[ADR-0006（Accepted）](../../adr/0006-cheat-command-mode.md)、[ADR-0008（Accepted）](../../adr/0008-hand-faction-contract.md)
 > 资料对照：[覆盖矩阵](../../reference/kam-remake/coverage.md) · 资料条目：`KMR-XXX-001`（待建）
 > 写作规范见 [设计文档体系](../00-document-system.md)；含四份设计注记之一「模拟 tick/命令/事件与确定性规则」。
@@ -119,6 +119,7 @@
 | 2026-12-31 | v0.6 | 同步 ADR-0004 实现口径：FNV-1a 哈希、32 tick 重算、v2 存档与审计/HUD 事件分离 | `#122`、`#124` |
 | 2026-12-31 | v0.7 | M7：存档 schema 升至 v4（`world.mode` 可选字段，含模式/胜负/任务进度；v3→v4 迁移保留旧状态与哈希）；未启用模式的对局保持既有状态哈希不变 | `#99`–`#103` |
 | 2026-12-31 | v0.8 | 评审修复：存档校验补 `lockedQuantity` 约束与 `mode` 完整一致性（未知 `missionId`、目标集合/进度/步索引、`victory` 字段）；任务模式 `RESIGN` 按 `RESIGN_NOT_ALLOWED` 拒绝；对局结束冻结 tick 与系统并把后续命令按 `MATCH_FINISHED` 拒绝 | `#149`、`#156`、`#157`、`#158` |
+| 2026-12-31 | v0.9 | 评审修复复审：存档 schema 升至 v5，新增可选 `ai`（AI 指挥官反馈记忆）字段并严格校验；v4→v5 迁移保留旧状态与哈希；恢复 `refunding` 在途货物退回守恒 | `#151`、`#159` |
 
 ## 相关文档
 

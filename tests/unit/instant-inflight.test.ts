@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Command } from '../../src/contracts/commands.ts';
 import { LOCAL_PLAYER_HAND_ID } from '../../src/contracts/world.ts';
-import { checkReservationInvariants } from '../../src/core/index.ts';
+import { checkReservationInvariants, createSimulation } from '../../src/core/index.ts';
 import { createRealSimulation, loadRealGameSetup } from '../helpers/real-game.ts';
 
 const setup = loadRealGameSetup();
@@ -111,5 +111,97 @@ describe('M6-03 快捷建造处理在途搬运（Issue #151）', () => {
     expect(foundInTransit).toBe(true);
     // 真实地图与内容包下入口/成本定义未被测试改动。
     expect(setup.map.mapId).toBe('versus-01');
+  });
+
+  it('refunding 状态的搬运工携带货物作为 excess 退回仓库，不因快捷建造丢失或重复抵扣', () => {
+    let simulation = createRealSimulation({ mode: 'mission' });
+    const initialStone = quantity(simulation.world, 'base:stone');
+    simulation = simulation
+      .submit(enableCheat(1))
+      .submit({
+        commandId: 2,
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'PLACE_BUILDING',
+        payload: { buildingId: 'base:sawmill', x: 3, y: 1 },
+      })
+      .step();
+    const placed = simulation.world.domain!.buildings.find(
+      (building) =>
+        building.handId === LOCAL_PLAYER_HAND_ID && building.buildingId === 'base:sawmill',
+    );
+    expect(placed).toBeDefined();
+    const buildingId = placed!.id;
+    let carrierId: number | null = null;
+    for (let tick = 0; tick < 80 && carrierId === null; tick += 1) {
+      simulation = simulation.step();
+      const building = simulation.world.domain!.buildings.find((item) => item.id === buildingId);
+      if (building === undefined || building.status === 'complete') break;
+      const carrier = simulation.world.domain!.units.find(
+        (unit) =>
+          unit.handId === LOCAL_PLAYER_HAND_ID &&
+          unit.task?.kind === 'haul' &&
+          unit.task.targetId === buildingId &&
+          unit.carriedGood === 'base:stone' &&
+          unit.carriedQuantity === 1,
+      );
+      if (carrier !== undefined) carrierId = carrier.id;
+    }
+    expect(carrierId).not.toBeNull();
+
+    const world = simulation.world;
+    const modifiedDomain = {
+      ...world.domain!,
+      units: world.domain!.units.map((unit) =>
+        unit.id === carrierId
+          ? {
+              ...unit,
+              path: [],
+              pathIndex: 0,
+              task:
+                unit.task !== null && unit.task.kind === 'haul'
+                  ? { ...unit.task, phase: 'refunding' as const }
+                  : unit.task,
+            }
+          : unit,
+      ),
+    };
+    let rebuilt = createSimulation({
+      seed: world.seed,
+      mapId: world.mapId,
+      contentVersion: world.contentVersion,
+      hands: world.hands,
+      enabledSlots: world.enabledSlots,
+      initialStock: world.stock,
+      domain: modifiedDomain,
+      nextEntityId: world.nextEntityId,
+      slotRegistry: simulation.slotRegistry,
+      ...(world.mode !== undefined ? { mode: world.mode } : {}),
+    });
+    const buildingBefore = rebuilt.world.domain!.buildings.find(
+      (building) => building.id === buildingId,
+    )!;
+    const deliveredStone =
+      buildingBefore.delivered.find((item) => item.goodId === 'base:stone')?.quantity ?? 0;
+    const warehouseBefore = quantity(rebuilt.world, 'base:stone');
+    expect(warehouseBefore + deliveredStone + 1).toBe(initialStone);
+
+    rebuilt = rebuilt.submit(enableCheat(1)).submit(completeTick(2)).step();
+    const built = rebuilt.world.domain!.buildings.find((building) => building.id === buildingId);
+    expect(built?.status).toBe('complete');
+    expect(built?.delivered).toEqual([]);
+    expect(built?.inputStock).toEqual([]);
+    // 仓库 + 已送达在途 = 初始库存；完工只消耗成本 3 石料，refunding 携带的 1 件原数退回不丢失。
+    expect(quantity(rebuilt.world, 'base:stone')).toBe(initialStone - 3);
+    const afterCarrier = rebuilt.world.domain!.units.find((unit) => unit.id === carrierId);
+    expect(afterCarrier?.carriedGood).not.toBe('base:stone');
+    expect(
+      rebuilt.world.domain!.units.some(
+        (unit) =>
+          unit.task?.kind === 'haul' &&
+          unit.task.targetId === buildingId &&
+          (unit.carriedGood === 'base:stone' || unit.carriedGood === 'base:plank'),
+      ),
+    ).toBe(false);
+    expect(checkReservationInvariants(rebuilt.world)).toEqual([]);
   });
 });
