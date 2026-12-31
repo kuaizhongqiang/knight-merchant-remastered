@@ -23,6 +23,7 @@ import {
   createModeState,
   createSimulation,
   isVisibleTo,
+  MAX_STOCK_QUANTITY,
   restartSimulation,
   restoreSimulation,
   setClockSpeed,
@@ -80,6 +81,7 @@ export interface AppController {
   readonly applyCheatStock: (goodId: string, quantity: number) => void;
   readonly adjustCheatStock: (goodId: string, delta: number) => void;
   readonly lockCheatStock: (goodId: string, locked: boolean) => void;
+  readonly toggleCheatStockLock: (goodId: string) => void;
   readonly completeCheatTick: () => void;
   readonly placeRoad: (x: number, y: number) => void;
   readonly placeBuilding: (buildingId: string, x: number, y: number) => void;
@@ -202,10 +204,37 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
 
   function runAi(): void {
     if (aiCommander === null) return;
+    if (simulation.world.mode?.victory.finished === true) return;
     const commands = aiCommander.decide(simulation.world, nextCommandId());
     for (const command of commands) {
       simulation = simulation.submit(command);
     }
+  }
+
+  /** Local authoritative stock plus queued cheat commands, used as the base for relative edits. */
+  function projectedCheatStock(goodId: string): { quantity: number; locked: boolean } {
+    const entry = simulation.world.stock.find(
+      (item) => item.handId === LOCAL_PLAYER_HAND_ID && item.goodId === goodId,
+    );
+    let quantity = entry?.quantity ?? 0;
+    let locked = entry?.locked ?? false;
+    for (const command of simulation.commandQueue.pending) {
+      if (command.handId !== LOCAL_PLAYER_HAND_ID) continue;
+      if (
+        command.type === 'CHEAT_SET_STOCK' &&
+        command.payload.targetHandId === LOCAL_PLAYER_HAND_ID &&
+        command.payload.goodId === goodId
+      ) {
+        quantity = command.payload.quantity;
+      } else if (
+        command.type === 'CHEAT_LOCK_STOCK' &&
+        command.payload.targetHandId === LOCAL_PLAYER_HAND_ID &&
+        command.payload.goodId === goodId
+      ) {
+        locked = command.payload.locked;
+      }
+    }
+    return { quantity, locked };
   }
 
   function resetToInitial(): void {
@@ -257,11 +286,9 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       });
     },
     adjustCheatStock(goodId, delta) {
-      const current =
-        currentSnapshot.stock.find(
-          (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === goodId,
-        )?.quantity ?? 0;
-      const next = Math.max(0, current + delta);
+      if (!Number.isSafeInteger(delta)) return;
+      const current = projectedCheatStock(goodId).quantity;
+      const next = Math.max(0, Math.min(MAX_STOCK_QUANTITY, current + delta));
       submit({
         commandId: nextCommandId(),
         handId: LOCAL_PLAYER_HAND_ID,
@@ -274,6 +301,19 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       });
     },
     lockCheatStock(goodId, locked) {
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'CHEAT_LOCK_STOCK',
+        payload: {
+          targetHandId: LOCAL_PLAYER_HAND_ID,
+          goodId: goodId as ContentId,
+          locked,
+        },
+      });
+    },
+    toggleCheatStockLock(goodId) {
+      const locked = !projectedCheatStock(goodId).locked;
       submit({
         commandId: nextCommandId(),
         handId: LOCAL_PLAYER_HAND_ID,
@@ -426,6 +466,7 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
           knownGoods,
           mapId: map.mapId,
           contentVersion: contentPack.contentVersion,
+          missions: missionEntries,
         });
         const nextSnapshot = buildSnapshot(restored);
         simulation = restored;
@@ -458,8 +499,17 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       clock = capped ? { speed: result.clock.speed, accumulatorMs: 0 } : result.clock;
       const ticks = capped ? MAX_CATCH_UP_TICKS : result.ticks;
       if (ticks <= 0) return false;
+      if (simulation.world.mode?.victory.finished === true) {
+        // Frozen after match end: accumulate only rejection feedback, never advance ticks.
+        simulation = simulation.step();
+        const previous = currentSnapshot;
+        currentSnapshot = buildSnapshot(simulation);
+        const forceDirty = currentSnapshot.alerts.length !== previous.alerts.length;
+        return publish(forceDirty);
+      }
       for (let index = 0; index < ticks; index += 1) {
         simulation = simulation.step();
+        if (simulation.world.mode?.victory.finished === true) break;
         runAi();
       }
       const previous = currentSnapshot;

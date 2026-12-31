@@ -155,7 +155,9 @@ export type CommandRejectionReason =
   | 'OUT_OF_BOUNDS'
   | 'ALREADY_EXISTS'
   | 'UNKNOWN_ENTITY'
-  | 'UNKNOWN_BUILDING';
+  | 'UNKNOWN_BUILDING'
+  | 'RESIGN_NOT_ALLOWED'
+  | 'MATCH_FINISHED';
 
 export interface CommandRejection {
   readonly commandId: number;

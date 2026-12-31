@@ -9,7 +9,7 @@ export interface BuildOrderEntry {
   readonly count: number;
 }
 
-/** 原创近似（待试玩验证）：先生产、再人口与供给，随后金币/军备与兵营。 */
+/** 原创近似（待试玩验证）：先生产、再人口与供给，随后金币/军备与兵营，最后补齐食物自给链。 */
 export const AI_BUILD_ORDER: readonly BuildOrderEntry[] = [
   { buildingId: 'base:sawmill', count: 1 },
   { buildingId: 'base:school', count: 1 },
@@ -18,6 +18,9 @@ export const AI_BUILD_ORDER: readonly BuildOrderEntry[] = [
   { buildingId: 'base:gold_mine', count: 1 },
   { buildingId: 'base:smelter', count: 1 },
   { buildingId: 'base:barracks', count: 1 },
+  { buildingId: 'base:farm', count: 1 },
+  { buildingId: 'base:mill', count: 1 },
+  { buildingId: 'base:bakery', count: 1 },
 ];
 
 export function aiCompletedBuildingIds(observation: AiObservation): ReadonlySet<ContentId> {
@@ -43,10 +46,14 @@ export function isUnlocked(
   return info.unlockAfter.every((prerequisite) => completed.has(prerequisite));
 }
 
-/** 返回下一个应尝试放置的建筑；若尚未解锁则等待前置建筑完工。 */
+/** 返回下一个应尝试放置的建筑；当前建筑未完工时等待，若尚未解锁则等待前置建筑完工。 */
 export function nextBuildTarget(observation: AiObservation, data: GameData): ContentId | null {
   for (const entry of AI_BUILD_ORDER) {
-    if (existingBuildingCount(observation, entry.buildingId) >= entry.count) continue;
+    const completed = observation.ownBuildings.filter(
+      (building) => building.buildingId === entry.buildingId && building.status === 'complete',
+    ).length;
+    if (completed >= entry.count) continue;
+    if (existingBuildingCount(observation, entry.buildingId) > 0) return null;
     if (!isUnlocked(observation, entry.buildingId, data)) return null;
     return entry.buildingId;
   }

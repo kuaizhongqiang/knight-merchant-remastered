@@ -137,3 +137,134 @@ describe('第二轮复审修复（N1/N2/N5）', () => {
     app.dispose();
   });
 });
+
+describe('M6/M7 评审修复：修改器连点累积与终局冻结（Issue #155/#158）', () => {
+  it('暂停与快速连点下增减累积生效、不越界，锁定切换基于排队后的目标状态', () => {
+    const app = createBootstrap({
+      storage: null,
+      throttleMs: 0,
+      mode: 'mission',
+      aiEnabled: false,
+    });
+    const wood = () =>
+      app
+        .snapshot()
+        .stock.find(
+          (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:wood',
+        );
+    expect(wood()?.quantity).toBe(12);
+    app.toggleCheatMode(true);
+    app.advance(100);
+    expect(app.snapshot().cheatModeEnabled).toBe(true);
+
+    app.adjustCheatStock('base:wood', 1);
+    app.adjustCheatStock('base:wood', 1);
+    app.adjustCheatStock('base:wood', 1);
+    app.advance(100);
+    expect(wood()?.quantity).toBe(15);
+
+    app.setSpeed(0);
+    for (let index = 0; index < 5; index += 1) app.adjustCheatStock('base:wood', 1);
+    // 暂停时连续切换两次应回到未锁定状态（第二次读取第一次排队后的目标状态）。
+    app.toggleCheatStockLock('base:wood');
+    app.toggleCheatStockLock('base:wood');
+    app.setSpeed(1);
+    app.advance(100);
+    expect(wood()?.quantity).toBe(20);
+    expect(wood()?.locked).not.toBe(true);
+
+    app.toggleCheatStockLock('base:wood');
+    app.advance(100);
+    expect(wood()?.locked).toBe(true);
+    expect(wood()?.lockedQuantity).toBe(20);
+
+    app.adjustCheatStock('base:wood', -1000);
+    app.advance(100);
+    expect(wood()?.quantity).toBe(0);
+    app.dispose();
+  });
+
+  it('对局结束后 advance 不再推进 tick，修改器与普通命令均按 MATCH_FINISHED 被拒且状态不变', () => {
+    const app = createBootstrap({
+      storage: null,
+      throttleMs: 0,
+      mode: 'versus',
+      aiEnabled: false,
+    });
+    app.toggleCheatMode(true);
+    app.advance(100);
+    expect(app.snapshot().cheatModeEnabled).toBe(true);
+    app.resign();
+    app.advance(100);
+    expect(app.snapshot().mode?.victory.finished).toBe(true);
+    const frozenTick = app.snapshot().tick;
+    const frozenHash = app.snapshot().stateHash;
+    const frozenWood = app
+      .snapshot()
+      .stock.find(
+        (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:wood',
+      )?.quantity;
+
+    app.applyCheatStock('base:wood', 777);
+    app.placeRoad(2, 5);
+    app.advance(200);
+    expect(app.snapshot().tick).toBe(frozenTick);
+    expect(app.snapshot().stateHash).toBe(frozenHash);
+    expect(
+      app
+        .snapshot()
+        .stock.find(
+          (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:wood',
+        )?.quantity,
+    ).toBe(frozenWood);
+    const rejections = app.snapshot().events.filter((event) => event.type === 'command_rejected');
+    expect(
+      rejections.some(
+        (event) =>
+          event.type === 'command_rejected' &&
+          event.rejection.type === 'CHEAT_SET_STOCK' &&
+          event.rejection.reason === 'MATCH_FINISHED',
+      ),
+    ).toBe(true);
+    expect(
+      rejections.some(
+        (event) =>
+          event.type === 'command_rejected' &&
+          event.rejection.type === 'PLACE_ROAD' &&
+          event.rejection.reason === 'MATCH_FINISHED',
+      ),
+    ).toBe(true);
+
+    app.restart();
+    expect(app.snapshot().mode?.victory.finished).toBe(false);
+    expect(app.snapshot().tick).toBe(0);
+    app.dispose();
+  });
+});
+
+describe('M7 评审修复：任务模式控制器认输（Issue #157）', () => {
+  it('任务模式下 resign() 经权威队列拒绝并给出拒绝事件，任务状态不变', () => {
+    const app = createBootstrap({
+      storage: null,
+      throttleMs: 0,
+      mode: 'mission',
+      aiEnabled: false,
+    });
+    app.resign();
+    app.advance(100);
+    expect(app.snapshot().mode?.victory.finished).toBe(false);
+    expect(app.snapshot().mode?.victory.outcome).toBe('playing');
+    expect(
+      app
+        .snapshot()
+        .events.some(
+          (event) =>
+            event.type === 'command_rejected' &&
+            event.rejection.type === 'RESIGN' &&
+            event.rejection.reason === 'RESIGN_NOT_ALLOWED',
+        ),
+    ).toBe(true);
+    expect(app.snapshot().alerts.some((alert) => alert.severity === 'error')).toBe(true);
+    app.dispose();
+  });
+});

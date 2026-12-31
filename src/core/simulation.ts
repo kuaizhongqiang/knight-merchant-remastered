@@ -166,6 +166,24 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
     },
     step() {
       const current = this.world;
+      if (current.mode?.victory.finished === true) {
+        // 终局冻结：不推进 tick 与任何系统；仅将终局后新入队的命令按 MATCH_FINISHED 拒绝并记录事件。
+        if (this.commandQueue.pending.length === 0) return this;
+        const drain = validateAndDrain(this.commandQueue, {
+          tick: current.tick,
+          hands: current.hands,
+          cheatModeEnabled: current.cheatModeEnabled,
+          matchFinished: true,
+          ...(knownGoods !== undefined ? { knownGoods } : {}),
+        });
+        if (drain.events.length === 0) return this;
+        return {
+          ...this,
+          commandQueue: drain.queue,
+          events: [...this.events, ...drain.events].slice(-MAX_EVENTS),
+          audit: [...this.audit, ...drain.events].slice(-MAX_AUDIT_EVENTS),
+        };
+      }
       const draft: WorldState = {
         ...current,
         tick: current.tick + 1,
@@ -180,6 +198,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
         tick: draft.tick,
         hands: draft.hands,
         cheatModeEnabled: draft.cheatModeEnabled,
+        ...(draft.mode !== undefined ? { modeKind: draft.mode.kind } : {}),
         ...(knownGoods !== undefined ? { knownGoods } : {}),
       });
       draft.cheatModeEnabled = drain.cheatModeEnabled;

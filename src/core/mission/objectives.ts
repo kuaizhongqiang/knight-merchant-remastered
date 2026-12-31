@@ -25,7 +25,7 @@ export function resolveMissionHand(world: WorldState, mission?: MissionDefinitio
   return local?.id ?? world.hands[0]?.id ?? LOCAL_PLAYER_HAND_ID;
 }
 
-/** 评估单个条件原语的原始进度值（0 表示未满足/无进度）。 */
+/** 评估单个条件原语的指标值；完成阈值统一由目标的 requiredCount 判定。 */
 export function evaluateCondition(
   condition: MissionCondition,
   world: WorldState,
@@ -36,7 +36,7 @@ export function evaluateCondition(
   if (domain === undefined) return 0;
   switch (condition.kind) {
     case 'stock_at_least':
-      return getStockQuantity(world, handId, condition.goodId) >= condition.quantity ? 1 : 0;
+      return getStockQuantity(world, handId, condition.goodId);
     case 'building_complete':
       return domain.buildings.filter(
         (building) =>
@@ -54,11 +54,14 @@ export function evaluateCondition(
           unit.handId === handId && unit.status !== 'dead' && unit.unitId === condition.unitId,
       ).length;
     case 'canteen_food':
-      return domain.buildings.filter((building) => {
-        if (building.handId !== handId || building.status !== 'complete') return false;
-        if (data.buildings.get(building.buildingId)?.role !== 'canteen') return false;
-        return building.foodStock >= condition.quantity;
-      }).length;
+      return domain.buildings
+        .filter(
+          (building) =>
+            building.handId === handId &&
+            building.status === 'complete' &&
+            data.buildings.get(building.buildingId)?.role === 'canteen',
+        )
+        .reduce((sum, building) => sum + building.foodStock, 0);
   }
 }
 
@@ -70,7 +73,7 @@ export function evaluateMissionProgress(
 ): readonly MissionObjectiveProgress[] {
   return mission.objectives.map((objective) => {
     const value = evaluateCondition(objective.condition, world, handId, data);
-    const progress = Math.min(objective.requiredCount, value);
+    const progress = Math.min(objective.requiredCount, Math.max(0, value));
     return { id: objective.id, progress, completed: value >= objective.requiredCount };
   });
 }

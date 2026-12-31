@@ -51,6 +51,7 @@ export const zhCN = {
       unlock_button: '解锁',
       locked_label: '已锁定',
       complete_tick_button: '1 tick 完成生产与建造',
+      finished_hint: '对局已结束，世界已冻结，修改器与操作不可用；可重新开始或读取存档。',
     },
     control: {
       pan: '方向键 / WASD 平移',
@@ -233,6 +234,7 @@ export const zhCN = {
       plank_recipe: '木板配方',
       flour_recipe: '面粉配方',
       bread_recipe: '面包配方',
+      farm_recipe: '小麦种植配方',
       gold_recipe: '金币配方',
       iron_recipe: '炼铁配方',
       weapon_recipe: '锻造武器配方',

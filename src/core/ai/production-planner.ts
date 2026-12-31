@@ -13,8 +13,9 @@ export interface DesiredUnit {
 
 /** 原创近似（待试玩验证）：维持基础物流、采集与兵源转化所需人口。 */
 export const AI_DESIRED_UNITS: readonly DesiredUnit[] = [
-  { unitId: 'base:carrier', count: 3 },
+  { unitId: 'base:carrier', count: 6 },
   { unitId: 'base:builder', count: 2 },
+  { unitId: 'base:farmer', count: 1 },
   { unitId: 'base:woodcutter', count: 2 },
   { unitId: 'base:miner', count: 2 },
   { unitId: 'base:recruit', count: 3 },

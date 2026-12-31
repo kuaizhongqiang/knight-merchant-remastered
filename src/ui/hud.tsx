@@ -1,5 +1,6 @@
 /** HUD consumes read-only snapshots and command callbacks; all copy via translate keys. */
 import type { WorldSnapshot } from '../contracts/snapshot.ts';
+import { LOCAL_PLAYER_HAND_ID } from '../contracts/world.ts';
 import { Alerts } from './alerts.tsx';
 import { CheatConsole } from './cheat-console.tsx';
 
@@ -18,6 +19,7 @@ export interface HudProps {
   readonly onCheatStockApply: (goodId: string, quantity: number) => void;
   readonly onCheatStockAdjust?: (goodId: string, delta: number) => void;
   readonly onCheatStockLock?: (goodId: string, locked: boolean) => void;
+  readonly onCheatStockLockToggle?: (goodId: string) => void;
   readonly onCheatCompleteTick?: () => void;
   readonly onCheatClose?: () => void;
 }
@@ -42,9 +44,11 @@ export function Hud({
   onCheatStockApply,
   onCheatStockAdjust,
   onCheatStockLock,
+  onCheatStockLockToggle,
   onCheatCompleteTick,
   onCheatClose,
 }: HudProps) {
+  const ownStock = snapshot.stock.filter((entry) => entry.handId === LOCAL_PLAYER_HAND_ID);
   return (
     <section className="hud" data-testid="hud" aria-label={translate('ui.hud.panel_label')}>
       <div className="hud__row">
@@ -100,12 +104,12 @@ export function Hud({
 
       <div className="hud__stock" data-testid="hud-stock">
         <h2 className="hud__label">{translate('ui.hud.stock_label')}</h2>
-        {snapshot.stock.length === 0 ? (
+        {ownStock.length === 0 ? (
           <p>{translate('ui.hud.stock_empty')}</p>
         ) : (
           <ul>
-            {snapshot.stock.map((entry) => (
-              <li key={`${entry.handId}:${entry.goodId}`}>
+            {ownStock.map((entry) => (
+              <li key={`${entry.handId}:${entry.goodId}`} data-testid={`hud-stock-${entry.goodId}`}>
                 <span>{translate(`content.good.${entry.goodId.split(':')[1] ?? ''}`)} </span>
                 <strong>{entry.quantity}</strong>
                 {entry.locked === true && (
@@ -130,6 +134,9 @@ export function Hud({
           onSetStock={onCheatStockApply}
           onAdjustStock={onCheatStockAdjust ?? (() => undefined)}
           onLockStock={onCheatStockLock ?? (() => undefined)}
+          {...(onCheatStockLockToggle !== undefined
+            ? { onToggleLock: onCheatStockLockToggle }
+            : {})}
           onCompleteTick={onCheatCompleteTick ?? (() => undefined)}
           onClose={onCheatClose ?? (() => undefined)}
         />

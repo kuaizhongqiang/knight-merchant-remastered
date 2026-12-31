@@ -3,35 +3,35 @@
 import type { ContentId } from './ids.ts';
 import type { HandId } from './world.ts';
 
+/**
+ * 任务条件原语：只描述被测量的指标，唯一完成阈值是目标自身的 requiredCount，
+ * 条件内不再重复保存 count/quantity，避免阈值双份定义。
+ */
 export type MissionCondition =
   | {
       readonly kind: 'stock_at_least';
       readonly goodId: ContentId;
-      readonly quantity: number;
     }
   | {
       readonly kind: 'building_complete';
       readonly buildingId: ContentId;
-      readonly count: number;
     }
   | {
       readonly kind: 'road_complete';
-      readonly count: number;
     }
   | {
       readonly kind: 'unit_count';
       readonly unitId: ContentId;
-      readonly count: number;
     }
   | {
       readonly kind: 'canteen_food';
-      readonly quantity: number;
     };
 
 export interface MissionObjectiveDef {
   readonly id: string;
   readonly titleKey: string;
   readonly hintKey: string;
+  /** 唯一阈值：条件指标达到该值即完成。 */
   readonly requiredCount: number;
   readonly condition: MissionCondition;
 }

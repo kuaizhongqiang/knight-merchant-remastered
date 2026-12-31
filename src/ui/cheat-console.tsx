@@ -10,6 +10,7 @@ export interface CheatConsoleProps {
   readonly onSetStock: (goodId: string, quantity: number) => void;
   readonly onAdjustStock: (goodId: string, delta: number) => void;
   readonly onLockStock: (goodId: string, locked: boolean) => void;
+  readonly onToggleLock?: (goodId: string) => void;
   readonly onCompleteTick: () => void;
   readonly onClose: () => void;
 }
@@ -21,12 +22,14 @@ export function CheatConsole({
   onSetStock,
   onAdjustStock,
   onLockStock,
+  onToggleLock,
   onCompleteTick,
   onClose,
 }: CheatConsoleProps) {
   const [goodId, setGoodId] = useState('base:wood');
   const [quantity, setQuantity] = useState(10);
   const [panelError, setPanelError] = useState('');
+  const finished = snapshot.mode?.victory.finished === true;
   const ownStock = snapshot.stock.filter((entry) => entry.handId === LOCAL_PLAYER_HAND_ID);
 
   return (
@@ -49,11 +52,13 @@ export function CheatConsole({
         </button>
       </div>
       <p>{translate('ui.cheat.hint')}</p>
+      {finished && <p data-testid="cheat-finished">{translate('ui.cheat.finished_hint')}</p>}
       <label className="hud__checkbox">
         <input
           type="checkbox"
           data-testid="cheat-toggle"
           checked={snapshot.cheatModeEnabled}
+          disabled={finished}
           onChange={(event) => onToggle(event.target.checked)}
         />
         {translate('ui.cheat.toggle_label')}
@@ -82,7 +87,7 @@ export function CheatConsole({
                     type="button"
                     className="hud__button"
                     data-testid={`cheat-dec-${entry.goodId}`}
-                    disabled={entry.quantity <= 0}
+                    disabled={finished || entry.quantity <= 0}
                     onClick={() => onAdjustStock(entry.goodId, -1)}
                   >
                     {translate('ui.cheat.decrease_button')}
@@ -91,6 +96,7 @@ export function CheatConsole({
                     type="button"
                     className="hud__button"
                     data-testid={`cheat-inc-${entry.goodId}`}
+                    disabled={finished}
                     onClick={() => onAdjustStock(entry.goodId, 1)}
                   >
                     {translate('ui.cheat.increase_button')}
@@ -99,7 +105,12 @@ export function CheatConsole({
                     type="button"
                     className="hud__button"
                     data-testid={`cheat-lock-${entry.goodId}`}
-                    onClick={() => onLockStock(entry.goodId, !locked)}
+                    disabled={finished}
+                    onClick={() =>
+                      onToggleLock !== undefined
+                        ? onToggleLock(entry.goodId)
+                        : onLockStock(entry.goodId, !locked)
+                    }
                   >
                     {translate(locked ? 'ui.cheat.unlock_button' : 'ui.cheat.lock_button')}
                   </button>
@@ -117,6 +128,7 @@ export function CheatConsole({
             type="text"
             data-testid="cheat-good-id"
             value={goodId}
+            disabled={finished}
             onChange={(event) => setGoodId(event.target.value)}
           />
         </label>
@@ -126,6 +138,7 @@ export function CheatConsole({
             type="number"
             data-testid="cheat-quantity"
             value={quantity}
+            disabled={finished}
             onChange={(event) => setQuantity(Number(event.target.value))}
           />
         </label>
@@ -133,6 +146,7 @@ export function CheatConsole({
           type="button"
           className="hud__button"
           data-testid="cheat-apply"
+          disabled={finished}
           onClick={() => {
             if (!Number.isInteger(quantity) || quantity < 0) {
               setPanelError(translate('alert.invalid_payload'));
@@ -149,6 +163,7 @@ export function CheatConsole({
         type="button"
         className="hud__button"
         data-testid="cheat-complete-tick"
+        disabled={finished}
         onClick={onCompleteTick}
       >
         {translate('ui.cheat.complete_tick_button')}

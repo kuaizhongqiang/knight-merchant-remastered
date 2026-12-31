@@ -22,7 +22,7 @@ function runAi(ticks: number): Simulation {
 
 describe('M7-02 标准难度 AI 经济与建军', () => {
   it('AI 命令全部合法且能完成基础建筑、招募与生产（固定种子确定性）', () => {
-    const simulation = runAi(3500);
+    const simulation = runAi(6000);
     const rejections = simulation.audit.filter(
       (event) => event.type === 'command_rejected' && event.rejection.handId === AI_HAND_ID,
     );
@@ -41,6 +41,9 @@ describe('M7-02 标准难度 AI 经济与建军', () => {
         'base:mint',
         'base:gold_mine',
         'base:smelter',
+        'base:farm',
+        'base:mill',
+        'base:bakery',
       ]),
     );
     const units = domain.units.filter(

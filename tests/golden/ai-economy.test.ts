@@ -4,7 +4,7 @@ import { createAiCommander, hashWorld, type Simulation } from '../../src/core/in
 import { createRealSimulation, loadRealGameSetup } from '../helpers/real-game.ts';
 
 const setup = loadRealGameSetup();
-const AI_TICKS = 3500;
+const AI_TICKS = 6000;
 
 function runAiEconomy(): Simulation {
   let simulation = createRealSimulation();
@@ -39,6 +39,9 @@ describe('黄金场景：AI 经济、金币链与建军', () => {
         'base:gold_mine',
         'base:smelter',
         'base:barracks',
+        'base:farm',
+        'base:mill',
+        'base:bakery',
       ]),
     );
     expect(buildings.every((building) => building.status === 'complete')).toBe(true);

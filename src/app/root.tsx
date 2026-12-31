@@ -106,6 +106,7 @@ export function AppRoot({ controller }: AppRootProps) {
           onCheatStockApply={(goodId, quantity) => app.applyCheatStock(goodId, quantity)}
           onCheatStockAdjust={(goodId, delta) => app.adjustCheatStock(goodId, delta)}
           onCheatStockLock={(goodId, locked) => app.lockCheatStock(goodId, locked)}
+          onCheatStockLockToggle={(goodId) => app.toggleCheatStockLock(goodId)}
           onCheatCompleteTick={() => app.completeCheatTick()}
           onCheatClose={() => app.toggleCheatPanel()}
         />

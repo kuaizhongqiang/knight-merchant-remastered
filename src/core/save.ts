@@ -2,6 +2,7 @@
 
 import { isCheatCommandType, type Command } from '../contracts/commands.ts';
 import type { DomainEvent } from '../contracts/events.ts';
+import type { MissionDefinition } from '../contracts/mission.ts';
 import { isValidContentId, type ContentId } from '../contracts/ids.ts';
 import {
   createDefaultHands,
@@ -998,11 +999,180 @@ function validateDomain(
   return maxEntityId;
 }
 
+function validateVictory(
+  victory: unknown,
+  hands: readonly Hand[],
+  saveTick: unknown,
+  errors: string[],
+): void {
+  if (!isObject(victory)) {
+    errors.push('mode.victory 必须是对象');
+    return;
+  }
+  if (typeof victory.finished !== 'boolean') {
+    errors.push('mode.victory.finished 必须是布尔值');
+  }
+  if (!VICTORY_OUTCOMES.includes(victory.outcome as VictoryOutcome)) {
+    errors.push('mode.victory.outcome 非法');
+  }
+  if (victory.finished === true && victory.outcome === 'playing') {
+    errors.push('mode.victory 已结束时 outcome 不得为 playing');
+  }
+  if (victory.finished === false && victory.outcome !== 'playing') {
+    errors.push('mode.victory 未结束时 outcome 必须为 playing');
+  }
+  if (
+    victory.winnerHandId !== null &&
+    (typeof victory.winnerHandId !== 'string' ||
+      !isHandId(victory.winnerHandId) ||
+      findHand(hands, victory.winnerHandId as Hand['id']) === undefined)
+  ) {
+    errors.push('mode.victory.winnerHandId 未知或非法');
+  }
+  if (victory.reason !== null && typeof victory.reason !== 'string') {
+    errors.push('mode.victory.reason 必须是字符串或 null');
+  }
+  if (victory.tick !== null && !isNonNegativeSafeInt(victory.tick)) {
+    errors.push('mode.victory.tick 必须是非负安全整数或 null');
+  }
+  if (victory.finished === false) {
+    if (victory.winnerHandId !== null) {
+      errors.push('mode.victory 未结束时 winnerHandId 必须为 null');
+    }
+    if (victory.reason !== null) {
+      errors.push('mode.victory 未结束时 reason 必须为 null');
+    }
+    if (victory.tick !== null) {
+      errors.push('mode.victory 未结束时 tick 必须为 null');
+    }
+    return;
+  }
+  if (victory.finished !== true) return;
+  if (victory.outcome === 'playing') return;
+  if (victory.tick === null) {
+    errors.push('mode.victory 已结束时必须记录 tick');
+  } else if (isNonNegativeSafeInt(saveTick) && (victory.tick as number) > saveTick) {
+    errors.push('mode.victory.tick 不得晚于存档 tick');
+  }
+  if (typeof victory.reason !== 'string' || victory.reason.length === 0) {
+    errors.push('mode.victory 已结束时 reason 必须是非空字符串');
+  }
+  if (victory.outcome === 'victory') {
+    if (victory.winnerHandId === null) {
+      errors.push('mode.victory 胜利结局必须记录 winnerHandId');
+    }
+  } else if (victory.outcome === 'draw' || victory.outcome === 'defeat') {
+    if (victory.winnerHandId !== null) {
+      errors.push('mode.victory 平局或失败结局 winnerHandId 必须为 null');
+    }
+  }
+}
+
+function validateMissionRuntime(
+  mission: unknown,
+  mode: Record<string, unknown>,
+  missions: readonly MissionDefinition[] | undefined,
+  errors: string[],
+): void {
+  if (!isObject(mission)) {
+    errors.push('mode.mission 必须是对象');
+    return;
+  }
+  if (typeof mission.missionId !== 'string' || mission.missionId.length === 0) {
+    errors.push('mode.mission.missionId 必须是非空字符串');
+  }
+  if (
+    mode.kind === 'mission' &&
+    typeof mission.missionId === 'string' &&
+    mission.missionId !== mode.modeId
+  ) {
+    errors.push('mode.mission.missionId 必须与 mode.modeId 一致');
+  }
+  if (!isNonNegativeSafeInt(mission.currentStepIndex)) {
+    errors.push('mode.mission.currentStepIndex 必须是非负安全整数');
+  }
+  if (!Array.isArray(mission.objectives)) {
+    errors.push('mode.mission.objectives 必须是数组');
+    return;
+  }
+  const seen = new Set<string>();
+  let objectivesValid = true;
+  mission.objectives.forEach((objective, index) => {
+    if (!isObject(objective)) {
+      errors.push(`mode.mission.objectives[${index}] 必须是对象`);
+      objectivesValid = false;
+      return;
+    }
+    if (typeof objective.id !== 'string' || objective.id.length === 0) {
+      errors.push(`mode.mission.objectives[${index}].id 必须是非空字符串`);
+      objectivesValid = false;
+    } else if (seen.has(objective.id)) {
+      errors.push(`mode.mission.objectives[${index}].id 重复`);
+      objectivesValid = false;
+    } else {
+      seen.add(objective.id);
+    }
+    if (!isNonNegativeSafeInt(objective.progress)) {
+      errors.push(`mode.mission.objectives[${index}].progress 必须是非负安全整数`);
+      objectivesValid = false;
+    }
+    if (typeof objective.completed !== 'boolean') {
+      errors.push(`mode.mission.objectives[${index}].completed 必须是布尔值`);
+      objectivesValid = false;
+    }
+  });
+  if (mission.objectives.length === 0) {
+    errors.push('mode.mission.objectives 不得为空');
+  }
+  if (
+    isNonNegativeSafeInt(mission.currentStepIndex) &&
+    mission.objectives.length > 0 &&
+    mission.currentStepIndex >= mission.objectives.length
+  ) {
+    errors.push('mode.mission.currentStepIndex 超出目标范围');
+  }
+  if (!objectivesValid) return;
+  const definition =
+    typeof mission.missionId === 'string'
+      ? missions?.find((item) => item.missionId === mission.missionId)
+      : undefined;
+  if (missions !== undefined) {
+    if (definition === undefined) {
+      errors.push(`mode.mission.missionId 未知任务：${String(mission.missionId)}`);
+      return;
+    }
+    if (definition.mapId !== mode.mapId) {
+      errors.push('mode.mission.missionId 对应任务与存档地图不匹配');
+    }
+    const expectedIds = definition.objectives.map((item) => item.id);
+    const actualIds = mission.objectives.map((item) => (item as { id: string }).id);
+    if (
+      expectedIds.length !== actualIds.length ||
+      expectedIds.some((id, index) => id !== actualIds[index])
+    ) {
+      errors.push('mode.mission.objectives 与任务定义的目标集合或顺序不一致');
+      return;
+    }
+    mission.objectives.forEach((objective, index) => {
+      const item = objective as { progress: number; completed: boolean };
+      const required = definition.objectives[index]!.requiredCount;
+      if (item.progress > required) {
+        errors.push(`mode.mission.objectives[${index}].progress 超过目标上限`);
+      }
+      if (item.completed !== item.progress >= required) {
+        errors.push(`mode.mission.objectives[${index}].completed 与进度不一致`);
+      }
+    });
+  }
+}
+
 function validateMode(
   value: unknown,
   hands: readonly Hand[],
   mapId: unknown,
+  saveTick: unknown,
   errors: string[],
+  missions?: readonly MissionDefinition[],
 ): void {
   if (!isObject(value)) {
     errors.push('mode 必须是对象');
@@ -1019,85 +1189,27 @@ function validateMode(
   } else if (typeof mapId === 'string' && value.mapId !== mapId) {
     errors.push('mode.mapId 必须与存档 mapId 一致');
   }
-  const victory = value.victory;
-  if (!isObject(victory)) {
-    errors.push('mode.victory 必须是对象');
-  } else {
-    if (typeof victory.finished !== 'boolean') {
-      errors.push('mode.victory.finished 必须是布尔值');
-    }
-    if (!VICTORY_OUTCOMES.includes(victory.outcome as VictoryOutcome)) {
-      errors.push('mode.victory.outcome 非法');
-    }
-    if (victory.finished === true && victory.outcome === 'playing') {
-      errors.push('mode.victory 已结束时 outcome 不得为 playing');
-    }
-    if (victory.finished === false && victory.outcome !== 'playing') {
-      errors.push('mode.victory 未结束时 outcome 必须为 playing');
-    }
-    if (
-      victory.winnerHandId !== null &&
-      (typeof victory.winnerHandId !== 'string' ||
-        !isHandId(victory.winnerHandId) ||
-        findHand(hands, victory.winnerHandId as Hand['id']) === undefined)
-    ) {
-      errors.push('mode.victory.winnerHandId 未知或非法');
-    }
-    if (victory.reason !== null && typeof victory.reason !== 'string') {
-      errors.push('mode.victory.reason 必须是字符串或 null');
-    }
-    if (
-      victory.tick !== null &&
-      (!Number.isSafeInteger(victory.tick) || (victory.tick as number) < 0)
-    ) {
-      errors.push('mode.victory.tick 必须是非负安全整数或 null');
-    }
-    if (victory.finished === true && victory.tick === null) {
-      errors.push('mode.victory 已结束时必须记录 tick');
-    }
-  }
+  validateVictory(value.victory, hands, saveTick, errors);
   if (value.mission !== undefined) {
-    const mission = value.mission;
-    if (!isObject(mission)) {
-      errors.push('mode.mission 必须是对象');
+    if (value.kind !== 'mission') {
+      errors.push('仅任务模式可包含 mode.mission');
       return;
     }
-    if (typeof mission.missionId !== 'string' || mission.missionId.length === 0) {
-      errors.push('mode.mission.missionId 必须是非空字符串');
-    }
-    if (!isNonNegativeSafeInt(mission.currentStepIndex)) {
-      errors.push('mode.mission.currentStepIndex 必须是非负安全整数');
-    }
-    if (!Array.isArray(mission.objectives)) {
-      errors.push('mode.mission.objectives 必须是数组');
-    } else {
-      const seen = new Set<string>();
-      mission.objectives.forEach((objective, index) => {
-        if (!isObject(objective)) {
-          errors.push(`mode.mission.objectives[${index}] 必须是对象`);
-          return;
-        }
-        if (typeof objective.id !== 'string' || objective.id.length === 0) {
-          errors.push(`mode.mission.objectives[${index}].id 必须是非空字符串`);
-        } else if (seen.has(objective.id)) {
-          errors.push(`mode.mission.objectives[${index}].id 重复`);
-        } else {
-          seen.add(objective.id);
-        }
-        if (!isNonNegativeSafeInt(objective.progress)) {
-          errors.push(`mode.mission.objectives[${index}].progress 必须是非负安全整数`);
-        }
-        if (typeof objective.completed !== 'boolean') {
-          errors.push(`mode.mission.objectives[${index}].completed 必须是布尔值`);
-        }
-      });
-    }
+    validateMissionRuntime(value.mission, value, missions, errors);
   } else if (value.kind === 'mission') {
     errors.push('mode.kind 为 mission 时必须包含 mission 进度');
   }
 }
 
-export function validateSave(value: unknown): SaveValidationResult {
+export interface SaveValidationOptions {
+  /** 当前内容包的任务定义；提供时校验任务 ID、目标集合与进度上限。 */
+  readonly missions?: readonly MissionDefinition[];
+}
+
+export function validateSave(
+  value: unknown,
+  options: SaveValidationOptions = {},
+): SaveValidationResult {
   const errors: string[] = [];
   if (!isObject(value)) {
     return { ok: false, errors: ['存档根必须是对象'] };
@@ -1206,15 +1318,27 @@ export function validateSave(value: unknown): SaveValidationResult {
         if (seenStock.has(key)) errors.push(`stock[${index}] 重复库存条目 ${key}`);
         seenStock.add(key);
       }
-      if (
-        !Number.isSafeInteger(entry.quantity) ||
-        (entry.quantity as number) < 0 ||
-        (entry.quantity as number) > MAX_STOCK_QUANTITY
-      ) {
+      const quantityValid =
+        Number.isSafeInteger(entry.quantity) &&
+        (entry.quantity as number) >= 0 &&
+        (entry.quantity as number) <= MAX_STOCK_QUANTITY;
+      if (!quantityValid) {
         errors.push(`stock[${index}].quantity 超出合法库存范围`);
       }
       if (typeof entry.locked !== 'boolean') {
         errors.push(`stock[${index}].locked 必须是布尔值`);
+      } else if (entry.locked === true) {
+        if (entry.lockedQuantity === undefined) {
+          errors.push(`stock[${index}].lockedQuantity 锁定时必须存在`);
+        } else if (
+          !Number.isSafeInteger(entry.lockedQuantity) ||
+          (entry.lockedQuantity as number) < 0 ||
+          (quantityValid && (entry.lockedQuantity as number) > (entry.quantity as number))
+        ) {
+          errors.push(`stock[${index}].lockedQuantity 必须是不超过 quantity 的非负安全整数`);
+        }
+      } else if (entry.lockedQuantity !== undefined) {
+        errors.push(`stock[${index}].lockedQuantity 未锁定时不得携带`);
       }
     });
   }
@@ -1222,7 +1346,7 @@ export function validateSave(value: unknown): SaveValidationResult {
     errors.push('nextEntityId 必须是正整数');
   }
   if (value.mode !== undefined) {
-    validateMode(value.mode, hands, value.mapId, errors);
+    validateMode(value.mode, hands, value.mapId, value.tick, errors, options.missions);
   }
   if (value.domain !== undefined) {
     const maxDomainId = isObject(value.domain) ? validateDomain(value.domain, hands, errors) : 0;
@@ -1246,6 +1370,14 @@ export function validateSave(value: unknown): SaveValidationResult {
   } else {
     queue.pending.forEach((command, index) => {
       validateCommand(command, hands, errors, `commandQueue.pending[${index}]`);
+      if (
+        isObject(value.mode) &&
+        value.mode.kind === 'mission' &&
+        isObject(command) &&
+        command.type === 'RESIGN'
+      ) {
+        errors.push(`commandQueue.pending[${index}]：任务模式不允许 RESIGN 命令`);
+      }
     });
   }
   if (!Array.isArray(value.events)) {
@@ -1293,10 +1425,14 @@ export interface RestoreOptions {
   /** 当前运行地图与内容版本；与存档不符时拒绝读档，防止跨内容分叉。 */
   readonly mapId?: string;
   readonly contentVersion?: string;
+  /** 当前内容包任务定义；提供时拒绝未知任务 ID 与不一致的任务进度。 */
+  readonly missions?: readonly MissionDefinition[];
 }
 
 export function restoreSimulation(save: SaveGame, options: RestoreOptions = {}): Simulation {
-  const validated = validateSave(save);
+  const validated = validateSave(save, {
+    ...(options.missions !== undefined ? { missions: options.missions } : {}),
+  });
   if (!validated.ok) {
     throw new SaveValidationError(validated.errors);
   }

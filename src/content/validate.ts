@@ -154,35 +154,27 @@ export function validateContentPack(pack: ContentPack): string[] {
             failures.push(`${objectiveLabel}.condition.kind：未知条件原语`);
             return;
           }
+          if ('count' in cond || 'quantity' in cond) {
+            failures.push(
+              `${objectiveLabel}.condition：阈值只由 requiredCount 定义，条件内不得重复 count/quantity`,
+            );
+          }
           if (cond.kind === 'stock_at_least') {
             if (typeof cond.goodId !== 'string' || !isValidContentId(cond.goodId)) {
               failures.push(`${objectiveLabel}.condition.goodId：不是合法内容 ID`);
-            }
-            if (!Number.isSafeInteger(cond.quantity) || (cond.quantity as number) < 1) {
-              failures.push(`${objectiveLabel}.condition.quantity：必须是正整数`);
             }
           } else if (cond.kind === 'building_complete') {
             if (typeof cond.buildingId !== 'string' || !isValidContentId(cond.buildingId)) {
               failures.push(`${objectiveLabel}.condition.buildingId：不是合法内容 ID`);
             }
-            if (!Number.isSafeInteger(cond.count) || (cond.count as number) < 1) {
-              failures.push(`${objectiveLabel}.condition.count：必须是正整数`);
-            }
           } else if (cond.kind === 'road_complete') {
-            if (!Number.isSafeInteger(cond.count) || (cond.count as number) < 1) {
-              failures.push(`${objectiveLabel}.condition.count：必须是正整数`);
-            }
+            // 阈值只由 requiredCount 定义。
           } else if (cond.kind === 'unit_count') {
             if (typeof cond.unitId !== 'string' || !isValidContentId(cond.unitId)) {
               failures.push(`${objectiveLabel}.condition.unitId：不是合法内容 ID`);
             }
-            if (!Number.isSafeInteger(cond.count) || (cond.count as number) < 1) {
-              failures.push(`${objectiveLabel}.condition.count：必须是正整数`);
-            }
           } else if (cond.kind === 'canteen_food') {
-            if (!Number.isSafeInteger(cond.quantity) || (cond.quantity as number) < 1) {
-              failures.push(`${objectiveLabel}.condition.quantity：必须是正整数`);
-            }
+            // 阈值只由 requiredCount 定义。
           }
         });
       }

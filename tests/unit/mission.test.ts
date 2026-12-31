@@ -145,4 +145,88 @@ describe('M7-05 任务目标、触发器与失败路径', () => {
     const again = advanceMission(finished, setup.data, { ...context, tick: 3, events: [] });
     expect(again.mode?.victory).toEqual(finished.mode?.victory);
   });
+
+  it('任务目标阈值只由 requiredCount 定义：拒绝条件内重复 count/quantity，进度按指标截断', () => {
+    const legacyCount = {
+      ...tutorial01Mission,
+      objectives: [
+        {
+          ...tutorial01Mission.objectives[1]!,
+          condition: { kind: 'building_complete', buildingId: 'base:sawmill', count: 1 },
+        },
+      ],
+    } as unknown as typeof tutorial01Mission;
+    const countErrors = validateContentPack({
+      ...setup.pack,
+      entries: [legacyCount],
+      references: [],
+    });
+    expect(countErrors.join('\n')).toContain('requiredCount');
+
+    const legacyQuantity = {
+      ...tutorial01Mission,
+      objectives: [
+        {
+          ...tutorial01Mission.objectives[2]!,
+          condition: { kind: 'stock_at_least', goodId: 'base:plank', quantity: 31 },
+        },
+      ],
+    } as unknown as typeof tutorial01Mission;
+    const quantityErrors = validateContentPack({
+      ...setup.pack,
+      entries: [legacyQuantity],
+      references: [],
+    });
+    expect(quantityErrors.join('\n')).toContain('requiredCount');
+
+    const simulation = createRealSimulation({ mode: 'mission' });
+    const handId = resolveMissionHand(simulation.world, tutorial01Mission);
+    const initial = evaluateMissionProgress(
+      tutorial01Mission,
+      simulation.world,
+      handId,
+      setup.data,
+    );
+    expect(initial.find((objective) => objective.id === 'produce_plank')).toEqual({
+      id: 'produce_plank',
+      progress: 30,
+      completed: false,
+    });
+    const stockedWorld = {
+      ...simulation.world,
+      stock: simulation.world.stock.map((entry) =>
+        entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:plank'
+          ? { ...entry, quantity: 31 }
+          : entry,
+      ),
+    };
+    expect(
+      evaluateMissionProgress(tutorial01Mission, stockedWorld, handId, setup.data).find(
+        (objective) => objective.id === 'produce_plank',
+      ),
+    ).toEqual({ id: 'produce_plank', progress: 31, completed: true });
+  });
+
+  it('任务模式 RESIGN 被权威拒绝并记录拒绝事件，任务状态保持不变', () => {
+    let simulation = createRealSimulation({ mode: 'mission' });
+    const beforeVictory = JSON.stringify(simulation.world.mode?.victory);
+    simulation = simulation
+      .submit({ commandId: 1, handId: LOCAL_PLAYER_HAND_ID, type: 'RESIGN' })
+      .step();
+    expect(
+      simulation.audit.some(
+        (event) =>
+          event.type === 'command_rejected' &&
+          event.rejection.type === 'RESIGN' &&
+          event.rejection.reason === 'RESIGN_NOT_ALLOWED',
+      ),
+    ).toBe(true);
+    expect(simulation.world.mode?.victory.finished).toBe(false);
+    expect(simulation.world.mode?.victory.outcome).toBe('playing');
+    expect(JSON.stringify(simulation.world.mode?.victory)).toBe(beforeVictory);
+    expect(
+      simulation.world.mode?.mission?.objectives.every((objective) => !objective.completed),
+    ).toBe(true);
+    expect(simulation.commandQueue.pending).toEqual([]);
+  });
 });

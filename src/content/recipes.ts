@@ -47,6 +47,16 @@ export const RECIPES: readonly RecipeDef[] = [
     ticks: 10,
   },
   {
+    // 原创近似（待试玩核验）：农舍以 1 份小麦作种，40 tick 后收获 2 份小麦，形成再生食物链起点。
+    id: 'base:farm_recipe',
+    family: 'recipes',
+    nameKey: 'content.recipe.farm_recipe',
+    buildingId: 'base:farm',
+    inputs: [{ goodId: 'base:wheat', quantity: 1 }],
+    outputs: [{ goodId: 'base:wheat', quantity: 2 }],
+    ticks: 40,
+  },
+  {
     id: 'base:gold_recipe',
     family: 'recipes',
     nameKey: 'content.recipe.gold_recipe',
