@@ -28,6 +28,24 @@ export function consumeResourceNode(
   };
 }
 
+/** 最近的可播种作物资源点（耗尽或未满，供农夫播种—收割循环；Issue #163）。 */
+export function findNearestSowableNode(
+  world: WorldState,
+  goodIds: readonly ContentId[],
+  from: GridPoint,
+): ResourceNodeState | undefined {
+  const nodes = (world.domain?.map.resourceNodes ?? [])
+    .filter((node) => node.remaining < node.max && goodIds.includes(node.goodId))
+    .sort((left, right) => {
+      const leftDistance = Math.abs(left.x - from.x) + Math.abs(left.y - from.y);
+      const rightDistance = Math.abs(right.x - from.x) + Math.abs(right.y - from.y);
+      if (leftDistance !== rightDistance) return leftDistance - rightDistance;
+      if (left.y !== right.y) return left.y - right.y;
+      return left.x - right.x;
+    });
+  return nodes[0];
+}
+
 export function findNearestResourceNode(
   world: WorldState,
   goodIds: readonly ContentId[],

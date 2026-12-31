@@ -7,6 +7,7 @@
 > 2026-12-28 第三轮修订（Issue `#51`）：Q-10/Q-21 已拍板（兵营进首版、兵源与装备绑定）；Q-26 曾记为已拍板方向（后于本版按 ADR-0008 生效）。
 > 2026-12-28 第四轮修订（Issue `#51`）：ADR-0006/0007/0008 已接受（2026-12-28）并生效；Q-26 hand 契约按 ADR-0008 写入 §3.1；Q-20a=A 两步金币链写定。
 > 2026-12-31 评审修复（Issue `#132`）：战斗回合每支攻击方结算前重新取当前 `squads` 中的最新小队对象，不再用循环开始快照覆盖士气；已有目标的交战回合不做额外士气恢复。
+> 2026-12-31 职业审计修复（Issue `#163`）：新增 `SET_BARRACKS_UNIT` 命令，兵营可经 `setBarracksUnit` 选择 11 个军事兵种训练（含 `base:archer`/`base:knight`，按兵种消耗对应装备并经 `TRAINING_TICKS` 队列产出）；`combat.ts` 中远程兵种（`archer`/`bowman`/`crossbowman`）攻击无视目标阵型防御，骑兵（`knight`/`scout`）获得 `MOUNTED_CHARGE_BONUS=+1` 冲锋攻击（原创近似，待 P-4/样张核验）；`SquadState.combatStatus`（`idle`/`engaged`/`routed`）与 `UnitState.lastHitTick` 作为可观察状态写入核心与存档校验，供快照/渲染接入（#162）；已编入小队单位按 Q-25 不再自行去食堂。
 
 ## 1. 范围与非目标
 

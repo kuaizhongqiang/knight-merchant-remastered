@@ -1,7 +1,8 @@
-/** 兵营训练（Q-21=A）：消耗学堂招募的新兵 + 装备训练为士兵，装备在训练完成时绑定到具体单位。 */
+/** 兵营训练（Q-21=A、Issue #163）：消耗学堂招募的新兵 + 装备训练为选定军事兵种，装备在训练完成时绑定到具体单位。 */
 
 import type { ContentId } from '../../contracts/ids.ts';
-import type { GameData } from '../data.ts';
+import type { HandId } from '../../contracts/world.ts';
+import { isMilitaryRole, type GameData } from '../data.ts';
 import type { BuildingState, TrainingQueueEntry, UnitState } from '../domain.ts';
 import { entranceRoadCells } from '../buildings/entrance.ts';
 import { createUnit } from '../units/unit.ts';
@@ -18,6 +19,45 @@ import {
 export const TRAINING_TICKS = 20;
 /** 兵营默认训练的兵种。 */
 export const BARRACKS_UNIT_ID: ContentId = 'base:soldier';
+
+export type TrainingRejection =
+  | 'unknown_entity'
+  | 'unknown_building'
+  | 'cross_faction'
+  | 'not_complete'
+  | 'unknown_unit'
+  | 'not_trainable';
+
+export function isBarracksTrainableUnit(unitId: ContentId, data: GameData): boolean {
+  const unit = data.units.get(unitId);
+  return unit !== undefined && isMilitaryRole(unit.role);
+}
+
+/** 选择兵营当前训练的军事兵种（Issue #163：archer/knight 等军事兵种可达入口）。 */
+export function setBarracksUnit(
+  world: WorldState,
+  handId: HandId,
+  barracksEntityId: number,
+  unitId: ContentId,
+  data: GameData,
+): { readonly world: WorldState; readonly reason: TrainingRejection | null } {
+  const domain = world.domain;
+  if (domain === undefined) return { world, reason: 'unknown_entity' };
+  const barracks = domain.buildings.find((building) => building.id === barracksEntityId);
+  if (barracks === undefined) return { world, reason: 'unknown_entity' };
+  if (data.buildings.get(barracks.buildingId)?.role !== 'barracks') {
+    return { world, reason: 'unknown_building' };
+  }
+  if (barracks.handId !== handId) return { world, reason: 'cross_faction' };
+  if (barracks.status !== 'complete') return { world, reason: 'not_complete' };
+  if (!data.units.has(unitId)) return { world, reason: 'unknown_unit' };
+  if (!isBarracksTrainableUnit(unitId, data)) return { world, reason: 'not_trainable' };
+  if (barracks.trainingUnitId === unitId) return { world, reason: null };
+  return {
+    world: replaceBarracks(world, { ...barracks, trainingUnitId: unitId }),
+    reason: null,
+  };
+}
 
 function replaceBarracks(world: WorldState, building: BuildingState): WorldState {
   const domain = world.domain;
@@ -99,7 +139,12 @@ export function advanceTraining(
         }
         continue;
       }
-      const equipmentIds = requiredEquipment(BARRACKS_UNIT_ID, data);
+      const targetUnitId =
+        barracks.trainingUnitId !== undefined &&
+        isBarracksTrainableUnit(barracks.trainingUnitId, data)
+          ? barracks.trainingUnitId
+          : BARRACKS_UNIT_ID;
+      const equipmentIds = requiredEquipment(targetUnitId, data);
       if (!equipmentAvailable(next, barracks.handId, equipmentIds)) {
         if (barracks.stallReason !== 'no_equipment') {
           next = replaceBarracks(next, { ...barracks, stallReason: 'no_equipment' });
@@ -120,7 +165,7 @@ export function advanceTraining(
         id: entryId,
         handId: barracks.handId,
         buildingId: barracksId,
-        unitId: BARRACKS_UNIT_ID,
+        unitId: targetUnitId,
         equipmentIds: [...equipmentIds],
         remainingTicks: TRAINING_TICKS,
       };
@@ -181,8 +226,46 @@ export function advanceTraining(
 
 export function createTrainingSystem(data: GameData) {
   return {
+    handleCommands(world: WorldState, context: SystemContext): WorldState {
+      let next = world;
+      for (const command of context.acceptedCommands) {
+        if (command.type !== 'SET_BARRACKS_UNIT') continue;
+        const result = setBarracksUnit(
+          next,
+          command.handId,
+          command.payload.barracksEntityId,
+          command.payload.unitId,
+          data,
+        );
+        if (result.reason !== null) {
+          if (result.reason === 'cross_faction') {
+            context.events.push({
+              tick: context.tick,
+              type: 'command_rejected',
+              rejection: {
+                commandId: command.commandId,
+                tick: context.tick,
+                handId: command.handId,
+                type: command.type,
+                reason: 'CROSS_FACTION',
+              },
+            });
+          }
+          context.events.push({
+            tick: context.tick,
+            type: 'world_notice',
+            code: result.reason,
+            messageKey: `alert.${result.reason}`,
+            handId: command.handId,
+          });
+        }
+        next = result.world;
+      }
+      return next;
+    },
     handleTick(world: WorldState, context: SystemContext): WorldState {
-      return advanceTraining(world, data, context);
+      const afterCommands = this.handleCommands(world, context);
+      return advanceTraining(afterCommands, data, context);
     },
   };
 }

@@ -98,6 +98,8 @@ export interface BuildingState {
   readonly outputStock: readonly StockItem[];
   readonly foodStock: number;
   readonly foodCapacity: number;
+  /** 兵营当前训练的军事兵种（Issue #163）；缺省为基础兵 base:soldier。 */
+  readonly trainingUnitId?: ContentId;
 }
 
 export type UnitStatus =
@@ -140,7 +142,12 @@ export interface UnitState {
   readonly sidestepPending?: boolean;
   /** 最近一次已提示的阻塞原因；同一原因持续期间不重复推送 world_notice，恢复后清除。 */
   readonly lastNoticeCode?: string | null;
+  /** 最近一次受击的 tick（Issue #163，供渲染层展示 hit 动作/受击状态）。 */
+  readonly lastHitTick?: number;
 }
+
+/** 小队战斗可观察状态（Issue #163）：待命、交战中、溃退。 */
+export type SquadCombatStatus = 'idle' | 'engaged' | 'routed';
 
 export interface TrainingQueueEntry {
   readonly id: number;
@@ -168,6 +175,8 @@ export interface SquadState {
   readonly formation: 'line' | 'wedge';
   readonly morale: number;
   readonly targetSquadId: number | null;
+  /** 交战状态：idle 待命 / engaged 已下达攻击目标 / routed 士气崩溃溃退。 */
+  readonly combatStatus?: SquadCombatStatus;
 }
 
 export interface DomainState {

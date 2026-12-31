@@ -17,6 +17,11 @@ function terrainAt(domain: DomainState, x: number, y: number): string | undefine
   return domain.map.tiles[y * domain.map.width + x];
 }
 
+function clearSquadTarget(squad: SquadState): SquadState {
+  const combatStatus = squad.combatStatus === 'routed' ? ('routed' as const) : ('idle' as const);
+  return { ...squad, targetSquadId: null, combatStatus };
+}
+
 function updateSquad(squads: readonly SquadState[], next: SquadState): readonly SquadState[] {
   return squads.map((squad) => (squad.id === next.id ? next : squad));
 }
@@ -39,13 +44,13 @@ export function resolveCombatRound(
     if (attacker.targetSquadId === null) continue;
     const target = squads.find((squad) => squad.id === attacker.targetSquadId);
     if (target === undefined || target.handId === attacker.handId) {
-      squads = updateSquad(squads, { ...attacker, targetSquadId: null });
+      squads = updateSquad(squads, clearSquadTarget(attacker));
       continue;
     }
     const attackerUnits = aliveSquadUnits({ ...domain, units }, attacker);
     const targetUnits = aliveSquadUnits({ ...domain, units }, target);
     if (attackerUnits.length === 0 || targetUnits.length === 0) {
-      squads = updateSquad(squads, { ...attacker, targetSquadId: null });
+      squads = updateSquad(squads, clearSquadTarget(attacker));
       continue;
     }
     let defenderCasualties = 0;
@@ -63,7 +68,7 @@ export function resolveCombatRound(
         target.formation,
         terrainAt(domain, target.x, target.y),
       );
-      const outcome = resolveAttack(attackerUnit, defender, data, modifiers);
+      const outcome = resolveAttack(attackerUnit, defender, data, modifiers, context?.tick);
       units = units.map((unit) => (unit.id === defender.id ? outcome.defender : unit));
       defenderDamage += outcome.damage;
       if (outcome.killed) defenderCasualties += 1;

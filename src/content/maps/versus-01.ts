@@ -102,6 +102,9 @@ export const versus01Map: MapDef = {
     // 玩家资源点：位于道路走廊旁。
     { x: 3, y: 3, goodId: 'base:wood' },
     { x: 5, y: 3, goodId: 'base:wheat' },
+    // 葡萄与渔场资源点（Issue #163）：供农夫采葡萄（葡萄园酿酒链）与渔夫捕鱼。
+    { x: 6, y: 3, goodId: 'base:grapes' },
+    { x: 8, y: 3, goodId: 'base:fish' },
     { x: 7, y: 3, goodId: 'base:stone' },
     { x: 2, y: 7, goodId: 'base:gold_ore' },
     { x: 4, y: 7, goodId: 'base:iron_ore' },
@@ -112,7 +115,9 @@ export const versus01Map: MapDef = {
     { x: 14, y: 3, goodId: 'base:wheat' },
     { x: 16, y: 3, goodId: 'base:wood' },
     { x: 15, y: 3, goodId: 'base:stone' },
+    { x: 18, y: 3, goodId: 'base:fish' },
     { x: 13, y: 7, goodId: 'base:iron_ore' },
+    { x: 14, y: 7, goodId: 'base:grapes' },
     { x: 17, y: 7, goodId: 'base:wood' },
     { x: 15, y: 7, goodId: 'base:stone' },
     { x: 16, y: 7, goodId: 'base:coal' },

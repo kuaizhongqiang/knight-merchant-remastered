@@ -5,7 +5,12 @@ import type { GridPoint, UnitState } from '../domain.ts';
 import { entranceRoadCells } from '../buildings/entrance.ts';
 import { addGoods } from '../inventory/inventory.ts';
 import { warehouseCapacity } from '../inventory/warehouse.ts';
-import { findNearestResourceNode, consumeResourceNode } from '../resources/resource-node-state.ts';
+import {
+  findNearestResourceNode,
+  findNearestSowableNode,
+  consumeResourceNode,
+} from '../resources/resource-node-state.ts';
+import { isSowableGood, sowResourceNode } from '../map/resource-node.ts';
 import { idleWithoutTask, replaceUnit } from '../logistics/serf.ts';
 import { findRoadPath } from './pathfinding.ts';
 import { stepMovement } from './movement.ts';
@@ -13,6 +18,10 @@ import type { SystemContext, WorldState } from '../systems/slots.ts';
 
 /** 每个资源点采集 1 件所需 tick。 */
 export const GATHER_TICKS = 5;
+/** 农夫播种一次所需 tick（Issue #163 播种—收割周期）。 */
+export const SOW_TICKS = 10;
+/** 一次播种补回的资源点存量。 */
+export const SOW_AMOUNT = 5;
 
 export { gatherGoodsForRole };
 
@@ -64,7 +73,11 @@ export function assignGatherTask(world: WorldState, unitId: number, data: GameDa
   const role = data.units.get(unit.unitId)?.role;
   const goods = gatherGoodsForRole(role);
   if (goods.length === 0) return world;
-  const node = findNearestResourceNode(world, goods, { x: unit.x, y: unit.y });
+  let node = findNearestResourceNode(world, goods, { x: unit.x, y: unit.y });
+  if (node === undefined && role === 'farmer') {
+    // 作物耗尽后农夫仍会前往最近的作物地块播种，再收割（Issue #163）。
+    node = findNearestSowableNode(world, goods, { x: unit.x, y: unit.y });
+  }
   if (node === undefined) return world;
   const site = nodeAdjacentRoad(world, node.x, node.y);
   const warehousePoint = warehouseRoadPoint(world, unit.handId, data);
@@ -120,6 +133,15 @@ export function advanceGatherTask(
     const nodeId = `node:${task.origin.x}:${task.origin.y}`;
     const consumed = consumeResourceNode(world, nodeId, 1);
     if (consumed.harvested === 0) {
+      const role = data.units.get(unit.unitId)?.role;
+      if (role === 'farmer' && isSowableGood(task.goodId)) {
+        return replaceUnit(world, {
+          ...unit,
+          status: 'gathering',
+          waitTicks: 0,
+          task: { ...task, phase: 'sowing' },
+        });
+      }
       return replaceUnit(world, { ...unit, status: 'idle', task: null, waitTicks: 0 });
     }
     const returnPath = findRoadPath(
@@ -137,6 +159,21 @@ export function advanceGatherTask(
       task: { ...task, phase: 'to_warehouse' },
     };
     return replaceUnit(consumed.world, carrying);
+  }
+
+  if (task.phase === 'sowing') {
+    if (unit.waitTicks + 1 < SOW_TICKS) {
+      return replaceUnit(world, { ...unit, waitTicks: unit.waitTicks + 1 });
+    }
+    const sown = sowResourceNode(domain.map, task.origin.x, task.origin.y, SOW_AMOUNT);
+    const nextWorld: WorldState =
+      sown.added > 0 ? { ...world, domain: { ...domain, map: sown.map } } : world;
+    return replaceUnit(nextWorld, {
+      ...unit,
+      status: 'gathering',
+      waitTicks: 0,
+      task: { ...task, phase: 'harvesting' },
+    });
   }
 
   if (task.phase === 'to_warehouse') {

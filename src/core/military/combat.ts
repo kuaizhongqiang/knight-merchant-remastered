@@ -40,16 +40,28 @@ export function baseHealth(unit: UnitState, data: GameData): number {
   return unit.health ?? data.units.get(unit.unitId)?.health ?? 10;
 }
 
-/** 伤害 = max(1, 攻击 + 阵型攻击修正 - (防御 + 地形修正 + 阵型防御修正))。 */
+/** 远程兵种（Issue #163）：射击无视目标阵型防御加成。 */
+export const RANGED_COMBAT_ROLES = new Set(['archer', 'bowman', 'crossbowman']);
+/** 骑兵兵种（Issue #163）：冲锋攻击 +1（原创近似，待 P-4/样张核验）。 */
+export const MOUNTED_COMBAT_ROLES = new Set(['knight', 'scout']);
+export const MOUNTED_CHARGE_BONUS = 1;
+
+/** 伤害 = max(1, 攻击 + 阵型攻击修正 + 骑兵冲锋 - (防御 + 地形修正 + 阵型防御修正；远程无视阵型防御))。 */
 export function computeDamage(
   attacker: UnitState,
   defender: UnitState,
   data: GameData,
   modifiers: CombatModifiers,
 ): number {
-  const attack = attackPower(attacker, data) + modifiers.formationAttack;
+  const role = data.units.get(attacker.unitId)?.role;
+  const ranged = role !== undefined && RANGED_COMBAT_ROLES.has(role);
+  const mounted = role !== undefined && MOUNTED_COMBAT_ROLES.has(role);
+  const attack =
+    attackPower(attacker, data) + modifiers.formationAttack + (mounted ? MOUNTED_CHARGE_BONUS : 0);
   const defense =
-    defensePower(defender, data) + modifiers.terrainDefense + modifiers.formationDefense;
+    defensePower(defender, data) +
+    modifiers.terrainDefense +
+    (ranged ? 0 : modifiers.formationDefense);
   return Math.max(1, attack - defense);
 }
 
@@ -64,15 +76,28 @@ export function resolveAttack(
   defender: UnitState,
   data: GameData,
   modifiers: CombatModifiers,
+  tick?: number,
 ): AttackOutcome {
   const damage = computeDamage(attacker, defender, data, modifiers);
   const health = baseHealth(defender, data) - damage;
   if (health <= 0) {
     return {
-      defender: { ...defender, health: 0, status: 'dead', task: null, path: [], pathIndex: 0 },
+      defender: {
+        ...defender,
+        health: 0,
+        status: 'dead',
+        task: null,
+        path: [],
+        pathIndex: 0,
+        ...(tick !== undefined ? { lastHitTick: tick } : {}),
+      },
       damage,
       killed: true,
     };
   }
-  return { defender: { ...defender, health }, damage, killed: false };
+  return {
+    defender: { ...defender, health, ...(tick !== undefined ? { lastHitTick: tick } : {}) },
+    damage,
+    killed: false,
+  };
 }
