@@ -61,6 +61,33 @@ function computeRow(row) {
 
 const rows = plan.assets.map(computeRow);
 
+// 生成时校验（#174/#178）：资源点与资源图标计划行覆盖一致；待确认 finding 必须在 lockDecisions/releaseScope 中列出。
+const resourceIds = rows
+  .filter((row) => row.id.startsWith('resource-'))
+  .map((row) => row.contentId)
+  .sort();
+const resourceIconIds = rows
+  .filter((row) => row.id.startsWith('icon-resource-'))
+  .map((row) => row.contentId)
+  .sort();
+if (JSON.stringify(resourceIds) !== JSON.stringify(resourceIconIds)) {
+  throw new Error(
+    `资源点与资源图标计划行覆盖不一致：resource-*=${resourceIds.join(',')}；icon-resource-*=${resourceIconIds.join(',')}`,
+  );
+}
+if (plan.findings && plan.originalBaseline?.lockDecisions) {
+  const coverageText = `${JSON.stringify(plan.originalBaseline.lockDecisions)}${JSON.stringify(plan.releaseScope ?? {})}`;
+  for (const finding of plan.findings) {
+    if (
+      typeof finding.status === 'string' &&
+      finding.status.startsWith('待确认') &&
+      !coverageText.includes(finding.id)
+    ) {
+      throw new Error(`待确认 finding ${finding.id} 未在 lockDecisions/releaseScope 中列出`);
+    }
+  }
+}
+
 /** 由序列公式复核作业步数：#177 要求 workSteps 与 workSequence 一致（小数向上取整）。 */
 function expectedWorkSteps(sequence) {
   if (sequence.includes('累计 150 步')) return 150;

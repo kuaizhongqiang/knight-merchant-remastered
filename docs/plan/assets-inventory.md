@@ -14,7 +14,7 @@
 | 世界 | 建筑 | 28 类内容键（原版 26 栋口径 + 我方 mint/smelter 原创设计）；固定朝向；6 个首版基础贴图态（constructing 拆 hbsWood/hbsStone；damaged/haFire 待 #164、不产出不计帧）+ 屋内工作叠加（haWork1..5 所需子集）+ 附加叠加（旗/烟） |
 | 世界 | 人物 | 25 个职业单位（原版 14 平民 + 9 军事兵种 + 既有 soldier/archer 兼容），8 方向不镜像；以原版 Unit.dat 13 动作类型为基线按职业取子集，load/unload/hit/rout 为原创扩展 |
 | 世界 | 货物 | 30 种货物（原版 28 货物表 + 我方 weapon/grapes 原创）；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致） |
-| 界面 | 图标 | 资源图标（5）、建筑 role 图标（28）、命令/控制/状态图标；货物图标随 goods 行双输出 |
+| 界面 | 图标 | 资源图标（6，随资源点内容键；含 icon-resource-coal）、建筑 role 图标（28）、命令/控制/状态图标；货物图标随 goods 行双输出 |
 | 界面 | 字体与文字样式 | 标题/正文字体与菜单/HUD 文字样式规格；非逐帧资产 |
 
 **明确不进本美术表**
@@ -273,7 +273,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Sawmill | `base:sawmill` | carpenter | haWork1+haWork2×25+haWork5（3 步） | 原木×1→木板×1 | 已登记（原版同名） |
 | 1 | Iron Smithy | `base:iron_smithy` | metallurgist | 4×(haWork2+haWork3)+haWork2+haWork3×0.25（10 步） | 铁矿石×1+煤×1→铁×1 | 内容已登记（#167） |
-| 2 | Weapon Smithy | `base:weapon_smithy` | blacksmith | haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步） | 铁×1+煤×1→长剑/长矛/弩 | 内容已登记（#167） |
+| 2 | Weapon Smithy | `base:weapon_smithy` | blacksmith | haWork1+3×(haWork2+haWork3+haWork4)+haWork5（11 步） | 铁×1+煤×1→长剑/长枪/弩 | 内容已登记（#167） |
 | 3 | Coal Mine | `base:coal_mine` | miner | haWork1+haWork2×23+haWork5（3 步） | 矿藏→煤 | 内容已登记（#167） |
 | 4 | Iron Mine | `base:iron_mine` | miner | haWork1+haWork2×24+haWork5（3 步） | 矿藏→铁矿石 | 内容已登记（#167） |
 | 5 | Gold Mine | `base:gold_mine` | miner | haWork1+haWork2×24+haWork5（3 步） | 矿藏→金矿石 | 已登记（原版同名） |
@@ -356,7 +356,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 - 已锁定 · 原版 13 动作基线与原创扩展取舍：见 dimensions.actionBaseline（RS-02）
 - 已锁定 · 建筑屋内工作动画/旗/烟是否计帧（damaged/haFire 延后）：首版基底 6 态 + 屋内工作叠加 + 旗/烟叠加计入帧数；damaged 与 haFire 待 #164，不产出不计帧（RS-04、F-10、F-18）
 - 仍待锁定：数值/耗时（P-4 / M0-01）：配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例、金币链数值（F-03）、资源点采集/生长数值（F-14）；兵种装备外观与轮廓的 P-4 确认（F-12）
-- 仍待锁定：样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）
+- 仍待锁定：样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）
 - 仍待锁定：#164 建筑损毁/火叠加（F-10/F-18 延后项）：damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）首版不产出、不计首版帧数；若 #164 决定纳入，需先补 core damaged 状态/规则并重算总帧数与显存
 - 仍待锁定：#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：8 个新增平民的到岗/屋内动画/专用任务、播种—收割周期、矿洞模型、渔夫/葡萄/鱼获取链、兵营 9 兵种换装链与装备外观；不影响已锁定的资产条目范围
 - 仍待锁定：关联缺口跟踪：渲染层与快照接入（F-13 已另立 Issue）、#165 mockup 图标对齐（F-02 逐项对照与其余图标缺口）、#166 字体落地（F-01）、地形范围（F-11，见 #163 与内容扩展）
