@@ -13,6 +13,7 @@ import {
   completeArmyFoodDeliveries,
   dispatchArmyFood,
   findCanteen,
+  unitAwaitsArmyFood,
 } from './meal.ts';
 
 /** 一次用餐耗时 tick。 */
@@ -185,11 +186,6 @@ function advanceEating(
   });
 }
 
-/** Q-25：已编入小队的军事单位由搬运工送粮，不再自行前往食堂；未编组时仍按平民规则进食。 */
-function isInSquad(world: WorldState, unitId: number): boolean {
-  return (world.domain?.squads ?? []).some((squad) => squad.unitIds.includes(unitId));
-}
-
 /** 每 tick 扣减饱食、推进用餐；全受控人形单位（含预置/训练/士兵）均适用。 */
 export function advanceHunger(
   world: WorldState,
@@ -199,6 +195,11 @@ export function advanceHunger(
   const domain = world.domain;
   if (domain === undefined) return world;
   let next = completeArmyFoodDeliveries(world, context);
+  // 先派发/刷新军队送粮需求，确保小队成员在有有效送粮需求时不自取食物；
+  // 无法派发（断路/无粮/无搬运工/无仓库）时下方回退平民进食规则。
+  for (const squad of next.domain?.squads ?? []) {
+    next = dispatchArmyFood(next, squad.id, data);
+  }
   const unitIds = (next.domain?.units ?? [])
     .filter((unit) => unit.status !== 'dead')
     .map((unit) => unit.id)
@@ -219,7 +220,7 @@ export function advanceHunger(
       satiety < SATIETY_EAT_THRESHOLD &&
       eatCooldown === 0 &&
       current.carriedQuantity === 0 &&
-      !isInSquad(next, unitId)
+      !unitAwaitsArmyFood(next, unitId)
     ) {
       current = next.domain!.units.find((item) => item.id === unitId)!;
       next = startEating(next, current, data, context);
@@ -235,10 +236,6 @@ export function advanceHunger(
     if (canteen.stallReason !== reason) {
       next = replaceBuilding(next, { ...canteen, stallReason: reason });
     }
-  }
-  // 小队士兵低饱食时生成军队送粮需求。
-  for (const squad of next.domain?.squads ?? []) {
-    next = dispatchArmyFood(next, squad.id, data);
   }
   return applyStarvation(next, context);
 }

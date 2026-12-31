@@ -4,7 +4,7 @@
   "issue": 161,
   "updated": "2026-12-31",
   "title": "首版美术资产计划表（世界/界面两级结构与维度字典）",
-  "summary": "美术生产路线：Blender 离线 3D 建模 → 风格化渲染 → 2D 精灵图集（AI 仅用于纹理/静态关键图精修，不用于动画帧）；运行时保留 TypeScript + PixiJS。本表是纯计划；assets.json 仍只登记文件已存在的条目。v2.1（2026-12-31，Issue #161；复核修复 #174～#181）：首版范围/原创替代/排除逐项锁定（releaseScope）；动作字典以原版 13 动作类型为基线按职业取子集；建筑首版 6 基础贴图态（damaged 与 haFire 经 #164 决定为后续范围、首版不产出不计帧）+ 屋内工作叠加（haWork1..5）+ 旗/烟叠加；重算 232 条计划行 / 6556 帧。",
+  "summary": "美术生产路线：Blender 离线 3D 建模 → 风格化渲染 → 2D 精灵图集（AI 仅用于纹理/静态关键图精修，不用于动画帧）；运行时保留 TypeScript + PixiJS。本表是纯计划；assets.json 仍只登记文件已存在的条目。v2.1（2026-12-31，Issue #161；复核修复 #174～#181；#163/#165/#162 同步）：首版范围/原创替代/排除逐项锁定（releaseScope）；动作字典以原版 13 动作类型为基线按职业取子集（矿工首版使用 miner 资源点采集动作集）；建筑首版 6 基础贴图态（damaged 与 haFire 经 #164 决定为后续范围、首版不产出不计帧）+ 屋内工作叠加（haWork1..5）+ 旗/烟叠加；重算 236 条计划行 / 6724 帧。",
   "source": {
     "contentFiles": [
       "src/content/terrain.ts",
@@ -18,12 +18,12 @@
       "buildings": 28,
       "goods": 30,
       "units": 25,
-      "resourceNodes": 6,
+      "resourceNodes": 8,
       "recipes": 24,
       "maps": 1,
       "missions": 1
     },
-    "note": "terrain/buildings/goods/units/resource-node 全部内容主键纳入计划；recipes/maps/missions 为不可渲染内容键，不进入资产行；#167 起 buildings/goods/units 含原版全集（26 建筑口径 + mint/smelter 我方设计；28 货物 + weapon/grapes 原创；14 平民 + 9 军事 + 既有 soldier/archer 兼容）；#178 新增煤资源点（资源点 6）与长枪配方（配方 24）"
+    "note": "terrain/buildings/goods/units/resource-node 全部内容主键纳入计划；recipes/maps/missions 为不可渲染内容键，不进入资产行；#167 起 buildings/goods/units 含原版全集（26 建筑口径 + mint/smelter 我方设计；28 货物 + weapon/grapes 原创；14 平民 + 9 军事 + 既有 soldier/archer 兼容）；#178 新增煤资源点与长枪配方（配方 24）；#163/#188 在 versus-01 新增葡萄与渔场资源点后，地图 resourceNodes distinct goodId 为 8（wood/wheat/grapes/fish/stone/gold_ore/iron_ore/coal），资源点计划行与 icon-resource-* 行同步覆盖全部 8 类"
   },
   "scope": {
     "levels": [
@@ -96,8 +96,8 @@
     ]
   },
   "releaseScope": {
-    "status": "已锁定（2026-12-31，asset-plan v2.1，Issue #161；经 #174/#175/#181 复核修订）：首版范围、动作基线与建筑首版贴图态/叠加动画计帧已锁定；仍待确认项统一列于 originalBaseline.lockDecisions.items（数值/耗时、样张校准 F-19/F-20、#164 损毁/火叠加、#163 职业/兵种几何/外观与数值 F-12/F-14 等）；资产行 pending 仅保留具体剩余项，不再使用旧的统一 P-4 首版锁定文案",
-    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（#162 渲染接入已解决 F-13）（样张校准、金矿链数值待 P-4、#163 职业缺口已解决、#164 损毁/火叠加决策）；#165 mockup 图标对齐已解决（F-02）。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
+    "status": "已锁定（2026-12-31，asset-plan v2.1，Issue #161；经 #174/#175/#181 复核修订，#162/#163/#164/#165/#166 已处置）：首版范围、动作基线与建筑首版贴图态/叠加动画计帧已锁定；#164 损毁/火叠加已决定为后续范围、#163 职业核心行为与 #166 字体已解决、#165 图标已同步 8 资源、#162 渲染接入已完成；仅数值/耗时与样张校准（F-03/F-04/F-05/F-06/F-07/F-14/F-19/F-20）及地形扩展（F-11）等待确认，统一列于 originalBaseline.lockDecisions.items；资产行 pending 仅保留具体剩余项，不再使用旧的统一 P-4 首版锁定文案",
+    "note": "本表逐项给出原版 14 平民 + 9 军事 + 2 兼容、26 建筑 + 2 原创建筑、28 货物 + 2 原创货物、8 类资源点的首版处置（纳入/原创替代/排除）与原因/Issue 链接；资产行 pending 只保留具体剩余项（样张校准、金矿链数值待 P-4）；#162 渲染接入（F-13）、#163 职业行为（F-09/F-12/F-15）、#164 损毁/火叠加后续范围决策（F-10/F-18）、#165 mockup 图标对齐（F-02）、#166 字体（F-01）已解决/已处置。原版事实 vs KMR 事实 vs 我方原创扩展的证据口径见 originalBaseline.evidence。",
     "decisions": [
       {
         "id": "RS-01",
@@ -276,8 +276,8 @@
         "originalName": "Miner",
         "contentId": "base:miner",
         "group": "civilian",
-        "disposition": "首版纳入（核心模型待切换）",
-        "reason": "学校/AI 可训练；base:stone/gold_ore/iron_ore/coal 采集已接入统一采集模型（#163 口径）；分矿种/矿洞表现列后续样张",
+        "disposition": "首版纳入（首版资源点采集口径）",
+        "reason": "学校/AI 可训练；base:stone/gold_ore/iron_ore/coal 采集已接入统一采集模型（#163 口径），动作集 miner 与 core 阶段映射对齐（#162）；分矿种/矿洞屋内表现列后续样张",
         "issue": "#161、#163"
       },
       {
@@ -1164,14 +1164,14 @@
         "note": "抛线 work1 → 等鱼/钓鱼 work2 → 收线 work → WorkEnd（仅渔夫）；带鱼回 WalkTool"
       },
       "indoorWorker": {
-        "label": "室内职业（木匠/面包师/饲养员/屠夫/冶炼工/铁匠/矿工）",
+        "label": "室内职业（木匠/面包师/饲养员/屠夫/冶炼工/铁匠）",
         "actions": {
           "walk": 6,
           "eat": 4,
           "die": 4
         },
         "framesPerDirection": 14,
-        "note": "原版完全不出门，作业由房屋 haWork* 叠加动画表现；单位仅需 walk/eat/die（外出用餐/回家/死亡；矿工亦不出建筑）"
+        "note": "原版完全不出门，作业由房屋 haWork* 叠加动画表现；单位仅需 walk/eat/die（外出用餐/回家/死亡）"
       },
       "recruit": {
         "label": "新兵",
@@ -1225,6 +1225,20 @@
         },
         "framesPerDirection": 40,
         "note": "特殊射击复用 spec，基础攻击复用 work；walk_arm 着甲行军；hit/rout 为原创扩展"
+      },
+      "miner": {
+        "label": "矿工（首版资源点采集）",
+        "actions": {
+          "walk": 6,
+          "walk_tool": 6,
+          "walk_booty": 4,
+          "walk_booty2": 4,
+          "work": 6,
+          "eat": 4,
+          "die": 4
+        },
+        "framesPerDirection": 34,
+        "note": "首版 core 使用通用资源点采集（to_node/harvesting/to_warehouse）：walk_tool 去程、work 采掘、walk_booty/walk_booty2 带矿回；原版矿洞 indoorWorker（walk/eat/die）+ 屋内 haWork* 叠加列为后续样张迭代"
       }
     },
     "carryPoseByGood": [
@@ -2137,7 +2151,7 @@
           "base:iron_mine"
         ],
         "scripts": "不出建筑：待命→取工单→矿洞内 haWork1+haWork2×23/24+haWork5→产矿→休息",
-        "releaseStatus": "已登记；core 仍为野外资源点采集模型",
+        "releaseStatus": "已登记；原版矿洞 indoorWorker 模型，首版 core 为野外资源点采集模型并使用动作集 miner",
         "actionSet": "indoorWorker"
       },
       {
@@ -2881,7 +2895,7 @@
       }
     ],
     "lockDecisions": {
-      "status": "资产范围/动作基线/建筑首版贴图态与叠加计帧已锁定（见 releaseScope，v2.1，2026-12-31）；数值/耗时、样张校准与 #164 等仍待确认项统一列于 items，不再使用旧的统一 P-4 首版锁定文案标注资产行",
+      "status": "资产范围/动作基线/建筑首版贴图态与叠加计帧已锁定（见 releaseScope，v2.1，2026-12-31）；#164 损毁/火叠加已决定列为后续范围（不阻塞首版），#163 职业核心行为与 #166 字体已解决；仅数值/耗时与样张校准（F-03/F-04/F-05/F-06/F-07/F-14/F-19/F-20）及地形扩展（F-11）列于 items",
       "note": "RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链接；以下 items 覆盖全部未决 finding/资产 pending 阻塞项，与 releaseScope.status、findings 及资产行 pending 口径一致。",
       "locked": [
         {
@@ -2895,15 +2909,21 @@
         {
           "topic": "建筑屋内工作动画/旗/烟是否计帧（damaged/haFire 延后）",
           "decision": "首版基底 6 态 + 屋内工作叠加 + 旗/烟叠加计入帧数；damaged 与 haFire 经 #164 决定列为后续范围，首版不产出、不计帧（RS-04、F-10、F-18）"
+        },
+        {
+          "topic": "#164 建筑损毁/火叠加与 #163 职业审计处置",
+          "decision": "damaged（28 帧）与 haFire（224 帧）经 #164 决定不进入首版、列为后续范围；#163 职业核心行为（葡萄/播种收割、兵营 11 兵种、远程/骑兵、Q-25 送粮、combatStatus）与矿工首版动作集 miner 已落地；#162 渲染接入与 #165 图标同步（含 grapes/fish 资源）已完成"
+        },
+        {
+          "topic": "#166 自托管字体与 #165 图标覆盖",
+          "decision": "Noto Sans/Serif SC 中文 + latin 子集自托管并按 unicode-range 组合；icons.svg 97 symbols 覆盖 30 货物 / 8 资源 / 28 建筑 role / 9 类停工原因"
         }
       ],
       "items": [
         "数值/耗时（P-4 / M0-01）：配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例、金币链数值（F-03）、资源点采集/生长数值（F-14）；兵种装备外观与轮廓的 P-4 确认（F-12）（#163 已提供三态/播种循环，速率数值待 P-4）",
         "样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
-        "#164 建筑损毁/火叠加（F-10/F-18）：已决定首版不纳入、列为后续范围——damaged 贴图（28 帧）与 haFire 火叠加（28 栋 × 8 帧 = 224 帧）不产出、不计首版帧数；若后续纳入，需先补 core damaged 状态/规则并重算总帧数与显存；9 类 StallReason 与文档/图标已对齐（#164/#165）",
-        "#163 职业核心行为与兵种换装链（F-09/F-12/F-15）：已解决——葡萄/渔场资源与播种—收割周期、兵营 11 兵种训练入口（含 archer/knight）、远程/骑兵规则、combatStatus/lastHitTick 与 Q-25 军队送粮口径已落地；剩余外观/专属动画细节归样张与 P-4 数值项",
-        "关联缺口跟踪：渲染层与快照接入已随 #162 解决（F-13）；#165 mockup 图标对齐（#165）与 #166 字体（F-01）已解决；剩余地形范围（F-11，见 #163 与内容扩展）",
-        "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行"
+        "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行",
+        "地形与资源范围（F-11，待确认）：地形键与资源点扩展按内容/地图后续更新（当前 versus-01 全为 base:grass，资源点 8 类已同步计划与图标）"
       ]
     }
   },
@@ -3469,13 +3489,29 @@
       "originalName": "Miner",
       "contentId": "base:miner",
       "group": "civilian",
-      "actionSet": "indoorWorker",
+      "actionSet": "miner",
       "actions": [
         "walk",
+        "walk_tool",
+        "walk_booty",
+        "walk_booty2",
+        "work",
         "eat",
         "die"
       ],
       "workScripts": [
+        {
+          "id": "mine-node",
+          "label": "资源点采集（首版）",
+          "building": null,
+          "steps": "走到矿点 walk_tool → 采掘 work → 背矿回仓库 walk_booty2 → 入库 → 休息",
+          "actions": [
+            "walk_tool",
+            "work",
+            "walk_booty2"
+          ],
+          "coreStatus": "已接入（gather-task.ts 通用资源点采集，#163/#162）"
+        },
         {
           "id": "mine-indoor",
           "label": "矿洞作业（不出建筑）",
@@ -3492,7 +3528,7 @@
       "goEat": "GoEat 9 阶段：出屋 walk → 走到食堂 walk → 进食堂 → 找空位 → 吃面包 eat 29×4 tick → 吃香肠 → 喝葡萄酒 → 吃鱼（按面包/香肠/葡萄酒/鱼顺序，每次最多 2 份，饱食恢复到 90% 以上）→ 出食堂；GoHome：walk 回家；GoOutShowHungry：饥饿且食堂无粮/无位时出来示饿。Q-24 全部受控人形单位（含在训/士兵）；军队送粮按 Q-25 由搬运工送粮（已按 Q-25 核对：编入小队由搬运工送粮，未编组按平民规则（#163 首版口径））",
       "triggerStatus": "基本对齐（#163 首版口径：统一资源点采集）",
       "coreTrigger": "gather-task.ts GATHER_GOODS_BY_ROLE.miner=[base:stone, base:gold_ore, base:iron_ore, base:coal]；to_node/harvesting/to_warehouse 可触发；分工种/矿洞表现列后续样张（#163 首版口径）",
-      "notes": "原版矿工不走出建筑；作业由金矿/铁矿/煤矿屋内 haWork* 叠加表现（单位仅 walk/eat/die）"
+      "notes": "首版资源点采集动作集 miner（walk/walk_tool/walk_booty/walk_booty2/work/eat/die）；原版矿工不走出建筑，作业由金矿/铁矿/煤矿屋内 haWork* 叠加表现（indoorWorker walk/eat/die）列为后续样张迭代"
     },
     {
       "role": "recruit",
@@ -5463,6 +5499,106 @@
         "待样张校准"
       ],
       "notes": "3 态：充盈/耗尽/生长；#178 新增煤矿资源点（versus-01，供矿工采集 base:coal）；与货物图标形状区分；待样张校准"
+    },
+    {
+      "id": "resource-grapes",
+      "title": "资源点精灵：葡萄",
+      "level": "world",
+      "family": "terrain-road",
+      "kind": "sprite",
+      "contentId": "base:grapes",
+      "contentSource": "resource-node",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "full",
+            "depleted",
+            "growing"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 256,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9,
+        "label": "底部居中（资源点落点）",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "harvest",
+          "x": 0.5,
+          "y": 0.72,
+          "label": "采集工作点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准"
+      ],
+      "notes": "3 态：充盈/耗尽/生长；#163/#188 新增葡萄资源点（versus-01，供农夫采葡萄与 vineyard 酿酒链）；与货物图标形状区分；待样张校准"
+    },
+    {
+      "id": "resource-fish",
+      "title": "资源点精灵：鱼",
+      "level": "world",
+      "family": "terrain-road",
+      "kind": "sprite",
+      "contentId": "base:fish",
+      "contentSource": "resource-node",
+      "variantAxes": [
+        {
+          "name": "state",
+          "values": [
+            "full",
+            "depleted",
+            "growing"
+          ]
+        }
+      ],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 256,
+        "height": 256
+      },
+      "outputs": [
+        "world-sprite"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.9,
+        "label": "底部居中（资源点落点）",
+        "status": "待校准"
+      },
+      "hangPoints": [
+        {
+          "name": "harvest",
+          "x": 0.5,
+          "y": 0.72,
+          "label": "采集工作点",
+          "status": "待校准"
+        }
+      ],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准"
+      ],
+      "notes": "3 态：充盈/耗尽/生长；#163/#188 新增渔场资源点（versus-01，供渔夫采集 base:fish）；与货物图标形状区分；待样张校准"
     },
     {
       "id": "fog-overlay",
@@ -7750,16 +7886,20 @@
         {
           "name": "actionSet",
           "values": [
-            "indoorWorker"
+            "miner"
           ]
         }
       ],
       "actions": {
         "walk": 6,
+        "walk_tool": 6,
+        "walk_booty": 4,
+        "walk_booty2": 4,
+        "work": 6,
         "eat": 4,
         "die": 4
       },
-      "framesPerDirection": 14,
+      "framesPerDirection": 34,
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
@@ -7797,7 +7937,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版矿工不走出建筑，作业由金矿/铁矿/煤矿屋内 haWork* 叠加表现（core 仍为野外采集模型，#163）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；动作集 miner（walk/walk_tool/walk_booty/walk_booty2/work/eat/die）；首版 core 资源点采集模型（#163）由表现层按阶段映射去程/采掘/背矿回；原版矿工不走出建筑、矿洞 haWork* 叠加列为后续样张迭代；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-soldier",
@@ -8716,6 +8856,72 @@
         "待样张校准"
       ],
       "notes": "资源点/资源图标；#178 新增煤矿资源点图标；复用 mockup icon-resource-coal（#165 确认）；待样张校准"
+    },
+    {
+      "id": "icon-resource-grapes",
+      "title": "资源图标：葡萄",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:grapes",
+      "contentSource": "resource-node",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准"
+      ],
+      "notes": "资源点/资源图标；#163/#188 新增葡萄资源点图标；复用/新增 mockup icon-resource-grapes（#165 同步）；待样张校准"
+    },
+    {
+      "id": "icon-resource-fish",
+      "title": "资源图标：鱼",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": "base:fish",
+      "contentSource": "resource-node",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 128,
+        "height": 128
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准"
+      ],
+      "notes": "资源点/资源图标；#163/#188 新增渔场资源点图标；复用/新增 mockup icon-resource-fish（#165 同步）；待样张校准"
     },
     {
       "id": "icon-building-warehouse",
@@ -15349,13 +15555,13 @@
       "id": "F-01",
       "title": "字体未落地",
       "status": "已解决（#166）",
-      "detail": "Issue #166 已落地：选择 SIL OFL 1.1 的 Noto Sans SC / Noto Serif SC 可变字体（@fontsource-variable/noto-*@6.0.2），源文件与运行时 woff2 存入 assets/source/fonts/ 与 assets/runtime/fonts/（Git LFS），许可证全文与来源记录见 assets/manifest/licenses/noto-{sans,serif}-sc-OFL.txt 与 noto-fonts-source.md；assets.json 登记 font-noto-sans-sc/font-noto-serif-sc（kind=font，status=approved）；src/styles/token.css 新增自托管 @font-face（不联网加载），字体族仍由 --km-font-family-* token 唯一引用；新增 tests/unit/fonts.test.ts 与 tests/e2e/fonts.spec.ts 冒烟。font-noto-serif-sc/font-noto-sans-sc 行状态改为已落地，text-style-menu/text-style-hud 仅剩样张校准。"
+      "detail": "Issue #166 已落地：选择 SIL OFL 1.1 的 Noto Sans SC / Noto Serif SC 可变字体（@fontsource-variable/noto-*@6.0.2），中文字体子集 + 拉丁/数字子集（latin-wght-normal，unicode-range 与上游一致）源文件与运行时 woff2 存入 assets/source/fonts/ 与 assets/runtime/fonts/（Git LFS），许可证全文与来源记录见 assets/manifest/licenses/noto-{sans,serif}-sc-OFL.txt 与 noto-fonts-source.md；assets.json 登记 font-noto-sans-sc/font-noto-serif-sc（kind=font，status=approved，含中文与拉丁运行时路径）；src/styles/token.css 自托管 @font-face（不联网加载），中文子集与 latin 子集按 unicode-range 组合，避免 ASCII 回退系统字体；生产构建不重复发射字体条目（仅由 CSS 哈希引用一次）；新增 tests/unit/fonts.test.ts 与 tests/e2e/fonts.spec.ts（CDP 实际平台字体校验中英文+数字）。font-noto-serif-sc/font-noto-sans-sc 行状态改为已落地，text-style-menu/text-style-hud 仅剩样张校准。"
     },
     {
       "id": "F-02",
       "title": "mockups/shared/icons.svg 与当前数据不对齐",
-      "status": "已解决（#165：icons.svg 95 symbols 对齐 30 货物 / 6 资源 / 28 建筑 role / 9 类停工原因）",
-      "detail": "Issue #165 已补齐 mockups/shared/icons.svg 并完成逐项对齐：symbol 由 63 增至 95。新增货物专用符号 14（gold-ore、iron-ore、wine、leather、sausage、pig、skin、leather-armor、iron-armament、lance、pike、crossbow、horse、fish）；确认复用 6（weapon→icon-sword、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield/long_shield→icon-shield）；新增建筑 role 专用符号 3（fisherman-hut、butchery、tannery），确认复用 16（mint→icon-gold、farm/swine_farm/stables→icon-barn、gold_mine/coal_mine/iron_mine→icon-mine、smelter/iron_smithy/metallurgist_shop→icon-workshop、weapon_smithy→icon-sword、armor_smithy/armory_workshop→icon-shield、watchtower→icon-tower、weapons_workshop→icon-axe、vineyard→icon-grapes）；原有 9 栋专用符号保留；新增 9 个停工原因状态图标 icon-status-*；新增 6 个资源图标 icon-resource-*（含 coal）。完整映射见 docs/design/05-ui-style-baseline.md §6，逐项测试见 tests/unit/icons.test.ts；styleguide 已展示新图标，提示词记录与 mockup 说明同步更新。"
+      "status": "已解决（#165/#163：icons.svg 97 symbols 对齐 30 货物 / 8 资源 / 28 建筑 role / 9 类停工原因）",
+      "detail": "Issue #165 已补齐 mockups/shared/icons.svg 并完成逐项对齐（#163 新增资源点后同步）：symbol 由 63 增至 95，再随葡萄/渔场资源点补至 97。新增货物专用符号 14（gold-ore、iron-ore、wine、leather、sausage、pig、skin、leather-armor、iron-armament、lance、pike、crossbow、horse、fish）；确认复用 6（weapon→icon-sword、handaxe→icon-axe、longsword→icon-sword、longbow→icon-bow、wooden_shield/long_shield→icon-shield）；新增建筑 role 专用符号 3（fisherman-hut、butchery、tannery），确认复用 16（mint→icon-gold、farm/swine_farm/stables→icon-barn、gold_mine/coal_mine/iron_mine→icon-mine、smelter/iron_smithy/metallurgist_shop→icon-workshop、weapon_smithy→icon-sword、armor_smithy/armory_workshop→icon-shield、watchtower→icon-tower、weapons_workshop→icon-axe、vineyard→icon-grapes）；原有 9 栋专用符号保留；新增 9 个停工原因状态图标 icon-status-*；新增 8 个资源图标 icon-resource-*（wood/wheat/stone/gold-ore/iron-ore/coal/grapes/fish）。完整映射见 docs/design/05-ui-style-baseline.md §6，逐项测试见 tests/unit/icons.test.ts；styleguide 已展示新图标，提示词记录与 mockup 说明同步更新。"
     },
     {
       "id": "F-03",
@@ -15367,7 +15573,7 @@
       "id": "F-04",
       "title": "2× 无压缩显存估算超 512 MB 标签页预算",
       "status": "待确认",
-      "detail": "按本表 v2.1 帧数与单帧尺寸估算：全部 232 条、6556 输出帧；原始 RGBA8 无压缩约 1376.0 MB，超过 512 MB 标签页预算；1 B/px 压缩粗算约 344.0 MB（低于 512 MB 预算）；图集页数按族分包向上取整求和 = 104 页（§4 分项之和；各族 ceil 后相加）。倾向 M8-01 落 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体压缩格式、压缩比与分包策略在 M8-01 实测锁定。"
+      "detail": "按本表 v2.1 帧数与单帧尺寸估算：全部 236 条、6724 输出帧；原始 RGBA8 无压缩约 1407.6 MB，超过 512 MB 标签页预算；1 B/px 压缩粗算约 351.9 MB（低于 512 MB 预算）；图集页数按族分包向上取整求和 = 106 页（§4 分项之和；各族 ceil 后相加）。倾向 M8-01 落 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体压缩格式、压缩比与分包策略在 M8-01 实测锁定。"
     },
     {
       "id": "F-05",
@@ -15421,7 +15627,7 @@
       "id": "F-13",
       "title": "渲染层与快照未接入权威世界状态，正式资产无法使用",
       "status": "已解决（#162：WorldSnapshot.world 权威视图 + 分层实体 + 资产 ID 选择与占位回退）",
-      "detail": "Issue #162 已实现：src/contracts/snapshot.ts 的 WorldSnapshot 新增 world 只读视图（本地玩家可见的 tiles/visibility/roads（16 掩码+3 态）/buildings（6 基础贴图态 visualState + stallReason + progress）/units（8 方向、动作、携货、装备、squadId）/resourceNodes（full/growing/depleted 三态）/squads）；核心 buildSnapshot 从 world.domain 与 LOCAL_PLAYER_HAND_ID 权威可见性构建并冻结，不再由起始建筑距离推导。src/render/fog.ts 改为 createFogFromVisibility；场景层扩为 ground/road/building/unit/fog/overlay；renderer.ts 按 layer 分容器绘制、稳定深度排序、精灵池复用、视口与迷雾剔除，并优先按资产计划 assetId 取纹理、缺失正式资产时回退占位纹理。src/app/world-entities.ts 将快照映射为道路（road-<status>-<mask>）、建筑（building-<slug>-<visualState> + work/fx 叠加）、资源点（resource-<good>-<stage>）、单位（unit-<slug>-<action>-<direction> + 携带货物叠加）实体；world-view 改用快照驱动并暴露世界数据属性供 e2e 断言。与 M8-01/M8-02 关系：本 Issue 仅完成渲染消费侧接入，不产出正式美术；M8-01 图集元数据/校验与 M8-02 首批样张仍按原计划产出正式纹理并以 assetId 替换占位回退，不阻塞本 Issue。新增 tests/unit/snapshot-world.test.ts 与更新 tests/unit/fog.test.ts、tests/e2e/render-smoke.spec.ts。"
+      "detail": "Issue #162 已实现：src/contracts/snapshot.ts 的 WorldSnapshot 新增 world 只读视图（本地玩家可见的 tiles/visibility/roads（16 掩码+3 态）/buildings（6 基础贴图态 visualState + stallReason + progress）/units（8 方向、动作、携货、装备、squadId）/resourceNodes（full/growing/depleted 三态）/squads）；核心 buildSnapshot 从 world.domain 与 LOCAL_PLAYER_HAND_ID 权威可见性构建并冻结，不再由起始建筑距离推导。src/render/fog.ts 改为 createFogFromVisibility；场景逻辑层仍为 ground/road/building/unit/fog/overlay；renderer.ts 将道路置于地面层，建筑/单位/资源点/世界内叠加（工作/旗/烟/携带货物）进入统一按深度排序的 world 容器，fog 覆盖世界实体，overlay 只保留选中光标等 UI；按视口与迷雾剔除、精灵池复用，并优先按资产计划 assetId 取纹理、缺失正式资产时回退占位纹理；地面按 terrain-* 资产 ID 选择（当前 grass 变化）。src/app/world-entities.ts 将快照映射为道路（road-<status>-<mask>）、建筑（building-<slug>-<visualState> + work/fx 叠加）、资源点（resource-<good>-<stage>）、单位（unit-<slug>-<action>-<direction> + 携带货物叠加）实体，动作映射按资产计划 actionSetsByRole 对齐（builder walk；stonemason/fisherman 携货 walk_tool；miner 使用 miner 动作集）；world-view 改用快照驱动并暴露世界数据属性供 e2e 断言。resource-grapes/fish 与 icon-resource-grapes/fish 计划行同步补齐。与 M8-01/M8-02 关系：本 Issue 仅完成渲染消费侧接入，不产出正式美术；M8-01 图集元数据/校验与 M8-02 首批样张仍按原计划产出正式纹理并以 assetId 替换占位回退，不阻塞本 Issue。新增 tests/unit/snapshot-world.test.ts 与更新 tests/unit/fog.test.ts、tests/e2e/render-smoke.spec.ts。"
     },
     {
       "id": "F-14",
@@ -15433,7 +15639,7 @@
       "id": "F-15",
       "title": "全部职业作业内容与代码/内容支撑审计",
       "status": "已解决（#163：逐职业首版口径与核心缺口修复完成；剩余外观/动作细化归样张与 #162）",
-      "detail": "Issue #163 逐职业明确首版口径并修复核心缺口：农夫葡萄采集与播种—收割周期、渔夫 base:fish 采集接入 versus-01 渔场资源点；兵营支持 11 个军事兵种经 SET_BARRACKS_UNIT 选择训练（archer/knight 等正常玩法可达），远程无视阵型防御/骑兵冲锋 +1 规则落地；小队 combatStatus 与单位 lastHitTick 可观察；Q-25 已编组小队士兵不再自行去食堂（未编组军事单位仍按平民规则进食，已在 doct 与测试记录）。搬运工 load/unload 为表现层补帧；建筑工首版只接 build/road，采集职业统一资源点模型不绑定采集建筑；室内职业由建筑配方 + haWork 叠加表现；矿工/渔夫分阶段表现与装备外观列为后续样张迭代。professionAudit/professionWorkflows/releaseScope 已同步回写。"
+      "detail": "Issue #163 逐职业明确首版口径并修复核心缺口：农夫葡萄采集与播种—收割周期、渔夫 base:fish 采集接入 versus-01 渔场资源点；兵营支持 11 个军事兵种经 SET_BARRACKS_UNIT 选择训练（archer/knight 等正常玩法可达），民兵与全部 11 兵种装备消耗对齐（base:weapon 等），远程无视阵型防御/骑兵冲锋 +1 规则落地；小队 combatStatus（含被攻击方 engaged）与单位 lastHitTick 可观察；Q-25 已编组小队士兵不再自行去食堂，军队送粮支持小队附近道路格并在无法送达时回退平民进食规则，避免离路/分散小队饿死；搬运工 load/unload 为表现层补帧；建筑工首版只接 build/road，采集职业统一资源点模型不绑定采集建筑；室内职业由建筑配方 + haWork 叠加表现；矿工首版使用 miner 动作集，矿洞屋内/渔夫分阶段表现与装备外观列为后续样张迭代。professionAudit/professionWorkflows/releaseScope 已同步回写。"
     },
     {
       "id": "F-16",
@@ -15507,9 +15713,9 @@
       "role": "miner",
       "contentId": "base:miner",
       "label": "矿工",
-      "plannedActions": "动作集 indoorWorker：walk / eat / die（矿洞作业由金矿/铁矿/煤矿 haWork1+haWork2×23/24+haWork5 叠加表现）",
+      "plannedActions": "动作集 miner：walk / walk_tool / walk_booty / walk_booty2 / work / eat / die（首版资源点采集；原版 indoorWorker 的 walk/eat/die 与矿洞 haWork* 叠加列为后续样张迭代）",
       "codeSupport": "gather-task.ts GATHER_GOODS_BY_ROLE.miner=[base:stone, base:gold_ore, base:iron_ore, base:coal]，阶段 to_node/harvesting/to_warehouse；学校可训练、AI 会招募；#178 补 versus-01 煤资源点",
-      "gaps": "首版口径已定（#163 首版口径）：统一使用资源点采集模型与 harvesting 阶段覆盖采石/采金/采铁/采煤；矿洞屋内动画与分工种动作表现列为后续样张迭代，不阻塞首版",
+      "gaps": "首版口径已定（#163/#162）：统一使用资源点采集模型与 harvesting 阶段覆盖采石/采金/采铁/采煤；miner 动作集已按 core 可触发的去程/采掘/背矿回补齐（walk_tool/work/walk_booty/walk_booty2），不再与 indoorWorker 冲突；矿洞屋内动画与分工种动作表现列为后续样张迭代",
       "status": "基本对齐（首版口径已定）"
     },
     {

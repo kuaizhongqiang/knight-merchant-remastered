@@ -792,7 +792,7 @@ if (plan.buildingWorkModel) {
             }）`
           : '—',
         `${building.frames.base}+${building.frames.work}+${building.frames.fx}=${building.frames.total}`,
-        `旗${building.smoke ? '/烟' : ''}；叠加行：${building.overlays.work ? `\`${building.overlays.work}\` + ` : ''}\`${building.overlays.fx}\`（haFire/damaged 随 #164 不计帧）`,
+        `旗${building.smoke ? '/烟' : ''}；叠加行：${building.overlays.work ? `\`${building.overlays.work}\` + ` : ''}\`${building.overlays.fx}\`（haFire/damaged 经 #164 列为后续范围、不计首版帧）`,
         building.deviation || '原版同名',
       ]),
     ),
@@ -804,7 +804,7 @@ if (plan.buildingWorkModel) {
   const fxRows = buildingRows.filter((row) => row.overlayType === 'fx');
   const sumFrames = (list) => list.reduce((sum, row) => sum + row.frameCount, 0);
   lines.push(
-    `建筑族帧数构成：基底 ${baseRows.length} 行（每栋 6 贴图态，512×512）${sumFrames(baseRows)} 帧 + 屋内工作叠加 ${workRows.length} 行（256×256）${sumFrames(workRows)} 帧 + 附加叠加（旗/烟）${fxRows.length} 行（256×256）${sumFrames(fxRows)} 帧 = 合计 ${sumFrames(buildingRows)} 帧；damaged（28 帧）与 haFire（28×8=224 帧）待 #164 决策，不计入首版帧数。`,
+    `建筑族帧数构成：基底 ${baseRows.length} 行（每栋 6 贴图态，512×512）${sumFrames(baseRows)} 帧 + 屋内工作叠加 ${workRows.length} 行（256×256）${sumFrames(workRows)} 帧 + 附加叠加（旗/烟）${fxRows.length} 行（256×256）${sumFrames(fxRows)} 帧 = 合计 ${sumFrames(buildingRows)} 帧；damaged（28 帧）与 haFire（28×8=224 帧）经 #164 决定列为后续范围、首版不产出、不计入首版帧数。`,
   );
   lines.push('');
 }

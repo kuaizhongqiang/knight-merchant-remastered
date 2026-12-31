@@ -3,6 +3,7 @@
 import type { ContentId } from '../../src/contracts/ids.ts';
 import type { StockView } from '../../src/contracts/snapshot.ts';
 import { AI_HAND_ID, LOCAL_PLAYER_HAND_ID, type HandId } from '../../src/contracts/world.ts';
+import { UNITS } from '../../src/content/index.ts';
 import type {
   BuildingInfo,
   GameData,
@@ -253,47 +254,17 @@ export const TEST_RECIPES: readonly RecipeInfo[] = [
   },
 ];
 
-export const TEST_UNITS: readonly UnitInfo[] = [
-  { id: 'base:carrier', role: 'carrier', recruitCost: 1, ticksPerTile: 2, visionRadius: 2 },
-  { id: 'base:builder', role: 'builder', recruitCost: 1, ticksPerTile: 2, visionRadius: 2 },
-  { id: 'base:woodcutter', role: 'woodcutter', recruitCost: 1, ticksPerTile: 2, visionRadius: 2 },
-  { id: 'base:farmer', role: 'farmer', recruitCost: 1, ticksPerTile: 2, visionRadius: 2 },
-  { id: 'base:miner', role: 'miner', recruitCost: 1, ticksPerTile: 2, visionRadius: 2 },
-  { id: 'base:recruit', role: 'recruit', recruitCost: 1, ticksPerTile: 2, visionRadius: 2 },
-  {
-    id: 'base:soldier',
-    role: 'soldier',
-    recruitCost: 1,
-    ticksPerTile: 2,
-    visionRadius: 3,
-    attack: 4,
-    defense: 2,
-    health: 20,
-    equipment: ['base:weapon'],
-  },
-  {
-    id: 'base:archer',
-    role: 'archer',
-    recruitCost: 1,
-    ticksPerTile: 2,
-    visionRadius: 4,
-    attack: 5,
-    defense: 1,
-    health: 16,
-    equipment: ['base:weapon'],
-  },
-  {
-    id: 'base:knight',
-    role: 'knight',
-    recruitCost: 1,
-    ticksPerTile: 2,
-    visionRadius: 3,
-    attack: 7,
-    defense: 4,
-    health: 24,
-    equipment: ['base:weapon'],
-  },
-];
+export const TEST_UNITS: readonly UnitInfo[] = UNITS.map((unit) => ({
+  id: unit.id,
+  role: unit.role,
+  recruitCost: unit.recruitCost,
+  ticksPerTile: unit.ticksPerTile,
+  visionRadius: unit.visionRadius,
+  ...(unit.attack !== undefined ? { attack: unit.attack } : {}),
+  ...(unit.defense !== undefined ? { defense: unit.defense } : {}),
+  ...(unit.health !== undefined ? { health: unit.health } : {}),
+  ...(unit.equipment !== undefined ? { equipment: unit.equipment } : {}),
+}));
 
 export const TEST_GOODS: readonly ContentId[] = [
   'base:wood',

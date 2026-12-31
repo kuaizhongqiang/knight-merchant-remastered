@@ -4,6 +4,7 @@ import {
   findMap,
   getContentPack,
   getRecipe,
+  REACHABILITY_ALLOWLIST,
   validateContentReachability,
 } from '../../src/content/index.ts';
 import { createRegistryFromEntries, listByFamily } from '../../src/content/registry.ts';
@@ -204,7 +205,7 @@ describe('本体最小内容包与地图/任务纯数据', () => {
     expect(gatherGoodsForRole('baker')).toEqual([]);
   });
 
-  it('货物来源可达性：#178 煤与长枪可达且配方输入/装备无未声明缺口', () => {
+  it('货物来源可达性：#178 煤与长枪可达、葡萄/鱼资源点可达且配方输入/装备无未声明缺口', () => {
     const pack = getContentPack();
     const map = findMap(pack, 'versus-01');
     expect(map).toBeDefined();
@@ -212,6 +213,13 @@ describe('本体最小内容包与地图/任务纯数据', () => {
     expect(map!.resourceNodes.filter((node) => node.goodId === 'base:coal').length).toBeGreaterThan(
       0,
     );
+    for (const goodId of ['base:grapes', 'base:fish']) {
+      expect(
+        map!.resourceNodes.filter((node) => node.goodId === goodId).length,
+        goodId,
+      ).toBeGreaterThan(0);
+    }
+    expect(REACHABILITY_ALLOWLIST['base:grapes']).toBeUndefined();
     expect(gatherGoodsForRole('miner')).toEqual([
       'base:stone',
       'base:gold_ore',
@@ -226,5 +234,16 @@ describe('本体最小内容包与地图/任务纯数据', () => {
     };
     const failures = validateContentReachability(pack, withoutCoal);
     expect(failures.join('\n')).toContain('base:coal 不可达');
+    const withoutGrapesAndFish = {
+      ...map!,
+      resourceNodes: map!.resourceNodes.filter(
+        (node) => node.goodId !== 'base:grapes' && node.goodId !== 'base:fish',
+      ),
+      startingStock: map!.startingStock.filter(
+        (entry) => entry.goodId !== 'base:grapes' && entry.goodId !== 'base:fish',
+      ),
+    };
+    const missingGrapesFish = validateContentReachability(pack, withoutGrapesAndFish);
+    expect(missingGrapesFish.join('\n')).toContain('base:grapes 不可达');
   });
 });

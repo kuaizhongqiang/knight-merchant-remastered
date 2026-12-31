@@ -74,7 +74,7 @@ pnpm dev
 - **禁止**使用任何原版截图、贴图、字标、交叉剑/盾徽、地图、场景插画、单位/货物图标或字体；
   画面中的场景、建筑、单位、图标均为自绘 CSS/SVG 占位并标注「场景占位 / 原创占位」。
 - SVG 图标引用共享自绘雪碧图：`<svg class="ui-icon ui-icon--lg" aria-hidden="true"><use href="/mockups/shared/icons.svg#icon-hammer"></use></svg>`。
-  雪碧图现有 95 个 symbol，已按 Issue `#165` 补齐 30 货物 / 6 资源 / 28 建筑 role / 9 类停工原因所需图标，逐项映射见 [界面风格基线](../docs/design/05-ui-style-baseline.md) §6，展示页见 `styleguide/index.html`。
+  雪碧图现有 97 个 symbol，已按 Issue `#165`（并随 `#163` 同步葡萄/渔场资源点）补齐 30 货物 / 8 资源 / 28 建筑 role / 9 类停工原因所需图标，逐项映射见 [界面风格基线](../docs/design/05-ui-style-baseline.md) §6，展示页见 `styleguide/index.html`。
   可用 id 见 `shared/icons.svg` 或 `styleguide/index.html`。
 - 页面顶部 Chrome、说明与状态切换不属于 1920×1080 画面；截图模式自动隐藏。
 

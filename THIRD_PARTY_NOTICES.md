@@ -38,8 +38,8 @@
 
 | 字体 | 版本 / 来源 | 许可证 | 用途与修改 |
 | --- | --- | --- | --- |
-| Noto Sans SC（可变字体 woff2） | `@fontsource-variable/noto-sans-sc@6.0.2`（上游 Noto CJK，SIL OFL 1.1） | OFL-1.1 | 正文/HUD 中文黑体；运行时副本仅重命名，见 `assets/manifest/licenses/noto-sans-sc-OFL.txt` |
-| Noto Serif SC（可变字体 woff2） | `@fontsource-variable/noto-serif-sc@6.0.2`（上游 Noto CJK，SIL OFL 1.1） | OFL-1.1 | 标题/数字中文衬线；运行时副本仅重命名，见 `assets/manifest/licenses/noto-serif-sc-OFL.txt` |
+| Noto Sans SC（可变字体 woff2，中文 + 拉丁/数字子集） | `@fontsource-variable/noto-sans-sc@6.0.2`（上游 Noto CJK，SIL OFL 1.1） | OFL-1.1 | 正文/HUD 中英文黑体；运行时副本仅重命名，见 `assets/manifest/licenses/noto-sans-sc-OFL.txt` |
+| Noto Serif SC（可变字体 woff2，中文 + 拉丁/数字子集） | `@fontsource-variable/noto-serif-sc@6.0.2`（上游 Noto CJK，SIL OFL 1.1） | OFL-1.1 | 标题/数字中英文衬线；运行时副本仅重命名，见 `assets/manifest/licenses/noto-serif-sc-OFL.txt` |
 
 许可证全文与来源记录：`assets/manifest/licenses/noto-fonts-source.md`。字体登记见 `assets/manifest/assets.json`（`font-noto-sans-sc`、`font-noto-serif-sc`）。
 

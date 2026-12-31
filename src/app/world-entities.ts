@@ -27,6 +27,13 @@ export interface WorldRenderEntity extends RenderEntity {
 const BUILDING_ROLE_BY_ID = new Map(BUILDINGS.map((building) => [building.id, building.role]));
 const UNIT_ROLE_BY_ID = new Map(UNITS.map((unit) => [unit.id, unit.role]));
 
+const TERRAIN_VARIATION_COUNT: Readonly<Record<string, number>> = {
+  grass: 4,
+  rock: 2,
+  forest: 2,
+};
+const TERRAIN_VARIATION_LETTERS = ['a', 'b', 'c', 'd'] as const;
+
 /** Building roles with indoor work overlay rows (building-<slug>-work). */
 const WORK_OVERLAY_ROLES = new Set<string>([
   'sawmill',
@@ -100,11 +107,87 @@ function roadStatusSlug(status: string): string {
   return status;
 }
 
-function unitAssetAction(unit: SnapshotUnit): string {
+/** Carry walk pose aligned with plan actionSetsByRole and carryPoseByGood. */
+function carryActionForRole(role: string | undefined, goodId: ContentId | null): string {
+  if (role === 'stonemason' || role === 'fisherman') return 'walk_tool';
+  if (role === 'miner') return 'walk_booty2';
+  return goodId !== null && HEAVY_CARRY_GOODS.has(goodId) ? 'walk_booty2' : 'walk_booty';
+}
+
+/** Per-role action sets aligned with plan actionSetsByRole (reconciliation tests guard drift). */
+const ROLE_ACTIONS: Readonly<Record<string, readonly string[]>> = {
+  carrier: ['walk', 'walk_booty', 'walk_booty2', 'load', 'unload', 'eat', 'die'],
+  builder: ['walk', 'work', 'work1', 'work2', 'eat', 'die'],
+  woodcutter: ['walk', 'walk_tool', 'walk_booty', 'walk_tool2', 'work', 'eat', 'die'],
+  farmer: [
+    'walk',
+    'walk_tool',
+    'walk_booty',
+    'walk_tool2',
+    'walk_booty2',
+    'work',
+    'work1',
+    'work2',
+    'eat',
+    'die',
+  ],
+  miner: ['walk', 'walk_tool', 'walk_booty', 'walk_booty2', 'work', 'eat', 'die'],
+  stonemason: ['walk', 'walk_tool', 'work', 'eat', 'die'],
+  fisherman: ['walk', 'walk_tool', 'work', 'work1', 'work2', 'work_end', 'eat', 'die'],
+  carpenter: ['walk', 'eat', 'die'],
+  baker: ['walk', 'eat', 'die'],
+  animal_breeder: ['walk', 'eat', 'die'],
+  butcher: ['walk', 'eat', 'die'],
+  metallurgist: ['walk', 'eat', 'die'],
+  blacksmith: ['walk', 'eat', 'die'],
+  recruit: ['walk', 'eat', 'die'],
+  soldier: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  archer: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  knight: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  militia: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  axe_fighter: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  sword_fighter: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  bowman: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  crossbowman: ['walk', 'walk_arm', 'work', 'spec', 'hit', 'rout', 'eat', 'die'],
+  lance_carrier: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  pikeman: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+  scout: ['walk', 'walk_arm', 'work', 'hit', 'rout', 'eat', 'die'],
+};
+
+const ACTION_FALLBACKS: Readonly<Record<string, readonly string[]>> = {
+  walk_booty: ['walk_booty', 'walk_tool', 'walk'],
+  walk_booty2: ['walk_booty2', 'walk_booty', 'walk_tool', 'walk'],
+  walk_tool: ['walk_tool', 'walk'],
+  walk_tool2: ['walk_tool2', 'walk_tool', 'walk'],
+  walk_arm: ['walk_arm', 'walk'],
+  spec: ['spec', 'work', 'walk'],
+  work: ['work', 'walk'],
+  work1: ['work1', 'work', 'walk'],
+  work2: ['work2', 'work1', 'work', 'walk'],
+  work_end: ['work_end', 'work', 'walk'],
+  hit: ['hit', 'work', 'walk'],
+  rout: ['rout', 'walk'],
+  attack: ['work', 'spec', 'walk'],
+};
+
+function allowedActionsForRole(role: string | undefined): readonly string[] {
+  return role === undefined
+    ? ['walk', 'eat', 'die']
+    : (ROLE_ACTIONS[role] ?? ['walk', 'eat', 'die']);
+}
+
+function ensureRoleAction(role: string | undefined, desired: string): string {
+  const allowed = allowedActionsForRole(role);
+  if (allowed.includes(desired)) return desired;
+  for (const candidate of ACTION_FALLBACKS[desired] ?? []) {
+    if (allowed.includes(candidate)) return candidate;
+  }
+  return 'walk';
+}
+
+function desiredUnitAssetAction(unit: SnapshotUnit): string {
   const role = UNIT_ROLE_BY_ID.get(unit.unitId);
   const carrying = unit.carriedQuantity > 0;
-  const carryAction = (goodId: ContentId | null): string =>
-    goodId !== null && HEAVY_CARRY_GOODS.has(goodId) ? 'walk_booty2' : 'walk_booty';
   switch (unit.action) {
     case 'die':
       return 'die';
@@ -124,20 +207,22 @@ function unitAssetAction(unit: SnapshotUnit): string {
     case 'build':
       return unit.taskKind === 'road' ? 'work1' : 'work';
     case 'haul':
-      return carryAction(unit.carriedGood ?? unit.taskGoodId);
+      return carryActionForRole(role, unit.carriedGood ?? unit.taskGoodId);
     case 'walk':
-      if (carrying) return carryAction(unit.carriedGood ?? unit.taskGoodId);
+      if (carrying) return carryActionForRole(role, unit.carriedGood ?? unit.taskGoodId);
       if (
         role === 'builder' ||
         role === 'woodcutter' ||
         role === 'farmer' ||
         role === 'stonemason' ||
-        role === 'fisherman'
+        role === 'fisherman' ||
+        role === 'miner'
       ) {
         if (unit.taskKind === 'gather' || unit.taskKind === 'build' || unit.taskKind === 'road') {
-          return role === 'woodcutter' && unit.taskPhase === 'to_warehouse'
-            ? 'walk_tool2'
-            : 'walk_tool';
+          // Builder has no walk_tool (walk to site); woodcutter empty return uses walk_tool2.
+          if (role === 'builder') return 'walk';
+          if (role === 'woodcutter' && unit.taskPhase === 'to_warehouse') return 'walk_tool2';
+          return 'walk_tool';
         }
       }
       if (
@@ -164,6 +249,44 @@ function unitAssetAction(unit: SnapshotUnit): string {
     default:
       return 'walk';
   }
+}
+
+function unitAssetAction(unit: SnapshotUnit): string {
+  return ensureRoleAction(UNIT_ROLE_BY_ID.get(unit.unitId), desiredUnitAssetAction(unit));
+}
+
+export interface WorldGroundEntity extends RenderEntity {
+  readonly kind: 'ground';
+  readonly contentId: ContentId;
+}
+
+/** Build ground entities from snapshot tiles using plan terrain-<slug>(-<variation>) asset IDs. */
+export function createWorldGround(snapshot: WorldSnapshot): readonly WorldGroundEntity[] {
+  const world = snapshot.world;
+  if (world === null) return [];
+  const entities: WorldGroundEntity[] = [];
+  for (let y = 0; y < world.height; y += 1) {
+    for (let x = 0; x < world.width; x += 1) {
+      const contentId = world.tiles[y * world.width + x];
+      if (contentId === undefined) continue;
+      const slug = contentSlug(contentId);
+      const variationCount = TERRAIN_VARIATION_COUNT[slug] ?? 0;
+      const variation =
+        variationCount > 0
+          ? `${slug}-${TERRAIN_VARIATION_LETTERS[(x * 7 + y * 13) % variationCount]}`
+          : null;
+      entities.push({
+        id: `ground:${x},${y}`,
+        tile: { x, y },
+        layerOrder: 0,
+        atlasId: GROUND_ATLAS_ID,
+        assetId: variation === null ? `terrain-${slug}` : `terrain-${slug}-${variation}`,
+        kind: 'ground',
+        contentId,
+      });
+    }
+  }
+  return entities;
 }
 
 function buildingEntities(building: SnapshotBuilding): WorldRenderEntity[] {

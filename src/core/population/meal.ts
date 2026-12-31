@@ -11,14 +11,6 @@ import type { SystemContext, WorldState } from '../systems/slots.ts';
 
 export const CANTEEN_FOOD_GOOD = 'base:bread' as const;
 
-function isCompleteRoadPoint(world: WorldState, point: GridPoint): boolean {
-  return (
-    world.domain?.roads.cells.some(
-      (cell) => cell.x === point.x && cell.y === point.y && cell.status === 'complete',
-    ) ?? false
-  );
-}
-
 export function findCanteen(
   world: WorldState,
   handId: BuildingState['handId'],
@@ -42,7 +34,7 @@ function armyFoodTarget(squadId: number): string {
   return `army_food:${squadId}`;
 }
 
-/** 为低饱食小队生成送粮需求：从所属阵营仓库派发面包搬运至小队所在道路格。 */
+/** 为低饱食小队生成送粮需求：从所属阵营仓库派发面包搬运至小队所在/附近的完工道路格（Q-25，Issue #163）。 */
 export function dispatchArmyFood(world: WorldState, squadId: number, data: GameData): WorldState {
   const domain = world.domain;
   const squad = domain?.squads.find((item) => item.id === squadId);
@@ -64,20 +56,47 @@ export function dispatchArmyFood(world: WorldState, squadId: number, data: GameD
   ) {
     return world;
   }
-  let destination: GridPoint | null = null;
-  if (isCompleteRoadPoint(world, { x: squad.x, y: squad.y })) {
-    destination = { x: squad.x, y: squad.y };
+  // 优先使用小队重心所在道路格；重心不在路格（离路/分散）时选择最近的完工道路格，
+  // 使军队送粮在非道路格小队也能送达，而不是无声断粮。
+  const destinations = domain.roads.cells
+    .filter((cell) => cell.status === 'complete')
+    .map((cell) => ({ x: cell.x, y: cell.y }))
+    .sort((left, right) => {
+      const leftDistance = Math.abs(left.x - squad.x) + Math.abs(left.y - squad.y);
+      const rightDistance = Math.abs(right.x - squad.x) + Math.abs(right.y - squad.y);
+      if (leftDistance !== rightDistance) return leftDistance - rightDistance;
+      return left.y !== right.y ? left.y - right.y : left.x - right.x;
+    });
+  if (destinations.length === 0) return world;
+  for (const destination of destinations) {
+    const dispatched = dispatchHaulTo(
+      world,
+      squad.handId,
+      CANTEEN_FOOD_GOOD,
+      destination,
+      data,
+      target,
+    );
+    if (dispatched.reason === null) return dispatched.world;
   }
-  if (destination === null) return world;
-  const dispatched = dispatchHaulTo(
-    world,
-    squad.handId,
-    CANTEEN_FOOD_GOOD,
-    destination,
-    data,
-    target,
+  return world;
+}
+
+export function squadHasActiveArmyFoodReservation(world: WorldState, squadId: number): boolean {
+  const target = armyFoodTarget(squadId);
+  return (world.domain?.reservations ?? []).some(
+    (reservation) =>
+      reservation.target === target &&
+      (reservation.status === 'reserved' ||
+        reservation.status === 'pending' ||
+        reservation.status === 'fulfilled'),
   );
-  return dispatched.reason === null ? dispatched.world : world;
+}
+
+/** 小队成员是否正在等待军队送粮；无有效送粮需求时应回退平民进食规则，避免饿死。 */
+export function unitAwaitsArmyFood(world: WorldState, unitId: number): boolean {
+  const squad = (world.domain?.squads ?? []).find((item) => item.unitIds.includes(unitId));
+  return squad !== undefined && squadHasActiveArmyFoodReservation(world, squad.id);
 }
 
 /** 军队送粮送达后恢复小队成员饱食（标记预约为 consumed，防止重复结算）。 */

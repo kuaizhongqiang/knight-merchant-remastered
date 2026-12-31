@@ -3,7 +3,7 @@
 > 状态：已执行 · 版本：v1.1 · 更新：2026-12-29
 > 关联：Issue `#19`、`#22`、`#49`、`#51`、`#52` · 权威依据：[首版里程碑方案](02-first-release.md) v0.6、[待验证问题清单](open-questions.md) v0.9、[ADR-0006](../adr/0006-cheat-command-mode.md)、[ADR-0007](../adr/0007-tools-dependency.md)、[ADR-0008](../adr/0008-hand-faction-contract.md)
 > 说明：本文定义 M1–M8 在 GitHub 上的里程碑与 Issue 落地方案与执行规则。2026-12-29 评审通过并已按 §7 创建远端里程碑 `#3`–`#10` 与 Issue `#66`–`#108`，真实编号已回填 §5；[首版里程碑方案](02-first-release.md) 的状态/关联列与 M8-05 文档行回填另开 Issue 处理。
-> 2026-12-31 注记：M8 里程碑除 M8-01～M8-05 外，另纳入资产整理/基线缺口 Issue `#161`～`#166`（`#167` 已完成并随 PR `#168` 合入 `bc862f5`；`#161` 剩余维度已按 v2.0 补齐，并经 `#174`～`#181` 复核修订为 v2.1）；当前资产基线以 [asset-plan.json](asset-plan.json) v2.1 与 [assets-inventory.md](assets-inventory.md) §2.1 为准（内容键 30 货物 / 28 建筑 / 25 单位 / 24 配方 / 6 资源点；232 条计划行 / 6556 帧；首版范围、原版 13 动作基线按职业子集与建筑首版 6 贴图态 + 屋内工作/旗/烟叠加计帧见 `releaseScope`；damaged 与 haFire 待 #164，其余待确认项见 `originalBaseline.lockDecisions.items`）。
+> 2026-12-31 注记：M8 里程碑除 M8-01～M8-05 外，另纳入资产整理/基线缺口 Issue `#161`～`#166`（`#167` 已完成并随 PR `#168` 合入 `bc862f5`；`#161` 剩余维度已按 v2.0 补齐，并经 `#174`～`#181` 复核修订为 v2.1）；当前资产基线以 [asset-plan.json](asset-plan.json) v2.1 与 [assets-inventory.md](assets-inventory.md) §2.1 为准（内容键 30 货物 / 28 建筑 / 25 单位 / 24 配方 / 8 资源点；236 条计划行 / 6724 帧；首版范围、原版 13 动作基线按职业子集、矿工首版资源点采集动作集与建筑首版 6 贴图态 + 屋内工作/旗/烟叠加计帧见 `releaseScope`；`#164` 损毁/火叠加已决定列为后续范围、`#162` 渲染接入与 `#163`/`#165`/`#166` 已落地，其余待确认项见 `originalBaseline.lockDecisions.items`）。
 
 ## 1. 目标、范围与前提
 

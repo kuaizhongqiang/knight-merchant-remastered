@@ -13,6 +13,7 @@ import {
   validateManifestJson,
 } from './check-repo-lib.mjs';
 import { validateAssetsFile } from '../tools/validate-assets.mjs';
+import { validateAssetPlanFile } from '../tools/validate-asset-plan.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -353,6 +354,9 @@ if (existsSync(manifestPath)) {
     failures.push(problem);
   }
 }
+
+// Issue #190：资产计划/资源行/图标与 src/content 自动对账（失败输出缺失/多余 ID）。
+failures.push(...validateAssetPlanFile(root));
 
 const readmePath = join(root, 'README.md');
 if (existsSync(readmePath)) {

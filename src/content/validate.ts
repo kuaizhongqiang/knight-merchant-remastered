@@ -229,9 +229,7 @@ export interface ReachabilityMap {
 }
 
 /** 显式白名单：已跟踪的不可达货物（Issue #178）。新增条目须写明 Issue 与原因。 */
-export const REACHABILITY_ALLOWLIST: Readonly<Record<string, string>> = {
-  'base:grapes': 'Issue #163 / F-09：葡萄采集与种植周期未接入（已跟踪缺口，非首版已可达）',
-};
+export const REACHABILITY_ALLOWLIST: Readonly<Record<string, string>> = {};
 
 /**
  * 货物来源可达性校验（Issue #178）：每个配方输入与单位装备必须来自

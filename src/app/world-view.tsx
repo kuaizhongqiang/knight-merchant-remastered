@@ -22,7 +22,13 @@ import {
   type TileCoordinate,
 } from '../render/index.ts';
 import { resolveKeyAction, resolveMouseAction } from './input.ts';
-import { createWorldEntities, createWorldFog, type WorldRenderEntity } from './world-entities.ts';
+import {
+  createWorldEntities,
+  createWorldFog,
+  createWorldGround,
+  type WorldGroundEntity,
+  type WorldRenderEntity,
+} from './world-entities.ts';
 
 const PAN_STEP = 48;
 
@@ -118,6 +124,7 @@ export function WorldView({ translate, snapshot, onCancel }: WorldViewProps) {
     let renderedSnapshot: WorldSnapshot | null = null;
     let fog = createWorldFog(snapshotRef.current);
     let entities: readonly WorldRenderEntity[] = [];
+    let ground: readonly WorldGroundEntity[] = [];
 
     void loadAtlas(manifest)
       .then((atlas) => {
@@ -142,12 +149,14 @@ export function WorldView({ translate, snapshot, onCancel }: WorldViewProps) {
                 renderedSnapshot = current;
                 fog = createWorldFog(current);
                 entities = createWorldEntities(current);
+                ground = createWorldGround(current);
               }
               if (current.world !== null) {
                 const stats = renderFrame(rendererRef.current, {
                   camera: cameraRef.current,
                   fog,
                   entities,
+                  ground,
                   selectedTile:
                     selectedRef.current === ''
                       ? null
