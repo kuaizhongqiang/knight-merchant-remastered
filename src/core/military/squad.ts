@@ -60,6 +60,7 @@ export function formSquad(
     formation,
     morale: 100,
     targetSquadId: null,
+    combatStatus: 'idle',
   };
   return {
     world: {
@@ -91,7 +92,7 @@ export function setSquadTarget(
       domain: {
         ...domain,
         squads: domain.squads.map((item) =>
-          item.id === squadId ? { ...item, targetSquadId } : item,
+          item.id === squadId ? { ...item, targetSquadId, combatStatus: 'engaged' as const } : item,
         ),
       },
     },

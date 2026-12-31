@@ -24,6 +24,7 @@ const KNOWN_COMMAND_TYPES = new Set<string>([
   'DISPATCH_HAUL',
   'RECRUIT',
   'CANCEL_RECRUIT',
+  'SET_BARRACKS_UNIT',
   'FORM_SQUAD',
   'ORDER_ATTACK',
   'RESIGN',
@@ -169,6 +170,12 @@ function validatePayload(
         : 'INVALID_PAYLOAD';
     case 'CANCEL_RECRUIT':
       return Number.isSafeInteger(command.payload.entryId) && command.payload.entryId > 0
+        ? null
+        : 'INVALID_PAYLOAD';
+    case 'SET_BARRACKS_UNIT':
+      return isValidContentId(command.payload.unitId) &&
+        Number.isSafeInteger(command.payload.barracksEntityId) &&
+        command.payload.barracksEntityId > 0
         ? null
         : 'INVALID_PAYLOAD';
     case 'FORM_SQUAD':

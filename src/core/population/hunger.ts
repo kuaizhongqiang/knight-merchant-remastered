@@ -185,6 +185,11 @@ function advanceEating(
   });
 }
 
+/** Q-25：已编入小队的军事单位由搬运工送粮，不再自行前往食堂；未编组时仍按平民规则进食。 */
+function isInSquad(world: WorldState, unitId: number): boolean {
+  return (world.domain?.squads ?? []).some((squad) => squad.unitIds.includes(unitId));
+}
+
 /** 每 tick 扣减饱食、推进用餐；全受控人形单位（含预置/训练/士兵）均适用。 */
 export function advanceHunger(
   world: WorldState,
@@ -210,7 +215,12 @@ export function advanceHunger(
       next = advanceEating(next, current, data, context);
       continue;
     }
-    if (satiety < SATIETY_EAT_THRESHOLD && eatCooldown === 0 && current.carriedQuantity === 0) {
+    if (
+      satiety < SATIETY_EAT_THRESHOLD &&
+      eatCooldown === 0 &&
+      current.carriedQuantity === 0 &&
+      !isInSquad(next, unitId)
+    ) {
       current = next.domain!.units.find((item) => item.id === unitId)!;
       next = startEating(next, current, data, context);
     }

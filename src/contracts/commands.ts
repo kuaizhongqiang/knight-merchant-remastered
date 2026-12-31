@@ -16,6 +16,7 @@ export type CommandType =
   | 'DISPATCH_HAUL'
   | 'RECRUIT'
   | 'CANCEL_RECRUIT'
+  | 'SET_BARRACKS_UNIT'
   | 'FORM_SQUAD'
   | 'ORDER_ATTACK'
   | 'RESIGN';
@@ -111,6 +112,11 @@ export interface CancelRecruitCommand extends CommandBase {
   readonly payload: { readonly entryId: number };
 }
 
+export interface SetBarracksUnitCommand extends CommandBase {
+  readonly type: 'SET_BARRACKS_UNIT';
+  readonly payload: { readonly barracksEntityId: number; readonly unitId: ContentId };
+}
+
 export interface FormSquadCommand extends CommandBase {
   readonly type: 'FORM_SQUAD';
   readonly payload: { readonly unitIds: readonly number[]; readonly formation: 'line' | 'wedge' };
@@ -139,6 +145,7 @@ export type Command =
   | DispatchHaulCommand
   | RecruitCommand
   | CancelRecruitCommand
+  | SetBarracksUnitCommand
   | FormSquadCommand
   | OrderAttackCommand
   | ResignCommand;

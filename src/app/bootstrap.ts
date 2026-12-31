@@ -353,6 +353,26 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       });
     },
     recruitUnit(unitId) {
+      const role = gameData.units.get(unitId as ContentId)?.role;
+      if (isMilitaryRole(role)) {
+        // Military units use barracks training (#163): select the barracks target unit.
+        const barracks = (simulation.world.domain?.buildings ?? [])
+          .filter(
+            (building) =>
+              building.handId === LOCAL_PLAYER_HAND_ID &&
+              building.status === 'complete' &&
+              gameData.buildings.get(building.buildingId)?.role === 'barracks',
+          )
+          .sort((left, right) => left.id - right.id)[0];
+        if (barracks === undefined) return;
+        submit({
+          commandId: nextCommandId(),
+          handId: LOCAL_PLAYER_HAND_ID,
+          type: 'SET_BARRACKS_UNIT',
+          payload: { barracksEntityId: barracks.id, unitId: unitId as ContentId },
+        });
+        return;
+      }
       const school = (simulation.world.domain?.buildings ?? [])
         .filter(
           (building) =>

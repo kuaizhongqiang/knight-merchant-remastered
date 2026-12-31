@@ -27,16 +27,21 @@ export function applyDamageMorale(squad: SquadState, damage: number): SquadState
 
 export function recoverMorale(squad: SquadState): SquadState {
   if (squad.targetSquadId !== null || squad.morale >= MORALE_MAX) return squad;
-  return { ...squad, morale: clampMorale(squad.morale + MORALE_RECOVERY_PER_TICK) };
+  const morale = clampMorale(squad.morale + MORALE_RECOVERY_PER_TICK);
+  const combatStatus =
+    squad.combatStatus === 'routed' && morale >= MORALE_ROUT_THRESHOLD
+      ? ('idle' as const)
+      : squad.combatStatus;
+  return { ...squad, morale, ...(combatStatus !== undefined ? { combatStatus } : {}) };
 }
 
 export function shouldRout(squad: SquadState): boolean {
   return squad.morale < MORALE_ROUT_THRESHOLD;
 }
 
-/** 溃退：清除攻击目标并保留小队状态，等待士气恢复后重新编组。 */
+/** 溃退：清除攻击目标并保留小队状态（标记 combatStatus=routed），士气恢复后重新待命。 */
 export function routSquad(squad: SquadState): SquadState {
-  return { ...squad, targetSquadId: null };
+  return { ...squad, targetSquadId: null, combatStatus: 'routed' };
 }
 
 export function squadMorale(squad: SquadState): number {

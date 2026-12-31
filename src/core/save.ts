@@ -166,6 +166,7 @@ function validateCommand(
       type !== 'DISPATCH_HAUL' &&
       type !== 'RECRUIT' &&
       type !== 'CANCEL_RECRUIT' &&
+      type !== 'SET_BARRACKS_UNIT' &&
       type !== 'FORM_SQUAD' &&
       type !== 'ORDER_ATTACK' &&
       type !== 'RESIGN' &&
@@ -228,6 +229,18 @@ function validateCommand(
   if (type === 'CANCEL_RECRUIT') {
     if (!Number.isSafeInteger(payload.entryId) || (payload.entryId as number) < 1) {
       errors.push(`${path}.payload.entryId 必须是正整数`);
+    }
+    return;
+  }
+  if (type === 'SET_BARRACKS_UNIT') {
+    if (!isValidContentId(String(payload.unitId))) {
+      errors.push(`${path}.payload.unitId 不是合法内容 ID`);
+    }
+    if (
+      !Number.isSafeInteger(payload.barracksEntityId) ||
+      (payload.barracksEntityId as number) < 1
+    ) {
+      errors.push(`${path}.payload.barracksEntityId 必须是正整数`);
     }
     return;
   }
@@ -691,6 +704,12 @@ function validateDomain(
       ) {
         errors.push(`${buildingPath}.foodStock 不得大于 foodCapacity`);
       }
+      if (
+        building.trainingUnitId !== undefined &&
+        (typeof building.trainingUnitId !== 'string' || !isValidContentId(building.trainingUnitId))
+      ) {
+        errors.push(`${buildingPath}.trainingUnitId 必须是合法内容 ID`);
+      }
     });
   }
 
@@ -879,6 +898,9 @@ function validateDomain(
       ) {
         errors.push(`${unitPath}.lastNoticeCode 必须是字符串或 null`);
       }
+      if (unit.lastHitTick !== undefined && !isNonNegativeSafeInt(unit.lastHitTick)) {
+        errors.push(`${unitPath}.lastHitTick 必须是非负安全整数`);
+      }
     });
   }
   for (const ref of pendingReservationRefs) {
@@ -1003,6 +1025,14 @@ function validateDomain(
         } else if (!squadIds.has(squad.targetSquadId)) {
           errors.push(`${squadPath}.targetSquadId 引用的小队不存在`);
         }
+      }
+      if (
+        squad.combatStatus !== undefined &&
+        squad.combatStatus !== 'idle' &&
+        squad.combatStatus !== 'engaged' &&
+        squad.combatStatus !== 'routed'
+      ) {
+        errors.push(`${squadPath}.combatStatus 必须是 idle/engaged/routed`);
       }
     });
   }

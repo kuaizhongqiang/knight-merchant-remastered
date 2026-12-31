@@ -130,12 +130,13 @@ export function isSchoolTrainableRole(role: UnitRole | undefined): boolean {
   return role !== undefined && SCHOOL_TRAINABLE_ROLES.has(role);
 }
 
-/** 采集职业 → 可采集货物 ID（岗位行为归属；矿工含 stone/gold_ore/iron_ore/coal，#178 补煤）。 */
+/** 采集职业 → 可采集货物 ID（岗位行为归属；矿工含 stone/gold_ore/iron_ore/coal，#178 补煤；#163 补渔夫捕鱼）。 */
 export const GATHER_GOODS_BY_ROLE: Readonly<Partial<Record<UnitRole, readonly ContentId[]>>> = {
   woodcutter: ['base:wood'],
   farmer: ['base:wheat', 'base:grapes'],
   miner: ['base:stone', 'base:gold_ore', 'base:iron_ore', 'base:coal'],
   stonemason: ['base:stone'],
+  fisherman: ['base:fish'],
 };
 
 export function gatherGoodsForRole(role: UnitRole | undefined): readonly ContentId[] {
