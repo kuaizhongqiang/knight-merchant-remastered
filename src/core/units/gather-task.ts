@@ -1,0 +1,192 @@
+/** 采集任务：岗位工人出行至资源点→采集并消耗存量→搬运回仓库入库。 */
+
+import type { ContentId } from '../../contracts/ids.ts';
+import type { GameData, UnitRole } from '../data.ts';
+import type { GridPoint, UnitState } from '../domain.ts';
+import { entranceRoadCells } from '../buildings/entrance.ts';
+import { addGoods } from '../inventory/inventory.ts';
+import { warehouseCapacity } from '../inventory/warehouse.ts';
+import { findNearestResourceNode, consumeResourceNode } from '../resources/resource-node-state.ts';
+import { replaceUnit } from '../logistics/serf.ts';
+import { findRoadPath } from './pathfinding.ts';
+import { stepMovement } from './movement.ts';
+import type { SystemContext, WorldState } from '../systems/slots.ts';
+
+/** 每个资源点采集 1 件所需 tick。 */
+export const GATHER_TICKS = 5;
+
+const ROLE_GOODS: Readonly<Partial<Record<UnitRole, readonly ContentId[]>>> = {
+  woodcutter: ['base:wood'],
+  farmer: ['base:wheat'],
+  miner: ['base:stone', 'base:gold_ore', 'base:iron_ore'],
+};
+
+export function gatherGoodsForRole(role: UnitRole | undefined): readonly ContentId[] {
+  if (role === undefined) return [];
+  return ROLE_GOODS[role] ?? [];
+}
+
+function nodeAdjacentRoad(world: WorldState, x: number, y: number): GridPoint | null {
+  const roads = world.domain?.roads;
+  if (roads === undefined) return null;
+  const candidates: GridPoint[] = [
+    { x, y: y - 1 },
+    { x: x + 1, y },
+    { x, y: y + 1 },
+    { x: x - 1, y },
+  ];
+  for (const point of candidates) {
+    if (
+      roads.cells.some(
+        (cell) => cell.x === point.x && cell.y === point.y && cell.status === 'complete',
+      )
+    ) {
+      return point;
+    }
+  }
+  return null;
+}
+
+function warehouseRoadPoint(
+  world: WorldState,
+  handId: UnitState['handId'],
+  data: GameData,
+): GridPoint | null {
+  const warehouses = (world.domain?.buildings ?? [])
+    .filter(
+      (building) =>
+        building.handId === handId &&
+        building.status === 'complete' &&
+        data.buildings.get(building.buildingId)?.role === 'warehouse',
+    )
+    .sort((left, right) => left.id - right.id);
+  for (const warehouse of warehouses) {
+    const roads = entranceRoadCells(world, warehouse);
+    if (roads.length > 0) return roads[0]!;
+  }
+  return null;
+}
+
+export function assignGatherTask(world: WorldState, unitId: number, data: GameData): WorldState {
+  const domain = world.domain;
+  const unit = domain?.units.find((item) => item.id === unitId);
+  if (domain === undefined || unit === undefined || unit.task !== null) return world;
+  const role = data.units.get(unit.unitId)?.role;
+  const goods = gatherGoodsForRole(role);
+  if (goods.length === 0) return world;
+  const node = findNearestResourceNode(world, goods, { x: unit.x, y: unit.y });
+  if (node === undefined) return world;
+  const site = nodeAdjacentRoad(world, node.x, node.y);
+  const warehousePoint = warehouseRoadPoint(world, unit.handId, data);
+  if (site === null || warehousePoint === null) return world;
+  const path = findRoadPath(domain.roads, { x: unit.x, y: unit.y }, site);
+  if (path === null) return world;
+  return replaceUnit(world, {
+    ...unit,
+    status: 'gathering',
+    path,
+    pathIndex: 0,
+    waitTicks: 0,
+    task: {
+      kind: 'gather',
+      phase: 'to_node',
+      targetId: 0,
+      goodId: node.goodId,
+      quantity: 1,
+      origin: { x: node.x, y: node.y },
+      destination: warehousePoint,
+      reservationId: null,
+    },
+  });
+}
+
+export function advanceGatherTask(
+  world: WorldState,
+  unitId: number,
+  data: GameData,
+  context?: SystemContext,
+): WorldState {
+  const domain = world.domain;
+  const unit = domain?.units.find((item) => item.id === unitId);
+  if (domain === undefined || unit === undefined || unit.task?.kind !== 'gather') return world;
+  const { task } = unit;
+  if (task.origin === null || task.destination === null || task.goodId === null) return world;
+
+  if (task.phase === 'to_node') {
+    const moved = stepMovement(unit, domain.roads, data);
+    if (!moved.arrived) return replaceUnit(world, moved.unit);
+    return replaceUnit(world, {
+      ...moved.unit,
+      status: 'gathering',
+      waitTicks: 0,
+      task: { ...task, phase: 'harvesting' },
+    });
+  }
+
+  if (task.phase === 'harvesting') {
+    if (unit.waitTicks + 1 < GATHER_TICKS) {
+      return replaceUnit(world, { ...unit, waitTicks: unit.waitTicks + 1 });
+    }
+    const nodeId = `node:${task.origin.x}:${task.origin.y}`;
+    const consumed = consumeResourceNode(world, nodeId, 1);
+    if (consumed.harvested === 0) {
+      return replaceUnit(world, { ...unit, status: 'idle', task: null, waitTicks: 0 });
+    }
+    const returnPath = findRoadPath(
+      consumed.world.domain!.roads,
+      { x: unit.x, y: unit.y },
+      task.destination,
+    );
+    const carrying: UnitState = {
+      ...unit,
+      carriedGood: task.goodId,
+      carriedQuantity: 1,
+      waitTicks: 0,
+      path: returnPath ?? [],
+      pathIndex: 0,
+      task: { ...task, phase: 'to_warehouse' },
+    };
+    return replaceUnit(consumed.world, carrying);
+  }
+
+  if (task.phase === 'to_warehouse') {
+    const carriedGood = unit.carriedGood;
+    if (carriedGood === null || unit.carriedQuantity !== 1) {
+      return replaceUnit(world, { ...unit, status: 'idle', task: null });
+    }
+    let current = unit;
+    if (current.path.length === 0 || current.pathIndex >= current.path.length) {
+      const retry = findRoadPath(domain.roads, { x: current.x, y: current.y }, task.destination);
+      if (retry === null) return world;
+      current = { ...current, path: retry, pathIndex: 0, waitTicks: 0 };
+    }
+    const moved = stepMovement(current, domain.roads, data);
+    if (!moved.arrived) return replaceUnit(world, moved.unit);
+    const added = addGoods(world, unit.handId, carriedGood, 1, warehouseCapacity());
+    if (added.reason !== null) {
+      context?.events.push({
+        tick: context.tick,
+        type: 'world_notice',
+        code: added.reason,
+        messageKey: `alert.${added.reason}`,
+        handId: unit.handId,
+      });
+      return replaceUnit(world, { ...moved.unit, carriedGood });
+    }
+    context?.events.push({
+      tick: context.tick,
+      type: 'world_notice',
+      code: 'gather_completed',
+      messageKey: 'alert.gather_completed',
+      handId: unit.handId,
+    });
+    return replaceUnit(added.world, {
+      ...moved.unit,
+      carriedGood: null,
+      carriedQuantity: 0,
+      status: 'idle',
+      task: null,
+    });
+  }
+  return world;
+}

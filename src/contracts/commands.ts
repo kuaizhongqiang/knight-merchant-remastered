@@ -12,7 +12,8 @@ export type CommandType =
   | 'PLACE_ROAD'
   | 'REMOVE_ROAD'
   | 'PLACE_BUILDING'
-  | 'CANCEL_CONSTRUCTION';
+  | 'CANCEL_CONSTRUCTION'
+  | 'DISPATCH_HAUL';
 
 /** 命令类型级静态白名单：仅官方修改器页面定义的命令类型带可作弊标记。 */
 export const CHEAT_COMMAND_TYPES: readonly CommandType[] = [
@@ -84,6 +85,17 @@ export interface CancelConstructionCommand extends CommandBase {
   readonly payload: { readonly buildingEntityId: number };
 }
 
+export interface DispatchHaulCommand extends CommandBase {
+  readonly type: 'DISPATCH_HAUL';
+  readonly payload: {
+    readonly goodId: ContentId;
+    readonly fromX: number;
+    readonly fromY: number;
+    readonly toX: number;
+    readonly toY: number;
+  };
+}
+
 export type Command =
   | NoopCommand
   | SystemSetCheatModeCommand
@@ -93,7 +105,8 @@ export type Command =
   | PlaceRoadCommand
   | RemoveRoadCommand
   | PlaceBuildingCommand
-  | CancelConstructionCommand;
+  | CancelConstructionCommand
+  | DispatchHaulCommand;
 
 export type CommandRejectionReason =
   | 'UNKNOWN_HAND'

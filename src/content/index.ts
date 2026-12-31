@@ -10,6 +10,13 @@ export * from './validate.ts';
 export { baseContentPack } from './pack.ts';
 export { getMessage, zhCN } from './i18n/zh-CN.ts';
 export type { MapDef, MapStartingBuilding } from './maps/versus-01.ts';
+export { BUILDINGS, getBuilding, type BuildingDef } from './buildings.ts';
+export { GOODS, getGood, type GoodDef } from './goods.ts';
+export { RECIPES, getRecipe, type RecipeDef } from './recipes.ts';
+export { UNITS, getUnit, type UnitDef } from './units.ts';
+export { TERRAIN, type TerrainDef } from './terrain.ts';
+export { versus01Map } from './maps/versus-01.ts';
+export { tutorial01Mission } from './missions/tutorial-01.ts';
 
 export function getContentPack(): ContentPack {
   return baseContentPack;

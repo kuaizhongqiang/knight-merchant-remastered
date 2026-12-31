@@ -38,29 +38,43 @@ export function movementTicksForTile(
   return base + (isNarrowRoad(roads, point.x, point.y) ? 1 : 0);
 }
 
-/** 沿路径推进 1 tick；未到下一格则 waitTicks 递增，禁止瞬移。 */
+/** 沿路径推进 1 tick；未到下一格则 waitTicks 递增，禁止瞬移。跳过与当前坐标重复的路径起点。 */
 export function stepMovement(
   unit: UnitState,
   roads: RoadState,
   data: GameData,
 ): { readonly unit: UnitState; readonly arrived: boolean; readonly moved: boolean } {
-  if (unit.pathIndex >= unit.path.length) {
-    return { unit, arrived: true, moved: false };
+  let index = unit.pathIndex;
+  while (
+    index < unit.path.length &&
+    unit.path[index]!.x === unit.x &&
+    unit.path[index]!.y === unit.y
+  ) {
+    index += 1;
   }
-  const next = unit.path[unit.pathIndex]!;
-  const required = movementTicksForTile(unit, roads, next, data);
-  if (unit.waitTicks + 1 < required) {
-    return { unit: { ...unit, waitTicks: unit.waitTicks + 1 }, arrived: false, moved: false };
+  const normalized: UnitState =
+    index === unit.pathIndex ? unit : { ...unit, pathIndex: index, waitTicks: 0 };
+  if (index >= normalized.path.length) {
+    return { unit: normalized, arrived: true, moved: false };
   }
-  const arrived = unit.pathIndex + 1 >= unit.path.length;
+  const next = normalized.path[index]!;
+  const required = movementTicksForTile(normalized, roads, next, data);
+  if (normalized.waitTicks + 1 < required) {
+    return {
+      unit: { ...normalized, waitTicks: normalized.waitTicks + 1 },
+      arrived: false,
+      moved: false,
+    };
+  }
+  const arrived = index + 1 >= normalized.path.length;
   return {
     unit: {
-      ...unit,
+      ...normalized,
       x: next.x,
       y: next.y,
-      pathIndex: unit.pathIndex + 1,
+      pathIndex: index + 1,
       waitTicks: 0,
-      status: arrived ? 'idle' : unit.status,
+      status: arrived ? 'idle' : normalized.status,
     },
     arrived,
     moved: true,

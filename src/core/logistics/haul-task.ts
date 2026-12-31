@@ -3,7 +3,7 @@
 import type { ContentId } from '../../contracts/ids.ts';
 import type { HandId } from '../../contracts/world.ts';
 import type { GameData } from '../data.ts';
-import type { GridPoint, UnitState } from '../domain.ts';
+import type { GridPoint, UnitState, UnitTask } from '../domain.ts';
 import { addGoods, removeGoods } from '../inventory/inventory.ts';
 import { warehouseCapacity } from '../inventory/warehouse.ts';
 import { findRoadPath } from '../units/pathfinding.ts';
@@ -22,6 +22,73 @@ export interface HaulRequest {
 
 function samePoint(a: GridPoint, b: GridPoint): boolean {
   return a.x === b.x && a.y === b.y;
+}
+
+function releaseReservation(
+  world: WorldState,
+  reservationId: string | null,
+  status: 'cancelled' | 'fulfilled',
+): WorldState {
+  const domain = world.domain;
+  if (domain === undefined || reservationId === null) return world;
+  return {
+    ...world,
+    domain: {
+      ...domain,
+      reservations: domain.reservations.map((reservation) =>
+        reservation.id === reservationId ? { ...reservation, status } : reservation,
+      ),
+    },
+  };
+}
+
+function isCompleteRoad(world: WorldState, point: GridPoint): boolean {
+  return (
+    world.domain?.roads.cells.some(
+      (cell) => cell.x === point.x && cell.y === point.y && cell.status === 'complete',
+    ) ?? false
+  );
+}
+
+/** 断路中断：手中有货退回所属仓库库存，无货释放任务与预留；仓库满时继续携带等待。 */
+function interruptHaul(
+  world: WorldState,
+  unit: UnitState,
+  task: UnitTask,
+  context?: SystemContext,
+): WorldState {
+  let next = world;
+  if (unit.carriedGood !== null && unit.carriedQuantity > 0) {
+    const added = addGoods(
+      next,
+      unit.handId,
+      unit.carriedGood,
+      unit.carriedQuantity,
+      warehouseCapacity(),
+    );
+    if (added.reason !== null) {
+      return replaceUnit(world, { ...unit, waitTicks: unit.waitTicks + 1 });
+    }
+    next = added.world;
+  }
+  next = releaseReservation(next, task.reservationId, 'cancelled');
+  context?.events.push({
+    tick: context.tick,
+    type: 'world_notice',
+    code: 'haul_interrupted',
+    messageKey: 'alert.haul_interrupted',
+    handId: unit.handId,
+  });
+  return replaceUnit(next, {
+    ...unit,
+    status: 'idle',
+    task: null,
+    carriedGood: null,
+    carriedQuantity: 0,
+    path: [],
+    pathIndex: 0,
+    waitTicks: 0,
+  });
 }
 
 export function assignHaulTask(
@@ -65,6 +132,19 @@ export function advanceHaulTask(
   const { task } = unit;
   if (task.goodId === null || task.quantity !== 1) return world;
 
+  // 断路校验与中断恢复：当前格或下一格不再是完工道路时重算路径，无法抵达则安全退回。
+  const target = task.phase === 'to_source' ? task.origin : task.destination;
+  const nextPoint = unit.path[unit.pathIndex];
+  const pathInvalid =
+    !isCompleteRoad(world, { x: unit.x, y: unit.y }) ||
+    (nextPoint !== undefined && !isCompleteRoad(world, nextPoint));
+  if (pathInvalid) {
+    const replanned =
+      target === null ? null : findRoadPath(domain.roads, { x: unit.x, y: unit.y }, target);
+    if (replanned === null) return interruptHaul(world, unit, task, context);
+    return replaceUnit(world, { ...unit, path: replanned, pathIndex: 0, waitTicks: 0 });
+  }
+
   const moved = stepMovement(unit, domain.roads, data);
   if (!moved.arrived) return replaceUnit(world, moved.unit);
 
@@ -80,16 +160,33 @@ export function advanceHaulTask(
       });
       return replaceUnit(world, { ...moved.unit, status: 'idle', task: null });
     }
-    const returnPath = findRoadPath(
-      domain.roads,
-      { x: moved.unit.x, y: moved.unit.y },
-      task.destination ?? moved.unit,
-    );
+    const returnPath =
+      task.destination === null
+        ? null
+        : findRoadPath(domain.roads, { x: moved.unit.x, y: moved.unit.y }, task.destination);
+    if (returnPath === null) {
+      // 目的地路断：把刚取出的货物退回仓库库存并中止任务。
+      const refunded = addGoods(removed.world, unit.handId, task.goodId, 1, warehouseCapacity());
+      context?.events.push({
+        tick: context.tick,
+        type: 'world_notice',
+        code: 'haul_interrupted',
+        messageKey: 'alert.haul_interrupted',
+        handId: unit.handId,
+      });
+      return replaceUnit(releaseReservation(refunded.world, task.reservationId, 'cancelled'), {
+        ...moved.unit,
+        status: 'idle',
+        task: null,
+        carriedGood: null,
+        carriedQuantity: 0,
+      });
+    }
     const picked: UnitState = {
       ...moved.unit,
       carriedGood: task.goodId,
       carriedQuantity: 1,
-      path: returnPath ?? [],
+      path: returnPath,
       pathIndex: 0,
       waitTicks: 0,
       task: { ...task, phase: 'to_destination' },
@@ -117,20 +214,14 @@ export function advanceHaulTask(
       status: 'idle',
       task: null,
     };
-    if (task.reservationId !== null) {
-      return {
-        ...replaceUnit(added.world, delivered),
-        domain: {
-          ...(added.world.domain ?? domain),
-          reservations: (added.world.domain ?? domain).reservations.map((reservation) =>
-            reservation.id === task.reservationId
-              ? { ...reservation, status: 'fulfilled' as const }
-              : reservation,
-          ),
-        },
-      };
-    }
-    return replaceUnit(added.world, delivered);
+    context?.events.push({
+      tick: context.tick,
+      type: 'world_notice',
+      code: 'haul_completed',
+      messageKey: 'alert.haul_completed',
+      handId: unit.handId,
+    });
+    return replaceUnit(releaseReservation(added.world, task.reservationId, 'fulfilled'), delivered);
   }
   return world;
 }

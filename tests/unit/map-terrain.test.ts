@@ -21,7 +21,7 @@ import { minimalMapSource } from '../fixtures/maps/minimal.ts';
 
 const terrains = new Map<ContentId, TerrainInfo>([
   ['base:grass', { id: 'base:grass', walkable: true, buildable: true }],
-  ['base:stone', { id: 'base:stone', walkable: true, buildable: true }],
+  ['base:rock', { id: 'base:rock', walkable: true, buildable: true }],
   ['base:water', { id: 'base:water', walkable: false, buildable: false }],
   ['base:forest', { id: 'base:forest', walkable: true, buildable: false }],
 ]);

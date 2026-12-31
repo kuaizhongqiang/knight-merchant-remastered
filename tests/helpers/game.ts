@@ -19,7 +19,7 @@ import type { StockEntry, SystemSlot } from '../../src/core/systems/slots.ts';
 
 export const TEST_TERRAINS: readonly TerrainInfo[] = [
   { id: 'base:grass', walkable: true, buildable: true },
-  { id: 'base:stone', walkable: true, buildable: true },
+  { id: 'base:rock', walkable: true, buildable: true },
   { id: 'base:water', walkable: false, buildable: false },
   { id: 'base:forest', walkable: true, buildable: false },
 ];
@@ -260,6 +260,7 @@ export const TEST_GOODS: readonly ContentId[] = [
   'base:bread',
   'base:gold_ore',
   'base:gold',
+  'base:iron_ore',
   'base:iron',
   'base:weapon',
 ];
@@ -407,6 +408,7 @@ export function createSettlementWorld(
     { x: x + 2, y: y + 3 },
     { x: x + 3, y: y + 3 },
     { x: x + 4, y: y + 3 },
+    { x, y: y + 4 },
   ];
   return withCompleteRoads(world, roadPoints, handId, data);
 }
@@ -421,11 +423,149 @@ export function createSettlementWithUnits(
   const data = options.data ?? createTestGameData();
   const world = createSettlementWorld({ data });
   const carrier = createUnit(options.carrierId ?? 2, 'base:carrier', LOCAL_PLAYER_HAND_ID, 2, 4);
-  const builder = createUnit(options.builderId ?? 3, 'base:builder', LOCAL_PLAYER_HAND_ID, 2, 4);
+  const builder = createUnit(options.builderId ?? 3, 'base:builder', LOCAL_PLAYER_HAND_ID, 1, 5);
   return {
     ...world,
     nextEntityId: 4,
     domain: { ...world.domain!, units: [carrier, builder] },
+  };
+}
+
+/** 直接放置一座已完工建筑（含入口连接检查），用于生产/军事测试。 */
+export function addCompleteBuilding(
+  world: Simulation['world'],
+  buildingId: ContentId,
+  x: number,
+  y: number,
+  data: GameData,
+  patch: Partial<BuildingState> = {},
+): Simulation['world'] {
+  const info = data.buildings.get(buildingId);
+  if (info === undefined || world.domain === undefined) return world;
+  const id = world.nextEntityId;
+  const building: BuildingState = {
+    id,
+    buildingId,
+    handId: LOCAL_PLAYER_HAND_ID,
+    x,
+    y,
+    width: info.width,
+    height: info.height,
+    entrance: { x: x + info.entranceOffset.x, y: y + info.entranceOffset.y },
+    status: 'complete',
+    requiredTicks: info.buildTicks,
+    progress: info.buildTicks,
+    delivered: [],
+    stallReason: null,
+    productionProgress: 0,
+    inputStock: [],
+    outputStock: [],
+    foodStock: 0,
+    foodCapacity: info.foodCapacity ?? 0,
+    ...patch,
+  };
+  return {
+    ...world,
+    nextEntityId: id + 1,
+    domain: { ...world.domain, buildings: [...world.domain.buildings, building] },
+  };
+}
+
+export function createGatherWorld(
+  units: readonly {
+    readonly id: number;
+    readonly unitId: ContentId;
+    readonly x?: number;
+    readonly y?: number;
+  }[] = [{ id: 2, unitId: 'base:woodcutter' }],
+): Simulation['world'] {
+  const data = createTestGameData();
+  const mapSource: MapDataSource = {
+    width: 10,
+    height: 6,
+    tiles: Array.from({ length: 60 }, () => 'base:grass' as ContentId),
+    resourceNodes: [
+      {
+        x: 3,
+        y: 1,
+        resourceId: 'base:tree',
+        goodId: 'base:wood',
+        remaining: 5,
+        max: 5,
+        regrowPerTick: 0,
+      },
+      {
+        x: 4,
+        y: 1,
+        resourceId: 'base:wheat_field',
+        goodId: 'base:wheat',
+        remaining: 5,
+        max: 5,
+        regrowPerTick: 1,
+      },
+      {
+        x: 5,
+        y: 1,
+        resourceId: 'base:stone_deposit',
+        goodId: 'base:stone',
+        remaining: 5,
+        max: 5,
+        regrowPerTick: 0,
+      },
+      {
+        x: 6,
+        y: 1,
+        resourceId: 'base:gold_deposit',
+        goodId: 'base:gold_ore',
+        remaining: 5,
+        max: 5,
+        regrowPerTick: 0,
+      },
+    ],
+  };
+  const domain = createTestDomain(mapSource);
+  let world = createTestSimulation({ domain }).world;
+  const warehouse: BuildingState = {
+    id: 1,
+    buildingId: 'base:warehouse',
+    handId: LOCAL_PLAYER_HAND_ID,
+    x: 1,
+    y: 0,
+    width: 2,
+    height: 2,
+    entrance: { x: 1, y: 2 },
+    status: 'complete',
+    requiredTicks: 0,
+    progress: 0,
+    delivered: [],
+    stallReason: null,
+    productionProgress: 0,
+    inputStock: [],
+    outputStock: [],
+    foodStock: 0,
+    foodCapacity: 0,
+  };
+  world = {
+    ...world,
+    nextEntityId: 2,
+    domain: { ...domain, buildings: [warehouse] },
+  };
+  const roads = [
+    { x: 1, y: 2 },
+    { x: 2, y: 2 },
+    { x: 3, y: 2 },
+    { x: 4, y: 2 },
+    { x: 5, y: 2 },
+    { x: 6, y: 2 },
+  ];
+  world = withCompleteRoads(world, roads, LOCAL_PLAYER_HAND_ID, data);
+  const created = units.map((spec, index) =>
+    createUnit(spec.id, spec.unitId, LOCAL_PLAYER_HAND_ID, spec.x ?? 2 + (index % 5), spec.y ?? 2),
+  );
+  return {
+    ...world,
+    nextEntityId: 2 + created.length,
+    domain: { ...world.domain!, units: created },
   };
 }
 

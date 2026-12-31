@@ -44,6 +44,7 @@ export interface SimulationConfig {
   readonly slotRegistry?: SlotRegistry;
   readonly knownGoods?: readonly ContentId[];
   readonly domain?: DomainState;
+  readonly nextEntityId?: number;
 }
 
 export interface Simulation {
@@ -165,7 +166,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
     rngState: prng.getState(),
     enabledSlots,
     stock: (config.initialStock ?? []).map((entry) => ({ ...entry })).sort(compareStock),
-    nextEntityId: 1,
+    nextEntityId: config.nextEntityId ?? 1,
     ...(config.domain !== undefined ? { domain: cloneDomainState(config.domain) } : {}),
   };
   return {
