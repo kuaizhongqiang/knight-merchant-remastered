@@ -27,7 +27,7 @@ import {
 /** 权威世界状态自身版本（写入 WorldState.schemaVersion 并参与哈希）。 */
 export const WORLD_SCHEMA_VERSION = 1;
 /** 存档格式版本（与 WorldState 解耦，便于独立迁移）。 */
-export const SAVE_SCHEMA_VERSION = 2;
+export const SAVE_SCHEMA_VERSION = 3;
 export const DEFAULT_CONTENT_VERSION = 'base-0.1.0';
 export const MAX_EVENTS = 256;
 export const MAX_AUDIT_EVENTS = 1024;

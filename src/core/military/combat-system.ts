@@ -34,7 +34,9 @@ export function resolveCombatRound(
     .filter((squad) => squad.targetSquadId !== null)
     .sort((left, right) => left.id - right.id);
 
-  for (const attacker of attackers) {
+  for (const attackerSnapshot of attackers) {
+    const attacker = findSquadById(attackerSnapshot, squads);
+    if (attacker.targetSquadId === null) continue;
     const target = squads.find((squad) => squad.id === attacker.targetSquadId);
     if (target === undefined || target.handId === attacker.handId) {
       squads = updateSquad(squads, { ...attacker, targetSquadId: null });
@@ -82,12 +84,6 @@ export function resolveCombatRound(
         handId: updatedTarget.handId,
       });
     }
-    if (defenderCasualties === 0) {
-      squads = updateSquad(squads, {
-        ...attacker,
-        morale: recoverMorale(attacker).morale,
-      });
-    }
     if (context !== undefined) {
       context.events.push({
         tick: context.tick,
@@ -124,6 +120,19 @@ export function handleCombatCommands(
         data,
       );
       if (result.reason !== null) {
+        if (result.reason === 'cross_faction') {
+          context.events.push({
+            tick: context.tick,
+            type: 'command_rejected',
+            rejection: {
+              commandId: command.commandId,
+              tick: context.tick,
+              handId: command.handId,
+              type: command.type,
+              reason: 'CROSS_FACTION',
+            },
+          });
+        }
         context.events.push({
           tick: context.tick,
           type: 'world_notice',
@@ -149,6 +158,19 @@ export function handleCombatCommands(
         command.payload.targetSquadId,
       );
       if (result.reason !== null) {
+        if (result.reason === 'cross_faction') {
+          context.events.push({
+            tick: context.tick,
+            type: 'command_rejected',
+            rejection: {
+              commandId: command.commandId,
+              tick: context.tick,
+              handId: command.handId,
+              type: command.type,
+              reason: 'CROSS_FACTION',
+            },
+          });
+        }
         context.events.push({
           tick: context.tick,
           type: 'world_notice',

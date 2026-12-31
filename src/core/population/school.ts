@@ -5,6 +5,7 @@ import type { HandId } from '../../contracts/world.ts';
 import type { GameData } from '../data.ts';
 import type { BuildingState } from '../domain.ts';
 import { removeGoods } from '../inventory/inventory.ts';
+import { availableStock } from '../logistics/reservation.ts';
 import type { WorldState } from '../systems/slots.ts';
 import {
   enqueueRecruitEntry,
@@ -19,11 +20,27 @@ import {
 export type RecruitRejection =
   | 'unknown_school'
   | 'unknown_unit'
+  | 'not_trainable'
   | 'cross_faction'
   | 'not_complete'
   | 'queue_full'
   | 'no_stock'
   | 'unknown_entity';
+
+/** 学堂可训练职业白名单（Q-21=A）：军事兵种必须经兵营新兵+装备训练，不由学堂直接产出。 */
+export const SCHOOL_TRAINABLE_ROLES: readonly string[] = [
+  'carrier',
+  'builder',
+  'woodcutter',
+  'farmer',
+  'miner',
+  'recruit',
+];
+
+export function isSchoolTrainable(unitId: ContentId, data: GameData): boolean {
+  const role = data.units.get(unitId)?.role;
+  return role !== undefined && SCHOOL_TRAINABLE_ROLES.includes(role);
+}
 
 export function isSchoolBuilding(building: BuildingState, data: GameData): boolean {
   return data.buildings.get(building.buildingId)?.role === 'school';
@@ -44,8 +61,12 @@ export function recruit(
   if (school.handId !== handId) return { world, reason: 'cross_faction' };
   if (school.status !== 'complete') return { world, reason: 'not_complete' };
   if (!data.units.has(unitId)) return { world, reason: 'unknown_unit' };
+  if (!isSchoolTrainable(unitId, data)) return { world, reason: 'not_trainable' };
   if (handQueue(world, handId).length >= RECRUIT_QUEUE_LIMIT) {
     return { world, reason: 'queue_full' };
+  }
+  if (availableStock(world, handId, 'base:gold') < RECRUIT_COST_GOLD) {
+    return { world, reason: 'no_stock' };
   }
   const paid = removeGoods(world, handId, 'base:gold', RECRUIT_COST_GOLD);
   if (paid.reason !== null) return { world, reason: 'no_stock' };

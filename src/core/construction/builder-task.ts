@@ -3,7 +3,7 @@
 import type { GameData } from '../data.ts';
 import type { GridPoint } from '../domain.ts';
 import { isEntranceConnected } from '../buildings/entrance.ts';
-import { replaceUnit } from '../logistics/serf.ts';
+import { replaceUnit, idleWithoutTask } from '../logistics/serf.ts';
 import { findRoadPath } from '../units/pathfinding.ts';
 import { stepMovement } from '../units/movement.ts';
 import { completeConstruction } from './construction-state.ts';
@@ -39,7 +39,14 @@ export function assignBuilderTask(
   const domain = world.domain;
   const unit = domain?.units.find((item) => item.id === unitId);
   const building = domain?.buildings.find((item) => item.id === buildingEntityId);
-  if (domain === undefined || unit === undefined || building === undefined || unit.task !== null) {
+  if (
+    domain === undefined ||
+    unit === undefined ||
+    building === undefined ||
+    unit.task !== null ||
+    unit.status === 'dead' ||
+    unit.handId !== building.handId
+  ) {
     return world;
   }
   if (building.status === 'complete') return world;
@@ -76,10 +83,9 @@ export function advanceBuilderTask(
   const unit = domain?.units.find((item) => item.id === unitId);
   if (domain === undefined || unit === undefined || unit.task?.kind !== 'build') return world;
   const buildingIndex = domain.buildings.findIndex((item) => item.id === unit.task!.targetId);
-  if (buildingIndex < 0) return replaceUnit(world, { ...unit, status: 'idle', task: null });
+  if (buildingIndex < 0) return replaceUnit(world, idleWithoutTask(unit));
   const building = domain.buildings[buildingIndex]!;
-  if (building.status === 'complete')
-    return replaceUnit(world, { ...unit, status: 'idle', task: null });
+  if (building.status === 'complete') return replaceUnit(world, idleWithoutTask(unit));
 
   const moved = stepMovement(unit, domain.roads, data);
   if (!moved.arrived) return replaceUnit(world, moved.unit);
@@ -92,7 +98,7 @@ export function advanceBuilderTask(
       messageKey: materialsComplete(building, data) ? 'alert.no_road' : 'alert.no_materials',
       handId: unit.handId,
     });
-    return replaceUnit(world, { ...moved.unit, status: 'idle', task: null });
+    return replaceUnit(world, idleWithoutTask(moved.unit));
   }
   const progress = Math.min(building.requiredTicks, building.progress + 1);
   const finished = progress >= building.requiredTicks && building.requiredTicks > 0;
@@ -112,10 +118,15 @@ export function advanceBuilderTask(
       handId: building.handId,
     });
   }
-  next = replaceUnit(next, {
-    ...moved.unit,
-    status: finished ? 'idle' : 'building',
-    task: finished ? null : { ...unit.task, phase: 'constructing' },
-  });
+  next = replaceUnit(
+    next,
+    finished
+      ? idleWithoutTask(moved.unit)
+      : {
+          ...moved.unit,
+          status: 'building',
+          task: { ...unit.task, phase: 'constructing' },
+        },
+  );
   return next;
 }

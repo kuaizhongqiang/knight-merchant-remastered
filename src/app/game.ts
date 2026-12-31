@@ -12,6 +12,7 @@ import {
   createGatherSystem,
   createHungerSystem,
   createMapState,
+  dispatchBuilderTasks,
   createProductionSystem,
   createRecruitSystem,
   createRoadSystem,
@@ -89,7 +90,7 @@ export function createInitialDomain(
     hands,
   );
   const buildings: BuildingState[] = [];
-  const roadPoints: GridPoint[] = [];
+  const roadEntries: { readonly point: GridPoint; readonly handId: HandId }[] = [];
   let nextEntityId = 1;
   for (const starting of map.startingBuildings) {
     const info = data.buildings.get(starting.buildingId);
@@ -120,17 +121,23 @@ export function createInitialDomain(
     });
     nextEntityId += 1;
     const candidates = entranceRoadCandidates(entrance, map.width, map.height);
-    if (candidates[0] !== undefined) roadPoints.push(candidates[0]);
-    if (candidates[1] !== undefined) roadPoints.push(candidates[1]);
+    for (const point of candidates.slice(0, 2)) {
+      roadEntries.push({ point, handId: starting.handId });
+    }
   }
-  const uniqueRoadPoints = [
-    ...new Map(roadPoints.map((point) => [`${point.x}:${point.y}`, point])).values(),
-  ].sort((left, right) => (left.y !== right.y ? left.y - right.y : left.x - right.x));
-  const roadOwner: HandId = hands[0] ?? 'hand:player';
-  const cells: RoadCell[] = uniqueRoadPoints.map((point) => ({
+  const roadOwners = new Map<string, { readonly point: GridPoint; readonly handId: HandId }>();
+  for (const entry of roadEntries) {
+    const key = `${entry.point.x}:${entry.point.y}`;
+    if (!roadOwners.has(key)) roadOwners.set(key, entry);
+  }
+  const uniqueRoadEntries = [...roadOwners.values()].sort((left, right) =>
+    left.point.y !== right.point.y ? left.point.y - right.point.y : left.point.x - right.point.x,
+  );
+  const uniqueRoadPoints = uniqueRoadEntries.map((entry) => entry.point);
+  const cells: RoadCell[] = uniqueRoadEntries.map(({ point, handId }) => ({
     x: point.x,
     y: point.y,
-    handId: roadOwner,
+    handId,
     status: 'complete',
     progress: GAME_ROAD_TICKS,
     requiredTicks: GAME_ROAD_TICKS,
@@ -207,6 +214,8 @@ export function createGameSlotRegistry(data: GameData): SlotRegistry {
     Object.assign(world, afterBuildings);
     const afterConstruction = constructionSystem.handleTick(world, context);
     Object.assign(world, afterConstruction);
+    const afterDispatch = dispatchBuilderTasks(world, data);
+    Object.assign(world, afterDispatch);
   });
   registry = registerSystem(registry, 'production', (world, context) => {
     const afterProduction = productionSystem.handleTick(world, context);

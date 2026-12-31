@@ -1,8 +1,11 @@
-/** 施工系统：按 tick 推进、缺料/断路/无工/满仓停工原因、取消与材料返还。 */
+/** 施工系统：按 tick 推进、缺料/断路/无工停工原因、取消与材料返还。 */
 
 import type { GameData } from '../data.ts';
 import type { BuildingState } from '../domain.ts';
 import { isEntranceConnected } from '../buildings/entrance.ts';
+import { addGoods } from '../inventory/inventory.ts';
+import { warehouseCapacity } from '../inventory/warehouse.ts';
+import { idleWithoutTask, replaceUnit } from '../logistics/serf.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 import { completeConstruction, transitionConstruction } from './construction-state.ts';
 import {
@@ -48,7 +51,6 @@ export function advanceConstruction(
       roadConnected: isEntranceConnected(world, building, data),
       workerAvailable: status === 'ok',
       workersEating: status === 'eating',
-      warehouseFull: false,
     });
     let updated = next;
     if (next.status === 'constructing' && domain.units.length === 0) {
@@ -98,12 +100,59 @@ export function cancelConstruction(
   if (building.status === 'complete') return { world, reason: 'already_complete' };
   const refunded = refundDeliveredMaterials(world, building);
   if (refunded.reason !== null) return { world, reason: refunded.reason };
-  const released = releaseConstructionReservations(refunded.world, buildingEntityId);
-  const removed = (released.domain ?? domain).buildings.filter(
-    (item) => item.id !== buildingEntityId,
+  const reservationTarget = `building:${buildingEntityId}`;
+  const affectedReservations = new Set<string>(
+    domain.reservations
+      .filter(
+        (reservation) =>
+          reservation.target === reservationTarget && reservation.status === 'reserved',
+      )
+      .map((reservation) => reservation.id),
   );
+  const released = releaseConstructionReservations(refunded.world, buildingEntityId);
+  let nextWorld = released;
+  const unitIds = (released.domain ?? domain).units
+    .map((unit) => unit.id)
+    .sort((left, right) => left - right);
+  for (const unitId of unitIds) {
+    const unit = nextWorld.domain?.units.find((item) => item.id === unitId);
+    if (unit === undefined || unit.status === 'dead' || unit.task === null) continue;
+    const task = unit.task;
+    const affectedByReservation =
+      task.reservationId !== null && affectedReservations.has(task.reservationId);
+    const affectedByTarget =
+      (task.kind === 'build' && task.targetId === buildingEntityId) ||
+      (task.kind === 'haul' && task.targetId === buildingEntityId);
+    if (!affectedByReservation && !affectedByTarget) continue;
+    if (unit.carriedGood !== null && unit.carriedQuantity > 0) {
+      const returned = addGoods(
+        nextWorld,
+        unit.handId,
+        unit.carriedGood,
+        unit.carriedQuantity,
+        warehouseCapacity(),
+      );
+      if (returned.reason === null) {
+        nextWorld = returned.world;
+        nextWorld = replaceUnit(nextWorld, {
+          ...idleWithoutTask(unit),
+          carriedGood: null,
+          carriedQuantity: 0,
+        });
+      } else {
+        nextWorld = replaceUnit(nextWorld, {
+          ...idleWithoutTask(unit),
+          lastNoticeCode: returned.reason,
+        });
+      }
+    } else {
+      nextWorld = replaceUnit(nextWorld, idleWithoutTask(unit));
+    }
+  }
+  const releasedDomain = nextWorld.domain ?? domain;
+  const removed = releasedDomain.buildings.filter((item) => item.id !== buildingEntityId);
   return {
-    world: { ...released, domain: { ...(released.domain ?? domain), buildings: removed } },
+    world: { ...nextWorld, domain: { ...releasedDomain, buildings: removed } },
     reason: null,
   };
 }
@@ -115,6 +164,19 @@ export function createConstructionSystem(data: GameData) {
       for (const command of context.acceptedCommands) {
         if (command.type !== 'CANCEL_CONSTRUCTION') continue;
         const result = cancelConstruction(next, command.payload.buildingEntityId, command.handId);
+        if (result.reason === 'cross_faction') {
+          context.events.push({
+            tick: context.tick,
+            type: 'command_rejected',
+            rejection: {
+              commandId: command.commandId,
+              tick: context.tick,
+              handId: command.handId,
+              type: command.type,
+              reason: 'CROSS_FACTION',
+            },
+          });
+        }
         if (result.reason !== null) {
           context.events.push({
             tick: context.tick,

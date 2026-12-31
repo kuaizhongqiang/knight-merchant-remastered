@@ -42,6 +42,21 @@ export function replaceUnit(world: WorldState, unit: UnitState): WorldState {
   };
 }
 
+/** 释放当前任务：清空任务、路径与等待状态并回到 idle；保留携带货物与饱食。 */
+export function idleWithoutTask(unit: UnitState): UnitState {
+  const { sidestepPending, lastNoticeCode, ...rest } = unit;
+  void sidestepPending;
+  void lastNoticeCode;
+  return {
+    ...rest,
+    status: 'idle',
+    task: null,
+    path: [],
+    pathIndex: 0,
+    waitTicks: 0,
+  };
+}
+
 export function unitRole(unit: UnitState, data: GameData): string | undefined {
   return data.units.get(unit.unitId as ContentId)?.role;
 }

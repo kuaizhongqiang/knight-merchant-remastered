@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "stateHash": "f982aad5ec476c00",
+  "contentVersion": "base-0.1.0",
+  "mapId": "versus-01",
+  "seed": 130,
+  "tick": 4,
+  "rngState": {
+    "seed": 130,
+    "value": 130,
+    "draws": 0
+  },
+  "hands": [
+    {
+      "id": "hand:ai",
+      "role": "ai",
+      "isLocalPlayer": false,
+      "label": "标准 AI"
+    },
+    {
+      "id": "hand:player",
+      "role": "player",
+      "isLocalPlayer": true,
+      "label": "本地玩家"
+    }
+  ],
+  "cheatModeEnabled": false,
+  "enabledSlots": [
+    "command_validation",
+    "roads_construction",
+    "production",
+    "logistics",
+    "movement",
+    "combat",
+    "victory"
+  ],
+  "stock": [
+    {
+      "handId": "hand:player",
+      "goodId": "base:wood",
+      "quantity": 5,
+      "locked": false
+    }
+  ],
+  "nextEntityId": 1,
+  "commandQueue": {
+    "pending": [],
+    "nextCommandId": 1
+  },
+  "events": [],
+  "settings": {
+    "speed": 1
+  }
+}

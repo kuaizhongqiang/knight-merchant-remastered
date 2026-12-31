@@ -138,6 +138,8 @@ export interface UnitState {
   readonly eatCooldown?: number;
   /** 迎面侧身延迟未结束前不再叠加惩罚，直到单位实际移动或路径结束。 */
   readonly sidestepPending?: boolean;
+  /** 最近一次已提示的阻塞原因；同一原因持续期间不重复推送 world_notice，恢复后清除。 */
+  readonly lastNoticeCode?: string | null;
 }
 
 export interface TrainingQueueEntry {

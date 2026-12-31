@@ -5,6 +5,7 @@ import type { HandId } from '../../contracts/world.ts';
 import type { GameData } from '../data.ts';
 import type { UnitState } from '../domain.ts';
 import { removeGoods } from '../inventory/inventory.ts';
+import { availableStock } from '../logistics/reservation.ts';
 import type { WorldState } from '../systems/slots.ts';
 
 export function requiredEquipment(unitId: ContentId, data: GameData): readonly ContentId[] {
@@ -20,10 +21,9 @@ export function equipmentAvailable(
   for (const equipmentId of equipmentIds) {
     needed.set(equipmentId, (needed.get(equipmentId) ?? 0) + 1);
   }
-  return [...needed.entries()].every(([goodId, quantity]) => {
-    const entry = world.stock.find((row) => row.handId === handId && row.goodId === goodId);
-    return (entry?.quantity ?? 0) >= quantity;
-  });
+  return [...needed.entries()].every(
+    ([goodId, quantity]) => availableStock(world, handId, goodId) >= quantity,
+  );
 }
 
 export function consumeEquipment(
@@ -33,6 +33,9 @@ export function consumeEquipment(
 ): { readonly world: WorldState; readonly reason: string | null } {
   let next = world;
   for (const equipmentId of equipmentIds) {
+    if (availableStock(next, handId, equipmentId) < 1) {
+      return { world, reason: 'no_equipment' };
+    }
     const removed = removeGoods(next, handId, equipmentId, 1);
     if (removed.reason !== null) return { world, reason: 'no_equipment' };
     next = removed.world;
