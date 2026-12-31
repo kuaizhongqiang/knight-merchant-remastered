@@ -7,6 +7,7 @@
 > 2026-12-28 第四轮修订（Issue `#51`）：ADR-0006/0007/0008 已接受（2026-12-28）并生效，同步 B1 阵营/作弊开关、官方修改器与 S3 金币两步链验收口径。
 > 2026-12-30 第五轮修订（Issue `#122`）：按 M1/M2 评审反馈撤回 2026-12-29 的 B1 旧基准数据（步长未推进模拟），以实体入状态且真实推进 220 tick 的重测数据替换；同步 B1/B2/B3 证据状态。
 > 2026-12-31 第六轮修订（Issue `#124`）：按第二轮复审修复读档分叉（N1）、审计保留（N2）、告警限高可关闭（N3）与状态哈希预算（N4），B1 存读档一致性恢复通过并补黄金场景回归。
+> 2026-12-31 第七轮修订（Issue `#78`–`#83`，M3）：S1/S2/S4a 核心实现与单元/黄金场景落地；存档 schema 升至 v3（`domain` 可选字段，v2→v3 迁移不改写既有权威哈希）；M1/M2 黄金哈希保持不变。
 
 ## 1. 全局门禁
 
@@ -26,10 +27,10 @@
 | B1 | 同初始状态、种子、命令序列得到同状态哈希（含阵营表/`HandId` 归属与作弊开关状态，ADR-0008/ADR-0006 Accepted，Issue `#51`）；存读档继续与不中断一致（含被拒命令与内容注册表校验，Issue `#124`） | 单元 + 黄金场景 + 存读档一致性 | 已通过（Issue `#122`、`#124` 实测） | [simulation-core](../design/systems/simulation-core.md)、§5 2026-12-30 / 2026-12-31 实测记录 |
 | B2 | 本体内容、对战地图与任务数据经注册表加载并校验；引用完整性 | 单元 + 内容校验 | 已通过（Issue `#122` 实测） | [content-registry](../design/systems/content-registry.md)、§5 2026-12-30 实测记录 |
 | B3 | 1080p 平移缩放、拾取准确、HUD 节流、资产来源登记 | 浏览器冒烟 + 基准 | 已通过（Issue `#122` 实测） | [UX_CONTROLS](../UX_CONTROLS.md)、§5 2026-12-30 实测记录 |
-| S1 | 道路连通/断路可辨（4 向连接与斜向阶梯式、自动拼接；Q-23=A 工人施工：规划→施工中→完工，完工后才并入可通行道路图与连通分量）；窄路效率差异归 S4a（M3-06），不在 S1 验收 | 单元 + 浏览器冒烟 | 未运行 | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md) |
-| S2 | 材料送达才施工（含 M3-06 基础单位/搬运/建筑工）；取消/返还确定；材料守恒；M3 内按 M3-01→02→03→05→04→06 单向顺序验证 | 单元 + 不变量/属性测试 | 未运行 | [construction](../design/systems/construction.md) |
+| S1 | 道路连通/断路可辨（4 向连接与斜向阶梯式、自动拼接；Q-23=A 工人施工：规划→施工中→完工，完工后才并入可通行道路图与连通分量）；窄路效率差异归 S4a（M3-06），不在 S1 验收 | 单元 + 黄金场景 | 已通过（Issue `#78`–`#79` 实测） | [map-terrain](../design/systems/map-terrain.md)、[roads-logistics](../design/systems/roads-logistics.md)、§5 2026-12-31 M3 记录 |
+| S2 | 材料送达才施工（含 M3-06 基础单位/搬运/建筑工）；取消/返还确定；材料守恒；M3 内按 M3-01→02→03→05→04→06 单向顺序验证 | 单元 + 不变量/黄金场景 | 已通过（Issue `#80`–`#83` 实测；CON-Q1 返还比例暂定 100%） | [construction](../design/systems/construction.md)、§5 2026-12-31 M3 记录 |
 | S3 | 原料/道路中断即停工、恢复即继续；无负库存、无凭空增减；含采集与生产链（金币按 Q-20=C 为普通货物，来源链按 Q-20a=A 两步链：金矿资源点→金矿（采集产出中间产物货物）→铸币厂→金币货物；中间产物与金币均登记进 `goods.ts`/`recipes.ts` 并逐件搬运入仓，中间产物命名/数值与配方耗时待 P-4，Issue `#51`）；S3 不验收吃饭，停工原因保持缺料/缺工/断路/满仓不启用食物原因（Q-25=A，Issue `#51`） | 单元 + 黄金场景 + 不变量 | 未运行 | [economy-production](../design/systems/economy-production.md) |
-| S4 | S4a（M3-06）：基础移动/寻路、搬运/建筑工最小任务、窄路效率差异可观察；S4b（M4-04）：每格 1 单位、侧身 10 tick、可改道、拥堵深化；无瞬移、无负库存、货物守恒；队列有界与拒绝事件 | 单元 + 不变量/属性测试 | 未运行 | [units-movement](../design/systems/units-movement.md) |
+| S4 | S4a（M3-06）：基础移动/寻路、搬运/建筑工最小任务、窄路效率差异可观察（已通过 `#83`）；S4b（M4-04）：每格 1 单位、侧身 10 tick、可改道、拥堵深化；无瞬移、无负库存、货物守恒；队列有界与拒绝事件 | 单元 + 不变量/属性测试 | S4a 已通过；S4b 未运行 | [units-movement](../design/systems/units-movement.md)、§5 2026-12-31 M3 记录 |
 | S5 | 金币招募人形单位缺食饿死；食物约束人口；Q-24=A：所有受控人形单位（含开局预置搬运工/建筑工、学堂训练的各职业人员、在训人员与士兵）均需进食，饱食低于 1/4 触发进食、达阈值先完成当前原子取放事务后离岗，建筑停工显示「缺工（用餐）」（Issue `#51`）；Q-25=A：食堂库存/容量与普通搬运补货、军队送粮（`meal.ts`）、食堂无食物有限等待后返岗、M5-02 扩展「缺食物/缺粮」「缺工（用餐）」纳入 S5（M5-02）验证（Issue `#51`） | 单元 + 黄金场景 | 未运行 | [population-food](../design/systems/population-food.md) |
 | S6 | 经济转军队（Q-21=A：兵营以学堂新兵 + 装备训练士兵，装备训练完成时绑定到具体单位）、战损反馈生产；固定种子战斗回放；军事数据与规则按 Q-10 合法核验/研究原版代码提炼后重写（原版细则事实仍待核验，Issue `#51`） | 单元 + 黄金场景 | 未运行 | [military-combat](../design/systems/military-combat.md) |
 | P-对战 | 标准难度 AI 在测试对局中存在真实胜利可能；胜负/存读档/重开不绕过规则；战争迷雾下 AI 仅依据可见信息决策（Q-06=B，Issue `#51`） | 黄金场景 + 浏览器冒烟 | 未运行 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md) |
@@ -78,6 +79,7 @@
 | 2026-12-30（M1/M2 评审修复，Issue `#122`） | `pnpm check` | 全绿：`check:repo`、lint、format:check、typecheck、单元与黄金场景测试、`vite build`、Playwright 4 用例（含 1080p 无滚动、精确点选、右键/Esc 取消、暂停不入队推进、内容包开局库存）；`node tools/validate-content.mjs` 校验 7 条目 4 引用通过 |
 | 2026-12-31（第二轮复审修复，Issue `#124`） | `pnpm run bench:tick` | Node v24.19.0 / Windows 11 Pro；3150 实体、600 库存条目，预热 20 + 实测 200 tick，结束 tick=220；每 32 tick 全量哈希，单 tick p50 0.035 ms、p95 0.157 ms、p99 5.746 ms（预算 ≤ 8 ms，通过）；堆增量约 10 MB；最终哈希 `3657058fb1a32a3b`（tick 192 哈希边界，详见 ADR-0004 实现口径更新） |
 | 2026-12-31（第二轮复审修复，Issue `#124`） | `pnpm check` | 全绿：`check:repo`、lint、format:check、typecheck、25 个测试文件 160 用例、`vite build`、Playwright 5 用例（含 8 条告警 1080p 无滚动与关闭、暂停排队反馈、地图边界外不可选中）；黄金场景新增含被拒命令的中途存读档一致性回归 |
+| 2026-12-31（M3，Issue `#78`–`#83`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、42 个测试文件 192 用例（含 `map-terrain`/`visibility`/`roads`/`connectivity`/`placement`/`entrance`/`unlock`/`inventory`/`inventory-invariants`/`construction`/`construction-invariants`/`movement`/`hauling`/`builder-task` 与黄金场景 `roads`/`construction`/`construction-delivery`）、`vite build`、Playwright 5 用例；M1/M2 黄金哈希保持不变 |
 
 ## 相关文档
 

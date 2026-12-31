@@ -4,7 +4,15 @@ import type { ContentId } from './ids.ts';
 import type { HandId } from './world.ts';
 
 export type CommandType =
-  'NOOP' | 'SYSTEM_SET_CHEAT_MODE' | 'CHEAT_SET_STOCK' | 'CHEAT_LOCK_STOCK' | 'CHEAT_COMPLETE_TICK';
+  | 'NOOP'
+  | 'SYSTEM_SET_CHEAT_MODE'
+  | 'CHEAT_SET_STOCK'
+  | 'CHEAT_LOCK_STOCK'
+  | 'CHEAT_COMPLETE_TICK'
+  | 'PLACE_ROAD'
+  | 'REMOVE_ROAD'
+  | 'PLACE_BUILDING'
+  | 'CANCEL_CONSTRUCTION';
 
 /** 命令类型级静态白名单：仅官方修改器页面定义的命令类型带可作弊标记。 */
 export const CHEAT_COMMAND_TYPES: readonly CommandType[] = [
@@ -56,12 +64,36 @@ export interface CheatCompleteTickCommand extends CommandBase {
   readonly payload: { readonly targetHandId: HandId };
 }
 
+export interface PlaceRoadCommand extends CommandBase {
+  readonly type: 'PLACE_ROAD';
+  readonly payload: { readonly x: number; readonly y: number };
+}
+
+export interface RemoveRoadCommand extends CommandBase {
+  readonly type: 'REMOVE_ROAD';
+  readonly payload: { readonly x: number; readonly y: number };
+}
+
+export interface PlaceBuildingCommand extends CommandBase {
+  readonly type: 'PLACE_BUILDING';
+  readonly payload: { readonly buildingId: ContentId; readonly x: number; readonly y: number };
+}
+
+export interface CancelConstructionCommand extends CommandBase {
+  readonly type: 'CANCEL_CONSTRUCTION';
+  readonly payload: { readonly buildingEntityId: number };
+}
+
 export type Command =
   | NoopCommand
   | SystemSetCheatModeCommand
   | CheatSetStockCommand
   | CheatLockStockCommand
-  | CheatCompleteTickCommand;
+  | CheatCompleteTickCommand
+  | PlaceRoadCommand
+  | RemoveRoadCommand
+  | PlaceBuildingCommand
+  | CancelConstructionCommand;
 
 export type CommandRejectionReason =
   | 'UNKNOWN_HAND'
@@ -71,7 +103,11 @@ export type CommandRejectionReason =
   | 'INVALID_COMMAND'
   | 'INVALID_PAYLOAD'
   | 'UNKNOWN_GOOD'
-  | 'UNKNOWN_COMMAND_TYPE';
+  | 'UNKNOWN_COMMAND_TYPE'
+  | 'OUT_OF_BOUNDS'
+  | 'ALREADY_EXISTS'
+  | 'UNKNOWN_ENTITY'
+  | 'UNKNOWN_BUILDING';
 
 export interface CommandRejection {
   readonly commandId: number;

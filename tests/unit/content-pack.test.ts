@@ -18,7 +18,11 @@ describe('本体最小内容包与地图/任务纯数据', () => {
       ),
     ).toEqual(['base:wood']);
     expect(listByFamily(createRegistryFromEntries(baseContentPack.entries), 'recipes')).toEqual([]);
-    expect(listByFamily(createRegistryFromEntries(baseContentPack.entries), 'units')).toEqual([]);
+    expect(
+      listByFamily(createRegistryFromEntries(baseContentPack.entries), 'units').map(
+        (entry) => entry.id,
+      ),
+    ).toEqual(['base:carrier', 'base:builder']);
     expect(
       listByFamily(createRegistryFromEntries(baseContentPack.entries), 'buildings').map(
         (entry) => entry.id,

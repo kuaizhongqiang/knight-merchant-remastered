@@ -7,12 +7,38 @@ export interface TerrainDef extends ContentEntry {
   readonly family: 'terrain';
   readonly nameKey: string;
   readonly walkable: boolean;
+  readonly buildable: boolean;
 }
 
 export const TERRAIN: readonly TerrainDef[] = [
-  { id: 'base:grass', family: 'terrain', nameKey: 'content.terrain.grass', walkable: true },
-  { id: 'base:stone', family: 'terrain', nameKey: 'content.terrain.stone', walkable: true },
-  { id: 'base:water', family: 'terrain', nameKey: 'content.terrain.water', walkable: false },
+  {
+    id: 'base:grass',
+    family: 'terrain',
+    nameKey: 'content.terrain.grass',
+    walkable: true,
+    buildable: true,
+  },
+  {
+    id: 'base:stone',
+    family: 'terrain',
+    nameKey: 'content.terrain.stone',
+    walkable: true,
+    buildable: true,
+  },
+  {
+    id: 'base:water',
+    family: 'terrain',
+    nameKey: 'content.terrain.water',
+    walkable: false,
+    buildable: false,
+  },
+  {
+    id: 'base:forest',
+    family: 'terrain',
+    nameKey: 'content.terrain.forest',
+    walkable: true,
+    buildable: false,
+  },
 ];
 
 export function getTerrain(id: ContentId): TerrainDef | undefined {

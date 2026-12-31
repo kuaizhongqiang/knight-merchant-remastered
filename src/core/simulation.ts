@@ -10,6 +10,7 @@ import {
   validateAndDrain,
   type CommandQueue,
 } from './command-queue.ts';
+import { cloneDomainState, type DomainState } from './domain.ts';
 import { createPrng, nextUint32, type PrngState } from './prng.ts';
 import { hashWorld } from './state-hash.ts';
 import {
@@ -42,6 +43,7 @@ export interface SimulationConfig {
   readonly initialStock?: readonly StockEntry[];
   readonly slotRegistry?: SlotRegistry;
   readonly knownGoods?: readonly ContentId[];
+  readonly domain?: DomainState;
 }
 
 export interface Simulation {
@@ -72,9 +74,11 @@ function applyAcceptedCommands(
             entry.goodId === command.payload.goodId,
         );
         if (index >= 0) {
+          const previous = world.stock[index]!;
           world.stock[index] = {
-            ...world.stock[index]!,
+            ...previous,
             quantity: command.payload.quantity,
+            ...(previous.locked ? { lockedQuantity: command.payload.quantity } : {}),
           };
         } else {
           world.stock.push({
@@ -94,13 +98,21 @@ function applyAcceptedCommands(
             entry.goodId === command.payload.goodId,
         );
         if (index >= 0) {
-          world.stock[index] = { ...world.stock[index]!, locked: command.payload.locked };
+          const previous = world.stock[index]!;
+          const updated = { ...previous, locked: command.payload.locked };
+          if (command.payload.locked) {
+            updated.lockedQuantity = previous.quantity;
+          } else {
+            delete updated.lockedQuantity;
+          }
+          world.stock[index] = updated;
         } else {
           world.stock.push({
             handId: command.payload.targetHandId,
             goodId: command.payload.goodId,
             quantity: 0,
             locked: command.payload.locked,
+            ...(command.payload.locked ? { lockedQuantity: 0 } : {}),
           });
         }
         world.stock.sort(compareStock);
@@ -154,6 +166,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
     enabledSlots,
     stock: (config.initialStock ?? []).map((entry) => ({ ...entry })).sort(compareStock),
     nextEntityId: 1,
+    ...(config.domain !== undefined ? { domain: cloneDomainState(config.domain) } : {}),
   };
   return {
     world,
@@ -174,6 +187,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
         enabledSlots: [...current.enabledSlots],
         stock: current.stock.map((entry) => ({ ...entry })),
         rngState: { ...current.rngState },
+        ...(current.domain !== undefined ? { domain: cloneDomainState(current.domain) } : {}),
       };
       const drain = validateAndDrain(this.commandQueue, {
         tick: draft.tick,

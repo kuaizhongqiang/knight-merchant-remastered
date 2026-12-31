@@ -16,6 +16,10 @@ const KNOWN_COMMAND_TYPES = new Set<string>([
   'CHEAT_SET_STOCK',
   'CHEAT_LOCK_STOCK',
   'CHEAT_COMPLETE_TICK',
+  'PLACE_ROAD',
+  'REMOVE_ROAD',
+  'PLACE_BUILDING',
+  'CANCEL_CONSTRUCTION',
 ]);
 
 /** 库存数量的业务上限，防止安全整数溢出破坏定点与存档一致性。 */
@@ -109,6 +113,27 @@ function validatePayload(
       if (findHand(hands, command.payload.targetHandId) === undefined) return 'UNKNOWN_HAND';
       return command.payload.targetHandId === command.handId ? null : 'CROSS_FACTION';
     }
+    case 'PLACE_ROAD':
+    case 'REMOVE_ROAD':
+      return Number.isSafeInteger(command.payload.x) &&
+        Number.isSafeInteger(command.payload.y) &&
+        command.payload.x >= 0 &&
+        command.payload.y >= 0
+        ? null
+        : 'INVALID_PAYLOAD';
+    case 'PLACE_BUILDING':
+      return isValidContentId(command.payload.buildingId) &&
+        Number.isSafeInteger(command.payload.x) &&
+        Number.isSafeInteger(command.payload.y) &&
+        command.payload.x >= 0 &&
+        command.payload.y >= 0
+        ? null
+        : 'INVALID_PAYLOAD';
+    case 'CANCEL_CONSTRUCTION':
+      return Number.isSafeInteger(command.payload.buildingEntityId) &&
+        command.payload.buildingEntityId > 0
+        ? null
+        : 'INVALID_PAYLOAD';
   }
 }
 
@@ -133,7 +158,8 @@ function validateCommand(
     return validatePayload(command, authority.hands, authority.knownGoods);
   }
   if (!isCheatCommandType(command.type)) {
-    return 'UNKNOWN_COMMAND_TYPE';
+    // 普通玩法命令不受作弊开关限制，但必须属于已登记类型且载荷合法（ADR-0004 #2、ADR-0006）。
+    return validatePayload(command, authority.hands, authority.knownGoods);
   }
   if (isLocalPlayerHand(authority.hands, command.handId) === undefined) {
     return 'UNAUTHORIZED';

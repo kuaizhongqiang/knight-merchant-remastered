@@ -12,6 +12,7 @@ import {
   type HandRole,
 } from '../contracts/world.ts';
 import { MAX_STOCK_QUANTITY, type CommandQueue } from './command-queue.ts';
+import { cloneDomainState, type DomainState } from './domain.ts';
 import { assertNonNegativeInt } from './fixed.ts';
 import type { PrngState } from './prng.ts';
 import {
@@ -50,6 +51,7 @@ export interface SaveGame {
   readonly enabledSlots: SystemSlot[];
   readonly stock: StockEntry[];
   readonly nextEntityId: number;
+  readonly domain?: DomainState;
   readonly commandQueue: { pending: Command[]; nextCommandId: number };
   readonly events: DomainEvent[];
   readonly settings: SaveSettings;
@@ -84,6 +86,7 @@ export function serialize(simulation: Simulation, settings: SaveSettings = { spe
     enabledSlots: [...world.enabledSlots],
     stock: world.stock.map((entry) => ({ ...entry })),
     nextEntityId: world.nextEntityId,
+    ...(world.domain !== undefined ? { domain: cloneDomainState(world.domain) } : {}),
     commandQueue: {
       pending: simulation.commandQueue.pending.map((command) => structuredClone(command)),
       nextCommandId: simulation.commandQueue.nextCommandId,
@@ -120,7 +123,13 @@ function validateCommand(
   const type = value.type;
   if (
     typeof type !== 'string' ||
-    (type !== 'NOOP' && type !== 'SYSTEM_SET_CHEAT_MODE' && !isCheatCommandType(type))
+    (type !== 'NOOP' &&
+      type !== 'SYSTEM_SET_CHEAT_MODE' &&
+      type !== 'PLACE_ROAD' &&
+      type !== 'REMOVE_ROAD' &&
+      type !== 'PLACE_BUILDING' &&
+      type !== 'CANCEL_CONSTRUCTION' &&
+      !isCheatCommandType(type))
   ) {
     errors.push(`${path}.type 未知：${String(type)}`);
     return;
@@ -132,6 +141,30 @@ function validateCommand(
     return;
   }
   const payload = value.payload;
+  if (type === 'PLACE_ROAD' || type === 'REMOVE_ROAD') {
+    if (!Number.isSafeInteger(payload.x) || !Number.isSafeInteger(payload.y)) {
+      errors.push(`${path}.payload 坐标必须是安全整数`);
+    }
+    return;
+  }
+  if (type === 'PLACE_BUILDING') {
+    if (!isValidContentId(String(payload.buildingId))) {
+      errors.push(`${path}.payload.buildingId 不是合法内容 ID`);
+    }
+    if (!Number.isSafeInteger(payload.x) || !Number.isSafeInteger(payload.y)) {
+      errors.push(`${path}.payload 坐标必须是安全整数`);
+    }
+    return;
+  }
+  if (type === 'CANCEL_CONSTRUCTION') {
+    if (
+      !Number.isSafeInteger(payload.buildingEntityId) ||
+      (payload.buildingEntityId as number) < 1
+    ) {
+      errors.push(`${path}.payload.buildingEntityId 必须是正整数`);
+    }
+    return;
+  }
   if (type === 'SYSTEM_SET_CHEAT_MODE') {
     if (typeof payload.enabled !== 'boolean') errors.push(`${path}.payload.enabled 必须是布尔值`);
   } else if (type === 'CHEAT_SET_STOCK' || type === 'CHEAT_LOCK_STOCK') {
@@ -201,6 +234,14 @@ function validateEvent(value: unknown, errors: string[], path: string): void {
   } else if (type === 'tick_completed') {
     if (typeof value.stateHash !== 'string' || !/^[0-9a-f]{16}$/.test(value.stateHash)) {
       errors.push(`${path}.stateHash 非法`);
+    }
+  } else if (type === 'world_notice') {
+    if (
+      typeof value.code !== 'string' ||
+      typeof value.messageKey !== 'string' ||
+      !isHandId(String(value.handId))
+    ) {
+      errors.push(`${path} 字段非法`);
     }
   } else {
     errors.push(`${path}.type 未知：${String(type)}`);
@@ -331,6 +372,9 @@ export function validateSave(value: unknown): SaveValidationResult {
   if (!Number.isSafeInteger(value.nextEntityId) || (value.nextEntityId as number) < 1) {
     errors.push('nextEntityId 必须是正整数');
   }
+  if (value.domain !== undefined && !isObject(value.domain)) {
+    errors.push('domain 必须是对象');
+  }
   const queue = value.commandQueue;
   if (
     !isObject(queue) ||
@@ -429,6 +473,9 @@ export function restoreSimulation(save: SaveGame, options: RestoreOptions = {}):
     cheatModeEnabled: validated.save.cheatModeEnabled,
     stock: validated.save.stock.map((entry) => ({ ...entry })),
     nextEntityId: validated.save.nextEntityId,
+    ...(validated.save.domain !== undefined
+      ? { domain: cloneDomainState(validated.save.domain) }
+      : {}),
   };
   const queue: CommandQueue = {
     pending: validated.save.commandQueue.pending.map((command) => structuredClone(command)),
@@ -476,12 +523,18 @@ function migrateV1ToV2(raw: Record<string, unknown>): Record<string, unknown> {
     stock: raw.stock,
     nextEntityId: raw.nextEntityId,
   };
-  return { ...raw, schemaVersion: SAVE_SCHEMA_VERSION, stateHash: hashWorld(world) };
+  return { ...raw, schemaVersion: 2, stateHash: hashWorld(world) };
+}
+
+/** v2 存档无领域状态；M3 起 domain 为可选字段，迁移只升版本号，不改写既有权威哈希。 */
+function migrateV2ToV3(raw: Record<string, unknown>): Record<string, unknown> {
+  return { ...raw, schemaVersion: 3 };
 }
 
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   0: migrateV0ToV1,
   1: migrateV1ToV2,
+  2: migrateV2ToV3,
 };
 
 /** 读档统一走版本迁移链，再执行当前版本严格校验。 */
