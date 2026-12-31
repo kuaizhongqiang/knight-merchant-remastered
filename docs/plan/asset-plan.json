@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_version": "1.0",
+  "plan_version": "1.1",
   "issue": 161,
   "updated": "2026-12-31",
   "title": "首版美术资产计划表（世界/界面两级结构与维度字典）",
@@ -57,7 +57,7 @@
         "id": "buildings",
         "level": "world",
         "label": "建筑",
-        "scope": "13 类建筑，固定朝向，5 态（地基/施工/运转/停工原因叠加/损毁）"
+        "scope": "13 类建筑，固定朝向，6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁）"
       },
       {
         "id": "characters",
@@ -202,15 +202,23 @@
       },
       "attack": {
         "framesPerDirection": 6,
-        "label": "攻击"
+        "label": "攻击（近战；archer 为射击表现）"
       },
       "hit": {
         "framesPerDirection": 4,
         "label": "受击"
       },
+      "eat": {
+        "framesPerDirection": 4,
+        "label": "进食（Q-24）"
+      },
+      "rout": {
+        "framesPerDirection": 4,
+        "label": "溃退（士气低于阈值）"
+      },
       "collapse": {
         "framesPerDirection": 4,
-        "label": "倒地"
+        "label": "倒地（死亡/被击倒）"
       }
     },
     "carryPostures": [
@@ -265,32 +273,87 @@
     "buildingStates": [
       {
         "id": "foundation",
-        "label": "地基"
+        "label": "地基",
+        "codeStatus": "foundation",
+        "note": "core foundation：已放置、尚未开工"
       },
       {
-        "id": "construction",
-        "label": "施工"
+        "id": "waiting_materials",
+        "label": "待料",
+        "codeStatus": "waiting_materials",
+        "note": "core waiting_materials：材料不足，施工暂停；Issue #161 方法论归入「施工」类"
       },
       {
-        "id": "operational",
-        "label": "运转"
+        "id": "constructing",
+        "label": "施工中",
+        "codeStatus": "constructing",
+        "note": "core constructing：建筑工现场推进施工进度"
       },
       {
-        "id": "stopped",
-        "label": "停工（原因叠加）"
+        "id": "complete",
+        "label": "完工 / 运转",
+        "codeStatus": "complete",
+        "note": "core complete 且 stallReason 为 null：正常运转或生产"
+      },
+      {
+        "id": "stalled",
+        "label": "停工（原因叠加）",
+        "codeStatus": "stalled 或 complete + stallReason 非空",
+        "note": "施工 stalled 或生产/食堂/兵营 complete 但 stallReason 非空；叠加对应停工原因图标"
       },
       {
         "id": "damaged",
-        "label": "损毁"
+        "label": "损毁",
+        "codeStatus": null,
+        "note": "ART_DIRECTION 与 construction §7 要求的受损/废弃表现；core 当前无 damaged 状态（见 F-10）"
       }
     ],
     "stopReasons": [
-      "缺料",
-      "缺工",
-      "缺工（用餐）",
-      "缺食物（缺粮）",
-      "断路",
-      "满仓"
+      {
+        "code": "no_materials",
+        "label": "缺料",
+        "scope": "施工（waiting_materials）"
+      },
+      {
+        "code": "no_road",
+        "label": "断路",
+        "scope": "施工/生产（stalled）"
+      },
+      {
+        "code": "no_worker",
+        "label": "缺工",
+        "scope": "施工/生产（stalled）"
+      },
+      {
+        "code": "workers_eating",
+        "label": "缺工（用餐）",
+        "scope": "施工/生产（stalled）"
+      },
+      {
+        "code": "warehouse_full",
+        "label": "满仓",
+        "scope": "生产（complete + stallReason）"
+      },
+      {
+        "code": "no_input",
+        "label": "缺生产原料",
+        "scope": "生产（complete + stallReason）"
+      },
+      {
+        "code": "no_food",
+        "label": "缺食物（缺粮）",
+        "scope": "食堂（complete + stallReason）"
+      },
+      {
+        "code": "no_equipment",
+        "label": "缺装备",
+        "scope": "兵营训练（complete + stallReason）"
+      },
+      {
+        "code": "no_recruit",
+        "label": "缺新兵",
+        "scope": "兵营训练（complete + stallReason）"
+      }
     ],
     "resourceStates": [
       {
@@ -331,6 +394,128 @@
       "样张",
       "正式",
       "归档"
+    ],
+    "actionBindings": [
+      {
+        "source": "UnitStatus",
+        "value": "idle",
+        "action": "idle",
+        "note": "空闲待机"
+      },
+      {
+        "source": "UnitStatus",
+        "value": "moving",
+        "action": "walk（空手）或对应搬运体态",
+        "note": "由 carriedGood 决定是否显示搬运体态"
+      },
+      {
+        "source": "UnitStatus",
+        "value": "hauling",
+        "action": "对应搬运体态 + load/unload",
+        "note": "core 在到达时原子取放，无独立 load/unload 阶段；表现层按取放瞬间播放"
+      },
+      {
+        "source": "UnitStatus",
+        "value": "building",
+        "action": "workBuild（施工/修路共用）",
+        "note": "build/road 任务 phase=constructing 时"
+      },
+      {
+        "source": "UnitStatus",
+        "value": "gathering",
+        "action": "按职业：woodcutter→workChop；farmer→sowSeeds/harvest/pickGrapes/harvestGrapes；miner→workMine",
+        "note": "core 当前只有 gather.harvesting 阶段，farmer 仅采集 base:wheat（F-09）"
+      },
+      {
+        "source": "UnitStatus",
+        "value": "eating",
+        "action": "to_canteen 用 walk，到达后 eat",
+        "note": "Q-24 全部受控人形单位（含士兵/新兵）"
+      },
+      {
+        "source": "UnitStatus",
+        "value": "dead",
+        "action": "collapse 末帧静态保持",
+        "note": "战斗击倒或饿死进入 dead"
+      },
+      {
+        "source": "UnitTask",
+        "value": "gather.to_node",
+        "action": "walk",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "gather.harvesting",
+        "action": "职业工作动作",
+        "note": "core 无撒种/葡萄阶段；farmer 动作需内容扩展后接入"
+      },
+      {
+        "source": "UnitTask",
+        "value": "gather.to_warehouse",
+        "action": "对应搬运体态",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "haul.to_source",
+        "action": "walk 或对应搬运体态",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "haul.to_destination",
+        "action": "对应搬运体态",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "haul.refunding",
+        "action": "对应搬运体态",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "build.to_site",
+        "action": "walk",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "build.constructing",
+        "action": "workBuild",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "road.to_site",
+        "action": "walk",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "road.constructing",
+        "action": "workBuild",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "eat.to_canteen",
+        "action": "walk",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "eat.eating",
+        "action": "eat",
+        "note": ""
+      },
+      {
+        "source": "UnitTask",
+        "value": "squad",
+        "action": "idle/walk/attack/hit/rout/collapse 按小队交战状态",
+        "note": "core 战斗为小队回合结算；morale < 25 触发 routSquad 清除目标，单位无独立 rout 状态字段"
+      }
     ]
   },
   "naming": {
@@ -1056,9 +1241,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1100,7 +1286,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=warehouse，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=warehouse，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1124,9 +1310,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1168,7 +1355,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=sawmill，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=sawmill，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1192,9 +1379,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1236,7 +1424,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=mill，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=mill，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1260,9 +1448,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1304,7 +1493,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=bakery，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=bakery，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1328,9 +1517,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1373,7 +1563,7 @@
         "待样张校准",
         "待 P-4 锁定"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1397,9 +1587,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1441,7 +1632,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=woodcutter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=woodcutter，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1465,9 +1656,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1509,7 +1701,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=farm，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=farm，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1533,9 +1725,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1577,7 +1770,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=quarry，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=quarry，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1601,9 +1794,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1646,7 +1840,7 @@
         "待样张校准",
         "待 P-4 锁定"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=gold_mine，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=gold_mine，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1670,9 +1864,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1714,7 +1909,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=school，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=school，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1738,9 +1933,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1782,7 +1978,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1806,9 +2002,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1850,7 +2047,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=barracks，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=barracks，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -1874,9 +2071,10 @@
           "name": "state",
           "values": [
             "foundation",
-            "construction",
-            "operational",
-            "stopped",
+            "waiting_materials",
+            "constructing",
+            "complete",
+            "stalled",
             "damaged"
           ]
         }
@@ -1918,7 +2116,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "固定朝向；5 态（地基/施工/运转/停工/损毁）；占地 2×2，role=canteen，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 视觉态（地基/待料/施工中/完工运转/停工原因叠加/损毁，damaged 无 core 状态）；占地 2×2，role=canteen，入口偏移 (0,2)；待样张校准",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -2068,7 +2266,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "8 方向不镜像；worker-base 动作集；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；worker-base + workBuild（施工与修路共用，core 同为 status=building）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-woodcutter",
@@ -2214,7 +2412,7 @@
         "待样张校准",
         "待确认：葡萄/葡萄园未进入 src/content"
       ],
-      "notes": "8 方向不镜像；worker-base 动作集 + 农夫职业动作（撒种子/收割/摘葡萄/采葡萄）；葡萄与葡萄园尚未进入 src/content（仅 mockup 占位），对应资产行待内容登记后补充；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；worker-base 动作集 + 农夫职业动作（撒种子/收割/摘葡萄/采葡萄）；当前 core gather-task 仅支持 farmer 对 base:wheat 的 harvesting 阶段（无撒种/葡萄内容与阶段），待内容与逻辑扩展（F-09）；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-miner",
@@ -2308,9 +2506,11 @@
         "walk": 6,
         "attack": 6,
         "hit": 4,
+        "eat": 4,
+        "rout": 4,
         "collapse": 4
       },
-      "framesPerDirection": 24,
+      "framesPerDirection": 32,
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
@@ -2348,7 +2548,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "8 方向不镜像；combat-base 动作集；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；combat-base 动作集（含 eat 与 rout）；attack 为近战表现（长枪/剑盾等待 P-4 兵种清单）；士气低于阈值溃退；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-archer",
@@ -2371,9 +2571,11 @@
         "walk": 6,
         "attack": 6,
         "hit": 4,
+        "eat": 4,
+        "rout": 4,
         "collapse": 4
       },
-      "framesPerDirection": 24,
+      "framesPerDirection": 32,
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
@@ -2411,7 +2613,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "8 方向不镜像；combat-base 动作集；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；combat-base 动作集（含 eat 与 rout）；attack 为射击表现；士气低于阈值溃退；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-knight",
@@ -2434,9 +2636,11 @@
         "walk": 6,
         "attack": 6,
         "hit": 4,
+        "eat": 4,
+        "rout": 4,
         "collapse": 4
       },
-      "framesPerDirection": 24,
+      "framesPerDirection": 32,
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
@@ -2474,7 +2678,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "8 方向不镜像；combat-base 动作集；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；combat-base 动作集（含 eat 与 rout）；attack 为近战表现（长枪/剑盾等待 P-4 兵种清单）；士气低于阈值溃退；队伍色经可替换区域/染色表达；脚底锚点一致不滑步；待样张校准"
     },
     {
       "id": "unit-recruit",
@@ -2488,25 +2692,17 @@
         {
           "name": "actionSet",
           "values": [
-            "worker-base"
+            "recruit-base"
           ]
         }
       ],
       "actions": {
         "idle": 4,
         "walk": 6,
-        "carryLong": 4,
-        "carryPlank": 4,
-        "carryHeavy": 4,
-        "carrySack": 4,
-        "carrySmall": 4,
-        "carryOre": 4,
-        "load": 4,
-        "unload": 4,
         "eat": 4,
         "collapse": 4
       },
-      "framesPerDirection": 50,
+      "framesPerDirection": 18,
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
@@ -2544,7 +2740,7 @@
       "pending": [
         "待样张校准"
       ],
-      "notes": "8 方向不镜像；worker-base 动作集；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；新兵仅需待机/行走/进食/倒地（不参与搬运/采集/施工）；学堂产生、兵营消耗训练为士兵；待样张校准"
     },
     {
       "id": "good-wood",
@@ -4803,7 +4999,7 @@
       "notes": "mockup 占位符号已有（icon-scroll）；正式资产沿用语义并替换为正式图标；线性图标，不混用不同粗细；待样张校准"
     },
     {
-      "id": "icon-status-no-material",
+      "id": "icon-status-no-materials",
       "title": "状态图标：停工·缺料",
       "level": "ui",
       "family": "icons",
@@ -4834,109 +5030,7 @@
         "待样张校准",
         "待确认（mockup 未对齐）"
       ],
-      "notes": "停工原因叠加图标；mockup icons.svg 尚无对应符号，需新增；形状+颜色区分，不只靠颜色；待样张校准"
-    },
-    {
-      "id": "icon-status-no-worker",
-      "title": "状态图标：停工·缺工",
-      "level": "ui",
-      "family": "icons",
-      "kind": "icon",
-      "contentId": null,
-      "contentSource": "system-stall-reason",
-      "variantAxes": [],
-      "framesPerDirection": 1,
-      "directions": 1,
-      "frameSize": {
-        "width": 64,
-        "height": 64
-      },
-      "outputs": [
-        "ui-icon"
-      ],
-      "anchor": {
-        "x": 0.5,
-        "y": 0.5,
-        "label": "图标中心",
-        "status": "待校准"
-      },
-      "hangPoints": [],
-      "priority": "P1",
-      "phase": "计划",
-      "status": "计划",
-      "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
-      ],
-      "notes": "停工原因叠加图标；mockup icons.svg 尚无对应符号，需新增；形状+颜色区分，不只靠颜色；待样张校准"
-    },
-    {
-      "id": "icon-status-meal",
-      "title": "状态图标：停工·缺工（用餐）",
-      "level": "ui",
-      "family": "icons",
-      "kind": "icon",
-      "contentId": null,
-      "contentSource": "system-stall-reason",
-      "variantAxes": [],
-      "framesPerDirection": 1,
-      "directions": 1,
-      "frameSize": {
-        "width": 64,
-        "height": 64
-      },
-      "outputs": [
-        "ui-icon"
-      ],
-      "anchor": {
-        "x": 0.5,
-        "y": 0.5,
-        "label": "图标中心",
-        "status": "待校准"
-      },
-      "hangPoints": [],
-      "priority": "P1",
-      "phase": "计划",
-      "status": "计划",
-      "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
-      ],
-      "notes": "停工原因叠加图标；mockup icons.svg 尚无对应符号，需新增；形状+颜色区分，不只靠颜色；待样张校准"
-    },
-    {
-      "id": "icon-status-no-food",
-      "title": "状态图标：停工·缺食物（缺粮）",
-      "level": "ui",
-      "family": "icons",
-      "kind": "icon",
-      "contentId": null,
-      "contentSource": "system-stall-reason",
-      "variantAxes": [],
-      "framesPerDirection": 1,
-      "directions": 1,
-      "frameSize": {
-        "width": 64,
-        "height": 64
-      },
-      "outputs": [
-        "ui-icon"
-      ],
-      "anchor": {
-        "x": 0.5,
-        "y": 0.5,
-        "label": "图标中心",
-        "status": "待校准"
-      },
-      "hangPoints": [],
-      "priority": "P1",
-      "phase": "计划",
-      "status": "计划",
-      "pending": [
-        "待样张校准",
-        "待确认（mockup 未对齐）"
-      ],
-      "notes": "停工原因叠加图标；mockup icons.svg 尚无对应符号，需新增；形状+颜色区分，不只靠颜色；待样张校准"
+      "notes": "停工原因 no_materials：施工（waiting_materials）与生产缺料；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
     },
     {
       "id": "icon-status-no-road",
@@ -4970,11 +5064,11 @@
         "待样张校准",
         "待确认（mockup 未对齐）"
       ],
-      "notes": "停工原因叠加图标；mockup icons.svg 尚无对应符号，需新增；形状+颜色区分，不只靠颜色；待样张校准"
+      "notes": "停工原因 no_road：施工/生产断路；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
     },
     {
-      "id": "icon-status-full",
-      "title": "状态图标：满仓",
+      "id": "icon-status-no-worker",
+      "title": "状态图标：停工·缺工",
       "level": "ui",
       "family": "icons",
       "kind": "icon",
@@ -5004,7 +5098,211 @@
         "待样张校准",
         "待确认（mockup 未对齐）"
       ],
-      "notes": "停工原因叠加图标；mockup icons.svg 尚无对应符号，需新增；形状+颜色区分，不只靠颜色；待样张校准"
+      "notes": "停工原因 no_worker：施工/生产缺工；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+    },
+    {
+      "id": "icon-status-workers-eating",
+      "title": "状态图标：停工·缺工（用餐）",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": null,
+      "contentSource": "system-stall-reason",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 64,
+        "height": 64
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "停工原因 workers_eating：建筑工/岗位工人用餐离岗；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+    },
+    {
+      "id": "icon-status-warehouse-full",
+      "title": "状态图标：停工·满仓",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": null,
+      "contentSource": "system-stall-reason",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 64,
+        "height": 64
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "停工原因 warehouse_full：生产成品入仓/仓库已满；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+    },
+    {
+      "id": "icon-status-no-input",
+      "title": "状态图标：停工·缺生产原料",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": null,
+      "contentSource": "system-stall-reason",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 64,
+        "height": 64
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "停工原因 no_input：生产缺少输入原料；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+    },
+    {
+      "id": "icon-status-no-food",
+      "title": "状态图标：停工·缺食物（缺粮）",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": null,
+      "contentSource": "system-stall-reason",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 64,
+        "height": 64
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "停工原因 no_food：食堂食物供应不足；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+    },
+    {
+      "id": "icon-status-no-equipment",
+      "title": "状态图标：停工·缺装备",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": null,
+      "contentSource": "system-stall-reason",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 64,
+        "height": 64
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "停工原因 no_equipment：兵营训练缺少装备；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
+    },
+    {
+      "id": "icon-status-no-recruit",
+      "title": "状态图标：停工·缺新兵",
+      "level": "ui",
+      "family": "icons",
+      "kind": "icon",
+      "contentId": null,
+      "contentSource": "system-stall-reason",
+      "variantAxes": [],
+      "framesPerDirection": 1,
+      "directions": 1,
+      "frameSize": {
+        "width": 64,
+        "height": 64
+      },
+      "outputs": [
+        "ui-icon"
+      ],
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "label": "图标中心",
+        "status": "待校准"
+      },
+      "hangPoints": [],
+      "priority": "P1",
+      "phase": "计划",
+      "status": "计划",
+      "pending": [
+        "待样张校准",
+        "待确认（mockup 未对齐）"
+      ],
+      "notes": "停工原因 no_recruit：兵营训练缺少新兵；形状+颜色区分，不只靠颜色；mockup icons.svg 尚无专用符号，需新增；待样张校准"
     },
     {
       "id": "font-noto-serif-sc",
@@ -5231,13 +5529,13 @@
       "id": "F-01",
       "title": "字体未落地",
       "status": "待确认",
-      "detail": "src/styles/token.css 引用 Noto Serif SC（标题/数字）与 Noto Sans SC（正文），仓库无字体文件（未发现 ttf/otf/woff）、无 @font-face、assets.json 无字体登记；计划行为 font-noto-serif-sc 与 font-noto-sans-sc（P0，状态待确认）。需在 M8-01/M8-02 选择 OFL 字体版本、补许可证全文、自托管 @font-face 并登记；涉及 token 改动需单独 Issue/评审。"
+      "detail": "src/styles/token.css 引用 Noto Serif SC（标题/数字）与 Noto Sans SC（正文），仓库无字体文件（未发现 ttf/otf/woff）、无 @font-face、assets.json 无字体登记；计划行为 font-noto-serif-sc 与 font-noto-sans-sc（P0，状态待确认）。需在 M8-01/M8-02 选择 OFL 字体版本、补许可证全文、自托管 @font-face 并登记；涉及 token 改动需单独 Issue/评审。 已另立 Issue #166。"
     },
     {
       "id": "F-02",
       "title": "mockups/shared/icons.svg 与当前数据不对齐",
       "status": "待确认",
-      "detail": "货物：icons.svg 有 log/plank/stone/wheat/flour/bread/iron/gold 等符号，但缺 gold_ore 与 iron_ore 图标；另有 coal、grapes 等非货物符号（goods.ts 无 base:coal/base:grapes）。建筑 role：13 个建筑内容键中，icons.svg 有明确对应符号的为 7 个（warehouse→icon-storehouse、sawmill、mill、bakery、school、barracks、quarry）；缺 mint、farm、smelter、canteen、gold_mine 的专用符号；woodcutter_hut 在 icons.svg 中存在 icon-woodcutter 符号但未确认用作建筑 role 图标（Issue #161 列为缺 woodcutter 对应图标）。icons.svg 另有 knight、helm、church、tower、tent、cart、workshop、inn、house、barn 等非内容或装饰符号，正式资产以本表 contentId 对齐。"
+      "detail": "货物：icons.svg 有 log/plank/stone/wheat/flour/bread/iron/gold 等符号，但缺 gold_ore 与 iron_ore 图标；weapon 货物无独立符号（可用 icon-sword 占位，待确认）；另有 coal、grapes 等非货物符号（goods.ts 无 base:coal/base:grapes）。建筑 role：13 个建筑内容键中，icons.svg 有明确对应符号的为 7 个（warehouse→icon-storehouse、sawmill、mill、bakery、school、barracks、quarry）；缺 mint、farm、smelter、canteen、gold_mine 的专用符号；woodcutter_hut 在 icons.svg 中存在 icon-woodcutter 符号但未确认用作建筑 role 图标（Issue #161 列为缺 woodcutter 对应图标）。停工原因：core StallReason 有 9 个值（no_materials/no_road/no_worker/workers_eating/warehouse_full/no_input/no_food/no_equipment/no_recruit），ART_DIRECTION 与 mockups 只覆盖其中 6 个（缺料/缺工/缺工用餐/缺食物/断路/满仓），缺 no_input、no_equipment、no_recruit 专用图标；icons.svg 没有任何停工原因符号。icons.svg 另有 knight、helm、church、tower、tent、cart、workshop、inn、house、barn 等非内容或装饰符号，正式资产以本表 contentId 对齐。 已另立 Issue #165。"
     },
     {
       "id": "F-03",
@@ -5279,7 +5577,135 @@
       "id": "F-09",
       "title": "农民葡萄作业与 src/content 缺口",
       "status": "待确认",
-      "detail": "农民（base:farmer）职业动作已细分为撒种子（sowSeeds）、收割（harvest）、摘葡萄（pickGrapes）、采葡萄（harvestGrapes）；但当前 src/content/goods.ts 无 base:grapes、src/content/buildings.ts 无葡萄园/葡萄架建筑，仅 mockups 有葡萄园/葡萄占位（icons.svg 有 icon-grapes），属于非货物/非内容占位。需由策划/P-4 或后续内容 Issue 决定葡萄与葡萄园是否进入首版内容；进入时同步 goods/buildings 并补充对应货物/建筑/资源资产行，本 Issue 不改 src/content。"
+      "detail": "农民（base:farmer）职业动作已细分为撒种子（sowSeeds）、收割（harvest）、摘葡萄（pickGrapes）、采葡萄（harvestGrapes）；但当前 src/content/goods.ts 无 base:grapes、src/content/buildings.ts 无葡萄园/葡萄架建筑，仅 mockups 有葡萄园/葡萄占位（icons.svg 有 icon-grapes），属于非货物/非内容占位。src/core/units/gather-task.ts 的 ROLE_GOODS.farmer 只有 [base:wheat]，阶段只有 to_node/harvesting/to_warehouse，无撒种/摘葡萄/采葡萄阶段；地图 resourceNodes 也无葡萄点。需由策划/P-4 或后续内容 Issue 决定葡萄与葡萄园是否进入首版内容；进入时同步 goods/buildings、gather-task 阶段与对应资产行（当前无 contentId 行），本 Issue 不改 src/content。 已另立 Issue #163。"
+    },
+    {
+      "id": "F-10",
+      "title": "建筑状态与停工原因映射（core / 文档 / 资产表）",
+      "status": "待确认",
+      "detail": "core domain.ts 的 BuildingStatus 为 foundation/waiting_materials/constructing/complete/stalled，共 5 个状态值，且生产/食堂/兵营的停工以 complete + stallReason 非空表达；本表视觉态据此定为 6 态（foundation/waiting_materials/constructing/complete/stalled/damaged），其中 damaged（损毁）仅见于 ART_DIRECTION 与 construction §7，core 无对应状态与触发机制，资产表保留为待确认态。core StallReason 共 9 值，ART_DIRECTION/UX_CONTROLS 只列 6 类，本表已补全 9 个状态图标并记录 F-02。 已另立 Issue #164。"
+    },
+    {
+      "id": "F-11",
+      "title": "地形瓦片视觉范围与 src/content 不一致",
+      "status": "待确认",
+      "detail": "ROADMAP 与 ART_DIRECTION 提到草甸、麦田、翻耕土、水岸、树篱、果园等地面表现，但 src/content/terrain.ts 只有 4 个地形键（base:grass/rock/water/forest），versus-01 全部铺 base:grass，且无麦田/翻耕土/水岸/树篱/果园内容键与地形边角/自动拼接规则。本表按内容键覆盖 4 类地形瓦片（含水域 4 帧循环、草地/石地/林地变化）；其余地面类型待内容扩展后再补资产行，不凭空编造内容键。"
+    },
+    {
+      "id": "F-12",
+      "title": "装备与兵种视觉范围待 P-4 锁定",
+      "status": "待确认",
+      "detail": "ART_DIRECTION 要求兵种轮廓可辨（长枪、弓、剑盾、骑兵等）并区分受击/倒地/溃退；当前 src/content/units.ts 战斗兵种仅 soldier/archer/knight 三种（加 base:recruit 新兵），装备只有 base:weapon 一种（equipment.ts 支持多装备 ID 数组），无长枪兵/骑兵/护甲等独立内容键。本表 combat-base 动作集已补 eat（Q-24）与 rout（士气溃退）；attack 按兵种表现为近战/射击，具体兵种与装备外观待 P-4 与原版核验后新增资产行。"
+    },
+    {
+      "id": "F-13",
+      "title": "渲染层与快照未接入权威世界状态，正式资产无法使用",
+      "status": "待确认",
+      "detail": "src/contracts/snapshot.ts 的 WorldSnapshot 只有 tick/seed/mapId/stock/alerts/events/mode 等，不含地图、建筑状态、单位、道路、资源点与权威可见性；src/app/world-view.tsx 的 createMapEntities(map) 只从静态 map.startingBuildings/resourceNodes 生成实体且全部 atlasId=placeholder-building，createMapFog(map) 由起始建筑距离推导迷雾而非读取 core world.domain.map.visibility；src/render/renderer.ts 只加载 placeholder-ground-tile/placeholder-building/placeholder-fog，SCENE_LAYERS 中的 road/unit 图层未使用，无建筑状态切换、单位动作/朝向、资源点状态与迷雾权威数据。资产计划中的 6 态建筑、道路三态 16 掩码、角色 8 方向动作、资源点三态、9 类停工图标与迷雾三态目前都没有消费路径；需另立 Issue 在 M8-02/渲染接入前补齐。 已另立 Issue #162。"
+    },
+    {
+      "id": "F-14",
+      "title": "资源点生长态当前不可达",
+      "status": "待确认",
+      "detail": "core ResourceNodeState 支持 remaining/max/regrowPerTick 与生长逻辑，但 src/app/game.ts 的 createInitialDomain 把所有资源点 regrowPerTick 设为 0，当前运行时不会进入生长态；资产表仍按 3 态（full/depleted/growing）规划，待 P-4 采集/生长数值与接入后启用。"
+    },
+    {
+      "id": "F-15",
+      "title": "全部职业作业内容与代码/内容支撑审计",
+      "status": "待确认",
+      "detail": "对 src/content/units.ts 全部 9 个角色逐一对照文档与代码：carrier/builder/woodcutter/miner 基本对齐（load/unload 无独立阶段；采集建筑未与 gather-task 绑定；miner 单一 workMine 未分矿种）；farmer 缺葡萄/葡萄园/播种—收割周期（F-09）；recruit 无前往兵营/换装过程表现；soldier 战斗回合无移动/攻击/受击/溃退状态字段且军队进食路径需确认；archer 与 knight 在正常玩法中不可达（学校白名单拒绝、兵营只产出 soldier、地图/AI 不生成），且无远程/骑兵等兵种机制；手册与 construction.md 附录提到的石匠、木匠、面包师、饲养员、屠夫、渔夫、冶炼工、铁匠等 8 类职业及对应建筑未进入 src/content，首版范围待 P-4 锁定。明细见本文件 §2 职业审计表。已另立 Issue #163。"
+    }
+  ],
+  "professionAudit": [
+    {
+      "role": "carrier",
+      "contentId": "base:carrier",
+      "label": "搬运工",
+      "plannedActions": "worker-base（待机/行走/6 类搬运体态/装卸/进食/倒地）",
+      "codeSupport": "haul-task.ts + transport-system.ts：取货→沿路→送达→退回（to_source/to_destination/refunding）；每次搬运 1 件；教官/开局预置可用；学校可训练",
+      "gaps": "无内容键缺口；core 在到达时原子取放，无独立 load/unload 阶段，装卸动作属表现层补帧（见 actionBindings）",
+      "status": "基本对齐"
+    },
+    {
+      "role": "builder",
+      "contentId": "base:builder",
+      "label": "建筑工",
+      "plannedActions": "worker-base + workBuild（施工与修路共用）",
+      "codeSupport": "builder-task.ts（to_site/constructing，吃料推进建筑）、road-task.ts（to_site/constructing，推进道路施工）；开局预置与学校训练可用",
+      "gaps": "无内容键缺口；施工与修路在 core 同为 status=building/phase=constructing，共用 workBuild 表现；是否需要独立修路动作待样张确认",
+      "status": "基本对齐"
+    },
+    {
+      "role": "woodcutter",
+      "contentId": "base:woodcutter",
+      "label": "伐木工",
+      "plannedActions": "worker-base + workChop（伐木）",
+      "codeSupport": "gather-task.ts ROLE_GOODS.woodcutter=[base:wood]，阶段 to_node/harvesting/to_warehouse；采集地图树木资源点；学校可训练、AI 会招募",
+      "gaps": "无内容键缺口；采集建筑 base:woodcutter_hut 已登记但 gather-task 不要求从该建筑出发/派工（岗位工人全局自动采集），与 M4-06 采集建筑表述待 P-4/设计确认",
+      "status": "基本对齐（采集建筑未绑定）"
+    },
+    {
+      "role": "farmer",
+      "contentId": "base:farmer",
+      "label": "农夫",
+      "plannedActions": "worker-base + sowSeeds（撒种子）/ harvest（收割）/ pickGrapes（摘葡萄）/ harvestGrapes（采葡萄）",
+      "codeSupport": "gather-task.ts ROLE_GOODS.farmer=[base:wheat]，阶段只有 to_node/harvesting/to_warehouse；无撒种/葡萄阶段；地图无葡萄资源点；学校可训练、AI 会招募",
+      "gaps": "缺 base:grapes、葡萄园/葡萄架建筑与资源点；缺播种—收割周期与葡萄采摘/采集阶段；4 个职业动作当前不可触发（F-09，Issue #163）",
+      "status": "有缺口"
+    },
+    {
+      "role": "miner",
+      "contentId": "base:miner",
+      "label": "矿工",
+      "plannedActions": "worker-base + workMine（采矿/采石，覆盖 stone/gold_ore/iron_ore）",
+      "codeSupport": "gather-task.ts ROLE_GOODS.miner=[base:stone, base:gold_ore, base:iron_ore]，阶段 to_node/harvesting/to_warehouse；学校可训练、AI 会招募",
+      "gaps": "无内容键缺口；采集建筑 base:quarry/base:gold_mine 已登记但 gather-task 不要求绑定；单一 workMine 未区分采石/采金/采铁表现（待样张/P-4）；资源点 regrowPerTick 当前恒 0（F-14）",
+      "status": "基本对齐（建筑未绑定/矿种动作待确认）"
+    },
+    {
+      "role": "recruit",
+      "contentId": "base:recruit",
+      "label": "新兵",
+      "plannedActions": "recruit-base（待机/行走/进食/倒地）",
+      "codeSupport": "school.ts 可训练白名单包含 recruit；training.ts 找 idle recruit 并消耗 recruit+base:weapon 训练为 base:soldier；AI 会招募",
+      "gaps": "无内容键缺口；core 直接消耗新兵并生成士兵，无前往兵营/换装/训练中的单位移动或动作表现；若需过程动画需扩展状态（待 P-4/样张）",
+      "status": "基本对齐（无前往兵营表现）"
+    },
+    {
+      "role": "soldier",
+      "contentId": "base:soldier",
+      "label": "士兵",
+      "plannedActions": "combat-base（待机/行走/攻击/受击/进食/溃退/倒地）",
+      "codeSupport": "training.ts 由兵营消耗 recruit+base:weapon 产出 base:soldier；combat-system.ts 以小队为单位确定性回合结算（FORM_SQUAD/ORDER_ATTACK）；短兵器/长枪等外观未细分",
+      "gaps": "战斗回合无单位移动/攻击/受击/溃退的表现状态字段；ORDER_ATTACK 只设 targetSquadId 并直接结算，无 MOVE/STOP 命令；routSquad 只清目标；士气/阵型在 SquadState 但未暴露给快照；hunger.ts 当前让小队士兵也去食堂进食，与 Q-25「军队由搬运工送粮」口径需确认（另见 Issue #162）",
+      "status": "有缺口"
+    },
+    {
+      "role": "archer",
+      "contentId": "base:archer",
+      "label": "弓手",
+      "plannedActions": "combat-base（待机/行走/攻击〔射箭〕/受击/进食/溃退/倒地）",
+      "codeSupport": "UNITS 定义了 base:archer（attack 5/defense 1/health 16/equipment base:weapon）；学校白名单拒绝军事兵种；training.ts 只产出 base:soldier；开局/地图/AI 均不生成 archer",
+      "gaps": "正常玩法不可达（无招募/训练入口）；combat.ts 无远程/射程规则，attack 与近战同一公式；无独立射击动作与箭矢表现（Issue #163）",
+      "status": "不可达 + 机制/动作缺口"
+    },
+    {
+      "role": "knight",
+      "contentId": "base:knight",
+      "label": "骑士",
+      "plannedActions": "combat-base（待机/行走/攻击〔近战〕/受击/进食/溃退/倒地）",
+      "codeSupport": "UNITS 定义了 base:knight（attack 7/defense 4/health 24/equipment base:weapon）；学校白名单拒绝军事兵种；training.ts 只产出 base:soldier；开局/地图/AI 均不生成 knight",
+      "gaps": "正常玩法不可达（无招募/训练入口）；无骑兵坐骑/冲锋或剑盾兵种区分（ART_DIRECTION 提到长枪/弓/剑盾/骑兵等）；无独立兵种机制（Issue #163）",
+      "status": "不可达 + 兵种定义缺口"
+    },
+    {
+      "role": "manual-professions",
+      "contentId": null,
+      "label": "手册/设计提及但未进入首版 src/content 的职业",
+      "plannedActions": "未列计划行（无内容键）",
+      "codeSupport": "docs/plan/open-questions.md 2026-12-29 记录手册职业依次为搬运工、建筑工、石匠、伐木工、木匠、农夫、面包师、饲养员、屠夫、渔夫、冶炼工、铁匠、矿工、新兵；首版开放由 P-4 按建筑清单锁定；当前 units.ts 仅 9 个角色",
+      "gaps": "石匠、木匠、面包师、饲养员、屠夫、渔夫、冶炼工、铁匠 8 类未进入 src/content；construction.md 附录还列有葡萄园、养猪场、屠宰场、渔屋、制革坊、武器工坊、盔甲工坊、炼铁厂、武器铁匠铺、盔甲铁匠铺、马厩等未登记建筑；若进入首版需补内容键、作业动作与资产行",
+      "status": "范围待 P-4 锁定"
     }
   ]
 }

@@ -268,10 +268,17 @@ lines.push(
   `- **资源点状态**：${plan.dimensions.resourceStates.map((state) => `${state.label}（${state.id}）`).join(' / ')}。`,
 );
 lines.push(
-  `- **建筑状态**：${plan.dimensions.buildingStates.map((state) => `${state.label}（${state.id}）`).join(' / ')}。`,
+  `- **建筑状态**：${plan.dimensions.buildingStates
+    .map(
+      (state) =>
+        `${state.label}（${state.id}${state.codeStatus ? `；core：${state.codeStatus}` : '；core 无对应状态'}）`,
+    )
+    .join(' / ')}。`,
 );
 lines.push(
-  `- **停工原因叠加**：${plan.dimensions.stopReasons.join(' / ')}（对应 UI 状态图标，形状+颜色区分，不只靠颜色）。`,
+  `- **停工原因叠加**：${plan.dimensions.stopReasons
+    .map((reason) => `${reason.label}（\`${reason.code}\`，${reason.scope}）`)
+    .join(' / ')}；对应 UI 状态图标，形状+颜色区分，不只靠颜色。`,
 );
 lines.push(
   `- **道路自动拼接**：${plan.dimensions.roadMasks.count} 个 4 向掩码（${plan.dimensions.roadMasks.bits}），${plan.dimensions.roadMasks.note}；规划/施工中/完工三态各 16 掩码。`,
@@ -316,6 +323,40 @@ lines.push(
   ),
 );
 lines.push('');
+if (plan.dimensions.actionBindings) {
+  lines.push('**代码状态/任务阶段 → 动作映射**');
+  lines.push('');
+  lines.push(
+    table(
+      ['代码来源', '状态/阶段', '映射动作', '说明'],
+      plan.dimensions.actionBindings.map((binding) => [
+        binding.source,
+        `\`${binding.value}\``,
+        binding.action,
+        binding.note,
+      ]),
+    ),
+  );
+  lines.push('');
+}
+if (plan.professionAudit) {
+  lines.push('**职业作业内容与代码支撑审计（全部职业）**');
+  lines.push('');
+  lines.push(
+    table(
+      ['职业', 'content ID', '计划动作', '代码与内容支撑', '缺口与待确认', '状态'],
+      plan.professionAudit.map((audit) => [
+        `${audit.label}（\`${audit.role}\`）`,
+        audit.contentId ? `\`${audit.contentId}\`` : '—',
+        audit.plannedActions,
+        audit.codeSupport,
+        audit.gaps,
+        audit.status,
+      ]),
+    ),
+  );
+  lines.push('');
+}
 lines.push('**6 类搬运体态与货物映射**');
 lines.push('');
 lines.push(
@@ -430,7 +471,7 @@ lines.push('');
 lines.push('## 6. P0 首批样张完整明细');
 lines.push('');
 lines.push(
-  '范围：1 栋建筑全状态（仓库）、道路自动拼接全集（规划/施工中/完工 × 16 掩码）、搬运工与建筑工、5 个货物图标（世界精灵 + UI 图标双输出）、菜单与文字样式（含字体待确认项）。锚点/挂点/单帧尺寸均为估算，标「待校准」。',
+  '范围：1 栋建筑全状态（仓库 6 视觉态）、道路自动拼接全集（规划/施工中/完工 × 16 掩码）、搬运工与建筑工、5 个货物图标（世界精灵 + UI 图标双输出）、菜单与文字样式（含字体待确认项）。锚点/挂点/单帧尺寸均为估算，标「待校准」。',
 );
 lines.push('');
 lines.push(
