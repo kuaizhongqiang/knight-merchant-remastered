@@ -32,6 +32,7 @@
 - [01-planning-phase.md](01-planning-phase.md) — 策划阶段任务清单与退出核对
 - [02-first-release.md](02-first-release.md) — 首版开发里程碑方案（M0–M8）与逐层工作包
 - [03-follow-up.md](03-follow-up.md) — 后续开发候选池
+- [04-github-milestone-plan.md](04-github-milestone-plan.md) — M1–M8 GitHub 里程碑与 Issue 落地方案
 
 **系统规格（`docs/design/systems/`，沿用[系统规格模板](../design/_template-system-spec.md)）**
 - [simulation-core.md](../design/systems/simulation-core.md) · [content-registry.md](../design/systems/content-registry.md)
