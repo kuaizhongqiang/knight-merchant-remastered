@@ -38,9 +38,11 @@ export function reservedForTarget(world: WorldState, target: string, goodId: Con
 }
 
 export function availableStock(world: WorldState, handId: HandId, goodId: ContentId): number {
+  const entry = world.stock.find((item) => item.handId === handId && item.goodId === goodId);
+  const floor = entry?.locked === true ? Math.max(0, entry.lockedQuantity ?? 0) : 0;
   return Math.max(
     0,
-    getStockQuantity(world, handId, goodId) - reservedQuantity(world, handId, goodId),
+    getStockQuantity(world, handId, goodId) - floor - reservedQuantity(world, handId, goodId),
   );
 }
 

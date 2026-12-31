@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { versus01Map } from '../../src/content/maps/versus-01.ts';
 import { gotoApp } from './fixtures.ts';
 
 test('PixiJS 渲染管线与迷雾层功能冒烟', async ({ page }, testInfo) => {
@@ -18,8 +19,10 @@ test('PixiJS 渲染管线与迷雾层功能冒烟', async ({ page }, testInfo) =
   expect(visible).toBeGreaterThan(0);
   expect(explored).toBeGreaterThan(0);
   expect(unexplored).toBeGreaterThan(0);
-  // One warehouse from versus-01 map data; fog covers every rendered ground tile.
-  expect(visible + explored + unexplored).toBe(spriteCount - 1);
+  // Fog covers every rendered viewport tile; visible map entities add to the sprite count.
+  const fogTotal = visible + explored + unexplored;
+  expect(fogTotal).toBeGreaterThanOrEqual(versus01Map.width * versus01Map.height);
+  expect(spriteCount).toBeGreaterThan(fogTotal);
 
   await expect(canvas).toHaveAttribute('data-scene-layers', 'ground,road,building,fog,overlay');
   await expect(canvas).toHaveAttribute(

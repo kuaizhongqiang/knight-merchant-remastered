@@ -132,12 +132,12 @@ describe('存档序列化与校验', () => {
     ).toThrow(SaveValidationError);
   });
 
-  it('deserialize 自动应用 v0→v1→v2→v3 迁移链', () => {
+  it('deserialize 自动应用 v0→v1→v2→v3→v4 迁移链', () => {
     const raw = JSON.parse(
       readFileSync(resolve(process.cwd(), 'tests/fixtures/saves/v0-sample.json'), 'utf8'),
     );
     const save = deserialize(JSON.stringify(raw));
-    expect(save.schemaVersion).toBe(3);
+    expect(save.schemaVersion).toBe(4);
     expect(restoreSimulation(save).world.stock[0]?.quantity).toBe(8);
   });
 
@@ -157,7 +157,7 @@ describe('存档序列化与校验', () => {
     const result = migrateSave(raw);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.save.schemaVersion).toBe(3);
+    expect(result.save.schemaVersion).toBe(4);
     expect(result.save.cheatModeEnabled).toBe(false);
     expect(result.save.hands.map((hand) => hand.id)).toContain(LOCAL_PLAYER_HAND_ID);
     expect(restoreSimulation(result.save).world.stock[0]?.quantity).toBe(8);
@@ -165,23 +165,23 @@ describe('存档序列化与校验', () => {
   });
 });
 describe('N1 读档内容校验与 v1→v2 迁移', () => {
-  it('v1 存档迁移到当前 v3 并保留原状态与哈希', () => {
+  it('v1 存档迁移到当前 v4 并保留原状态与哈希', () => {
     const valid = serialize(createSimulation({ seed: 13 }));
     const v1 = { ...valid, schemaVersion: 1 };
     delete (v1 as Partial<typeof v1>).stateHash;
     const migrated = deserialize(JSON.stringify(v1));
-    expect(migrated.schemaVersion).toBe(3);
+    expect(migrated.schemaVersion).toBe(4);
     expect(migrated.stateHash).toMatch(/^[0-9a-f]{16}$/);
     expect(migrated.stateHash).toBe(valid.stateHash);
     expect(restoreSimulation(migrated).stateHash).toBe(valid.stateHash);
   });
 
-  it('v2 无 domain 旧存档迁移到 v3 后可继续运行且与不中断运行一致', () => {
+  it('v2 无 domain 旧存档迁移到 v4 后可继续运行且与不中断运行一致', () => {
     const raw = JSON.parse(
       readFileSync(resolve(process.cwd(), 'tests/fixtures/saves/v2-sample.json'), 'utf8'),
     );
     const save = deserialize(JSON.stringify(raw));
-    expect(save.schemaVersion).toBe(3);
+    expect(save.schemaVersion).toBe(4);
     expect(save.domain).toBeUndefined();
     let restored = restoreSimulation(save);
     let fresh = createSimulation({

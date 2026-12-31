@@ -1,6 +1,7 @@
 /** core 系统消费的内容定义接口：由组合根从 content 层装配，core 不直接依赖 content（ADR-0007）。 */
 
 import type { ContentId } from '../contracts/ids.ts';
+import type { MissionDefinition } from '../contracts/mission.ts';
 import type { GridPoint, StockItem } from './domain.ts';
 
 export interface TerrainInfo {
@@ -79,4 +80,5 @@ export interface GameData {
   readonly goods: readonly ContentId[];
   readonly roadCost: readonly StockItem[];
   readonly roadTicks: number;
+  readonly missions?: ReadonlyMap<string, MissionDefinition>;
 }

@@ -1,6 +1,6 @@
 # 实时开发计划总览
 
-> 状态：实时跟踪 · 版本：v0.5 · 更新：2026-12-28
+> 状态：实时跟踪 · 版本：v0.6 · 更新：2026-12-31
 > 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 权威依据：[路线图](../ROADMAP.md)、[游戏概念](../GAME_CONCEPT.md)、[架构](../ARCHITECTURE.md)
 > 更新规则：每个相关 PR 同步状态、证据与阻塞；仅记录已核实事实，未查证写“未知/待验证”，不预填未实测数值。
 
@@ -21,8 +21,8 @@
 | S4 单位与物流 | 未开始 | Q-12、Q-14（运输规则与数值节奏待试玩验证）、MOV-Q1（M3-06 初始人口，P-4） | S4a 前置 B1–B3/M2（不前置 S1 全层），窄路降效在 M3-06 最小实现；Q-24=A 所有受控人形单位需进食（阈值 1/4），达阈值完成当前原子取放后离岗；S4b 前置 S3、S4a，含每格 1 单位/侧身拥堵（M4-04） | [units-movement](../design/systems/units-movement.md) | 2026-12-28 | `#22`、`#49`、`#51` |
 | S5 人口、招募与食物 | 未开始 | Q-12、Q-14（供餐节奏待试玩验证）、POP-Q1（初始人数，P-4） | Q-21=A 兵营消耗新兵+装备训练士兵（装备训练完成时绑定单位）；Q-24=A 阈值 1/4、饱食上限 20 分钟、归零死亡；Q-25=A 食堂库存与补货、军队送粮、有限等待返岗与停工子原因；金币按 Q-20=C 普通货物，来源链按 Q-20a=A 两步链（金矿→中间产物→铸币厂→金币） | [population-food](../design/systems/population-food.md) | 2026-12-28 | `#22`、`#49`、`#51` |
 | S6 军事与战斗 | 未开始 | MIL-Q1（装备/训练比例与成本周期，P-4）、原版军事细则合法核验 | Q-10 已关闭：兵种/军事数据照搬原版（合法核验，不复制专有数据文件），AI 研究原代码提炼规则后重写、不照搬代码/数值；Q-21=A 兵营已进首版，M5-03 首次登记 `buildings.ts` | [military-combat](../design/systems/military-combat.md) | 2026-12-28 | `#22`、`#49`、`#51` |
-| 官方修改器页面 | 未开始 | 无 | Q-17b=A 已拍板：F10 呼出（可重绑定）、右侧独立可关闭面板、锁定=下限、1 tick 完成仍结算材料与成本、各本地模式默认关闭且开关入存档；Q-17a=A（双条件放行等）已由 [ADR-0006](../adr/0006-cheat-command-mode.md)（Accepted，2026-12-28）修订 ADR-0004 第 13 条并生效 | [cheat-console](../design/systems/cheat-console.md) | 2026-12-28 | `#22`、`#49`、`#51` |
-| P 对战模式 / 任务模式 | 未开始 | 对战地图与任务内容规格待锁定（P-5） | M6 并行、不阻塞 M7；M6 全部验收通过阻塞 M8-05 发布验收；[ADR-0008](../adr/0008-hand-faction-contract.md)（Q-26）已 Accepted；金币两步链按 Q-20a=A | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) | 2026-12-28 | `#22`、`#49`、`#51` |
+| 官方修改器页面 | 已落地 | 无 | Q-17b=A：F10 呼出（可重绑定）、右侧独立可关闭面板、锁定=下限、1 tick 完成仍结算材料与成本、各本地模式默认关闭且开关入存档；Q-17a=A 双条件放行按 [ADR-0006](../adr/0006-cheat-command-mode.md)（Accepted）实现；M6-01～M6-04 完成 | [cheat-console](../design/systems/cheat-console.md) | 2026-12-31 | `#95`–`#98` |
+| P 对战模式 / 任务模式 | 已落地 | 具体对局平衡与数值待试玩验证 | M7-01～M7-05 完成：模式/胜负/重开、AI 经济建军与攻击（仅用可见信息）、对战地图、教学任务与目标面板；对战胜负条件与地图开局配置为原创近似（待 P-5 试玩核验）；M6 已完成（M8-05 发布验收前置） | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md)、[mission-mode](../design/systems/mission-mode.md) | 2026-12-31 | `#99`–`#103` |
 | 发布形态 | 未开始 | M6 全部验收通过（M8-05 前置）、名称与商标初步检索（M0-03）、发布前终检 | 名称初步检索前移至 M0-03；M8-05 前需完成 M6 | [首版工作包](02-first-release.md) | 2026-12-28 | `#22`、`#49` |
 | 后续开发 | 未开始 | 各项启动前写 Issue 与 ADR | 仅候选池 | [后续开发候选池](03-follow-up.md) | 2026-12-28 | `#22` |
 

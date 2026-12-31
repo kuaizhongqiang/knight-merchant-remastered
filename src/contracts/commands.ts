@@ -17,7 +17,8 @@ export type CommandType =
   | 'RECRUIT'
   | 'CANCEL_RECRUIT'
   | 'FORM_SQUAD'
-  | 'ORDER_ATTACK';
+  | 'ORDER_ATTACK'
+  | 'RESIGN';
 
 /** 命令类型级静态白名单：仅官方修改器页面定义的命令类型带可作弊标记。 */
 export const CHEAT_COMMAND_TYPES: readonly CommandType[] = [
@@ -120,6 +121,11 @@ export interface OrderAttackCommand extends CommandBase {
   readonly payload: { readonly squadId: number; readonly targetSquadId: number };
 }
 
+/** 认输：对局内由一方玩家/AI 主动结束，结果仍走统一胜负状态。 */
+export interface ResignCommand extends CommandBase {
+  readonly type: 'RESIGN';
+}
+
 export type Command =
   | NoopCommand
   | SystemSetCheatModeCommand
@@ -134,7 +140,8 @@ export type Command =
   | RecruitCommand
   | CancelRecruitCommand
   | FormSquadCommand
-  | OrderAttackCommand;
+  | OrderAttackCommand
+  | ResignCommand;
 
 export type CommandRejectionReason =
   | 'UNKNOWN_HAND'

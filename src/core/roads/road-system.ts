@@ -7,6 +7,7 @@ import type { SystemContext, WorldState } from '../systems/slots.ts';
 import { getTile } from '../map/tile-map.ts';
 import { isPassable } from '../map/terrain-query.ts';
 import { getBuildingAt } from '../buildings/placement.ts';
+import { removeGoods } from '../inventory/inventory.ts';
 import { availableStock } from '../logistics/reservation.ts';
 import { idleWithoutTask } from '../logistics/serf.ts';
 import { computeRoadConnectivity, updateConnectivity } from './connectivity.ts';
@@ -51,17 +52,15 @@ function removeFromStock(
   world: WorldState,
   handId: HandId,
   cost: readonly StockItem[],
-): WorldState {
-  const stock = world.stock.map((entry) => ({ ...entry }));
+): { readonly world: WorldState; readonly reason: string | null } {
+  let next = world;
   for (const item of cost) {
     if (item.quantity <= 0) continue;
-    const index = stock.findIndex(
-      (entry) => entry.handId === handId && entry.goodId === item.goodId,
-    );
-    if (index < 0) throw new Error(`库存不足：${item.goodId}`);
-    stock[index] = { ...stock[index]!, quantity: stock[index]!.quantity - item.quantity };
+    const removed = removeGoods(next, handId, item.goodId, item.quantity);
+    if (removed.reason !== null) return { world, reason: removed.reason };
+    next = removed.world;
   }
-  return { ...world, stock };
+  return { world: next, reason: null };
 }
 
 function withRoads(world: WorldState, roads: RoadState): WorldState {
@@ -93,6 +92,9 @@ export function planRoad(
   }
   const cost = data.roadCost.map((item) => ({ ...item }));
   const charged = removeFromStock(world, handId, cost);
+  if (charged.reason !== null) {
+    return { world, reason: 'no_materials' };
+  }
   const cell: RoadCell = {
     x,
     y,
@@ -106,7 +108,7 @@ export function planRoad(
     left.y !== right.y ? left.y - right.y : left.x - right.x,
   );
   const nextRoads = updateConnectivity({ ...roads, cells }, map.width, map.height, [{ x, y }]);
-  return { world: withRoads(charged, nextRoads), reason: null };
+  return { world: withRoads(charged.world, nextRoads), reason: null };
 }
 
 /** 建筑工抵达现场开工：planned → under_construction。 */

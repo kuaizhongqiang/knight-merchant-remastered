@@ -56,11 +56,11 @@ body::before {
 .shell {
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.8vw, 22px);
+  gap: 10px;
   width: min(1080px, 100%);
   min-height: 100vh;
   margin: 0 auto;
-  padding: clamp(14px, 2vw, 24px) clamp(20px, 5vw, 48px) 18px;
+  padding: 12px clamp(20px, 5vw, 48px) 12px;
 }
 
 .hero {
@@ -259,12 +259,63 @@ h1 {
 }
 
 .hud__cheat {
+  position: fixed;
+  top: 72px;
+  right: 24px;
+  z-index: 50;
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 6px 14px;
-  padding-top: 8px;
-  border-top: 1px solid var(--km-hud-border-20);
+  width: min(420px, 44vw);
+  max-height: calc(100vh - 96px);
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--km-hud-border-28);
+  border-radius: 12px;
+  background: var(--km-hud-surface-solid);
+  box-shadow: 0 12px 32px var(--km-hud-mask);
+}
+
+.hud__cheat ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hud__cheat li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud__mode,
+.hud__commands,
+.hud__objectives {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--km-hud-border-28);
+  border-radius: 12px;
+  background: var(--km-hud-surface);
+  font-size: 0.85rem;
+}
+
+.hud__objectives ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.hud__objectives h2,
+.hud__objectives p {
+  margin: 0;
 }
 
 .hud__cheat > .hud__row {
@@ -315,7 +366,7 @@ h1 {
 }
 
 .preview {
-  margin-top: 18px;
+  margin-top: 8px;
   border: 1px solid var(--km-hud-border-28);
   border-radius: 12px;
   overflow: hidden;
@@ -324,7 +375,7 @@ h1 {
 
 .preview canvas {
   display: block;
-  width: min(880px, 100%);
+  width: min(800px, 100%);
   height: auto;
   margin: 0 auto;
   aspect-ratio: 16 / 9;

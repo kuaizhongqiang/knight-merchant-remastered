@@ -13,6 +13,14 @@ import {
 } from '../contracts/world.ts';
 import { MAX_STOCK_QUANTITY, type CommandQueue } from './command-queue.ts';
 import { cloneDomainState, type DomainState } from './domain.ts';
+import {
+  cloneModeState,
+  GAME_MODE_KINDS,
+  VICTORY_OUTCOMES,
+  type GameModeState,
+  type GameModeKind,
+  type VictoryOutcome,
+} from './mode/game-mode.ts';
 import { assertNonNegativeInt } from './fixed.ts';
 import type { PrngState } from './prng.ts';
 import {
@@ -52,6 +60,7 @@ export interface SaveGame {
   readonly stock: StockEntry[];
   readonly nextEntityId: number;
   readonly domain?: DomainState;
+  readonly mode?: GameModeState;
   readonly commandQueue: { pending: Command[]; nextCommandId: number };
   readonly events: DomainEvent[];
   readonly settings: SaveSettings;
@@ -87,6 +96,7 @@ export function serialize(simulation: Simulation, settings: SaveSettings = { spe
     stock: world.stock.map((entry) => ({ ...entry })),
     nextEntityId: world.nextEntityId,
     ...(world.domain !== undefined ? { domain: cloneDomainState(world.domain) } : {}),
+    ...(world.mode !== undefined ? { mode: cloneModeState(world.mode) } : {}),
     commandQueue: {
       pending: simulation.commandQueue.pending.map((command) => structuredClone(command)),
       nextCommandId: simulation.commandQueue.nextCommandId,
@@ -134,13 +144,14 @@ function validateCommand(
       type !== 'CANCEL_RECRUIT' &&
       type !== 'FORM_SQUAD' &&
       type !== 'ORDER_ATTACK' &&
+      type !== 'RESIGN' &&
       !isCheatCommandType(type))
   ) {
     errors.push(`${path}.type 未知：${String(type)}`);
     return;
   }
-  // NOOP 命令不带 payload；其余命令必须带完整且类型正确的 payload。
-  if (type === 'NOOP') return;
+  // NOOP/RESIGN 命令不带 payload；其余命令必须带完整且类型正确的 payload。
+  if (type === 'NOOP' || type === 'RESIGN') return;
   if (!isObject(value.payload)) {
     errors.push(`${path}.payload 必须是对象`);
     return;
@@ -987,6 +998,105 @@ function validateDomain(
   return maxEntityId;
 }
 
+function validateMode(
+  value: unknown,
+  hands: readonly Hand[],
+  mapId: unknown,
+  errors: string[],
+): void {
+  if (!isObject(value)) {
+    errors.push('mode 必须是对象');
+    return;
+  }
+  if (!GAME_MODE_KINDS.includes(value.kind as GameModeKind)) {
+    errors.push('mode.kind 非法');
+  }
+  if (typeof value.modeId !== 'string' || value.modeId.length === 0) {
+    errors.push('mode.modeId 必须是非空字符串');
+  }
+  if (typeof value.mapId !== 'string' || value.mapId.length === 0) {
+    errors.push('mode.mapId 必须是非空字符串');
+  } else if (typeof mapId === 'string' && value.mapId !== mapId) {
+    errors.push('mode.mapId 必须与存档 mapId 一致');
+  }
+  const victory = value.victory;
+  if (!isObject(victory)) {
+    errors.push('mode.victory 必须是对象');
+  } else {
+    if (typeof victory.finished !== 'boolean') {
+      errors.push('mode.victory.finished 必须是布尔值');
+    }
+    if (!VICTORY_OUTCOMES.includes(victory.outcome as VictoryOutcome)) {
+      errors.push('mode.victory.outcome 非法');
+    }
+    if (victory.finished === true && victory.outcome === 'playing') {
+      errors.push('mode.victory 已结束时 outcome 不得为 playing');
+    }
+    if (victory.finished === false && victory.outcome !== 'playing') {
+      errors.push('mode.victory 未结束时 outcome 必须为 playing');
+    }
+    if (
+      victory.winnerHandId !== null &&
+      (typeof victory.winnerHandId !== 'string' ||
+        !isHandId(victory.winnerHandId) ||
+        findHand(hands, victory.winnerHandId as Hand['id']) === undefined)
+    ) {
+      errors.push('mode.victory.winnerHandId 未知或非法');
+    }
+    if (victory.reason !== null && typeof victory.reason !== 'string') {
+      errors.push('mode.victory.reason 必须是字符串或 null');
+    }
+    if (
+      victory.tick !== null &&
+      (!Number.isSafeInteger(victory.tick) || (victory.tick as number) < 0)
+    ) {
+      errors.push('mode.victory.tick 必须是非负安全整数或 null');
+    }
+    if (victory.finished === true && victory.tick === null) {
+      errors.push('mode.victory 已结束时必须记录 tick');
+    }
+  }
+  if (value.mission !== undefined) {
+    const mission = value.mission;
+    if (!isObject(mission)) {
+      errors.push('mode.mission 必须是对象');
+      return;
+    }
+    if (typeof mission.missionId !== 'string' || mission.missionId.length === 0) {
+      errors.push('mode.mission.missionId 必须是非空字符串');
+    }
+    if (!isNonNegativeSafeInt(mission.currentStepIndex)) {
+      errors.push('mode.mission.currentStepIndex 必须是非负安全整数');
+    }
+    if (!Array.isArray(mission.objectives)) {
+      errors.push('mode.mission.objectives 必须是数组');
+    } else {
+      const seen = new Set<string>();
+      mission.objectives.forEach((objective, index) => {
+        if (!isObject(objective)) {
+          errors.push(`mode.mission.objectives[${index}] 必须是对象`);
+          return;
+        }
+        if (typeof objective.id !== 'string' || objective.id.length === 0) {
+          errors.push(`mode.mission.objectives[${index}].id 必须是非空字符串`);
+        } else if (seen.has(objective.id)) {
+          errors.push(`mode.mission.objectives[${index}].id 重复`);
+        } else {
+          seen.add(objective.id);
+        }
+        if (!isNonNegativeSafeInt(objective.progress)) {
+          errors.push(`mode.mission.objectives[${index}].progress 必须是非负安全整数`);
+        }
+        if (typeof objective.completed !== 'boolean') {
+          errors.push(`mode.mission.objectives[${index}].completed 必须是布尔值`);
+        }
+      });
+    }
+  } else if (value.kind === 'mission') {
+    errors.push('mode.kind 为 mission 时必须包含 mission 进度');
+  }
+}
+
 export function validateSave(value: unknown): SaveValidationResult {
   const errors: string[] = [];
   if (!isObject(value)) {
@@ -1111,6 +1221,9 @@ export function validateSave(value: unknown): SaveValidationResult {
   if (!Number.isSafeInteger(value.nextEntityId) || (value.nextEntityId as number) < 1) {
     errors.push('nextEntityId 必须是正整数');
   }
+  if (value.mode !== undefined) {
+    validateMode(value.mode, hands, value.mapId, errors);
+  }
   if (value.domain !== undefined) {
     const maxDomainId = isObject(value.domain) ? validateDomain(value.domain, hands, errors) : 0;
     if (
@@ -1223,6 +1336,7 @@ export function restoreSimulation(save: SaveGame, options: RestoreOptions = {}):
     ...(validated.save.domain !== undefined
       ? { domain: cloneDomainState(validated.save.domain) }
       : {}),
+    ...(validated.save.mode !== undefined ? { mode: cloneModeState(validated.save.mode) } : {}),
   };
   const queue: CommandQueue = {
     pending: validated.save.commandQueue.pending.map((command) => structuredClone(command)),
@@ -1278,10 +1392,16 @@ function migrateV2ToV3(raw: Record<string, unknown>): Record<string, unknown> {
   return { ...raw, schemaVersion: 3 };
 }
 
+/** v3 无模式/胜负状态；M7 起 mode 为可选字段，旧存档迁移后按无模式对局继续。 */
+function migrateV3ToV4(raw: Record<string, unknown>): Record<string, unknown> {
+  return { ...raw, schemaVersion: 4 };
+}
+
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   0: migrateV0ToV1,
   1: migrateV1ToV2,
   2: migrateV2ToV3,
+  3: migrateV3ToV4,
 };
 
 /** 读档统一走版本迁移链，再执行当前版本严格校验。 */

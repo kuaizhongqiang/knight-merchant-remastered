@@ -4,6 +4,8 @@ import type { Command } from '../contracts/commands.ts';
 import type { ContentId } from '../contracts/ids.ts';
 import type { DomainEvent } from '../contracts/events.ts';
 import { createDefaultHands, sortedHands, type Hand } from '../contracts/world.ts';
+import { setStockLocked } from './cheat/stock-lock.ts';
+import { setStockQuantity } from './cheat/warehouse-cheat.ts';
 import {
   createCommandQueue,
   enqueue,
@@ -11,6 +13,7 @@ import {
   type CommandQueue,
 } from './command-queue.ts';
 import { cloneDomainState, type DomainState } from './domain.ts';
+import { cloneModeState, type GameModeState } from './mode/game-mode.ts';
 import { createPrng, nextUint32, type PrngState } from './prng.ts';
 import { hashWorld } from './state-hash.ts';
 import {
@@ -27,7 +30,7 @@ import {
 /** 权威世界状态自身版本（写入 WorldState.schemaVersion 并参与哈希）。 */
 export const WORLD_SCHEMA_VERSION = 1;
 /** 存档格式版本（与 WorldState 解耦，便于独立迁移）。 */
-export const SAVE_SCHEMA_VERSION = 3;
+export const SAVE_SCHEMA_VERSION = 4;
 export const DEFAULT_CONTENT_VERSION = 'base-0.1.0';
 export const MAX_EVENTS = 256;
 export const MAX_AUDIT_EVENTS = 1024;
@@ -45,6 +48,7 @@ export interface SimulationConfig {
   readonly knownGoods?: readonly ContentId[];
   readonly domain?: DomainState;
   readonly nextEntityId?: number;
+  readonly mode?: GameModeState;
 }
 
 export interface Simulation {
@@ -69,54 +73,23 @@ function applyAcceptedCommands(
   for (const command of context.acceptedCommands) {
     switch (command.type) {
       case 'CHEAT_SET_STOCK': {
-        const index = world.stock.findIndex(
-          (entry) =>
-            entry.handId === command.payload.targetHandId &&
-            entry.goodId === command.payload.goodId,
+        const result = setStockQuantity(
+          world,
+          command.payload.targetHandId,
+          command.payload.goodId,
+          command.payload.quantity,
         );
-        if (index >= 0) {
-          const previous = world.stock[index]!;
-          world.stock[index] = {
-            ...previous,
-            quantity: command.payload.quantity,
-            ...(previous.locked ? { lockedQuantity: command.payload.quantity } : {}),
-          };
-        } else {
-          world.stock.push({
-            handId: command.payload.targetHandId,
-            goodId: command.payload.goodId,
-            quantity: command.payload.quantity,
-            locked: false,
-          });
-        }
-        world.stock.sort(compareStock);
+        if (result.reason === null) Object.assign(world, result.world);
         break;
       }
       case 'CHEAT_LOCK_STOCK': {
-        const index = world.stock.findIndex(
-          (entry) =>
-            entry.handId === command.payload.targetHandId &&
-            entry.goodId === command.payload.goodId,
+        const result = setStockLocked(
+          world,
+          command.payload.targetHandId,
+          command.payload.goodId,
+          command.payload.locked,
         );
-        if (index >= 0) {
-          const previous = world.stock[index]!;
-          const updated = { ...previous, locked: command.payload.locked };
-          if (command.payload.locked) {
-            updated.lockedQuantity = previous.quantity;
-          } else {
-            delete updated.lockedQuantity;
-          }
-          world.stock[index] = updated;
-        } else {
-          world.stock.push({
-            handId: command.payload.targetHandId,
-            goodId: command.payload.goodId,
-            quantity: 0,
-            locked: command.payload.locked,
-            ...(command.payload.locked ? { lockedQuantity: 0 } : {}),
-          });
-        }
-        world.stock.sort(compareStock);
+        if (result.changed) Object.assign(world, result.world);
         break;
       }
       default:
@@ -179,6 +152,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
     stock: (config.initialStock ?? []).map((entry) => ({ ...entry })).sort(compareStock),
     nextEntityId: config.nextEntityId ?? deriveNextEntityId(config.domain),
     ...(config.domain !== undefined ? { domain: cloneDomainState(config.domain) } : {}),
+    ...(config.mode !== undefined ? { mode: cloneModeState(config.mode) } : {}),
   };
   return {
     world,
@@ -200,6 +174,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
         stock: current.stock.map((entry) => ({ ...entry })),
         rngState: { ...current.rngState },
         ...(current.domain !== undefined ? { domain: cloneDomainState(current.domain) } : {}),
+        ...(current.mode !== undefined ? { mode: cloneModeState(current.mode) } : {}),
       };
       const drain = validateAndDrain(this.commandQueue, {
         tick: draft.tick,

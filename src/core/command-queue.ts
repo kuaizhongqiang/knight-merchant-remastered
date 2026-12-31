@@ -25,6 +25,7 @@ const KNOWN_COMMAND_TYPES = new Set<string>([
   'CANCEL_RECRUIT',
   'FORM_SQUAD',
   'ORDER_ATTACK',
+  'RESIGN',
 ]);
 
 /** 库存数量的业务上限，防止安全整数溢出破坏定点与存档一致性。 */
@@ -89,12 +90,14 @@ function validatePayload(
 ): CommandRejectionReason | null {
   if (
     command.type !== 'NOOP' &&
+    command.type !== 'RESIGN' &&
     (command.payload === null || typeof command.payload !== 'object')
   ) {
     return 'INVALID_PAYLOAD';
   }
   switch (command.type) {
     case 'NOOP':
+    case 'RESIGN':
       return null;
     case 'SYSTEM_SET_CHEAT_MODE':
       return typeof command.payload.enabled === 'boolean' ? null : 'INVALID_PAYLOAD';

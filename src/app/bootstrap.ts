@@ -1,8 +1,9 @@
 /** Application composition root: simulation, snapshot, input, storage, audio and throttle. */
 import type { Command } from '../contracts/commands.ts';
 import type { ContentId } from '../contracts/ids.ts';
+import type { MissionDefinition } from '../contracts/mission.ts';
 import type { WorldSnapshot } from '../contracts/snapshot.ts';
-import { createDefaultHands, LOCAL_PLAYER_HAND_ID } from '../contracts/world.ts';
+import { AI_HAND_ID, createDefaultHands, LOCAL_PLAYER_HAND_ID } from '../contracts/world.ts';
 import {
   createRegistryFromEntries,
   findMap,
@@ -11,15 +12,23 @@ import {
   validateContentPack,
   type ContentPack,
   type MapDef,
+  type MissionDef,
 } from '../content/index.ts';
 import {
   advanceTicks,
   buildSnapshot,
+  createAiCommander,
   createClock,
+  createMissionModeState,
+  createModeState,
   createSimulation,
+  isVisibleTo,
+  restartSimulation,
   restoreSimulation,
   setClockSpeed,
   SYSTEM_SLOTS,
+  type AiCommander,
+  type GameModeKind,
   type Simulation,
   type SimulationSpeed,
   type SlotRegistry,
@@ -38,6 +47,8 @@ import { createLocalStorageAdapter, saveSimulation, type StorageAdapter } from '
 
 /** Max catch-up ticks per frame: drop backlog after background-tab resume (P1-8). */
 export const MAX_CATCH_UP_TICKS = 20;
+export const DEFAULT_SEED = 20261229;
+export const DEFAULT_MISSION_ID = 'tutorial-01';
 
 export interface BootstrapOptions {
   readonly seed?: number;
@@ -47,6 +58,9 @@ export interface BootstrapOptions {
   readonly storage?: StorageAdapter | null;
   readonly audio?: AudioAdapter;
   readonly throttleMs?: number;
+  readonly mode?: GameModeKind;
+  readonly missionId?: string;
+  readonly aiEnabled?: boolean;
 }
 
 export interface AppController {
@@ -56,18 +70,33 @@ export interface AppController {
   readonly saveStatus: () => string;
   readonly map: () => MapDef;
   readonly contentPack: () => ContentPack;
+  readonly mode: () => GameModeKind;
+  readonly mission: () => MissionDefinition | null;
   readonly submit: (command: Command) => void;
   readonly cancelSelection: () => void;
   readonly setSpeed: (speed: SimulationSpeed) => void;
   readonly toggleCheatPanel: () => void;
   readonly toggleCheatMode: (enabled: boolean) => void;
   readonly applyCheatStock: (goodId: string, quantity: number) => void;
+  readonly adjustCheatStock: (goodId: string, delta: number) => void;
+  readonly lockCheatStock: (goodId: string, locked: boolean) => void;
+  readonly completeCheatTick: () => void;
+  readonly placeRoad: (x: number, y: number) => void;
+  readonly placeBuilding: (buildingId: string, x: number, y: number) => void;
+  readonly recruitUnit: (unitId: string) => void;
+  readonly formSquad: () => void;
+  readonly orderAttack: () => void;
+  readonly resign: () => void;
+  readonly restart: () => void;
+  readonly setMode: (mode: GameModeKind) => void;
   readonly save: () => void;
   readonly load: () => void;
   readonly advance: (elapsedMs: number) => boolean;
   readonly subscribe: (listener: () => void) => () => void;
   readonly dispose: () => void;
 }
+
+const MILITARY_ROLES: ReadonlySet<string> = new Set(['soldier', 'archer', 'knight']);
 
 export function createBootstrap(options: BootstrapOptions = {}): AppController {
   const contentPack = options.contentPack ?? getContentPack();
@@ -76,13 +105,25 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     throw new Error(`Content pack validation failed: ${packErrors.join('; ')}`);
   }
   const mapId = options.mapId ?? 'versus-01';
-  const map = findMap(contentPack, mapId);
-  if (map === undefined) {
+  const foundMap = findMap(contentPack, mapId);
+  if (foundMap === undefined) {
     throw new Error(`Content pack is missing map: ${mapId}`);
   }
+  const map: MapDef = foundMap;
   const registry = createRegistryFromEntries(contentPack.entries);
   const knownGoods = listByFamily(registry, 'goods').map((good) => good.id);
   const knownGoodsSet = new Set(knownGoods);
+  const missionEntries = listByFamily<MissionDef>(registry, 'missions');
+  const defaultMission: MissionDefinition | undefined =
+    missionEntries.find(
+      (mission) => mission.missionId === (options.missionId ?? DEFAULT_MISSION_ID),
+    ) ?? missionEntries.find((mission) => mission.mapId === mapId);
+  let currentMode: GameModeKind = options.mode ?? 'versus';
+  if (currentMode === 'mission' && defaultMission === undefined) {
+    throw new Error(`Content pack is missing mission: ${options.missionId ?? DEFAULT_MISSION_ID}`);
+  }
+  let currentMission: MissionDefinition | null =
+    currentMode === 'mission' ? (defaultMission ?? null) : null;
   const initialStock: StockEntry[] = map.startingStock
     .filter((entry) => knownGoodsSet.has(entry.goodId))
     .map((entry) => ({
@@ -99,19 +140,35 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     hands.map((hand) => hand.id),
   );
   const slotRegistry = options.slotRegistry ?? createGameSlotRegistry(gameData);
+  const seed = options.seed ?? DEFAULT_SEED;
 
-  let simulation: Simulation = createSimulation({
-    seed: options.seed ?? 20261229,
-    mapId: map.mapId,
-    contentVersion: contentPack.contentVersion,
-    hands,
-    enabledSlots: [...SYSTEM_SLOTS],
-    initialStock,
-    knownGoods,
-    domain: initialDomain,
-    nextEntityId: initialNextEntityId(initialDomain),
-    slotRegistry,
-  });
+  function createInitial(mode: GameModeKind, mission: MissionDefinition | null): Simulation {
+    const modeState =
+      mode === 'mission' && mission !== null
+        ? createMissionModeState(mission, map.mapId)
+        : createModeState('versus', 'versus-01', map.mapId);
+    return createSimulation({
+      seed,
+      mapId: map.mapId,
+      contentVersion: contentPack.contentVersion,
+      hands,
+      enabledSlots: [...SYSTEM_SLOTS],
+      initialStock,
+      knownGoods,
+      domain: initialDomain,
+      nextEntityId: initialNextEntityId(initialDomain),
+      slotRegistry,
+      mode: modeState,
+    });
+  }
+
+  function createCommander(mode: GameModeKind): AiCommander | null {
+    if (mode !== 'versus' || options.aiEnabled === false) return null;
+    return createAiCommander(AI_HAND_ID, gameData);
+  }
+
+  let simulation: Simulation = createInitial(currentMode, currentMission);
+  let aiCommander: AiCommander | null = createCommander(currentMode);
   let clock = createClock(1);
   let currentSnapshot = buildSnapshot(simulation);
   let cheatPanelOpen = false;
@@ -139,6 +196,28 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     publish(true);
   }
 
+  function nextCommandId(): number {
+    return simulation.commandQueue.nextCommandId;
+  }
+
+  function runAi(): void {
+    if (aiCommander === null) return;
+    const commands = aiCommander.decide(simulation.world, nextCommandId());
+    for (const command of commands) {
+      simulation = simulation.submit(command);
+    }
+  }
+
+  function resetToInitial(): void {
+    simulation = restartSimulation(() => createInitial(currentMode, currentMission));
+    aiCommander = createCommander(currentMode);
+    clock = createClock(1);
+    currentSnapshot = buildSnapshot(simulation);
+    saveStatus = '';
+    throttle.reset();
+    publish(true);
+  }
+
   return {
     snapshot: () => currentSnapshot,
     speed: () => clock.speed,
@@ -146,6 +225,8 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     saveStatus: () => saveStatus,
     map: () => map,
     contentPack: () => contentPack,
+    mode: () => currentMode,
+    mission: () => currentMission,
     submit,
     cancelSelection() {
       // Selection is presentation-only (N5); cancel never writes NOOP into the authoritative queue.
@@ -161,7 +242,7 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     },
     toggleCheatMode(enabled) {
       submit({
-        commandId: simulation.commandQueue.nextCommandId,
+        commandId: nextCommandId(),
         handId: LOCAL_PLAYER_HAND_ID,
         type: 'SYSTEM_SET_CHEAT_MODE',
         payload: { enabled },
@@ -169,11 +250,152 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     },
     applyCheatStock(goodId, quantity) {
       submit({
-        commandId: simulation.commandQueue.nextCommandId,
+        commandId: nextCommandId(),
         handId: LOCAL_PLAYER_HAND_ID,
         type: 'CHEAT_SET_STOCK',
         payload: { targetHandId: LOCAL_PLAYER_HAND_ID, goodId: goodId as ContentId, quantity },
       });
+    },
+    adjustCheatStock(goodId, delta) {
+      const current =
+        currentSnapshot.stock.find(
+          (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === goodId,
+        )?.quantity ?? 0;
+      const next = Math.max(0, current + delta);
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'CHEAT_SET_STOCK',
+        payload: {
+          targetHandId: LOCAL_PLAYER_HAND_ID,
+          goodId: goodId as ContentId,
+          quantity: next,
+        },
+      });
+    },
+    lockCheatStock(goodId, locked) {
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'CHEAT_LOCK_STOCK',
+        payload: {
+          targetHandId: LOCAL_PLAYER_HAND_ID,
+          goodId: goodId as ContentId,
+          locked,
+        },
+      });
+    },
+    completeCheatTick() {
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'CHEAT_COMPLETE_TICK',
+        payload: { targetHandId: LOCAL_PLAYER_HAND_ID },
+      });
+    },
+    placeRoad(x, y) {
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'PLACE_ROAD',
+        payload: { x, y },
+      });
+    },
+    placeBuilding(buildingId, x, y) {
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'PLACE_BUILDING',
+        payload: { buildingId: buildingId as ContentId, x, y },
+      });
+    },
+    recruitUnit(unitId) {
+      const school = (simulation.world.domain?.buildings ?? [])
+        .filter(
+          (building) =>
+            building.handId === LOCAL_PLAYER_HAND_ID &&
+            building.status === 'complete' &&
+            gameData.buildings.get(building.buildingId)?.role === 'school',
+        )
+        .sort((left, right) => left.id - right.id)[0];
+      if (school === undefined) return;
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'RECRUIT',
+        payload: { schoolEntityId: school.id, unitId: unitId as ContentId },
+      });
+    },
+    formSquad() {
+      const domain = simulation.world.domain;
+      if (domain === undefined) return;
+      const inSquad = new Set(domain.squads.flatMap((squad) => squad.unitIds));
+      const unitIds = domain.units
+        .filter((unit) => {
+          if (
+            unit.handId !== LOCAL_PLAYER_HAND_ID ||
+            unit.status === 'dead' ||
+            inSquad.has(unit.id)
+          )
+            return false;
+          const role = gameData.units.get(unit.unitId)?.role;
+          return role !== undefined && MILITARY_ROLES.has(role);
+        })
+        .map((unit) => unit.id)
+        .sort((left, right) => left - right);
+      if (unitIds.length === 0) return;
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'FORM_SQUAD',
+        payload: { unitIds, formation: 'wedge' },
+      });
+    },
+    orderAttack() {
+      const domain = simulation.world.domain;
+      if (domain === undefined) return;
+      const ownSquad = domain.squads
+        .filter(
+          (squad) =>
+            squad.handId === LOCAL_PLAYER_HAND_ID &&
+            squad.targetSquadId === null &&
+            squad.unitIds.some((unitId) => {
+              const unit = domain.units.find((item) => item.id === unitId);
+              return unit !== undefined && unit.status !== 'dead';
+            }),
+        )
+        .sort((left, right) => left.id - right.id)[0];
+      if (ownSquad === undefined) return;
+      const target = domain.squads
+        .filter(
+          (squad) =>
+            squad.handId !== LOCAL_PLAYER_HAND_ID &&
+            isVisibleTo(domain.map, LOCAL_PLAYER_HAND_ID, squad.x, squad.y) &&
+            squad.unitIds.some((unitId) => {
+              const unit = domain.units.find((item) => item.id === unitId);
+              return unit !== undefined && unit.status !== 'dead';
+            }),
+        )
+        .sort((left, right) => left.id - right.id)[0];
+      if (target === undefined) return;
+      submit({
+        commandId: nextCommandId(),
+        handId: LOCAL_PLAYER_HAND_ID,
+        type: 'ORDER_ATTACK',
+        payload: { squadId: ownSquad.id, targetSquadId: target.id },
+      });
+    },
+    resign() {
+      submit({ commandId: nextCommandId(), handId: LOCAL_PLAYER_HAND_ID, type: 'RESIGN' });
+    },
+    restart() {
+      resetToInitial();
+    },
+    setMode(mode) {
+      if (mode === 'mission' && defaultMission === undefined) return;
+      currentMode = mode;
+      currentMission = mode === 'mission' ? (defaultMission ?? null) : null;
+      resetToInitial();
     },
     save() {
       if (storage === null) {
@@ -207,6 +429,19 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
         });
         const nextSnapshot = buildSnapshot(restored);
         simulation = restored;
+        const savedMode = restored.world.mode?.kind;
+        if (savedMode !== undefined) {
+          currentMode = savedMode;
+          currentMission =
+            savedMode === 'mission'
+              ? (missionEntries.find(
+                  (mission) => mission.missionId === restored.world.mode?.modeId,
+                ) ??
+                defaultMission ??
+                null)
+              : null;
+          aiCommander = createCommander(currentMode);
+        }
         clock = setClockSpeed(clock, result.save.settings.speed);
         currentSnapshot = nextSnapshot;
         throttle.reset();
@@ -225,6 +460,7 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       if (ticks <= 0) return false;
       for (let index = 0; index < ticks; index += 1) {
         simulation = simulation.step();
+        runAi();
       }
       const previous = currentSnapshot;
       currentSnapshot = buildSnapshot(simulation);

@@ -1,12 +1,13 @@
 # 首版开发里程碑方案与逐层工作包
 
-> 状态：实时跟踪 · 版本：v0.6 · 更新：2026-12-28
+> 状态：实时跟踪 · 版本：v0.7 · 更新：2026-12-31
 > 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 阶段：首版开发 · 权威依据：[路线图](../ROADMAP.md)、[架构](../ARCHITECTURE.md)、[计划总览](README.md)
 > 说明：本文把首版开发拆为 **M0–M8 九个里程碑**，每个里程碑列出 Issue 级方案（要完成的脚本/函数、测试、达成目的）。远端 GitHub Milestone 与 Issue 按本表创建后再回填真实编号；本文只定义方案，不创建远端对象。
 > 更新规则：每个 Issue 完成或阻塞时同步状态、关联 Issue/PR 与证据；脚本路径与函数名是计划命名，实现时如调整须在同一 PR 同步本表。
 > 修订记录（2026-12-28，第二轮审查 `#23` / 跟踪 Issue `#49`）：本轮按维护者确认的工程/范围口径修订工作包与验收（M3 单向顺序、S1/S4a/S4b 归属、M2-02 最小内容集、M2-04 仅冒烟、资产状态与发布过滤、M0-05 顺序与接线、M8 发布前置 M6 等）。
 > 修订记录（2026-12-28，v0.5，Issue `#51` 维护者裁决）：回写 Q-06～Q-10、Q-15a/Q-15b、Q-17a/Q-17b、Q-18～Q-26 结论；金币按 Q-20=C 为普通货物；Q-11～Q-14 待验证。
 > 修订记录（2026-12-28，v0.6，Issue `#51` 维护者裁决）：ADR-0006/0007/0008 已于 2026-12-28 Accepted 并生效；Q-20a=A 金币两步链定案（金矿资源点→金矿产出中间产物货物→铸币厂→金币货物），同步内容首次登记归属、工作包与验收；相关规则均按已生效口径更新；Q-11～Q-14 待验证保留。
+> 修订记录（2026-12-31，v0.7，Issue `#95`–`#103`）：M6 官方修改器页面（可作弊通道、仓库增减/锁定、1 tick 完成生产与建造、F10 面板）与 M7 对战/任务模式（模式与胜负、AI 经济建军与攻击、对战地图、教学任务）落地；存档 schema 升至 v4 并保持旧档迁移；状态列同步为已完成。
 
 ## 0. 里程碑总览与约定
 
@@ -123,10 +124,10 @@
 
 | Issue | 主题 | 脚本 / 文件与功能 | 测试 | 达成目的 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| M6-01 | 可作弊命令通道 | 按 Q-17a=A 与 [ADR-0006](../adr/0006-cheat-command-mode.md)（Accepted，2026-12-28，修订 ADR-0004 第 13 条）实现并已生效：双条件放行——只有『命令带可作弊标记且总开关开启』才放行，普通非法命令始终拒绝；总开关为 core 权威状态、默认关闭、经独立系统命令切换并限定授权方；可作弊标记为命令类型级静态白名单并经发送方 `HandId` 权限校验（首版仅本地玩家手可发送；`HandId` 按 Q-26=A / [ADR-0008](../adr/0008-hand-faction-contract.md) Accepted）；所有命令统一下一 tick 执行前按当时权威状态校验；关闭/切换后残留可作弊命令按执行时状态拒绝并记拒绝事件；开关状态入存档、状态哈希与回放；可作弊命令照常入队、tick 边界执行并记审计事件。`src/contracts/commands.ts` 增加命令可作弊标记与类型；`src/core/command-queue.ts` 的 `validateCommand` 按上述规则校验并仍入队下一 tick；`src/core/events.ts` 输出作弊执行审计/拒绝事件；不修改 Accepted ADR 正文 | `tests/unit/cheat-command.test.ts`（默认模式非法命令拒绝、双条件放行、普通非法命令始终拒绝、开关切换与关闭/切换后残留命令按执行时状态拒绝并记拒绝事件、审计事件、仍受 tick 边界约束、开关状态入存档/哈希/回放一致；按 Q-17a=A / ADR-0006 断言） | 兑现 ADR-0004 第 13 条与 ADR-0006 / Q-17a=A（已 Accepted），不绕过命令队列 | 未开始 |
-| M6-02 | 仓库数量增/减/锁定 | `src/core/cheat/warehouse-cheat.ts`（按阵营指定目标仓库、设置/增减数量、非法值夹取或拒绝）、`stock-lock.ts`（按 Q-17b=A：锁定=下限，正常消耗不得低于锁定值，入仓可增加，仅修改器命令可直接改）；`src/contracts/snapshot.ts` 暴露锁定状态 | `tests/unit/warehouse-cheat.test.ts`（增减、负数/上限、锁定下限保持、入仓可增加、解锁恢复、按阵营隔离）；黄金场景 `tests/golden/cheat-lock.test.ts` | 仓库数量可被精确修改与锁定，且状态可保存复现 | 未开始 |
-| M6-03 | 1 tick 完成生产与建造 | `src/core/cheat/instant-production.ts`、`instant-construction.ts`（将生产/施工计时推进到完成并触发正常结算；按 Q-17b=A：1 tick 完成仍按配方/施工规则结算材料与成本，只跳过计时）；接入 M4-01 生产系统与 M3-04 施工系统 | `tests/unit/instant.test.ts`（1 tick 完成、材料与成本按配方/施工规则结算、不破坏默认模式守恒断言）；黄金场景 `tests/golden/cheat-instant.test.ts` | 调试与自助修改可立即完成生产建造，同时不污染常规测试 | 未开始 |
-| M6-04 | 修改器页面与呼出交互 | `src/ui/cheat-console.tsx`（右侧独立可关闭调试面板：仓库列表、增减/锁定、一键完成按钮、启用状态提示）、`src/app/bootstrap.ts` 接线、`src/app/input.ts` 呼出键 F10（按 Q-17b=A，可设置重绑定，不照搬 KMR 的 F11）；首版各本地模式（对战 AI/任务）均可用但默认关闭，开关状态入存档 | `tests/e2e/cheat-console.spec.ts`（呼出、修改、锁定、1 tick 完成、关闭后恢复默认拒绝） | 玩家与调试者可用的可呼出官方修改器页面 | 未开始 |
+| M6-01 | 可作弊命令通道 | 按 Q-17a=A 与 [ADR-0006](../adr/0006-cheat-command-mode.md)（Accepted，2026-12-28，修订 ADR-0004 第 13 条）实现并已生效：双条件放行——只有『命令带可作弊标记且总开关开启』才放行，普通非法命令始终拒绝；总开关为 core 权威状态、默认关闭、经独立系统命令切换并限定授权方；可作弊标记为命令类型级静态白名单并经发送方 `HandId` 权限校验（首版仅本地玩家手可发送；`HandId` 按 Q-26=A / [ADR-0008](../adr/0008-hand-faction-contract.md) Accepted）；所有命令统一下一 tick 执行前按当时权威状态校验；关闭/切换后残留可作弊命令按执行时状态拒绝并记拒绝事件；开关状态入存档、状态哈希与回放；可作弊命令照常入队、tick 边界执行并记审计事件。`src/contracts/commands.ts` 增加命令可作弊标记与类型；`src/core/command-queue.ts` 的 `validateCommand` 按上述规则校验并仍入队下一 tick；`src/core/events.ts` 输出作弊执行审计/拒绝事件；不修改 Accepted ADR 正文 | `tests/unit/cheat-command.test.ts`（默认模式非法命令拒绝、双条件放行、普通非法命令始终拒绝、开关切换与关闭/切换后残留命令按执行时状态拒绝并记拒绝事件、审计事件、仍受 tick 边界约束、开关状态入存档/哈希/回放一致；按 Q-17a=A / ADR-0006 断言） | 兑现 ADR-0004 第 13 条与 ADR-0006 / Q-17a=A（已 Accepted），不绕过命令队列 | 已完成（#95） |
+| M6-02 | 仓库数量增/减/锁定 | `src/core/cheat/warehouse-cheat.ts`（按阵营指定目标仓库、设置/增减数量、非法值夹取或拒绝）、`stock-lock.ts`（按 Q-17b=A：锁定=下限，正常消耗不得低于锁定值，入仓可增加，仅修改器命令可直接改）；`src/contracts/snapshot.ts` 暴露锁定状态 | `tests/unit/warehouse-cheat.test.ts`（增减、负数/上限、锁定下限保持、入仓可增加、解锁恢复、按阵营隔离）；黄金场景 `tests/golden/cheat-lock.test.ts` | 仓库数量可被精确修改与锁定，且状态可保存复现 | 已完成（#96） |
+| M6-03 | 1 tick 完成生产与建造 | `src/core/cheat/instant-production.ts`、`instant-construction.ts`（将生产/施工计时推进到完成并触发正常结算；按 Q-17b=A：1 tick 完成仍按配方/施工规则结算材料与成本，只跳过计时）；接入 M4-01 生产系统与 M3-04 施工系统 | `tests/unit/instant.test.ts`（1 tick 完成、材料与成本按配方/施工规则结算、不破坏默认模式守恒断言）；黄金场景 `tests/golden/cheat-instant.test.ts` | 调试与自助修改可立即完成生产建造，同时不污染常规测试 | 已完成（#97） |
+| M6-04 | 修改器页面与呼出交互 | `src/ui/cheat-console.tsx`（右侧独立可关闭调试面板：仓库列表、增减/锁定、一键完成按钮、启用状态提示）、`src/app/bootstrap.ts` 接线、`src/app/input.ts` 呼出键 F10（按 Q-17b=A，可设置重绑定，不照搬 KMR 的 F11）；首版各本地模式（对战 AI/任务）均可用但默认关闭，开关状态入存档 | `tests/e2e/cheat-console.spec.ts`（呼出、修改、锁定、1 tick 完成、关闭后恢复默认拒绝） | 玩家与调试者可用的可呼出官方修改器页面 | 已完成（#98） |
 
 ## M7 对战与任务模式（P）
 
@@ -135,11 +136,11 @@
 
 | Issue | 主题 | 脚本 / 文件与功能 | 测试 | 达成目的 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| M7-01 | 模式状态、胜负判定与重开 | `src/core/mode/game-mode.ts`（模式注册与状态）、`victory.ts`（对战/任务胜负条件统一接口）、`restart.ts`（确定性重开）；`src/core/save.ts` 增量保存模式、双方阵营状态与胜负状态 | `tests/unit/victory.test.ts`（胜负幂等、离线/读档后不绕过）；黄金场景 `tests/golden/restart.test.ts`（重开后未推进任何新命令的初始状态哈希，与相同地图、相同种子全新开局的初始状态哈希一致） | 两种形式共用胜负与重开语义，避免各写一套规则 | 未开始 |
-| M7-02 | 标准难度 AI 经济与建军 | `src/core/ai/commander.ts`（指挥官决策循环）、`economy-planner.ts`（资源/建筑规划）、`build-order.ts`（解锁链内建造顺序）、`production-planner.ts`（生产与招募）；只使用玩家同款命令并按 Q-26=A / [ADR-0008](../adr/0008-hand-faction-contract.md)（Accepted）阵营归属绑定；金币按 Q-20=C 普通货物、来源链按 Q-20a=A 两步链（金矿→中间产物→铸币厂→金币），兵源转化按 Q-21=A 接线；按 Q-10 已关闭结论：研究原有代码找到原版 AI 规则后重写我们的 AI 行为，不照搬代码/数值；信息处理按 Q-06=B 只消费其可见信息 | `tests/unit/ai-economy.test.ts`（无非法命令、能完成基础建筑/生产/招募、不读取其不可见信息）；黄金场景 `tests/golden/ai-economy.test.ts` | AI 具备完整经济与建军能力，不是靶子 | 未开始 |
-| M7-03 | AI 攻击决策与真实胜机 | `src/core/ai/attack-planner.ts`、`tactics.ts`、`score.ts`（攻击时机与目标评分；按 Q-10 已关闭结论，研究原有代码找到原版 AI 规则后重写我们的 AI 行为，不照搬代码/数值；参考 `KMR-WIKI:AI@b6302ab` 原则但数值原创）；与小队/战斗系统联动 | 黄金场景 `tests/golden/ai-vs-ai.test.ts`（固定种子分出胜负或明确平局条件）、`tests/golden/ai-vs-scripted.test.ts`（AI 对固定脚本能取胜）；`tests/unit/ai-decisions.test.ts`（确定性） | 证明标准难度 AI 存在真实获胜可能，且决策可回放 | 未开始 |
-| M7-04 | 对战模式与首版地图 | `src/core/mode/versus.ts`（对战初始化、结束条件、双方开局仓库/资源点按 Q-26=A / [ADR-0008](../adr/0008-hand-faction-contract.md)（Accepted）阵营归属）、`src/content/maps/versus-01.ts` 增量填充（新建归 M2-02）、`src/app/bootstrap.ts` 模式入口；存档/重开接入 | 黄金场景 `tests/golden/versus.test.ts`（固定命令序列打到分出胜负）；`tests/e2e/versus.spec.ts`（开局、操作、结束、重开） | 对战模式从开局到胜负完整可玩 | 未开始 |
-| M7-05 | 任务模式与教学引导 | `src/core/mission/mission-system.ts`（目标与触发器，不含通用脚本语言）、`objectives.ts`、`triggers.ts`、`actions.ts`；`src/content/missions/tutorial-01.ts` 增量填充（新建归 M2-02）；`src/ui/objectives-panel.tsx`；教学步骤含学堂招募（Q-16 已闭环）；修路步骤按 Q-23=A（规划→施工中→完工，建筑工/修路任务现场推进）定稿，与 M3-02/M3-06/P-4 同步 | `tests/unit/mission.test.ts`（目标状态、触发器幂等、失败可理解）；黄金场景 `tests/golden/mission-walkthrough.test.ts`（脚本化通关路径）；`tests/e2e/mission.spec.ts`（玩家按提示通关、无软锁） | 首版任务可通关、可失败、教学覆盖完整循环 | 未开始 |
+| M7-01 | 模式状态、胜负判定与重开 | `src/core/mode/game-mode.ts`（模式注册与状态）、`victory.ts`（对战/任务胜负条件统一接口）、`restart.ts`（确定性重开）；`src/core/save.ts` 增量保存模式、双方阵营状态与胜负状态 | `tests/unit/victory.test.ts`（胜负幂等、离线/读档后不绕过）；黄金场景 `tests/golden/restart.test.ts`（重开后未推进任何新命令的初始状态哈希，与相同地图、相同种子全新开局的初始状态哈希一致） | 两种形式共用胜负与重开语义，避免各写一套规则 | 已完成（#99） |
+| M7-02 | 标准难度 AI 经济与建军 | `src/core/ai/commander.ts`（指挥官决策循环）、`economy-planner.ts`（资源/建筑规划）、`build-order.ts`（解锁链内建造顺序）、`production-planner.ts`（生产与招募）；只使用玩家同款命令并按 Q-26=A / [ADR-0008](../adr/0008-hand-faction-contract.md)（Accepted）阵营归属绑定；金币按 Q-20=C 普通货物、来源链按 Q-20a=A 两步链（金矿→中间产物→铸币厂→金币），兵源转化按 Q-21=A 接线；按 Q-10 已关闭结论：研究原有代码找到原版 AI 规则后重写我们的 AI 行为，不照搬代码/数值；信息处理按 Q-06=B 只消费其可见信息 | `tests/unit/ai-economy.test.ts`（无非法命令、能完成基础建筑/生产/招募、不读取其不可见信息）；黄金场景 `tests/golden/ai-economy.test.ts` | AI 具备完整经济与建军能力，不是靶子 | 已完成（#100） |
+| M7-03 | AI 攻击决策与真实胜机 | `src/core/ai/attack-planner.ts`、`tactics.ts`、`score.ts`（攻击时机与目标评分；按 Q-10 已关闭结论，研究原有代码找到原版 AI 规则后重写我们的 AI 行为，不照搬代码/数值；参考 `KMR-WIKI:AI@b6302ab` 原则但数值原创）；与小队/战斗系统联动 | 黄金场景 `tests/golden/ai-vs-ai.test.ts`（固定种子分出胜负或明确平局条件）、`tests/golden/ai-vs-scripted.test.ts`（AI 对固定脚本能取胜）；`tests/unit/ai-decisions.test.ts`（确定性） | 证明标准难度 AI 存在真实获胜可能，且决策可回放 | 已完成（#101） |
+| M7-04 | 对战模式与首版地图 | `src/core/mode/versus.ts`（对战初始化、结束条件、双方开局仓库/资源点按 Q-26=A / [ADR-0008](../adr/0008-hand-faction-contract.md)（Accepted）阵营归属）、`src/content/maps/versus-01.ts` 增量填充（新建归 M2-02）、`src/app/bootstrap.ts` 模式入口；存档/重开接入 | 黄金场景 `tests/golden/versus.test.ts`（固定命令序列打到分出胜负）；`tests/e2e/versus.spec.ts`（开局、操作、结束、重开） | 对战模式从开局到胜负完整可玩 | 已完成（#102） |
+| M7-05 | 任务模式与教学引导 | `src/core/mission/mission-system.ts`（目标与触发器，不含通用脚本语言）、`objectives.ts`、`triggers.ts`、`actions.ts`；`src/content/missions/tutorial-01.ts` 增量填充（新建归 M2-02）；`src/ui/objectives-panel.tsx`；教学步骤含学堂招募（Q-16 已闭环）；修路步骤按 Q-23=A（规划→施工中→完工，建筑工/修路任务现场推进）定稿，与 M3-02/M3-06/P-4 同步 | `tests/unit/mission.test.ts`（目标状态、触发器幂等、失败可理解）；黄金场景 `tests/golden/mission-walkthrough.test.ts`（脚本化通关路径）；`tests/e2e/mission.spec.ts`（玩家按提示通关、无软锁） | 首版任务可通关、可失败、教学覆盖完整循环 | 已完成（#103） |
 
 ## M8 美术量产与发布（W-ART/W-REL）
 

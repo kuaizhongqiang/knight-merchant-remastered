@@ -26,12 +26,24 @@ describe('应用组合根', () => {
     expect(app.snapshot().tick).toBe(startTick);
     app.advance(50);
     expect(app.snapshot().cheatModeEnabled).toBe(true);
-    expect(app.snapshot().stock.find((entry) => entry.goodId === 'base:wood')?.quantity).toBe(42);
+    expect(
+      app
+        .snapshot()
+        .stock.find(
+          (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:wood',
+        )?.quantity,
+    ).toBe(42);
     app.save();
     app.applyCheatStock('base:wood', 7);
     app.advance(50);
     app.load();
-    expect(app.snapshot().stock.find((entry) => entry.goodId === 'base:wood')?.quantity).toBe(42);
+    expect(
+      app
+        .snapshot()
+        .stock.find(
+          (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:wood',
+        )?.quantity,
+    ).toBe(42);
     expect(app.snapshot().cheatModeEnabled).toBe(true);
     expect(app.snapshot().hands.some((hand) => hand.id === LOCAL_PLAYER_HAND_ID)).toBe(true);
     app.dispose();
@@ -41,9 +53,24 @@ describe('应用组合根', () => {
     const storage = createMemoryStorageAdapter();
     const app = createBootstrap({ storage });
     expect(app.map().mapId).toBe('versus-01');
-    expect(app.snapshot().stock).toEqual([
-      { handId: LOCAL_PLAYER_HAND_ID, goodId: 'base:wood', quantity: 20 },
-    ]);
+    const expectedStock = [...app.map().startingStock]
+      .map((entry) => ({
+        handId: entry.handId,
+        goodId: entry.goodId,
+        quantity: entry.quantity,
+      }))
+      .sort((left, right) =>
+        left.handId !== right.handId
+          ? left.handId < right.handId
+            ? -1
+            : 1
+          : left.goodId < right.goodId
+            ? -1
+            : left.goodId > right.goodId
+              ? 1
+              : 0,
+      );
+    expect(app.snapshot().stock).toEqual(expectedStock);
     app.advance(60_000);
     expect(app.snapshot().tick).toBe(MAX_CATCH_UP_TICKS);
     storage.save({ bad: true } as never);
@@ -68,7 +95,13 @@ describe('第二轮复审修复（N1/N2/N5）', () => {
     app.setSpeed(1);
     app.advance(50);
     expect(app.snapshot().pendingCommands).toBe(0);
-    expect(app.snapshot().stock.find((entry) => entry.goodId === 'base:wood')?.quantity).toBe(33);
+    expect(
+      app
+        .snapshot()
+        .stock.find(
+          (entry) => entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:wood',
+        )?.quantity,
+    ).toBe(33);
     app.dispose();
   });
 

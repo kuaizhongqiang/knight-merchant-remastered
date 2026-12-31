@@ -1,8 +1,8 @@
 /** React composition root: consumes controller, read-only snapshot and message catalog. */
 import { useCallback, useEffect, useState } from 'react';
-import { getMessage } from '../content/index.ts';
+import { getMessage, BUILDINGS, UNITS } from '../content/index.ts';
 import type { WorldSnapshot } from '../contracts/snapshot.ts';
-import { Hud, type HudSpeed } from '../ui/index.ts';
+import { CommandPanel, Hud, ModePanel, ObjectivesPanel, type HudSpeed } from '../ui/index.ts';
 import { createBootstrap, type AppController } from './bootstrap.ts';
 import { resolveKeyAction } from './input.ts';
 import { WorldView } from './world-view.tsx';
@@ -72,6 +72,12 @@ export function AppRoot({ controller }: AppRootProps) {
   }, [app]);
 
   const handleCancel = useCallback(() => app.cancelSelection(), [app]);
+  const mission = app.mission();
+  const buildingOptions = BUILDINGS.filter((building) => building.role !== 'warehouse').map(
+    (building) => ({ id: building.id, labelKey: building.nameKey }),
+  );
+  const unitOptions = UNITS.map((unit) => ({ id: unit.id, labelKey: unit.nameKey }));
+  const matchFinished = snapshot.mode?.victory.finished === true;
 
   return (
     <main className="shell">
@@ -79,6 +85,14 @@ export function AppRoot({ controller }: AppRootProps) {
         <p className="eyebrow">{getMessage('ui.app.eyebrow')}</p>
         <h1 id="page-title">{getMessage('ui.app.title')}</h1>
         <p className="lead">{getMessage('ui.app.subtitle')}</p>
+        <ModePanel
+          mode={snapshot.mode}
+          hands={snapshot.hands}
+          translate={getMessage}
+          onSetMode={(mode) => app.setMode(mode)}
+          onRestart={() => app.restart()}
+          onResign={() => app.resign()}
+        />
         <Hud
           snapshot={snapshot}
           speed={speed}
@@ -90,6 +104,22 @@ export function AppRoot({ controller }: AppRootProps) {
           onLoad={() => app.load()}
           onCheatToggle={(enabled) => app.toggleCheatMode(enabled)}
           onCheatStockApply={(goodId, quantity) => app.applyCheatStock(goodId, quantity)}
+          onCheatStockAdjust={(goodId, delta) => app.adjustCheatStock(goodId, delta)}
+          onCheatStockLock={(goodId, locked) => app.lockCheatStock(goodId, locked)}
+          onCheatCompleteTick={() => app.completeCheatTick()}
+          onCheatClose={() => app.toggleCheatPanel()}
+        />
+        <ObjectivesPanel mode={snapshot.mode} mission={mission} translate={getMessage} />
+        <CommandPanel
+          translate={getMessage}
+          buildingOptions={buildingOptions}
+          unitOptions={unitOptions}
+          disabled={matchFinished}
+          onPlaceRoad={(x, y) => app.placeRoad(x, y)}
+          onPlaceBuilding={(buildingId, x, y) => app.placeBuilding(buildingId, x, y)}
+          onRecruit={(unitId) => app.recruitUnit(unitId)}
+          onFormSquad={() => app.formSquad()}
+          onOrderAttack={() => app.orderAttack()}
         />
         <WorldView translate={getMessage} map={app.map()} onCancel={handleCancel} />
       </section>
