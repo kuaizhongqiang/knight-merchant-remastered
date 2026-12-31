@@ -7,13 +7,39 @@
  * 其余 CSS / HTML / TSX 必须使用 var(--km-*）。
  */
 
-/* Issue #166：自托管 OFL 字体（不联网加载），字体族仍由下方 token 统一引用。 */
+/* Issue #166：自托管 OFL 字体（不联网加载），字体族仍由下方 token 统一引用。
+ * 拉丁/数字/ASCII 标点使用 fontsource 的 latin 子集（unicode-range 与上游一致），
+ * 中文使用 chinese-simplified 子集，避免 ASCII 回退到系统字体。 */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../assets/runtime/fonts/noto-sans-sc-latin.woff2') format('woff2');
+  unicode-range:
+    U+20-7E, U+A0-FF, U+152-153, U+2BB, U+300-301, U+304, U+2002, U+2013-2014, U+2018-201A,
+    U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215;
+}
+
 @font-face {
   font-family: 'Noto Sans SC';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
   src: url('../../assets/runtime/fonts/noto-sans-sc.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../assets/runtime/fonts/noto-serif-sc-latin.woff2') format('woff2');
+  unicode-range:
+    U+20-7E, U+A0-FF, U+152-153, U+2BB, U+300-301, U+304, U+2002, U+2013-2014, U+2018-201A,
+    U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215;
 }
 
 @font-face {

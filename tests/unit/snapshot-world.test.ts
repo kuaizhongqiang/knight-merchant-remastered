@@ -4,6 +4,7 @@ import { createBootstrap } from '../../src/app/bootstrap.ts';
 import { createWorldEntities, createWorldFog } from '../../src/app/world-entities.ts';
 import { buildSnapshot } from '../../src/core/snapshot.ts';
 import { createUnit } from '../../src/core/units/unit.ts';
+import { formSquad } from '../../src/core/military/squad.ts';
 import type { BuildingState, BuildingStatus, StallReason } from '../../src/core/domain.ts';
 import type { ContentId } from '../../src/contracts/ids.ts';
 import {
@@ -225,5 +226,49 @@ describe('Issue #162 只读快照暴露权威世界视图', () => {
     expect(fog.width).toBe(snapshot.world!.width);
     expect(fog.height).toBe(snapshot.world!.height);
     expect(fog.cells).toEqual(snapshot.world!.visibility);
+  });
+
+  it('敌方小队按可见成员收敛重心/人数，未可见成员不泄露', () => {
+    let world = createSettlementWithUnits();
+    world = {
+      ...world,
+      nextEntityId: 300,
+      domain: {
+        ...world.domain!,
+        units: [
+          ...world.domain!.units,
+          createUnit(201, 'base:soldier', AI_HAND_ID, 2, 4),
+          createUnit(202, 'base:soldier', AI_HAND_ID, 5, 5),
+        ],
+      },
+    };
+    const formed = formSquad(world, AI_HAND_ID, [201, 202], 'line', createTestGameData());
+    world = formed.world;
+    const width = world.domain!.map.width;
+    const height = world.domain!.map.height;
+    const domain = {
+      ...world.domain!,
+      map: {
+        ...world.domain!.map,
+        visibility: world.domain!.map.visibility.map((entry) =>
+          entry.handId === LOCAL_PLAYER_HAND_ID
+            ? {
+                ...entry,
+                cells: entry.cells.map((_, index) =>
+                  index === 4 * width + 2 ? (2 as const) : (0 as const),
+                ),
+              }
+            : entry,
+        ),
+      },
+    };
+    const snapshot = buildSnapshot(createTestSimulation({ domain }));
+    expect(domain.map.visibility[0]?.cells).toHaveLength(width * height);
+    const squad = snapshot.world!.squads.find((item) => item.id === formed.squad!.id);
+    expect(squad).toBeDefined();
+    expect(squad?.unitCount).toBe(1);
+    expect(squad?.x).toBe(2);
+    expect(squad?.y).toBe(4);
+    expect(snapshot.world!.units.some((unit) => unit.id === 202)).toBe(false);
   });
 });

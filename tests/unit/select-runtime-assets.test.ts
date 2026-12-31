@@ -130,4 +130,36 @@ describe('运行时资产过滤', () => {
       ['assets/runtime/placeholder/tile.png'],
     );
   });
+
+  it('字体条目不重复发射到运行时产物与虚拟模块（由 CSS @font-face 统一加载，Issue #166）', () => {
+    const withFont = {
+      assets: [
+        {
+          id: 'font-noto-sans-sc',
+          kind: 'font',
+          status: 'approved',
+          runtime_paths: [
+            'assets/runtime/fonts/noto-sans-sc.woff2',
+            'assets/runtime/fonts/noto-sans-sc-latin.woff2',
+          ],
+        },
+        {
+          id: 'approved-ground',
+          kind: 'image',
+          status: 'approved',
+          runtime_paths: ['assets/runtime/placeholder/ground-tile.png'],
+        },
+      ],
+    };
+    const selection = selectRuntimeAssets(withFont, { mode: 'production' });
+    const moduleCode = renderRuntimeAssetsModule(selection);
+    expect(moduleCode).not.toContain('noto-sans-sc');
+    expect(moduleCode).toContain('assets/runtime/placeholder/ground-tile.png');
+    const emitted: { type: string; fileName: string; source: Buffer }[] = [];
+    const paths = emitSelectedAssets(selection, process.cwd(), (asset) => emitted.push(asset));
+    expect(paths).toEqual(['assets/runtime/placeholder/ground-tile.png']);
+    expect(emitted.map((asset) => asset.fileName)).not.toContain(
+      'assets/runtime/fonts/noto-sans-sc.woff2',
+    );
+  });
 });

@@ -3,7 +3,7 @@ import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { getTexture, type Atlas } from './atlas.ts';
 import { sortByDepth, type DepthEntry } from './depth.ts';
 import { FOG_PRESENTATION, getFogCell, type FogState, type FogVisibility } from './fog.ts';
-import { visibleBounds } from './camera.ts';
+import { visibleBounds, type VisibleBounds } from './camera.ts';
 import { DEFAULT_ISO, tileToScreen, type IsoDimensions, type TileCoordinate } from './iso.ts';
 import {
   attachLayer,
@@ -29,7 +29,7 @@ export interface RenderEntity extends DepthEntry {
   readonly layer?: RenderEntityLayer;
 }
 
-/** 场景中的实体图层顺序（低于 fog，overlay 在最上）。 */
+/** 实体逻辑层分类（保留用于实体元数据与 stats；实际绘制顺序见 DRAW_LAYER_ORDER）。 */
 export const RENDER_ENTITY_LAYERS: readonly RenderEntityLayer[] = [
   'road',
   'building',
@@ -37,10 +37,76 @@ export const RENDER_ENTITY_LAYERS: readonly RenderEntityLayer[] = [
   'overlay',
 ];
 
+/**
+ * 实际绘制容器顺序（Issue #162 审计修复）：
+ * ground → road → world（建筑/单位/资源点/世界内叠加统一按深度排序）→ fog → overlay（仅 UI，如选中光标）。
+ * 迷雾必须覆盖所有世界实体；世界内叠加（屋内工作/旗/烟/携带货物）不得画在迷雾之上。
+ */
+export type DrawLayer = 'ground' | 'road' | 'world' | 'fog' | 'overlay';
+export const DRAW_LAYER_ORDER: readonly DrawLayer[] = ['ground', 'road', 'world', 'fog', 'overlay'];
+
+/** 按深度排序并剔除视口外/迷雾未探索的实体（纯函数，便于单测）。 */
+export function orderVisibleEntities(
+  entities: readonly RenderEntity[],
+  fog: FogState,
+  bounds: VisibleBounds,
+): readonly RenderEntity[] {
+  return sortByDepth(entities).filter((entity) => {
+    const tile = entity.tile;
+    if (
+      tile.x < bounds.minX - 3 ||
+      tile.x > bounds.maxX + 3 ||
+      tile.y < bounds.minY - 3 ||
+      tile.y > bounds.maxY + 3
+    ) {
+      return false;
+    }
+    return getFogCell(fog, tile.x, tile.y) !== 'unexplored';
+  });
+}
+
+/** 将已按深度排序的实体分组到 road 容器与跨层深度排序的 world 容器。 */
+export function partitionEntitiesForDraw(entities: readonly RenderEntity[]): {
+  readonly roads: readonly RenderEntity[];
+  readonly world: readonly RenderEntity[];
+} {
+  const roads: RenderEntity[] = [];
+  const world: RenderEntity[] = [];
+  for (const entity of sortByDepth(entities)) {
+    if ((entity.layer ?? 'building') === 'road') roads.push(entity);
+    else world.push(entity);
+  }
+  return { roads, world };
+}
+
+export interface EntitySpriteCacheState {
+  readonly entitiesForSprites: readonly RenderEntity[] | null;
+  readonly lastEntitySource: 'none' | 'entities';
+}
+
+/** 精灵重建判定：fog-only 变化同样会改变可见实体集合，必须重建（Issue #162 审计修复）。 */
+export function shouldRebuildEntitySprites(
+  cache: EntitySpriteCacheState,
+  input: {
+    readonly cameraChanged: boolean;
+    readonly fogChanged: boolean;
+    readonly entities: readonly RenderEntity[];
+  },
+): boolean {
+  return (
+    input.cameraChanged ||
+    input.fogChanged ||
+    cache.entitiesForSprites !== input.entities ||
+    cache.lastEntitySource !== 'entities'
+  );
+}
+
 export interface RenderFrameInput {
   readonly camera: CameraState;
   readonly fog: FogState;
   readonly entities?: readonly RenderEntity[];
+  /** 可选地面地块资产（terrain-* 计划 ID）；缺省/未命中时回退占位地面纹理。 */
+  readonly ground?: readonly RenderEntity[];
   readonly selectedTile?: TileCoordinate | null;
 }
 
@@ -66,6 +132,7 @@ interface RenderCache {
   camera: CameraState | null;
   fog: FogState | null;
   entities: readonly RenderEntity[] | null;
+  ground: readonly RenderEntity[] | null;
   selectedTile: TileCoordinate | null | undefined;
   width: number;
   height: number;
@@ -80,7 +147,7 @@ interface RenderCache {
 
 export interface RendererState {
   readonly app: Application;
-  readonly layers: Readonly<Record<SceneLayer, Container>>;
+  readonly layers: Readonly<Record<DrawLayer, Container>>;
   readonly sceneState: SceneState;
   readonly atlas: Atlas;
   readonly spritePool: SpritePool<Sprite>;
@@ -97,6 +164,7 @@ function resetSprite(sprite: Sprite): void {
   sprite.alpha = 1;
   sprite.scale.set(1);
   sprite.position.set(0, 0);
+  sprite.zIndex = 0;
 }
 
 function clearLayer(layer: Container, pool: SpritePool<Sprite>): void {
@@ -158,9 +226,10 @@ export async function createRenderer(options: RendererOptions): Promise<Renderer
     preserveDrawingBuffer: true,
   });
   const containers = Object.fromEntries(
-    SCENE_LAYERS.map((layer) => [layer, new Container()]),
-  ) as Record<SceneLayer, Container>;
-  for (const layer of SCENE_LAYERS) {
+    DRAW_LAYER_ORDER.map((layer) => [layer, new Container()]),
+  ) as Record<DrawLayer, Container>;
+  containers.world.sortableChildren = true;
+  for (const layer of DRAW_LAYER_ORDER) {
     app.stage.addChild(containers[layer]);
   }
   let sceneState = createScene();
@@ -191,6 +260,7 @@ export async function createRenderer(options: RendererOptions): Promise<Renderer
       camera: null,
       fog: null,
       entities: null,
+      ground: null,
       selectedTile: undefined,
       width: options.width,
       height: options.height,
@@ -222,14 +292,17 @@ export function resize(state: RendererState, width: number, height: number): voi
   state.cache.boundsKey = '';
 }
 
+const EMPTY_GROUND: readonly RenderEntity[] = [];
+
 /** 按输入签名复用静态几何与 Graphics，仅脏输入重绘，避免帧循环每帧全量重建。 */
 export function renderFrame(state: RendererState, input: RenderFrameInput): RenderFrameStats {
-  const { camera, fog, entities = [], selectedTile = null } = input;
+  const { camera, fog, entities = [], ground = EMPTY_GROUND, selectedTile = null } = input;
   const cache = state.cache;
   const unchanged =
     cache.camera === camera &&
     cache.fog === fog &&
     cache.entities === entities &&
+    cache.ground === ground &&
     sameTile(cache.selectedTile, selectedTile) &&
     cache.width === state.width &&
     cache.height === state.height;
@@ -249,6 +322,7 @@ export function renderFrame(state: RendererState, input: RenderFrameInput): Rend
   cache.camera = camera;
   cache.fog = fog;
   cache.entities = entities;
+  cache.ground = ground;
   cache.selectedTile = selectedTile;
   cache.width = state.width;
   cache.height = state.height;
@@ -308,11 +382,23 @@ export function renderFrame(state: RendererState, input: RenderFrameInput): Rend
       .stroke({ color: 0xf2ce7a, width: 2 });
   }
 
-  if (cameraChanged || cache.lastSpriteSource !== 'ground') {
+  if (cameraChanged || cache.lastSpriteSource !== 'ground' || cache.ground !== ground) {
     clearLayer(state.layers.ground, state.spritePool);
+    const groundByTile = new Map<string, RenderEntity>();
+    for (const entry of ground) {
+      groundByTile.set(`${entry.tile.x},${entry.tile.y}`, entry);
+    }
+    const placeholderGround = getTexture(state.atlas, GROUND_ATLAS_ID) ?? Texture.EMPTY;
     for (const entry of orderedTiles) {
       const sprite = state.spritePool.acquire();
-      sprite.texture = getTexture(state.atlas, GROUND_ATLAS_ID) ?? Texture.EMPTY;
+      const groundEntity = groundByTile.get(`${entry.tile.x},${entry.tile.y}`);
+      const primary =
+        groundEntity?.assetId === undefined
+          ? undefined
+          : getTexture(state.atlas, groundEntity.assetId);
+      const fallback =
+        groundEntity === undefined ? undefined : getTexture(state.atlas, groundEntity.atlasId);
+      sprite.texture = primary ?? fallback ?? placeholderGround;
       sprite.visible = true;
       sprite.scale.set(camera.zoom);
       const center = tileToScreen(entry.tile.x, entry.tile.y, state.iso);
@@ -324,28 +410,12 @@ export function renderFrame(state: RendererState, input: RenderFrameInput): Rend
 
   const orderedEntities = sortByDepth(entities);
   const cullBounds = visibleBounds(camera, state.width, state.height, state.iso);
-  const visibleEntities = orderedEntities.filter((entity) => {
-    const tile = entity.tile;
-    if (
-      tile.x < cullBounds.minX - 3 ||
-      tile.x > cullBounds.maxX + 3 ||
-      tile.y < cullBounds.minY - 3 ||
-      tile.y > cullBounds.maxY + 3
-    ) {
-      return false;
-    }
-    return getFogCell(fog, tile.x, tile.y) !== 'unexplored';
-  });
-  if (
-    cameraChanged ||
-    cache.entitiesForSprites !== entities ||
-    cache.lastEntitySource !== 'entities'
-  ) {
-    for (const layer of RENDER_ENTITY_LAYERS) {
-      clearLayer(state.layers[layer], state.spritePool);
-    }
-    for (const entity of visibleEntities) {
-      const layer = entity.layer ?? 'building';
+  const visibleEntities = orderVisibleEntities(orderedEntities, fog, cullBounds);
+  if (shouldRebuildEntitySprites(cache, { cameraChanged, fogChanged, entities })) {
+    clearLayer(state.layers.road, state.spritePool);
+    clearLayer(state.layers.world, state.spritePool);
+    const { roads, world } = partitionEntitiesForDraw(visibleEntities);
+    const addEntitySprite = (entity: RenderEntity, target: Container): void => {
       const sprite = state.spritePool.acquire();
       const primary =
         entity.assetId === undefined ? undefined : getTexture(state.atlas, entity.assetId);
@@ -354,8 +424,14 @@ export function renderFrame(state: RendererState, input: RenderFrameInput): Rend
       sprite.scale.set(camera.zoom);
       const center = tileToScreen(entity.tile.x, entity.tile.y, state.iso);
       sprite.position.set(camera.x + center.x * camera.zoom, camera.y + center.y * camera.zoom);
-      state.layers[layer].addChild(sprite);
-    }
+      target.addChild(sprite);
+    };
+    for (const entity of roads) addEntitySprite(entity, state.layers.road);
+    world.forEach((entity, index) => {
+      addEntitySprite(entity, state.layers.world);
+      const sprite = state.layers.world.children[state.layers.world.children.length - 1];
+      if (sprite !== undefined) sprite.zIndex = index;
+    });
     cache.entitiesForSprites = entities;
     cache.lastEntitySource = 'entities';
   }

@@ -20,32 +20,38 @@
     },
     {
       "id": "font-noto-sans-sc",
-      "title": "Noto Sans SC 可变字体（正文中文无衬线，SIL OFL 1.1）",
+      "title": "Noto Sans SC 可变字体（正文中文无衬线 + 拉丁/数字子集，SIL OFL 1.1）",
       "kind": "font",
       "source_path": "assets/source/fonts/noto-sans-sc/noto-sans-sc-chinese-simplified-wght-normal.woff2",
-      "runtime_paths": ["assets/runtime/fonts/noto-sans-sc.woff2"],
+      "runtime_paths": [
+        "assets/runtime/fonts/noto-sans-sc.woff2",
+        "assets/runtime/fonts/noto-sans-sc-latin.woff2"
+      ],
       "author": "Google / Adobe（Noto CJK 项目；Fontsource 6.0.2 分发包）",
-      "origin": "开源字体：@fontsource-variable/noto-sans-sc@6.0.2，https://fontsource.org/fonts/noto-sans-sc（上游 Noto Sans SC，SIL OFL 1.1）",
+      "origin": "开源字体：@fontsource-variable/noto-sans-sc@6.0.2 的 chinese-simplified 与 latin 子集，https://fontsource.org/fonts/noto-sans-sc（上游 Noto Sans SC，SIL OFL 1.1）",
       "license": "OFL-1.1",
       "license_evidence": "assets/manifest/licenses/noto-sans-sc-OFL.txt",
       "acquired_at": "2026-12-31",
-      "modifications": "运行时副本仅重命名为 noto-sans-sc.woff2，未修改字体文件内容与字形",
+      "modifications": "运行时副本仅重命名为 noto-sans-sc.woff2 与 noto-sans-sc-latin.woff2，未修改字体文件内容与字形",
       "ai_assisted": false,
       "ai_log": null,
       "status": "approved"
     },
     {
       "id": "font-noto-serif-sc",
-      "title": "Noto Serif SC 可变字体（标题/数字中文衬线，SIL OFL 1.1）",
+      "title": "Noto Serif SC 可变字体（标题/数字中文衬线 + 拉丁/数字子集，SIL OFL 1.1）",
       "kind": "font",
       "source_path": "assets/source/fonts/noto-serif-sc/noto-serif-sc-chinese-simplified-wght-normal.woff2",
-      "runtime_paths": ["assets/runtime/fonts/noto-serif-sc.woff2"],
+      "runtime_paths": [
+        "assets/runtime/fonts/noto-serif-sc.woff2",
+        "assets/runtime/fonts/noto-serif-sc-latin.woff2"
+      ],
       "author": "Google / Adobe（Noto CJK 项目；Fontsource 6.0.2 分发包）",
-      "origin": "开源字体：@fontsource-variable/noto-serif-sc@6.0.2，https://fontsource.org/fonts/noto-serif-sc（上游 Noto Serif SC，SIL OFL 1.1）",
+      "origin": "开源字体：@fontsource-variable/noto-serif-sc@6.0.2 的 chinese-simplified 与 latin 子集，https://fontsource.org/fonts/noto-serif-sc（上游 Noto Serif SC，SIL OFL 1.1）",
       "license": "OFL-1.1",
       "license_evidence": "assets/manifest/licenses/noto-serif-sc-OFL.txt",
       "acquired_at": "2026-12-31",
-      "modifications": "运行时副本仅重命名为 noto-serif-sc.woff2，未修改字体文件内容与字形",
+      "modifications": "运行时副本仅重命名为 noto-serif-sc.woff2 与 noto-serif-sc-latin.woff2，未修改字体文件内容与字形",
       "ai_assisted": false,
       "ai_log": null,
       "status": "approved"

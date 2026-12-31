@@ -79,6 +79,10 @@ export function resolveCombatRound(
     updatedTarget = applyCasualtyMorale(updatedTarget, defenderCasualties);
     const routed = shouldRout(updatedTarget);
     if (routed) updatedTarget = routSquad(updatedTarget);
+    else if (aliveSquadUnits({ ...domain, units }, updatedTarget).length > 0) {
+      // 被攻击且有存活成员的小队同样进入交战中状态，供快照/渲染显示防守方状态。
+      updatedTarget = { ...updatedTarget, combatStatus: 'engaged' };
+    }
     squads = updateSquad(squads, updatedTarget);
     if (routed && context !== undefined) {
       context.events.push({

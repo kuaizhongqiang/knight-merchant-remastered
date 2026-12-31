@@ -26,13 +26,22 @@ export function applyDamageMorale(squad: SquadState, damage: number): SquadState
 }
 
 export function recoverMorale(squad: SquadState): SquadState {
-  if (squad.targetSquadId !== null || squad.morale >= MORALE_MAX) return squad;
+  if (squad.targetSquadId !== null) return squad;
   const morale = clampMorale(squad.morale + MORALE_RECOVERY_PER_TICK);
   const combatStatus =
     squad.combatStatus === 'routed' && morale >= MORALE_ROUT_THRESHOLD
       ? ('idle' as const)
-      : squad.combatStatus;
-  return { ...squad, morale, ...(combatStatus !== undefined ? { combatStatus } : {}) };
+      : squad.combatStatus === 'engaged' && morale >= MORALE_MAX
+        ? ('idle' as const)
+        : squad.combatStatus;
+  const changedMorale = morale !== squad.morale;
+  const changedStatus = combatStatus !== squad.combatStatus;
+  if (!changedMorale && !changedStatus) return squad;
+  return {
+    ...squad,
+    ...(changedMorale ? { morale } : {}),
+    ...(combatStatus !== undefined && changedStatus ? { combatStatus } : {}),
+  };
 }
 
 export function shouldRout(squad: SquadState): boolean {

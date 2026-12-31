@@ -112,10 +112,10 @@
   羊皮纸上的文字为深墨色（`--km-ink #2b241b`），不使用金光描边。
 - **图标**：原创自绘 SVG 线性/浮雕语言（见 `mockups/shared/icons.svg`），货物/建筑/单位用同一笔触与
   透视风格；石质按钮内图标采用深色刻线 + 浅色高光边，保证 3:1 非文本对比度。
-- **图标雪碧图与内容键对齐（Issue `#165`）**：`mockups/shared/icons.svg` 共 95 个 symbol，均为
+- **图标雪碧图与内容键对齐（Issue `#165` / `#163` 同步）**：`mockups/shared/icons.svg` 共 97 个 symbol，均为
   `currentColor` / `none`，不含颜色字面量；`mockups/styleguide/index.html` 展示新增货物、建筑与
   9 类停工原因图标。与 `src/content` 及 `StallReason` 的逐项映射如下（测试见
-  `tests/unit/icons.test.ts`）：
+  `tests/unit/icons.test.ts`，资源集合从地图 `resourceNodes` 的 goodId 派生）：
   - **货物 30**：wood→`icon-log`、stone→`icon-stone`、plank→`icon-plank`、wheat→`icon-wheat`、
     flour→`icon-flour`、bread→`icon-bread`、gold_ore→`icon-gold-ore`、gold→`icon-gold`、
     iron_ore→`icon-iron-ore`、iron→`icon-iron`、weapon→`icon-sword`、coal→`icon-coal`、
@@ -125,8 +125,9 @@
     handaxe→`icon-axe`、longsword→`icon-sword`、lance→`icon-lance`、pike→`icon-pike`、
     longbow→`icon-bow`、crossbow→`icon-crossbow`、horse→`icon-horse`、fish→`icon-fish`、
     grapes→`icon-grapes`。
-  - **资源 6**：wood→`icon-resource-wood`、wheat→`icon-resource-wheat`、stone→`icon-resource-stone`、
-    gold_ore→`icon-resource-gold-ore`、iron_ore→`icon-resource-iron-ore`、coal→`icon-resource-coal`。
+  - **资源 8**：wood→`icon-resource-wood`、wheat→`icon-resource-wheat`、stone→`icon-resource-stone`、
+    gold_ore→`icon-resource-gold-ore`、iron_ore→`icon-resource-iron-ore`、coal→`icon-resource-coal`、
+    grapes→`icon-resource-grapes`、fish→`icon-resource-fish`。
   - **建筑 role 28**：warehouse→`icon-storehouse`、sawmill→`icon-sawmill`、mill→`icon-mill`、
     bakery→`icon-bakery`、woodcutter_hut→`icon-woodcutter`、quarry→`icon-quarry`、
     school→`icon-school`、barracks→`icon-barracks`、canteen→`icon-inn`、mint→`icon-gold`、

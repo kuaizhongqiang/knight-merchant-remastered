@@ -226,6 +226,7 @@ export const UNITS: readonly UnitDef[] = [
     attack: 3,
     defense: 1,
     health: 14,
+    equipment: ['base:weapon'],
   },
   {
     id: 'base:axe_fighter',

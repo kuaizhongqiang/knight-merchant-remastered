@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BUILDINGS, GOODS } from '../../src/content/index.ts';
+import { versus01Map } from '../../src/content/maps/versus-01.ts';
 
 const root = process.cwd();
 const iconsSvg = readFileSync(join(root, 'mockups/shared/icons.svg'), 'utf8');
@@ -70,14 +71,10 @@ const BUILDING_ROLE_ICON: Readonly<Record<string, string>> = {
   tannery: 'icon-tannery',
 };
 
-const RESOURCE_ICON = [
-  'icon-resource-wood',
-  'icon-resource-wheat',
-  'icon-resource-stone',
-  'icon-resource-gold-ore',
-  'icon-resource-iron-ore',
-  'icon-resource-coal',
-] as const;
+const RESOURCE_GOOD_IDS = [...new Set(versus01Map.resourceNodes.map((node) => node.goodId))].sort();
+const resourceIconId = (goodId: string): string =>
+  `icon-resource-${goodId.replace(/^[^:]+:/, '').replace(/_/g, '-')}`;
+const RESOURCE_ICON = RESOURCE_GOOD_IDS.map(resourceIconId);
 
 const STALL_ICON = [
   'icon-status-no-materials',
@@ -96,21 +93,21 @@ function symbols(): readonly string[] {
 }
 
 describe('Issue #165 mockup 图标与内容键对齐', () => {
-  it('icons.svg 含 95 个唯一 symbol，全部为 48×48 currentColor 线性图标', () => {
+  it('icons.svg 含 97 个唯一 symbol，全部为 48×48 currentColor 线性图标', () => {
     const ids = symbols();
-    expect(ids).toHaveLength(95);
+    expect(ids).toHaveLength(97);
     expect(new Set(ids).size).toBe(ids.length);
     expect(iconsSvg).not.toMatch(/(?:fill|stroke|stop-color)="#[0-9a-fA-F]{3,8}"/);
     expect(iconsSvg).not.toMatch(/(?:fill|stroke)="(?:rgb|hsl)\(/);
     const blocks = iconsSvg.match(/<symbol[\s\S]*?<\/symbol>/g) ?? [];
-    expect(blocks).toHaveLength(95);
+    expect(blocks).toHaveLength(97);
     for (const block of blocks) {
       expect(block).toContain('viewBox="0 0 48 48"');
       expect(block).toContain('currentColor');
     }
   });
 
-  it('30 货物、6 资源、28 建筑 role、9 类停工原因都有对应 symbol', () => {
+  it('30 货物、8 资源（从地图 resourceNodes goodId 派生）、28 建筑 role、9 类停工原因都有对应 symbol', () => {
     const ids = new Set(symbols());
     expect(GOODS).toHaveLength(30);
     for (const good of GOODS) {
@@ -125,6 +122,17 @@ describe('Issue #165 mockup 图标与内容键对齐', () => {
       expect(ids.has(icon!), `${building.role} -> ${icon}`).toBe(true);
     }
     expect(Object.keys(BUILDING_ROLE_ICON)).toHaveLength(28);
+    expect(RESOURCE_GOOD_IDS).toEqual([
+      'base:coal',
+      'base:fish',
+      'base:gold_ore',
+      'base:grapes',
+      'base:iron_ore',
+      'base:stone',
+      'base:wheat',
+      'base:wood',
+    ]);
+    expect(RESOURCE_ICON).toHaveLength(8);
     for (const icon of [...RESOURCE_ICON, ...STALL_ICON]) {
       expect(ids.has(icon), icon).toBe(true);
     }
@@ -152,7 +160,7 @@ describe('Issue #165 mockup 图标与内容键对齐', () => {
     }
   });
 
-  it('组件样张展示新增图标与 9 类停工原因', () => {
+  it('组件样张展示新增图标、8 资源图标与 9 类停工原因', () => {
     const styleguide = readFileSync(join(root, 'mockups/styleguide/index.html'), 'utf8');
     for (const icon of [
       'icon-gold-ore',
@@ -160,9 +168,22 @@ describe('Issue #165 mockup 图标与内容键对齐', () => {
       'icon-fisherman-hut',
       'icon-butchery',
       'icon-tannery',
+      ...RESOURCE_ICON,
       ...STALL_ICON,
     ]) {
       expect(styleguide).toContain(`icons.svg#${icon}`);
     }
+  });
+  it('资源图标映射由地图资源点 goodId 派生，新增资源不会漏检', () => {
+    expect(RESOURCE_ICON).toEqual([
+      'icon-resource-coal',
+      'icon-resource-fish',
+      'icon-resource-gold-ore',
+      'icon-resource-grapes',
+      'icon-resource-iron-ore',
+      'icon-resource-stone',
+      'icon-resource-wheat',
+      'icon-resource-wood',
+    ]);
   });
 });

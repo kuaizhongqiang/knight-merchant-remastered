@@ -20,28 +20,48 @@ interface AssetEntry {
 }
 
 describe('Issue #166 字体落地', () => {
-  it('token.css 自托管 Noto Sans/Serif SC @font-face，且字体族 token 指向它们', () => {
+  it('token.css 自托管 Noto Sans/Serif SC 中文 + 拉丁 @font-face，且字体族 token 指向它们', () => {
     const css = readFileSync(join(root, 'src/styles/token.css'), 'utf8');
     expect(css).toContain('@font-face');
-    expect(css).toMatch(/font-family:\s*'Noto Sans SC'[\s\S]*?noto-sans-sc\.woff2/);
-    expect(css).toMatch(/font-family:\s*'Noto Serif SC'[\s\S]*?noto-serif-sc\.woff2/);
+    for (const family of ['Noto Sans SC', 'Noto Serif SC']) {
+      expect(css).toContain(`font-family: '${family}'`);
+    }
+    for (const file of [
+      'noto-sans-sc.woff2',
+      'noto-sans-sc-latin.woff2',
+      'noto-serif-sc.woff2',
+      'noto-serif-sc-latin.woff2',
+    ]) {
+      expect(css).toContain(`assets/runtime/fonts/${file}`);
+    }
+    expect(css).toMatch(/noto-sans-sc-latin\.woff2[\s\S]*?unicode-range:\s*U\+20-7E/);
+    expect(css).toMatch(/noto-serif-sc-latin\.woff2[\s\S]*?unicode-range:\s*U\+20-7E/);
     expect(css).toContain("'Noto Sans SC'");
     expect(css).toContain("'Noto Serif SC'");
     expect(css).not.toMatch(/@font-face[\s\S]*?(?:src|url)\([^)]*https?:\/\//);
     expect(css).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/);
   });
 
-  it('字体文件真实存在且为 WOFF2 二进制', () => {
+  it('字体文件真实存在且为 WOFF2 二进制（含拉丁/数字子集）', () => {
     for (const path of [
       'assets/runtime/fonts/noto-sans-sc.woff2',
+      'assets/runtime/fonts/noto-sans-sc-latin.woff2',
       'assets/runtime/fonts/noto-serif-sc.woff2',
+      'assets/runtime/fonts/noto-serif-sc-latin.woff2',
       'assets/source/fonts/noto-sans-sc/noto-sans-sc-chinese-simplified-wght-normal.woff2',
+      'assets/source/fonts/noto-sans-sc/noto-sans-sc-latin-wght-normal.woff2',
       'assets/source/fonts/noto-serif-sc/noto-serif-sc-chinese-simplified-wght-normal.woff2',
+      'assets/source/fonts/noto-serif-sc/noto-serif-sc-latin-wght-normal.woff2',
     ]) {
       expect(existsSync(join(root, path)), path).toBe(true);
       const header = readFileSync(join(root, path)).subarray(0, 4).toString('ascii');
       expect(header, path).toBe('wOF2');
     }
+  });
+
+  it('中文文案不使用自托管字体未覆盖的箭头字符 U+2192', () => {
+    const i18n = readFileSync(join(root, 'src/content/i18n/zh-CN.ts'), 'utf8');
+    expect(i18n).not.toContain('\u2192');
   });
 
   it('字体不进入 PixiJS 纹理图集清单', () => {
@@ -70,8 +90,11 @@ describe('Issue #166 字体落地', () => {
         /^assets\/manifest\/licenses\/noto-(sans|serif)-sc-OFL\.txt$/,
       );
       expect(existsSync(join(root, font.source_path))).toBe(true);
-      expect(font.runtime_paths).toHaveLength(1);
-      expect(existsSync(join(root, font.runtime_paths[0]!))).toBe(true);
+      expect(font.runtime_paths).toHaveLength(2);
+      for (const runtimePath of font.runtime_paths) {
+        expect(existsSync(join(root, runtimePath)), runtimePath).toBe(true);
+      }
+      expect(font.runtime_paths.some((path) => path.endsWith('-latin.woff2'))).toBe(true);
       const licenseText = readFileSync(join(root, font.license_evidence), 'utf8');
       expect(licenseText).toContain('SIL Open Font License');
     }

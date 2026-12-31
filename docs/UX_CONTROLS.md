@@ -35,7 +35,7 @@
 
 ### 3.1 建筑状态与 9 类停工原因（Issue `#164`）
 
-首版建筑视觉态为 6 个基础贴图态：地基 `foundation`、待料 `waiting_materials`、施工中 `constructing_wood` / `constructing_stone`、完工 `complete`、停工 `stalled`（`complete + stallReason` 叠加原因图标）；类建筑运转时另有屋内工作/旗/烟叠加。受损/废弃 `damaged` 与火灾叠加 `haFire` 不在首版范围，核心无对应状态与触发规则，资产计划不计帧。停工原因必须同时用图标形状 + 颜色 + 文字表达，覆盖以下 9 类（与 `src/core/domain.ts` 的 `StallReason` 及 `mockups/shared/icons.svg` 一一对应）：
+首版建筑视觉态为 6 个基础贴图态：地基 `foundation`、待料 `waiting_materials`、施工中 `constructing_wood` / `constructing_stone`、完工 `complete`、停工 `stalled`（`complete + stallReason` 叠加原因图标）；每类建筑运转时另有屋内工作/旗/烟叠加。受损/废弃 `damaged` 与火灾叠加 `haFire` 不在首版范围，核心无对应状态与触发规则，资产计划不计帧。停工原因必须同时用图标形状 + 颜色 + 文字表达，覆盖以下 9 类（与 `src/core/domain.ts` 的 `StallReason` 及 `mockups/shared/icons.svg` 一一对应）：
 
 | StallReason | 展示含义 | 触发场景 | 图标符号 |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@
 | `no_road` | 断路 | 施工/生产入口未连通道路 | `icon-status-no-road` |
 | `no_worker` | 缺工 | 施工/生产无可用工人 | `icon-status-no-worker` |
 | `workers_eating` | 缺工（用餐） | 建筑工/岗位工人用餐离岗 | `icon-status-workers-eating` |
-| `warehouse_full` | 满仓 | 生产成品入仓失败/取消返还失败（施工侧不作为停工原因） | `icon-status-warehouse-full` |
+| `warehouse_full` | 满仓 | 生产成品入仓/搬运入仓失败（取消返还满仓为独立原因 `refund_warehouse_full`，不属 9 类 `StallReason`） | `icon-status-warehouse-full` |
 | `no_input` | 缺生产原料 | 生产建筑缺少输入原料 | `icon-status-no-input` |
 | `no_food` | 缺食物/缺粮 | 仅食堂供应不足 | `icon-status-no-food` |
 | `no_equipment` | 缺装备 | 兵营训练缺少装备 | `icon-status-no-equipment` |

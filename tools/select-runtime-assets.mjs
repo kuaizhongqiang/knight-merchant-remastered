@@ -71,16 +71,18 @@ export function selectRuntimeAssetsFile(root = process.cwd(), options = {}) {
   return selectRuntimeAssets(readFileSync(manifestPath, 'utf8'), options);
 }
 
-/** 生成给打包器消费的虚拟模块代码。 */
+/** 生成给打包器消费的虚拟模块代码。字体由 CSS @font-face 加载，不进入纹理清单（Issue #166）。 */
 export function renderRuntimeAssetsModule(selection) {
   const excluded = selection.mode === 'production' ? [] : selection.excluded;
-  return `export const runtimeAssets = ${JSON.stringify(selection.entries, null, 2)};\nexport const excludedRuntimeAssets = ${JSON.stringify(excluded, null, 2)};\n`;
+  const runtimeEntries = selection.entries.filter((entry) => entry.kind !== 'font');
+  return `export const runtimeAssets = ${JSON.stringify(runtimeEntries, null, 2)};\nexport const excludedRuntimeAssets = ${JSON.stringify(excluded, null, 2)};\n`;
 }
 
-/** 将生产模式选中的资产文件按原相对路径发射到构建产物目录。 */
+/** 将生产模式选中的非字体运行时资产按原相对路径发射到产物目录；字体由 CSS 引用并统一哈希输出。 */
 export function emitSelectedAssets(selection, assetRoot, emitFile) {
   const emitted = new Set();
   for (const entry of selection.entries) {
+    if (entry.kind === 'font') continue;
     for (const path of entry.paths) {
       if (emitted.has(path)) continue;
       const fullPath = resolve(assetRoot, path);
@@ -141,6 +143,17 @@ export function runtimeAssetsPlugin(options = {}) {
       for (const fileName of Object.keys(bundle)) {
         if (excludedBasenames.has(basename(fileName))) {
           throw new Error(`生产产物包含非 approved 资产：${fileName}`);
+        }
+      }
+      const fontPaths = new Set(
+        selection.entries
+          .filter((entry) => entry.kind === 'font')
+          .flatMap((entry) => entry.paths)
+          .map((path) => basename(path)),
+      );
+      for (const fileName of Object.keys(bundle)) {
+        if (fontPaths.has(basename(fileName))) {
+          throw new Error(`生产产物重复打包字体（应由 CSS @font-face 统一引用）：${fileName}`);
         }
       }
       emitSelectedAssets(selection, root, (asset) => this.emitFile(asset));

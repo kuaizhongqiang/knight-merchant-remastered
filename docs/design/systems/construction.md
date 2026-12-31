@@ -1,6 +1,6 @@
 # 系统规格：建造、解锁与施工
 
-> 状态：草案骨架（数值待查证/待验证）· 版本：v0.5 · 更新：2026-12-28
+> 状态：草案骨架（数值待查证/待验证）· 版本：v0.8 · 更新：2026-12-31
 > 关联：Issue `#19`、Issue `#22`、Issue `#49`、Issue `#51` · 阶段/层：首版开发 S2 · 体验支柱：道路即物流、生产链有清晰因果 · 关联 ADR：[ADR-0006（Accepted）](../../adr/0006-cheat-command-mode.md)、[ADR-0008（Accepted）](../../adr/0008-hand-faction-contract.md)
 > 资料对照：[覆盖矩阵](../../reference/kam-remake/coverage.md)（第 2 项）· 资料条目：`KMR-XXX-001`（待建）
 > 含四份设计注记之一「施工/生产任务状态机」。

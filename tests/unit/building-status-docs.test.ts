@@ -73,12 +73,18 @@ describe('Issue #164 建筑状态与停工原因口径', () => {
     expect(reasons).toEqual(STALL_REASONS.map(([reason]) => reason));
   });
 
-  it('资产计划 F-10/F-18 已决策、damaged/haFire 后续范围不计帧且保留 6 态/6556 帧', () => {
+  it('资产计划 F-10/F-18 已决策、damaged/haFire 后续范围不计帧且保留 6 态/6724 帧', () => {
     const plan = JSON.parse(readFileSync(join(root, 'docs/plan/asset-plan.json'), 'utf8')) as {
       assets: unknown[];
       findings: { id: string; status: string }[];
-      releaseScope: { decisions: { id: string; decision: string }[] };
-      originalBaseline: { lockDecisions: { items: string[] } };
+      releaseScope: { status: string; decisions: { id: string; decision: string }[] };
+      originalBaseline: {
+        lockDecisions: {
+          status: string;
+          locked: { topic: string; decision: string }[];
+          items: string[];
+        };
+      };
       dimensions: { buildingStates: { id: string; firstRelease: boolean }[] };
       buildingWorkModel: {
         assetId: string;
@@ -94,10 +100,14 @@ describe('Issue #164 建筑状态与停工原因口径', () => {
       '后续范围',
     );
     expect(
-      plan.originalBaseline.lockDecisions.items.some(
-        (item) => item.includes('#164') && item.includes('后续范围'),
+      plan.originalBaseline.lockDecisions.locked.some(
+        (entry) => entry.topic.includes('#164') && entry.decision.includes('后续范围'),
       ),
     ).toBe(true);
+    expect(plan.originalBaseline.lockDecisions.items.some((item) => item.startsWith('#164'))).toBe(
+      false,
+    );
+    expect(plan.releaseScope.status).not.toContain('待 #164');
     expect(plan.dimensions.buildingStates.map((s) => [s.id, s.firstRelease])).toEqual([
       ['foundation', true],
       ['waiting_materials', true],
@@ -106,7 +116,7 @@ describe('Issue #164 建筑状态与停工原因口径', () => {
       ['stalled', true],
       ['damaged', false],
     ]);
-    expect(plan.assets).toHaveLength(232);
+    expect(plan.assets).toHaveLength(236);
     expect(plan.buildingWorkModel).toHaveLength(28);
     for (const model of plan.buildingWorkModel) {
       expect(model.frames.base).toBe(6);
@@ -114,7 +124,7 @@ describe('Issue #164 建筑状态与停工原因口径', () => {
     }
     expect(plan.buildingWorkModel.reduce((sum, model) => sum + model.frames.base, 0)).toBe(168);
     const inventory = readFileSync(join(root, 'docs/plan/assets-inventory.md'), 'utf8');
-    expect(inventory).toContain('232');
-    expect(inventory).toContain('6556');
+    expect(inventory).toContain('236');
+    expect(inventory).toContain('6724');
   });
 });

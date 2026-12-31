@@ -160,24 +160,49 @@ function buildWorldView(domain: DomainState, tick: number): SnapshotWorld {
         squad.unitIds.some((unitId) => visibleEnemyUnitIds.has(unitId)),
     )
     .sort((left, right) => left.id - right.id);
-  const squads: SnapshotSquad[] = sortedSquads.map((squad) => ({
-    id: squad.id,
-    handId: squad.handId,
-    x: squad.x,
-    y: squad.y,
-    formation: squad.formation,
-    morale: squad.morale,
-    targetSquadId: squad.targetSquadId,
-    combatStatus: squad.combatStatus ?? 'idle',
-    unitCount: squad.unitIds.filter((unitId) => {
-      const unit = domain.units.find((candidate) => candidate.id === unitId);
-      return unit !== undefined && unit.status !== 'dead';
-    }).length,
-  }));
+  const includedSquadIds = new Set(sortedSquads.map((squad) => squad.id));
+  const squads: SnapshotSquad[] = sortedSquads.map((squad) => {
+    const isLocal = squad.handId === LOCAL_PLAYER_HAND_ID;
+    // 敌方小队按可见成员收敛重心与人数，不泄露未可见成员的位置/数量（Issue #162 审计）。
+    const memberIds = isLocal
+      ? squad.unitIds
+      : squad.unitIds.filter((unitId) => visibleEnemyUnitIds.has(unitId));
+    const aliveMembers = domain.units.filter(
+      (unit) => memberIds.includes(unit.id) && unit.status !== 'dead',
+    );
+    const anchorX = isLocal
+      ? squad.x
+      : aliveMembers.length > 0
+        ? Math.floor(aliveMembers.reduce((sum, unit) => sum + unit.x, 0) / aliveMembers.length)
+        : squad.x;
+    const anchorY = isLocal
+      ? squad.y
+      : aliveMembers.length > 0
+        ? Math.floor(aliveMembers.reduce((sum, unit) => sum + unit.y, 0) / aliveMembers.length)
+        : squad.y;
+    return {
+      id: squad.id,
+      handId: squad.handId,
+      x: anchorX,
+      y: anchorY,
+      formation: squad.formation,
+      morale: squad.morale,
+      targetSquadId:
+        squad.targetSquadId !== null && includedSquadIds.has(squad.targetSquadId)
+          ? squad.targetSquadId
+          : null,
+      combatStatus: squad.combatStatus ?? 'idle',
+      unitCount: aliveMembers.length,
+    };
+  });
   const squadByUnit = new Map<number, SnapshotSquad>();
   for (const squad of squads) {
     const source = sortedSquads.find((candidate) => candidate.id === squad.id);
-    for (const unitId of source?.unitIds ?? []) {
+    const visibleMembers =
+      squad.handId === LOCAL_PLAYER_HAND_ID
+        ? (source?.unitIds ?? [])
+        : (source?.unitIds ?? []).filter((unitId) => visibleEnemyUnitIds.has(unitId));
+    for (const unitId of visibleMembers) {
       if (!squadByUnit.has(unitId)) squadByUnit.set(unitId, squad);
     }
   }
