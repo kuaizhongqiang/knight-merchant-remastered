@@ -54,3 +54,53 @@ describe('应用组合根', () => {
     app.dispose();
   });
 });
+describe('第二轮复审修复（N1/N2/N5）', () => {
+  it('暂停时下命令给出排队反馈，取消选择不写 NOOP', () => {
+    const app = createBootstrap({ storage: createMemoryStorageAdapter() });
+    app.setSpeed(0);
+    app.cancelSelection();
+    expect(app.snapshot().pendingCommands).toBe(0);
+    app.toggleCheatMode(true);
+    app.applyCheatStock('base:wood', 33);
+    expect(app.snapshot().pendingCommands).toBe(2);
+    app.advance(50);
+    expect(app.snapshot().pendingCommands).toBe(2);
+    app.setSpeed(1);
+    app.advance(50);
+    expect(app.snapshot().pendingCommands).toBe(0);
+    expect(app.snapshot().stock.find((entry) => entry.goodId === 'base:wood')?.quantity).toBe(33);
+    app.dispose();
+  });
+
+  it('读档后仍以内容注册表校验货物：未知货物被拒且与不中断运行哈希一致', () => {
+    const storage = createMemoryStorageAdapter();
+    const app = createBootstrap({ storage });
+    const badGood = {
+      commandId: 99,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'CHEAT_SET_STOCK' as const,
+      payload: {
+        targetHandId: LOCAL_PLAYER_HAND_ID,
+        goodId: 'base:no_such_good' as const,
+        quantity: 5,
+      },
+    };
+    app.setSpeed(0);
+    app.toggleCheatMode(true);
+    app.submit(badGood);
+    app.setSpeed(1);
+    for (let tick = 0; tick < 3; tick += 1) app.advance(50);
+    expect(app.snapshot().alerts).toHaveLength(1);
+    expect(app.snapshot().stock.some((entry) => entry.goodId === 'base:no_such_good')).toBe(false);
+    const hashBefore = app.snapshot().stateHash;
+    app.save();
+    app.load();
+    expect(app.saveStatus()).toBe('ui.hud.save_status_loaded');
+    expect(app.snapshot().stateHash).toBe(hashBefore);
+    app.submit(badGood);
+    for (let tick = 0; tick < 3; tick += 1) app.advance(50);
+    expect(app.snapshot().stock.some((entry) => entry.goodId === 'base:no_such_good')).toBe(false);
+    expect(app.snapshot().alerts.length).toBeGreaterThanOrEqual(1);
+    app.dispose();
+  });
+});

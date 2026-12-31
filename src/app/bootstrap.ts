@@ -131,11 +131,7 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
     contentPack: () => contentPack,
     submit,
     cancelSelection() {
-      submit({
-        commandId: simulation.commandQueue.nextCommandId,
-        handId: LOCAL_PLAYER_HAND_ID,
-        type: 'NOOP',
-      });
+      // Selection is presentation-only (N5); cancel never writes NOOP into the authoritative queue.
     },
     setSpeed(speed) {
       clock = setClockSpeed(clock, speed);
@@ -186,7 +182,12 @@ export function createBootstrap(options: BootstrapOptions = {}): AppController {
       }
       try {
         // Build the next snapshot before replacing the active simulation so corrupt saves never break the loop.
-        const restored = restoreSimulation(result.save, slotRegistry);
+        const restored = restoreSimulation(result.save, {
+          ...(slotRegistry !== undefined ? { slotRegistry } : {}),
+          knownGoods,
+          mapId: map.mapId,
+          contentVersion: contentPack.contentVersion,
+        });
         const nextSnapshot = buildSnapshot(restored);
         simulation = restored;
         clock = setClockSpeed(clock, result.save.settings.speed);

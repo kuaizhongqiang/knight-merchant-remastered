@@ -29,6 +29,8 @@ export interface WorldSnapshot {
   readonly cheatModeEnabled: boolean;
   readonly stateHash: string;
   readonly enabledSlots: readonly string[];
+  /** 已入队但尚未在 tick 边界执行的命令数（暂停时给出反馈）。 */
+  readonly pendingCommands: number;
   readonly stock: readonly StockView[];
   readonly alerts: readonly HudAlert[];
   readonly events: readonly DomainEvent[];

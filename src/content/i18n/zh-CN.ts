@@ -32,6 +32,7 @@ export const zhCN = {
       save_status_missing: '没有可读存档',
       save_status_invalid: '存档校验失败',
       briefing_label: '任务简报',
+      pending_commands: '命令已排队，恢复运行后生效',
     },
     cheat: {
       panel_title: '官方修改器',
@@ -59,6 +60,7 @@ export const zhCN = {
       severity_warning: '警告',
       severity_error: '错误',
       empty: '当前没有告警',
+      dismiss: '关闭告警',
     },
   },
   alert: {

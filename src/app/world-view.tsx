@@ -6,17 +6,19 @@ import {
   BUILDING_ATLAS_ID,
   createAtlasManifest,
   createCamera,
+  createMapFog,
   createRenderer,
   DEFAULT_ISO,
+  isTileWithinMap,
   loadAtlas,
   pan,
   pickTile,
   renderFrame,
   resetZoom,
   resize,
+  resizeCamera,
   zoomAt,
   type CameraState,
-  type FogState,
   type RenderEntity,
   type RendererState,
   type RenderFrameStats,
@@ -32,20 +34,7 @@ export interface WorldViewProps {
   readonly onCancel?: () => void;
 }
 
-/** Derive visibility from starting buildings instead of a hardcoded fog center. */
-export function createMapFog(map: MapDef): FogState {
-  const cells: FogState['cells'][number][] = [];
-  for (let y = 0; y < map.height; y += 1) {
-    for (let x = 0; x < map.width; x += 1) {
-      const nearest = map.startingBuildings.reduce((min, building) => {
-        const distance = Math.abs(x - building.x) + Math.abs(y - building.y);
-        return Math.min(min, distance);
-      }, Number.POSITIVE_INFINITY);
-      cells.push(nearest <= 2 ? 'visible' : nearest <= 3 ? 'explored' : 'unexplored');
-    }
-  }
-  return { width: map.width, height: map.height, cells };
-}
+export { createMapFog };
 
 /** Generate render entities from map data instead of a hardcoded warehouse tile. */
 export function createMapEntities(map: MapDef): readonly RenderEntity[] {
@@ -62,6 +51,8 @@ export function createMapEntities(map: MapDef): readonly RenderEntity[] {
     })),
   ];
 }
+
+export { isTileWithinMap };
 
 function centeredCamera(width: number, height: number, map: MapDef): CameraState {
   const centerDepth = ((map.width - 1 + map.height - 1) * DEFAULT_ISO.halfHeight) / 2;
@@ -176,12 +167,18 @@ export function WorldView({ translate, map, onCancel }: WorldViewProps) {
       const rect = canvas.getBoundingClientRect();
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
+      const previousWidth = state.width;
+      const previousHeight = state.height;
       resize(state, width, height);
-      cameraRef.current = {
-        ...cameraRef.current,
-        x: width / 2,
-        y: height / 2 - ((map.width - 1 + map.height - 1) * DEFAULT_ISO.halfHeight) / 2,
-      };
+      if (previousWidth !== width || previousHeight !== height) {
+        cameraRef.current = resizeCamera(
+          cameraRef.current,
+          previousWidth,
+          previousHeight,
+          width,
+          height,
+        );
+      }
       dirtyRef.current = true;
     });
     observer.observe(canvas);
@@ -269,7 +266,9 @@ export function WorldView({ translate, map, onCancel }: WorldViewProps) {
           if (resolveMouseAction(event.button) !== 'select') return;
           const point = localPoint(event.clientX, event.clientY);
           const tile: TileCoordinate = pickTile(point.x, point.y, cameraRef.current);
-          selectedRef.current = `${tile.x},${tile.y}`;
+          selectedRef.current = isTileWithinMap(tile, map.width, map.height)
+            ? `${tile.x},${tile.y}`
+            : '';
           dirtyRef.current = true;
         }}
       />

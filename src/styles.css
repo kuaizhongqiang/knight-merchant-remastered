@@ -181,11 +181,19 @@ h1 {
   font-size: 0.9rem;
 }
 
+.hud__pending {
+  margin: 6px 0 0;
+  color: var(--km-hud-gold);
+  font-size: 0.84rem;
+}
+
 .hud__alert-list {
   display: grid;
   gap: 6px;
+  max-height: 44px;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
 }
 
@@ -239,11 +247,38 @@ h1 {
   font-size: 0.75rem;
 }
 
+.hud__alert-dismiss {
+  padding: 2px 6px;
+  border: 1px solid var(--km-hud-border-20);
+  border-radius: 4px;
+  color: var(--km-hud-cream-muted);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.2;
+}
+
 .hud__cheat {
   display: grid;
-  gap: 10px;
-  padding-top: 12px;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 6px 14px;
+  padding-top: 8px;
   border-top: 1px solid var(--km-hud-border-20);
+}
+
+.hud__cheat > .hud__row {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 720px) {
+  .hud__cheat {
+    grid-template-columns: 1fr;
+  }
+
+  .hud__cheat > .hud__row {
+    flex-wrap: wrap;
+  }
 }
 
 .hud__cheat h2 {

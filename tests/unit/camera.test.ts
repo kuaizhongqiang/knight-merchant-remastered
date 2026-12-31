@@ -5,6 +5,7 @@ import {
   MIN_ZOOM,
   pan,
   resetZoom,
+  resizeCamera,
   visibleBounds,
   zoomAt,
 } from '../../src/render/camera.ts';
@@ -37,6 +38,12 @@ describe('相机', () => {
     };
     expect(after.x).toBeCloseTo(before.x, 8);
     expect(after.y).toBeCloseTo(before.y, 8);
+  });
+
+  it('视口尺寸变化保留平移与缩放（N5）', () => {
+    const camera = { ...pan(createCamera(), 60, -30), zoom: 1.5 };
+    const resized = resizeCamera(camera, 880, 495, 960, 540);
+    expect(resized).toEqual({ x: 100, y: -7.5, zoom: 1.5 });
   });
 
   it('可见边界随视口与缩放变化', () => {

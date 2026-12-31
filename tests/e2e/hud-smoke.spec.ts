@@ -42,3 +42,24 @@ test('HUD 更新、告警可读与拒绝事件可见', async ({ page }) => {
 
   await expect(capture.errors).toEqual([]);
 });
+test('暂停命令有反馈，多条告警可关闭且不撑破 1080p 首屏', async ({ page }) => {
+  const capture = await gotoApp(page);
+  await page.getByTestId('speed-0').click();
+  await page.keyboard.press('F10');
+  await page.getByTestId('cheat-apply').click();
+  await expect(page.getByTestId('hud-pending')).toContainText('命令已排队');
+  await expect(page.getByTestId('hud-alerts')).toContainText('当前没有告警');
+
+  await page.getByTestId('speed-4').click();
+  for (let index = 0; index < 10; index += 1) {
+    await page.getByTestId('cheat-apply').click();
+    await page.waitForTimeout(80);
+  }
+  await expect.poll(async () => page.getByTestId('hud-alert').count()).toBe(8);
+  const scrollHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(scrollHeight).toBeLessThanOrEqual(1080);
+
+  await page.getByTestId('hud-alert-dismiss').first().click();
+  await expect(page.getByTestId('hud-alert')).toHaveCount(7);
+  await expect(capture.errors).toEqual([]);
+});

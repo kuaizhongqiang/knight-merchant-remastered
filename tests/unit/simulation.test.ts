@@ -9,6 +9,9 @@ import {
   type WorldState,
 } from '../../src/core/index.ts';
 import { buildSnapshot } from '../../src/core/snapshot.ts';
+import { deserialize, restoreSimulation, serialize } from '../../src/core/save.ts';
+import { HASH_INTERVAL_TICKS } from '../../src/core/simulation.ts';
+import { hashWorld } from '../../src/core/state-hash.ts';
 
 describe('tick 编排与只读快照', () => {
   it('按固定槽位顺序执行，未注册槽位跳过', () => {
@@ -98,7 +101,6 @@ describe('tick 编排与只读快照', () => {
     expect(stepped.audit.map((event) => event.type)).toEqual([
       'cheat_mode_changed',
       'cheat_command_executed',
-      'tick_completed',
     ]);
   });
 
@@ -128,7 +130,7 @@ describe('tick 编排与只读快照', () => {
     ]);
   });
 
-  it('审计流独立于 HUD 事件缓冲，tick 完成事件不挤掉审计记录', () => {
+  it('审计流独立于 HUD 事件缓冲，长跑不挤掉审计记录', () => {
     let simulation = createSimulation({ seed: 4 });
     simulation = simulation.submit({
       commandId: 1,
@@ -139,8 +141,10 @@ describe('tick 编排与只读快照', () => {
     simulation = simulation.step();
     for (let tick = 0; tick < 300; tick += 1) simulation = simulation.step();
     expect(simulation.audit.filter((event) => event.type === 'cheat_mode_changed')).toHaveLength(1);
-    expect(simulation.audit.filter((event) => event.type === 'tick_completed')).toHaveLength(301);
+    expect(simulation.audit.some((event) => event.type === 'tick_completed')).toBe(false);
     expect(simulation.events.some((event) => event.type === 'tick_completed')).toBe(false);
+    const restored = restoreSimulation(deserialize(JSON.stringify(serialize(simulation))));
+    expect(restored.audit.filter((event) => event.type === 'cheat_mode_changed')).toHaveLength(1);
   });
 
   it('拒绝告警独立于 tick 事件缓冲，不随倍速或暂停过期', () => {
@@ -155,7 +159,7 @@ describe('tick 编排与只读快照', () => {
     expect(buildSnapshot(simulation).alerts).toHaveLength(1);
     for (let tick = 0; tick < 300; tick += 1) simulation = simulation.step();
     expect(buildSnapshot(simulation).alerts).toHaveLength(1);
-    expect(simulation.audit.filter((event) => event.type === 'tick_completed')).toHaveLength(301);
+    expect(simulation.audit.some((event) => event.type === 'tick_completed')).toBe(false);
   });
 
   it('确定性 PRNG 状态随 tick 推进', () => {
@@ -168,5 +172,35 @@ describe('tick 编排与只读快照', () => {
     expect(first.stateHash).toBe(second.stateHash);
     expect(first.world.nextEntityId).toBe(second.world.nextEntityId);
     expect(first.world.rngState.draws).toBe(2);
+  });
+});
+describe('N2/N4 审计与状态哈希', () => {
+  it('超过 1024 tick 后早期作弊告警仍在审计流与存档中', () => {
+    let simulation = createSimulation({ seed: 21 }).submit({
+      commandId: 1,
+      handId: LOCAL_PLAYER_HAND_ID,
+      type: 'SYSTEM_SET_CHEAT_MODE',
+      payload: { enabled: true },
+    });
+    simulation = simulation.step();
+    for (let tick = 0; tick < 1200; tick += 1) simulation = simulation.step();
+    expect(simulation.world.tick).toBe(1201);
+    expect(simulation.audit.filter((event) => event.type === 'cheat_mode_changed')).toHaveLength(1);
+    expect(simulation.audit.some((event) => event.type === 'tick_completed')).toBe(false);
+    const restored = restoreSimulation(deserialize(JSON.stringify(serialize(simulation))));
+    expect(restored.audit.filter((event) => event.type === 'cheat_mode_changed')).toHaveLength(1);
+    expect(restored.stateHash).toBe(simulation.stateHash);
+  });
+
+  it('状态哈希每 HASH_INTERVAL_TICKS 个 tick 全量重算且边界结果等于 hashWorld', () => {
+    let simulation = createSimulation({ seed: 33 });
+    for (let tick = 1; tick <= HASH_INTERVAL_TICKS * 2 + 1; tick += 1) {
+      simulation = simulation.step();
+      if (tick % HASH_INTERVAL_TICKS === 0) {
+        expect(simulation.stateHash, `tick ${tick}`).toBe(hashWorld(simulation.world));
+      } else if (tick === 1) {
+        expect(simulation.stateHash).toBe(hashWorld(createSimulation({ seed: 33 }).world));
+      }
+    }
   });
 });

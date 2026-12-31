@@ -1,5 +1,7 @@
 /** Q-06=B 战争迷雾渲染只读输入：只消费核心权威可见性状态，占位阶段仅冒烟。 */
 
+import { LOCAL_PLAYER_HAND_ID, type HandId } from '../contracts/world.ts';
+
 export type FogVisibility = 'visible' | 'explored' | 'unexplored';
 
 export interface FogState {
@@ -36,4 +38,33 @@ export function createSmokeFog(width: number, height: number): FogState {
     }
   }
   return { width, height, cells };
+}
+export interface FogBuilding {
+  readonly handId: HandId;
+  readonly x: number;
+  readonly y: number;
+}
+
+export interface FogMapSource {
+  readonly width: number;
+  readonly height: number;
+  readonly startingBuildings: readonly FogBuilding[];
+}
+
+/** Derive visibility from the local player's starting buildings only (N5). */
+export function createMapFog(map: FogMapSource): FogState {
+  const playerBuildings = map.startingBuildings.filter(
+    (building) => building.handId === LOCAL_PLAYER_HAND_ID,
+  );
+  const cells: FogVisibility[] = [];
+  for (let y = 0; y < map.height; y += 1) {
+    for (let x = 0; x < map.width; x += 1) {
+      const nearest = playerBuildings.reduce((min, building) => {
+        const distance = Math.abs(x - building.x) + Math.abs(y - building.y);
+        return Math.min(min, distance);
+      }, Number.POSITIVE_INFINITY);
+      cells.push(nearest <= 2 ? 'visible' : nearest <= 3 ? 'explored' : 'unexplored');
+    }
+  }
+  return { width: map.width, height: map.height, cells };
 }
