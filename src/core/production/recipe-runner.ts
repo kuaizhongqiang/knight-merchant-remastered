@@ -5,10 +5,12 @@ import type { GameData, RecipeInfo } from '../data.ts';
 import type { BuildingState, StockItem } from '../domain.ts';
 
 export function getRecipeForBuilding(
-  building: Pick<BuildingState, 'buildingId'>,
+  building: BuildingState,
   data: GameData,
 ): RecipeInfo | undefined {
-  return data.recipes.find((recipe) => recipe.buildingId === building.buildingId);
+  const recipes = data.recipes.filter((recipe) => recipe.buildingId === building.buildingId);
+  if (recipes.length === 0) return undefined;
+  return recipes.find((recipe) => hasRecipeInputs(building, recipe)) ?? recipes[0];
 }
 
 export function stockQuantity(items: readonly StockItem[], goodId: ContentId): number {

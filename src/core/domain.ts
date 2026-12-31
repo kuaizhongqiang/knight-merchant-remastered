@@ -132,6 +132,21 @@ export interface UnitState {
   readonly pathIndex: number;
   readonly waitTicks: number;
   readonly equipmentId: ContentId | null;
+  /** 可选战斗生命值；缺省由兵种内容决定。 */
+  readonly health?: number;
+  /** 进食失败后的冷却 tick，避免无食物时无限占位（Q-25=A）。 */
+  readonly eatCooldown?: number;
+  /** 迎面侧身延迟未结束前不再叠加惩罚，直到单位实际移动或路径结束。 */
+  readonly sidestepPending?: boolean;
+}
+
+export interface TrainingQueueEntry {
+  readonly id: number;
+  readonly handId: HandId;
+  readonly buildingId: number;
+  readonly unitId: ContentId;
+  readonly equipmentIds: readonly ContentId[];
+  readonly remainingTicks: number;
 }
 
 export interface RecruitQueueEntry {
@@ -160,6 +175,7 @@ export interface DomainState {
   readonly units: readonly UnitState[];
   readonly reservations: readonly Reservation[];
   readonly recruitQueue: readonly RecruitQueueEntry[];
+  readonly trainingQueue: readonly TrainingQueueEntry[];
   readonly squads: readonly SquadState[];
 }
 
@@ -181,6 +197,7 @@ export function createEmptyDomainState(): DomainState {
     units: [],
     reservations: [],
     recruitQueue: [],
+    trainingQueue: [],
     squads: [],
   };
 }
@@ -219,6 +236,10 @@ export function cloneDomainState(domain: DomainState): DomainState {
     })),
     reservations: domain.reservations.map((reservation) => ({ ...reservation })),
     recruitQueue: domain.recruitQueue.map((entry) => ({ ...entry })),
+    trainingQueue: domain.trainingQueue.map((entry) => ({
+      ...entry,
+      equipmentIds: [...entry.equipmentIds],
+    })),
     squads: domain.squads.map((squad) => ({ ...squad, unitIds: [...squad.unitIds] })),
   };
 }

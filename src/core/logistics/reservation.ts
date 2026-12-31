@@ -160,16 +160,26 @@ export function checkReservationInvariants(world: WorldState): readonly string[]
   }
   const handIds = [...new Set(domain.reservations.map((reservation) => reservation.handId))];
   const goods = [...new Set(domain.reservations.map((reservation) => reservation.goodId))];
+  const carried = (handId: HandId, goodId: ContentId): number =>
+    domain.units
+      .filter((unit) => unit.handId === handId && unit.carriedGood === goodId)
+      .reduce((sum, unit) => sum + unit.carriedQuantity, 0);
   for (const handId of handIds) {
     for (const goodId of goods) {
       const stock = getStockQuantity(world, handId, goodId);
       const reserved = reservedQuantity(world, handId, goodId);
-      if (reserved > stock) failures.push(`预留超过库存：${handId} ${goodId} ${reserved}>${stock}`);
+      const inTransit = carried(handId, goodId);
+      if (reserved > stock + inTransit) {
+        failures.push(`预留超过库存：${handId} ${goodId} ${reserved}>${stock}+${inTransit}`);
+      }
     }
     const reservedTotal = activeReservations(world)
       .filter((reservation) => reservation.handId === handId)
       .reduce((sum, reservation) => sum + reservation.quantity, 0);
-    if (reservedTotal > totalStock(world, handId)) {
+    const carriedTotal = domain.units
+      .filter((unit) => unit.handId === handId)
+      .reduce((sum, unit) => sum + unit.carriedQuantity, 0);
+    if (reservedTotal > totalStock(world, handId) + carriedTotal) {
       failures.push(`预留总量超过仓库库存：${handId}`);
     }
   }

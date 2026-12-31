@@ -31,7 +31,8 @@ export type BuildingRole =
   | 'quarry'
   | 'gold_mine'
   | 'iron_mine'
-  | 'watchtower';
+  | 'watchtower'
+  | 'smelter';
 
 export interface BuildingInfo {
   readonly id: ContentId;

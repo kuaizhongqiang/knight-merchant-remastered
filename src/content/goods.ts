@@ -17,6 +17,9 @@ export const GOODS: readonly GoodDef[] = [
   { id: 'base:bread', family: 'goods', nameKey: 'content.good.bread' },
   { id: 'base:gold_ore', family: 'goods', nameKey: 'content.good.gold_ore' },
   { id: 'base:gold', family: 'goods', nameKey: 'content.good.gold' },
+  { id: 'base:iron_ore', family: 'goods', nameKey: 'content.good.iron_ore' },
+  { id: 'base:iron', family: 'goods', nameKey: 'content.good.iron' },
+  { id: 'base:weapon', family: 'goods', nameKey: 'content.good.weapon' },
 ];
 
 export function getGood(id: ContentId): GoodDef | undefined {

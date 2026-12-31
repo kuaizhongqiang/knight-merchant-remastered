@@ -125,6 +125,17 @@ function applyAcceptedCommands(
   }
 }
 
+function deriveNextEntityId(domain: DomainState | undefined): number {
+  if (domain === undefined) return 1;
+  let max = 0;
+  for (const building of domain.buildings) max = Math.max(max, building.id);
+  for (const unit of domain.units) max = Math.max(max, unit.id);
+  for (const entry of domain.recruitQueue) max = Math.max(max, entry.id);
+  for (const entry of domain.trainingQueue) max = Math.max(max, entry.id);
+  for (const squad of domain.squads) max = Math.max(max, squad.id);
+  return max + 1;
+}
+
 export function compareStock(left: StockEntry, right: StockEntry): number {
   if (left.handId !== right.handId) return left.handId < right.handId ? -1 : 1;
   if (left.goodId !== right.goodId) return left.goodId < right.goodId ? -1 : 1;
@@ -166,7 +177,7 @@ export function createSimulation(config: SimulationConfig = {}): Simulation {
     rngState: prng.getState(),
     enabledSlots,
     stock: (config.initialStock ?? []).map((entry) => ({ ...entry })).sort(compareStock),
-    nextEntityId: config.nextEntityId ?? 1,
+    nextEntityId: config.nextEntityId ?? deriveNextEntityId(config.domain),
     ...(config.domain !== undefined ? { domain: cloneDomainState(config.domain) } : {}),
   };
   return {

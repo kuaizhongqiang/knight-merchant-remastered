@@ -9,12 +9,17 @@ import type { SystemContext, WorldState } from '../systems/slots.ts';
 import { advanceRecipe, getRecipeForBuilding, hasRecipeInputs } from './recipe-runner.ts';
 import { productionStallReason } from './stall-reason.ts';
 
-function hasWorker(world: WorldState, handId: BuildingState['handId']): boolean {
-  const units = world.domain?.units ?? [];
-  if (units.length === 0) return true;
-  return units.some(
-    (unit) => unit.handId === handId && unit.status !== 'dead' && unit.status !== 'eating',
-  );
+function workerStatus(
+  world: WorldState,
+  handId: BuildingState['handId'],
+): 'ok' | 'eating' | 'none' {
+  const allUnits = world.domain?.units ?? [];
+  if (allUnits.length === 0) return 'ok';
+  const units = allUnits.filter((unit) => unit.handId === handId && unit.status !== 'dead');
+  if (units.length === 0) return 'none';
+  if (units.some((unit) => unit.status !== 'eating' && unit.task?.kind !== 'eat')) return 'ok';
+  if (units.some((unit) => unit.status === 'eating' || unit.task?.kind === 'eat')) return 'eating';
+  return 'none';
 }
 
 /** 将成品缓冲转入仓库；完全转入返回 true，满仓返回 false。 */
@@ -89,12 +94,14 @@ export function advanceProduction(
     const building = next.domain!.buildings.find((item) => item.id === id)!;
     const roadConnected = isEntranceConnected(next, building, data);
     const hasInputs = building.productionProgress > 0 || hasRecipeInputs(building, recipe);
-    const stall = productionStallReason({
+    const worker = workerStatus(next, building.handId);
+    const baseStall = productionStallReason({
       hasRoad: roadConnected,
       hasInputs,
-      hasWorker: hasWorker(next, building.handId),
+      hasWorker: worker === 'ok',
       warehouseFull: false,
     });
+    const stall = baseStall === 'no_worker' && worker === 'eating' ? 'workers_eating' : baseStall;
     if (stall !== null) {
       next = setBuilding(next, id, { stallReason: stall });
       if (stall !== building.stallReason) {
@@ -144,4 +151,4 @@ export function createProductionSystem(data: GameData) {
   };
 }
 
-export { hasWorker };
+export { workerStatus };

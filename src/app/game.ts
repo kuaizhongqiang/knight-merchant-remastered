@@ -7,12 +7,16 @@ import type { GameData, GridPoint, RoadCell, SlotRegistry } from '../core/index.
 import {
   computeRoadConnectivity,
   createBuildingSystem,
+  createCombatSystem,
   createConstructionSystem,
   createGatherSystem,
+  createHungerSystem,
   createMapState,
   createProductionSystem,
+  createRecruitSystem,
   createRoadSystem,
   createSlotRegistry,
+  createTrainingSystem,
   createTransportSystem,
   createUnit,
   createUnitSystem,
@@ -170,6 +174,7 @@ export function createInitialDomain(
     units,
     reservations: [],
     recruitQueue: [],
+    trainingQueue: [],
     squads: [],
   };
 }
@@ -190,6 +195,10 @@ export function createGameSlotRegistry(data: GameData): SlotRegistry {
   const gatherSystem = createGatherSystem(data);
   const transportSystem = createTransportSystem(data);
   const unitSystem = createUnitSystem(data);
+  const recruitSystem = createRecruitSystem(data);
+  const hungerSystem = createHungerSystem(data);
+  const trainingSystem = createTrainingSystem(data);
+  const combatSystem = createCombatSystem(data);
   let registry = createSlotRegistry();
   registry = registerSystem(registry, 'roads_construction', (world, context) => {
     const afterRoads = roadSystem.handleCommands(world, context);
@@ -206,12 +215,22 @@ export function createGameSlotRegistry(data: GameData): SlotRegistry {
     Object.assign(world, afterGather);
   });
   registry = registerSystem(registry, 'logistics', (world, context) => {
+    const afterRecruit = recruitSystem.handleTick(world, context);
+    Object.assign(world, afterRecruit);
+    const afterHunger = hungerSystem.handleTick(world, context);
+    Object.assign(world, afterHunger);
+    const afterTraining = trainingSystem.handleTick(world, context);
+    Object.assign(world, afterTraining);
     const afterTransport = transportSystem.handleTick(world, context);
     Object.assign(world, afterTransport);
   });
   registry = registerSystem(registry, 'movement', (world, context) => {
     const afterUnits = unitSystem.handleTick(world, context);
     Object.assign(world, afterUnits);
+  });
+  registry = registerSystem(registry, 'combat', (world, context) => {
+    const afterCombat = combatSystem.handleTick(world, context);
+    Object.assign(world, afterCombat);
   });
   return registry;
 }

@@ -38,6 +38,14 @@ export function movementTicksForTile(
   return base + (isNarrowRoad(roads, point.x, point.y) ? 1 : 0);
 }
 
+/** 单位已实际移动或路径结束：清除侧身延迟标记，允许下一次相遇重新判定。 */
+export function clearSidestepPending(unit: UnitState): UnitState {
+  if (unit.sidestepPending !== true) return unit;
+  const cleared = { ...unit };
+  delete cleared.sidestepPending;
+  return cleared;
+}
+
 /** 沿路径推进 1 tick；未到下一格则 waitTicks 递增，禁止瞬移。跳过与当前坐标重复的路径起点。 */
 export function stepMovement(
   unit: UnitState,
@@ -55,7 +63,7 @@ export function stepMovement(
   const normalized: UnitState =
     index === unit.pathIndex ? unit : { ...unit, pathIndex: index, waitTicks: 0 };
   if (index >= normalized.path.length) {
-    return { unit: normalized, arrived: true, moved: false };
+    return { unit: clearSidestepPending(normalized), arrived: true, moved: false };
   }
   const next = normalized.path[index]!;
   const required = movementTicksForTile(normalized, roads, next, data);
@@ -69,7 +77,7 @@ export function stepMovement(
   const arrived = index + 1 >= normalized.path.length;
   return {
     unit: {
-      ...normalized,
+      ...clearSidestepPending(normalized),
       x: next.x,
       y: next.y,
       pathIndex: index + 1,

@@ -58,7 +58,7 @@ export function collectDemands(world: WorldState, data: GameData): readonly Dema
   for (const building of domain.buildings) {
     const destination = destinationPoint(world, building);
     if (destination === null) continue;
-    const target = `road:${destination.x}:${destination.y}`;
+    const target = `building:${building.id}`;
     if (building.status !== 'complete') {
       for (const need of remainingMaterials(building, data)) {
         const reserved = reservedForTarget(world, target, need.goodId);
@@ -71,13 +71,14 @@ export function collectDemands(world: WorldState, data: GameData): readonly Dema
             target,
             destination,
             remaining,
+            buildingId: building.id,
           });
         }
       }
       continue;
     }
-    const recipe = data.recipes.find((item) => item.buildingId === building.buildingId);
-    if (recipe !== undefined) {
+    const recipes = data.recipes.filter((item) => item.buildingId === building.buildingId);
+    for (const recipe of recipes) {
       for (const input of recipe.inputs) {
         const have =
           (building.inputStock.find((item) => item.goodId === input.goodId)?.quantity ?? 0) +
@@ -91,6 +92,7 @@ export function collectDemands(world: WorldState, data: GameData): readonly Dema
             target,
             destination,
             remaining,
+            buildingId: building.id,
           });
         }
       }
@@ -107,6 +109,7 @@ export function collectDemands(world: WorldState, data: GameData): readonly Dema
           target,
           destination,
           remaining: missing,
+          buildingId: building.id,
         });
       }
     }
@@ -144,6 +147,7 @@ export function distributePendingDemands(world: WorldState, data: GameData): Dis
       destination: demand.destination,
       handId: demand.handId,
       reservationId: reserved.reservation.id,
+      ...(demand.buildingId !== undefined ? { targetBuildingId: demand.buildingId } : {}),
     });
     if (assigned === reserved.world) {
       next = releaseReservation(reserved.world, reserved.reservation.id);

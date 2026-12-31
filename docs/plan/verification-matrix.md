@@ -8,6 +8,7 @@
 > 2026-12-30 第五轮修订（Issue `#122`）：按 M1/M2 评审反馈撤回 2026-12-29 的 B1 旧基准数据（步长未推进模拟），以实体入状态且真实推进 220 tick 的重测数据替换；同步 B1/B2/B3 证据状态。
 > 2026-12-31 第六轮修订（Issue `#124`）：按第二轮复审修复读档分叉（N1）、审计保留（N2）、告警限高可关闭（N3）与状态哈希预算（N4），B1 存读档一致性恢复通过并补黄金场景回归。
 > 2026-12-31 第七轮修订（Issue `#78`–`#83`，M3）：S1/S2/S4a 核心实现与单元/黄金场景落地；存档 schema 升至 v3（`domain` 可选字段，v2→v3 迁移不改写既有权威哈希）；M1/M2 黄金哈希保持不变。
+> 2026-12-31 第八轮修订（Issue `#90`–`#94`，M5）：S5/S6 招募、饱食/饿死、军备训练、小队阵型士气与确定性战斗落地；新增单元测试与黄金场景 `starvation`/`equipment-chain`/`battle-seed`/`military-economy`（全系统子集槽位）。
 
 ## 1. 全局门禁
 
@@ -31,8 +32,8 @@
 | S2 | 材料送达才施工（含 M3-06 基础单位/搬运/建筑工）；取消/返还确定；材料守恒；M3 内按 M3-01→02→03→05→04→06 单向顺序验证 | 单元 + 不变量/黄金场景 | 已通过（Issue `#80`–`#83` 实测；CON-Q1 返还比例暂定 100%） | [construction](../design/systems/construction.md)、§5 2026-12-31 M3 记录 |
 | S3 | 原料/道路中断即停工、恢复即继续；无负库存、无凭空增减；含采集与生产链（金币按 Q-20=C 为普通货物，来源链按 Q-20a=A 两步链：金矿资源点→金矿（采集产出中间产物货物）→铸币厂→金币货物；中间产物与金币均登记进 `goods.ts`/`recipes.ts` 并逐件搬运入仓，中间产物命名/数值与配方耗时待 P-4，Issue `#51`）；S3 不验收吃饭，停工原因保持缺料/缺工/断路/满仓不启用食物原因（Q-25=A，Issue `#51`） | 单元 + 黄金场景 + 不变量 | 已通过（Issue `#84`–`#89` 实测） | [economy-production](../design/systems/economy-production.md)、§5 2026-12-31 M4 记录 |
 | S4 | S4a（M3-06）：基础移动/寻路、搬运/建筑工最小任务、窄路效率差异可观察（已通过 `#83`）；S4b（M4-04）：每格 1 单位、侧身 10 tick、可改道、拥堵深化；无瞬移、无负库存、货物守恒；队列有界与拒绝事件 | 单元 + 不变量/属性测试 | 已通过（S4a `#83`；S4b `#87` 与黄金场景 `crowd`） | [units-movement](../design/systems/units-movement.md)、§5 2026-12-31 M4 记录 |
-| S5 | 金币招募人形单位缺食饿死；食物约束人口；Q-24=A：所有受控人形单位（含开局预置搬运工/建筑工、学堂训练的各职业人员、在训人员与士兵）均需进食，饱食低于 1/4 触发进食、达阈值先完成当前原子取放事务后离岗，建筑停工显示「缺工（用餐）」（Issue `#51`）；Q-25=A：食堂库存/容量与普通搬运补货、军队送粮（`meal.ts`）、食堂无食物有限等待后返岗、M5-02 扩展「缺食物/缺粮」「缺工（用餐）」纳入 S5（M5-02）验证（Issue `#51`） | 单元 + 黄金场景 | 未运行 | [population-food](../design/systems/population-food.md) |
-| S6 | 经济转军队（Q-21=A：兵营以学堂新兵 + 装备训练士兵，装备训练完成时绑定到具体单位）、战损反馈生产；固定种子战斗回放；军事数据与规则按 Q-10 合法核验/研究原版代码提炼后重写（原版细则事实仍待核验，Issue `#51`） | 单元 + 黄金场景 | 未运行 | [military-combat](../design/systems/military-combat.md) |
+| S5 | 金币招募人形单位缺食饿死；食物约束人口；Q-24=A：所有受控人形单位（含开局预置搬运工/建筑工、学堂训练的各职业人员、在训人员与士兵）均需进食，饱食低于 1/4 触发进食、达阈值先完成当前原子取放事务后离岗，建筑停工显示「缺工（用餐）」（Issue `#51`）；Q-25=A：食堂库存/容量与普通搬运补货、军队送粮（`meal.ts`）、食堂无食物有限等待后返岗、M5-02 扩展「缺食物/缺粮」「缺工（用餐）」纳入 S5（M5-02）验证（Issue `#51`） | 单元 + 黄金场景 | 已通过（Issue `#90`–`#91` 实测） | [population-food](../design/systems/population-food.md)、§5 2026-12-31 M5 记录 |
+| S6 | 经济转军队（Q-21=A：兵营以学堂新兵 + 装备训练士兵，装备训练完成时绑定到具体单位）、战损反馈生产；固定种子战斗回放；军事数据与规则按 Q-10 合法核验/研究原版代码提炼后重写（原版细则事实仍待核验，Issue `#51`） | 单元 + 黄金场景 | 已通过（Issue `#92`–`#94` 实测） | [military-combat](../design/systems/military-combat.md)、§5 2026-12-31 M5 记录 |
 | P-对战 | 标准难度 AI 在测试对局中存在真实胜利可能；胜负/存读档/重开不绕过规则；战争迷雾下 AI 仅依据可见信息决策（Q-06=B，Issue `#51`） | 黄金场景 + 浏览器冒烟 | 未运行 | [ai-standard](../design/systems/ai-standard.md)、[versus-mode](../design/systems/versus-mode.md) |
 | P-任务 | 玩家可通关、无软锁、失败可理解；教学引导可用 | 黄金场景 + 浏览器冒烟 | 未运行 | [mission-mode](../design/systems/mission-mode.md) |
 | 官方修改器 | 可呼出页面（F10，可重绑定）；仓库数量增/减/锁定（锁定=下限）；1 tick 完成生产与建造仍按配方/施工规则结算材料与成本（只跳过计时）；Q-17a=A 按 [ADR-0006（Accepted）](../adr/0006-cheat-command-mode.md)（修订 ADR-0004 第 13 条，2026-12-28 生效）执行：双条件放行（仅「命令带可作弊标记且总开关开启」放行），普通非法命令始终拒绝；总开关默认关闭、授权切换、执行前按当时权威状态校验、残留队列拒绝并记事件；开关状态入存档/状态哈希/回放；Q-17b 已拍板（Issue `#51`） | 单元 + 黄金场景 + 浏览器冒烟 | 未运行 | [cheat-console](../design/systems/cheat-console.md) |
@@ -83,6 +84,7 @@
 construction`/`construction-invariants`/`movement`/`hauling`/`builder-task` 与黄金场景 `roads`/`construction`/`construction-delivery`）、`vite build`、Playwright 5 用例；M1/M2 黄金哈希保持不变 |
 | 2026-12-31（M4，Issue `#84`–`#89`） | `pnpm check` | 全绿：`check:repo`、`lint`、`format:check`、`typecheck`、54 个测试文件 212 用例（新增 `production`/`hauling-invariants`/`reservation`/`reservation-invariants`/`crowd`/`pathfinding`/`cache`/`gather` 与黄金场景 `production-chain`/`hauling`/`crowd`/`gather-chain`）、`vite build`、Playwright 5 用例 |
 | 2026-12-31（M4，Issue `#88`） | `pnpm run bench:sim` | Node v24.19.0 / Windows 11 Pro；1,000 活动单位 / 150 建筑 / 2,000 格道路（7,246 实体入状态），预热 10 + 实测 60 tick，结束 tick=70；单 tick p50 1.907 ms、p95 3.723 ms、p99 20.415 ms（预算 ≤ 8 ms，通过；p99 落在每 32 tick 全量哈希边界）；堆增量 3,784 KB；流场/路径缓存命中 1,330 次、未命中 140 次；最终哈希 `0409879082e2a3eb` |
+| 2026-12-31（M5，Issue `#90`–`#94`） | `pnpm check` | 全绿：`check:repo`（323 个文件/314 个文本文件/1577 个本地链接）、`lint`、`format:check`、`typecheck`、66 个测试文件 233 用例（新增 `recruit`/`recruit-queue`/`hunger`/`starvation`/`equipment`/`training`/`combat`/`morale` 与黄金场景 `starvation`/`equipment-chain`/`battle-seed`/`military-economy`）、`vite build`、Playwright 5 用例 |
 
 ## 相关文档
 
