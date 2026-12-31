@@ -2,7 +2,7 @@
 
 import type { ContentId } from '../../contracts/ids.ts';
 import type { HandId } from '../../contracts/world.ts';
-import type { GameData } from '../data.ts';
+import { isSchoolTrainableRole, type GameData } from '../data.ts';
 import type { BuildingState } from '../domain.ts';
 import { removeGoods } from '../inventory/inventory.ts';
 import { availableStock } from '../logistics/reservation.ts';
@@ -28,18 +28,8 @@ export type RecruitRejection =
   | 'unknown_entity';
 
 /** 学堂可训练职业白名单（Q-21=A）：军事兵种必须经兵营新兵+装备训练，不由学堂直接产出。 */
-export const SCHOOL_TRAINABLE_ROLES: readonly string[] = [
-  'carrier',
-  'builder',
-  'woodcutter',
-  'farmer',
-  'miner',
-  'recruit',
-];
-
 export function isSchoolTrainable(unitId: ContentId, data: GameData): boolean {
-  const role = data.units.get(unitId)?.role;
-  return role !== undefined && SCHOOL_TRAINABLE_ROLES.includes(role);
+  return isSchoolTrainableRole(data.units.get(unitId)?.role);
 }
 
 export function isSchoolBuilding(building: BuildingState, data: GameData): boolean {

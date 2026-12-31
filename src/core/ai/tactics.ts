@@ -1,18 +1,16 @@
 /** AI 战术选择：兵种编组、阵型与出击阈值（原创近似）。 */
 
-import type { GameData } from '../data.ts';
+import { isMilitaryRole, type GameData } from '../data.ts';
 import type { UnitState } from '../domain.ts';
 import type { SquadState } from '../domain.ts';
 import type { AiObservation } from './observation.ts';
 
-const MILITARY_ROLES: ReadonlySet<string> = new Set(['soldier', 'archer', 'knight']);
 export const AI_MIN_SQUAD_SIZE = 2;
 export const AI_MAX_SQUAD_SIZE = 6;
 export const AI_ATTACK_MORALE_FLOOR = 30;
 
 export function isAiMilitaryUnit(unit: UnitState, data: GameData): boolean {
-  const role = data.units.get(unit.unitId)?.role;
-  return role !== undefined && MILITARY_ROLES.has(role);
+  return isMilitaryRole(data.units.get(unit.unitId)?.role);
 }
 
 export function squadMemberIds(observation: AiObservation): ReadonlySet<number> {

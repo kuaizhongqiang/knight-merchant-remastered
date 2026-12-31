@@ -1,7 +1,6 @@
 /** 采集任务：岗位工人出行至资源点→采集并消耗存量→搬运回仓库入库。 */
 
-import type { ContentId } from '../../contracts/ids.ts';
-import type { GameData, UnitRole } from '../data.ts';
+import { gatherGoodsForRole, type GameData } from '../data.ts';
 import type { GridPoint, UnitState } from '../domain.ts';
 import { entranceRoadCells } from '../buildings/entrance.ts';
 import { addGoods } from '../inventory/inventory.ts';
@@ -15,16 +14,7 @@ import type { SystemContext, WorldState } from '../systems/slots.ts';
 /** 每个资源点采集 1 件所需 tick。 */
 export const GATHER_TICKS = 5;
 
-const ROLE_GOODS: Readonly<Partial<Record<UnitRole, readonly ContentId[]>>> = {
-  woodcutter: ['base:wood'],
-  farmer: ['base:wheat'],
-  miner: ['base:stone', 'base:gold_ore', 'base:iron_ore'],
-};
-
-export function gatherGoodsForRole(role: UnitRole | undefined): readonly ContentId[] {
-  if (role === undefined) return [];
-  return ROLE_GOODS[role] ?? [];
-}
+export { gatherGoodsForRole };
 
 function nodeAdjacentRoad(world: WorldState, x: number, y: number): GridPoint | null {
   const roads = world.domain?.roads;

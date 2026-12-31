@@ -33,7 +33,20 @@ export type BuildingRole =
   | 'gold_mine'
   | 'iron_mine'
   | 'watchtower'
-  | 'smelter';
+  | 'smelter'
+  | 'coal_mine'
+  | 'fisherman_hut'
+  | 'stables'
+  | 'swine_farm'
+  | 'weapons_workshop'
+  | 'armory_workshop'
+  | 'butchery'
+  | 'tannery'
+  | 'vineyard'
+  | 'iron_smithy'
+  | 'weapon_smithy'
+  | 'armor_smithy'
+  | 'metallurgist_shop';
 
 export interface BuildingInfo {
   readonly id: ContentId;
@@ -58,7 +71,77 @@ export type UnitRole =
   | 'recruit'
   | 'soldier'
   | 'archer'
-  | 'knight';
+  | 'knight'
+  | 'stonemason'
+  | 'carpenter'
+  | 'baker'
+  | 'animal_breeder'
+  | 'butcher'
+  | 'fisherman'
+  | 'metallurgist'
+  | 'blacksmith'
+  | 'militia'
+  | 'axe_fighter'
+  | 'sword_fighter'
+  | 'bowman'
+  | 'crossbowman'
+  | 'lance_carrier'
+  | 'pikeman'
+  | 'scout';
+
+/** 军事角色（原版 TSK 九兵种 + 既有通用士兵/弓手，后者保留兼容）。 */
+export const MILITARY_ROLES: ReadonlySet<UnitRole> = new Set<UnitRole>([
+  'soldier',
+  'archer',
+  'knight',
+  'militia',
+  'axe_fighter',
+  'sword_fighter',
+  'bowman',
+  'crossbowman',
+  'lance_carrier',
+  'pikeman',
+  'scout',
+]);
+
+/** 学堂可训练平民职业（原版 14 种：13 工种 + 新兵；军事兵种只能经兵营换装）。 */
+export const SCHOOL_TRAINABLE_ROLES: ReadonlySet<UnitRole> = new Set<UnitRole>([
+  'carrier',
+  'builder',
+  'stonemason',
+  'woodcutter',
+  'carpenter',
+  'farmer',
+  'baker',
+  'animal_breeder',
+  'butcher',
+  'fisherman',
+  'metallurgist',
+  'blacksmith',
+  'miner',
+  'recruit',
+]);
+
+export function isMilitaryRole(role: UnitRole | undefined): boolean {
+  return role !== undefined && MILITARY_ROLES.has(role);
+}
+
+export function isSchoolTrainableRole(role: UnitRole | undefined): boolean {
+  return role !== undefined && SCHOOL_TRAINABLE_ROLES.has(role);
+}
+
+/** 采集职业 → 可采集货物 ID（岗位行为归属；矿工沿用既有 stone/gold_ore/iron_ore）。 */
+export const GATHER_GOODS_BY_ROLE: Readonly<Partial<Record<UnitRole, readonly ContentId[]>>> = {
+  woodcutter: ['base:wood'],
+  farmer: ['base:wheat', 'base:grapes'],
+  miner: ['base:stone', 'base:gold_ore', 'base:iron_ore'],
+  stonemason: ['base:stone'],
+};
+
+export function gatherGoodsForRole(role: UnitRole | undefined): readonly ContentId[] {
+  if (role === undefined) return [];
+  return GATHER_GOODS_BY_ROLE[role] ?? [];
+}
 
 export interface UnitInfo {
   readonly id: ContentId;
