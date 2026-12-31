@@ -131,7 +131,7 @@ export function releaseConstructionReservations(
   };
 }
 
-/** 取消建造返还已送达材料；容量不足时拒绝取消以保证不丢货。 */
+/** 取消建造返还已送达材料；容量不足时以独立原因拒绝取消以保证不丢货。 */
 export function refundDeliveredMaterials(
   world: WorldState,
   building: BuildingState,
@@ -151,7 +151,7 @@ export function refundDeliveredMaterials(
     .filter((entry) => entry.handId === building.handId)
     .reduce((sum, entry) => sum + entry.quantity, 0);
   if (currentTotal + refunded.reduce((sum, item) => sum + item.quantity, 0) > capacity) {
-    return { world, refunded: [], reason: 'warehouse_full' };
+    return { world, refunded: [], reason: 'refund_warehouse_full' };
   }
   let next = world;
   for (const item of refunded) {

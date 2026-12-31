@@ -60,8 +60,7 @@ export function stepMovement(
   ) {
     index += 1;
   }
-  const normalized: UnitState =
-    index === unit.pathIndex ? unit : { ...unit, pathIndex: index, waitTicks: 0 };
+  const normalized: UnitState = index === unit.pathIndex ? unit : { ...unit, pathIndex: index };
   if (index >= normalized.path.length) {
     return { unit: clearSidestepPending(normalized), arrived: true, moved: false };
   }

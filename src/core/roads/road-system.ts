@@ -6,6 +6,9 @@ import type { DomainState, GridPoint, RoadCell, RoadState, StockItem } from '../
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 import { getTile } from '../map/tile-map.ts';
 import { isPassable } from '../map/terrain-query.ts';
+import { getBuildingAt } from '../buildings/placement.ts';
+import { availableStock } from '../logistics/reservation.ts';
+import { idleWithoutTask } from '../logistics/serf.ts';
 import { computeRoadConnectivity, updateConnectivity } from './connectivity.ts';
 import { getRoadCell } from './road-graph.ts';
 
@@ -33,10 +36,15 @@ function addToStock(world: WorldState, handId: HandId, items: readonly StockItem
 }
 
 function canAfford(world: WorldState, handId: HandId, cost: readonly StockItem[]): boolean {
-  return cost.every((item) => {
-    const entry = world.stock.find((row) => row.handId === handId && row.goodId === item.goodId);
-    return (entry?.quantity ?? 0) >= item.quantity;
-  });
+  const needed = new Map<string, number>();
+  for (const item of cost) {
+    if (item.quantity <= 0) continue;
+    needed.set(item.goodId, (needed.get(item.goodId) ?? 0) + item.quantity);
+  }
+  for (const [goodId, quantity] of needed) {
+    if (availableStock(world, handId, goodId as StockItem['goodId']) < quantity) return false;
+  }
+  return true;
 }
 
 function removeFromStock(
@@ -70,12 +78,15 @@ export function planRoad(
   data: GameData,
 ): { readonly world: WorldState; readonly reason: string | null } {
   const domain = requireDomain(world);
-  const { map, roads } = domain;
+  const { map, roads, buildings } = domain;
   if (getTile(map, x, y) === undefined || !isPassable(map, x, y, data.terrains)) {
     return { world, reason: 'out_of_bounds' };
   }
   if (getRoadCell(roads, x, y) !== undefined) {
     return { world, reason: 'already_exists' };
+  }
+  if (getBuildingAt(buildings, x, y) !== undefined) {
+    return { world, reason: 'occupancy_conflict' };
   }
   if (!canAfford(world, handId, data.roadCost)) {
     return { world, reason: 'no_materials' };
@@ -148,11 +159,15 @@ export function removeRoad(
   world: WorldState,
   x: number,
   y: number,
+  handId?: HandId,
 ): { readonly world: WorldState; readonly reason: string | null } {
   const domain = requireDomain(world);
   const { map, roads } = domain;
   const cell = getRoadCell(roads, x, y);
   if (cell === undefined) return { world, reason: 'not_found' };
+  if (handId !== undefined && cell.handId !== handId) {
+    return { world, reason: 'cross_faction' };
+  }
   const cells = roads.cells.filter((item) => !(item.x === x && item.y === y));
   let next = withRoads(world, { ...roads, cells });
   if (cell.status !== 'complete' && cell.materials.length > 0) {
@@ -162,7 +177,15 @@ export function removeRoad(
     next,
     updateConnectivity(requireDomain(next).roads, map.width, map.height, [{ x, y }]),
   );
-  return { world: next, reason: null };
+  const units = (next.domain?.units ?? []).map((unit) =>
+    unit.status !== 'dead' &&
+    unit.task?.kind === 'road' &&
+    unit.task.origin?.x === x &&
+    unit.task.origin?.y === y
+      ? idleWithoutTask(unit)
+      : unit,
+  );
+  return { world: { ...next, domain: { ...requireDomain(next), units } }, reason: null };
 }
 
 /** 将已完工道路直接写入权威状态（供道路图/连通单元测试与地图初始化使用）。 */
@@ -210,13 +233,26 @@ export function createRoadSystem(data: GameData) {
           }
           next = result.world;
         } else if (command.type === 'REMOVE_ROAD') {
-          const result = removeRoad(next, command.payload.x, command.payload.y);
+          const result = removeRoad(next, command.payload.x, command.payload.y, command.handId);
+          if (result.reason === 'cross_faction') {
+            context.events.push({
+              tick: context.tick,
+              type: 'command_rejected',
+              rejection: {
+                commandId: command.commandId,
+                tick: context.tick,
+                handId: command.handId,
+                type: command.type,
+                reason: 'CROSS_FACTION',
+              },
+            });
+          }
           if (result.reason !== null) {
             context.events.push({
               tick: context.tick,
               type: 'world_notice',
               code: result.reason,
-              messageKey: 'alert.no_road',
+              messageKey: `alert.${result.reason}`,
               handId: command.handId,
             });
           }

@@ -1,8 +1,9 @@
-/** 施工系统：按 tick 推进、缺料/断路/无工/满仓停工原因、取消与材料返还。 */
+/** 施工系统：按 tick 推进、缺料/断路/无工停工原因、取消与材料返还。 */
 
 import type { GameData } from '../data.ts';
 import type { BuildingState } from '../domain.ts';
 import { isEntranceConnected } from '../buildings/entrance.ts';
+import { idleWithoutTask } from '../logistics/serf.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 import { completeConstruction, transitionConstruction } from './construction-state.ts';
 import {
@@ -48,7 +49,6 @@ export function advanceConstruction(
       roadConnected: isEntranceConnected(world, building, data),
       workerAvailable: status === 'ok',
       workersEating: status === 'eating',
-      warehouseFull: false,
     });
     let updated = next;
     if (next.status === 'constructing' && domain.units.length === 0) {
@@ -99,11 +99,15 @@ export function cancelConstruction(
   const refunded = refundDeliveredMaterials(world, building);
   if (refunded.reason !== null) return { world, reason: refunded.reason };
   const released = releaseConstructionReservations(refunded.world, buildingEntityId);
-  const removed = (released.domain ?? domain).buildings.filter(
-    (item) => item.id !== buildingEntityId,
+  const releasedDomain = released.domain ?? domain;
+  const removed = releasedDomain.buildings.filter((item) => item.id !== buildingEntityId);
+  const units = releasedDomain.units.map((unit) =>
+    unit.status !== 'dead' && unit.task?.kind === 'build' && unit.task.targetId === buildingEntityId
+      ? idleWithoutTask(unit)
+      : unit,
   );
   return {
-    world: { ...released, domain: { ...(released.domain ?? domain), buildings: removed } },
+    world: { ...released, domain: { ...releasedDomain, buildings: removed, units } },
     reason: null,
   };
 }
@@ -115,6 +119,19 @@ export function createConstructionSystem(data: GameData) {
       for (const command of context.acceptedCommands) {
         if (command.type !== 'CANCEL_CONSTRUCTION') continue;
         const result = cancelConstruction(next, command.payload.buildingEntityId, command.handId);
+        if (result.reason === 'cross_faction') {
+          context.events.push({
+            tick: context.tick,
+            type: 'command_rejected',
+            rejection: {
+              commandId: command.commandId,
+              tick: context.tick,
+              handId: command.handId,
+              type: command.type,
+              reason: 'CROSS_FACTION',
+            },
+          });
+        }
         if (result.reason !== null) {
           context.events.push({
             tick: context.tick,

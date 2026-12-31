@@ -75,9 +75,14 @@ export function advanceRecipe(
   if (building.productionProgress === 0) {
     if (!hasRecipeInputs(building, recipe)) return { building, completed: false };
     const consumed = consumeRecipeInputs(building, recipe);
+    // ticks <= 1（含非法 <= 0 的防御口径）在同一 tick 内完成消耗、产出与进度归零。
+    if (recipe.ticks <= 1) {
+      const produced = addRecipeOutputs({ ...consumed, productionProgress: 0 }, recipe);
+      return { building: produced, completed: true };
+    }
     return {
       building: { ...consumed, productionProgress: 1 },
-      completed: recipe.ticks <= 1,
+      completed: false,
     };
   }
   const nextProgress = building.productionProgress + 1;

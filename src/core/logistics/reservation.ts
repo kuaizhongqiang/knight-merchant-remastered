@@ -145,7 +145,10 @@ export function checkReservationInvariants(world: WorldState): readonly string[]
   const domain = world.domain;
   if (domain === undefined) return failures;
   const seenTargets = new Set<string>();
+  const seenIds = new Set<string>();
   for (const reservation of domain.reservations) {
+    if (seenIds.has(reservation.id)) failures.push(`重复预留 ID：${reservation.id}`);
+    seenIds.add(reservation.id);
     if (reservation.status !== 'reserved') continue;
     if (reservation.quantity <= 0) failures.push(`非正预留数量：${reservation.id}`);
     const key = `${reservation.handId}|${reservation.goodId}|${reservation.target}`;
@@ -157,11 +160,27 @@ export function checkReservationInvariants(world: WorldState): readonly string[]
     ) {
       failures.push(`预留目标建筑不存在：${reservation.id}`);
     }
+    if (reservation.target.startsWith('army_food:')) {
+      const squadId = Number(reservation.target.slice('army_food:'.length));
+      if (!domain.squads.some((squad) => squad.id === squadId)) {
+        failures.push(`预留目标小队不存在：${reservation.id}`);
+      }
+    }
+  }
+  for (const unit of domain.units) {
+    if (unit.status === 'dead') continue;
+    const reservationId = unit.task?.reservationId;
+    if (reservationId === null || reservationId === undefined) continue;
+    const reservation = domain.reservations.find((item) => item.id === reservationId);
+    if (reservation === undefined || reservation.status !== 'reserved') {
+      failures.push(`单位任务引用无效预留：${unit.id} ${reservationId}`);
+    }
   }
   const handIds = [...new Set(domain.reservations.map((reservation) => reservation.handId))];
   const goods = [...new Set(domain.reservations.map((reservation) => reservation.goodId))];
+  const aliveUnits = domain.units.filter((unit) => unit.status !== 'dead');
   const carried = (handId: HandId, goodId: ContentId): number =>
-    domain.units
+    aliveUnits
       .filter((unit) => unit.handId === handId && unit.carriedGood === goodId)
       .reduce((sum, unit) => sum + unit.carriedQuantity, 0);
   for (const handId of handIds) {
@@ -176,7 +195,7 @@ export function checkReservationInvariants(world: WorldState): readonly string[]
     const reservedTotal = activeReservations(world)
       .filter((reservation) => reservation.handId === handId)
       .reduce((sum, reservation) => sum + reservation.quantity, 0);
-    const carriedTotal = domain.units
+    const carriedTotal = aliveUnits
       .filter((unit) => unit.handId === handId)
       .reduce((sum, unit) => sum + unit.carriedQuantity, 0);
     if (reservedTotal > totalStock(world, handId) + carriedTotal) {

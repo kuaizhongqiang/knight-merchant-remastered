@@ -1,4 +1,4 @@
-/** 建筑占地与重叠校验：越界、地形不可建造、与其他建筑或道路重叠均拒绝。 */
+/** 建筑占地与重叠校验：越界、地形不可建造、与其他建筑或任意状态道路重叠均拒绝（先占者优先）。 */
 
 import type { ContentId } from '../../contracts/ids.ts';
 import type { HandId } from '../../contracts/world.ts';
@@ -50,11 +50,7 @@ export function validatePlacement(
     const tile = map.tiles[point.y * map.width + point.x];
     const terrain = tile === undefined ? undefined : data.terrains.get(tile);
     if (terrain === undefined || !terrain.buildable) return 'invalid_terrain';
-    if (
-      roads.cells.some(
-        (cell) => cell.x === point.x && cell.y === point.y && cell.status === 'complete',
-      )
-    ) {
+    if (roads.cells.some((cell) => cell.x === point.x && cell.y === point.y)) {
       return 'occupancy_conflict';
     }
     if (

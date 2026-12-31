@@ -12,7 +12,6 @@ import type {
 } from '../../../src/core/domain.ts';
 import type { SlotRegistry, WorldState } from '../../../src/core/systems/slots.ts';
 import {
-  assignBuilderTask,
   computeRoadConnectivity,
   createBuildingSystem,
   createCombatSystem,
@@ -28,8 +27,8 @@ import {
   createTransportSystem,
   createUnit,
   createUnitSystem,
+  dispatchBuilderTasks,
   formSquad,
-  materialsComplete,
   registerSystem,
   setSquadTarget,
   updateVisibility,
@@ -51,32 +50,6 @@ export interface MilitaryEconomySetup {
   readonly schoolId: number;
 }
 
-/** 集成场景调度胶水：为未完工建筑派发空闲建筑工（生产系统本身不含自动派工）。 */
-function assignIdleBuilders(world: WorldState, data: GameData): WorldState {
-  let next = world;
-  const buildings = (next.domain?.buildings ?? [])
-    .filter((building) => building.status !== 'complete' && materialsComplete(building, data))
-    .sort((left, right) => left.id - right.id);
-  for (const building of buildings) {
-    const hasBuilder = (next.domain?.units ?? []).some(
-      (unit) => unit.task?.kind === 'build' && unit.task.targetId === building.id,
-    );
-    if (hasBuilder) continue;
-    const builder = (next.domain?.units ?? [])
-      .filter(
-        (unit) =>
-          unit.handId === building.handId &&
-          unit.status === 'idle' &&
-          unit.task === null &&
-          data.units.get(unit.unitId)?.role === 'builder',
-      )
-      .sort((left, right) => left.id - right.id)[0];
-    if (builder === undefined) continue;
-    next = assignBuilderTask(next, builder.id, building.id);
-  }
-  return next;
-}
-
 export function createMilitaryEconomyRegistry(data: GameData): SlotRegistry {
   const roadSystem = createRoadSystem(data);
   const buildingSystem = createBuildingSystem(data);
@@ -94,7 +67,8 @@ export function createMilitaryEconomyRegistry(data: GameData): SlotRegistry {
     Object.assign(world, roadSystem.handleCommands(world, context));
     Object.assign(world, buildingSystem.handleCommands(world, context));
     const ticked = constructionSystem.handleTick(world, context);
-    Object.assign(world, assignIdleBuilders(ticked, data));
+    Object.assign(world, ticked);
+    Object.assign(world, dispatchBuilderTasks(world, data));
   });
   registry = registerSystem(registry, 'production', (world, context) => {
     Object.assign(world, productionSystem.handleTick(world, context));

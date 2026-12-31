@@ -3,6 +3,7 @@
 import type { UnitState } from '../domain.ts';
 import { addGoods } from '../inventory/inventory.ts';
 import { warehouseCapacity } from '../inventory/warehouse.ts';
+import { releaseReservation } from '../logistics/reservation.ts';
 import { replaceUnit } from '../logistics/serf.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
 
@@ -12,6 +13,7 @@ export function starveUnit(
   context?: SystemContext,
 ): WorldState {
   let next = world;
+  let retainedCargo = false;
   if (unit.carriedGood !== null && unit.carriedQuantity > 0) {
     const added = addGoods(
       next,
@@ -20,7 +22,22 @@ export function starveUnit(
       unit.carriedQuantity,
       warehouseCapacity(),
     );
-    if (added.reason === null) next = added.world;
+    if (added.reason === null) {
+      next = added.world;
+    } else {
+      // 满仓无法退货：货物保留在尸体上并输出明确事件，不得静默丢失。
+      retainedCargo = true;
+      context?.events.push({
+        tick: context.tick,
+        type: 'world_notice',
+        code: added.reason,
+        messageKey: `alert.${added.reason}`,
+        handId: unit.handId,
+      });
+    }
+  }
+  if (unit.task?.reservationId !== null && unit.task?.reservationId !== undefined) {
+    next = releaseReservation(next, unit.task.reservationId);
   }
   context?.events.push({
     tick: context.tick,
@@ -37,6 +54,7 @@ export function starveUnit(
     pathIndex: 0,
     waitTicks: 0,
     satiety: 0,
+    ...(retainedCargo ? {} : { carriedGood: null, carriedQuantity: 0 }),
   });
 }
 

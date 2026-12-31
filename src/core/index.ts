@@ -31,6 +31,7 @@ export * from './construction/material-reservation.ts';
 export * from './construction/construction-system.ts';
 export * from './construction/builder-task.ts';
 export * from './construction/road-task.ts';
+export * from './construction/builder-dispatch.ts';
 export * from './units/unit.ts';
 export * from './units/movement.ts';
 export * from './units/pathfinding.ts';

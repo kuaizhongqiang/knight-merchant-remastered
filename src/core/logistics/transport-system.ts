@@ -145,6 +145,51 @@ export function createTransportSystem(data: GameData) {
       for (const command of context.acceptedCommands) {
         if (command.type !== 'DISPATCH_HAUL') continue;
         const destination = { x: command.payload.toX, y: command.payload.toY };
+        const source = { x: command.payload.fromX, y: command.payload.fromY };
+        const cells = next.domain?.roads.cells ?? [];
+        const sourceCell = cells.find((cell) => cell.x === source.x && cell.y === source.y);
+        const destinationCell = cells.find(
+          (cell) => cell.x === destination.x && cell.y === destination.y,
+        );
+        const crossFaction =
+          (sourceCell !== undefined && sourceCell.handId !== command.handId) ||
+          (destinationCell !== undefined && destinationCell.handId !== command.handId);
+        if (crossFaction) {
+          context.events.push({
+            tick: context.tick,
+            type: 'command_rejected',
+            rejection: {
+              commandId: command.commandId,
+              tick: context.tick,
+              handId: command.handId,
+              type: command.type,
+              reason: 'CROSS_FACTION',
+            },
+          });
+          context.events.push({
+            tick: context.tick,
+            type: 'world_notice',
+            code: 'cross_faction',
+            messageKey: 'alert.cross_faction',
+            handId: command.handId,
+          });
+          continue;
+        }
+        if (
+          sourceCell === undefined ||
+          sourceCell.status !== 'complete' ||
+          destinationCell === undefined ||
+          destinationCell.status !== 'complete'
+        ) {
+          context.events.push({
+            tick: context.tick,
+            type: 'world_notice',
+            code: 'no_road',
+            messageKey: 'alert.no_road',
+            handId: command.handId,
+          });
+          continue;
+        }
         const dispatched = dispatchHaulTo(
           next,
           command.handId,

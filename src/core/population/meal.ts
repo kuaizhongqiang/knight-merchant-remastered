@@ -57,7 +57,9 @@ export function dispatchArmyFood(world: WorldState, squadId: number, data: GameD
     domain.reservations.some(
       (reservation) =>
         reservation.target === target &&
-        (reservation.status === 'reserved' || reservation.status === 'pending'),
+        (reservation.status === 'reserved' ||
+          reservation.status === 'pending' ||
+          reservation.status === 'fulfilled'),
     )
   ) {
     return world;

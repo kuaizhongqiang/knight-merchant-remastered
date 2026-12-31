@@ -97,14 +97,14 @@ export function resolveCrowdBeforeMove(world: WorldState, unit: UnitState): Crow
     alternateNext !== undefined &&
     (alternateNext.x !== next.x || alternateNext.y !== next.y);
   if (usefulAlternate) {
+    // 改道已经避开占用格：不扣减 waitTicks；沿替代路径移动前跳过重复改道判定。
     const rerouted: UnitState = {
       ...unit,
       path: alternate,
       pathIndex: 1,
-      waitTicks: headOn ? unit.waitTicks - CROWD_SIDESTEP_TICKS : unit.waitTicks,
       ...(headOn ? { sidestepPending: true } : {}),
     };
-    return { world, unit: rerouted, blocked: false, sidestep: headOn, rerouted: true };
+    return { world, unit: rerouted, blocked: false, sidestep: false, rerouted: true };
   }
   if (headOn) {
     const waiting: UnitState = {

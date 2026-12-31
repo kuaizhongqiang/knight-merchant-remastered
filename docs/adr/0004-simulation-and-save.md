@@ -50,6 +50,13 @@
 - **状态哈希计算频率与持久化**：`hashWorld` 算法不变，但由逐 tick 全量计算改为每 `HASH_INTERVAL_TICKS = 32` tick 计算一次；相邻 tick 的 `stateHash` 反映最近一次哈希边界。为避免存读档改变哈希，`SaveGame` 新增 `stateHash` 字段，schemaVersion 由 1 升为 2，并提供 `v1 → v2` 迁移（按 v1 权威字段补算精确哈希）；`WorldState.schemaVersion` 仍为 1，黄金场景在哈希边界上的哈希不变。
 - **审计与 HUD 事件分离**：`tick_completed` 不再写入审计缓冲与存档，审计流只保留真实领域事件（`MAX_AUDIT_EVENTS = 1024`），HUD 事件缓冲独立有界（`MAX_EVENTS = 256`）；读档后 HUD 事件由审计流尾部重建，长跑及存读档不再丢失早期告警。
 
+## 实现口径更新（2026-12-31，Issue #135）
+
+按第七轮修订口径补齐 v2→v3 迁移链，不修改已接受决策与旧记录：
+
+- **存档 schema 升至 3**：`SAVE_SCHEMA_VERSION = 3`，`domain` 为可选字段；`MIGRATIONS[2] = v2→v3` 仅升版本号，不改写既有权威哈希，`tests/fixtures/saves/v2-sample.json` 覆盖上版本无 `domain` 存档加载并继续运行哈希一致；`WorldState.schemaVersion` 独立保持 1。
+- **读档逐项严格校验（Issue #134）**：`validateSave` 对 `domain` 的 `map`、`roads`、`buildings`、`units`、`reservations`、`recruitQueue`、`trainingQueue`、`squads` 检查字段类型、范围、枚举、实体 id 唯一性、引用存在性与 `nextEntityId` 下界；所有失败以带路径的 `SaveValidationError` 返回，不抛 `TypeError`。
+
 ## 后果（已接受）
 
 - **正面**：回放、测试、调试、存档与模组 ID 有统一契约，减少不可复现问题。

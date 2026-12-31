@@ -12,6 +12,7 @@ import type {
 } from '../../src/core/data.ts';
 import type { BuildingState, DomainState, MapState, StockItem } from '../../src/core/domain.ts';
 import { createMapState, type MapDataSource } from '../../src/core/map/tile-map.ts';
+import { computeRoadConnectivity } from '../../src/core/roads/connectivity.ts';
 import { withCompleteRoads } from '../../src/core/roads/road-system.ts';
 import { createUnit } from '../../src/core/units/unit.ts';
 import { createSimulation, type Simulation } from '../../src/core/simulation.ts';
@@ -370,7 +371,11 @@ export function createTestDomain(
 ): DomainState {
   return {
     map: createMapState(source, hands),
-    roads: { cells: [], components: [], componentCount: 0, version: 0 },
+    roads: {
+      cells: [],
+      ...computeRoadConnectivity(source.width, source.height, []),
+      version: 0,
+    },
     buildings: [],
     units: [],
     reservations: [],

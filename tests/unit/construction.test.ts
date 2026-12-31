@@ -90,7 +90,6 @@ describe('M3-04 施工状态机、停工原因与取消返还', () => {
         materialsComplete: true,
         roadConnected: true,
         workerAvailable: false,
-        warehouseFull: false,
       }).stallReason,
     ).toBe('no_worker');
   });
@@ -113,5 +112,27 @@ describe('M3-04 施工状态机、停工原因与取消返还', () => {
     expect(cancelConstruction(cancelled.world, id, LOCAL_PLAYER_HAND_ID).reason).toBe(
       'unknown_entity',
     );
+  });
+});
+
+describe('M3-04 施工取消满仓原因与施工侧不停工（Issue #142）', () => {
+  it('仓库满时取消施工返回独立 refund_warehouse_full 原因且不删除建筑', () => {
+    let world = createSettlementWorld();
+    const placed = placeBuilding(world, 'base:sawmill', 5, 2, LOCAL_PLAYER_HAND_ID, data);
+    world = placed.world;
+    const id = placed.buildingId!;
+    world = deliverMaterials(world, id, 'base:plank', 4, data).world;
+    const used = totalStock(world, LOCAL_PLAYER_HAND_ID);
+    world = {
+      ...world,
+      stock: world.stock.map((entry) =>
+        entry.handId === LOCAL_PLAYER_HAND_ID && entry.goodId === 'base:stone'
+          ? { ...entry, quantity: entry.quantity + (500 - used) }
+          : entry,
+      ),
+    };
+    const cancelled = cancelConstruction(world, id, LOCAL_PLAYER_HAND_ID);
+    expect(cancelled.reason).toBe('refund_warehouse_full');
+    expect(cancelled.world.domain!.buildings.some((b) => b.id === id)).toBe(true);
   });
 });

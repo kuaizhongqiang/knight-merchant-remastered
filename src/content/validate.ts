@@ -54,6 +54,43 @@ export function validateContentPack(pack: ContentPack): string[] {
       failures.push(`${label}.id：重复内容 ID ${entry.id}`);
     }
     seen.add(entry.id);
+    if (entry.family === 'recipes') {
+      const recipe = entry as unknown as Record<string, unknown>;
+      if (!isValidContentId(String(recipe.buildingId))) {
+        failures.push(`${label}.buildingId：配方建筑 ID 非法`);
+      }
+      if (
+        typeof recipe.ticks !== 'number' ||
+        !Number.isSafeInteger(recipe.ticks) ||
+        recipe.ticks < 1
+      ) {
+        failures.push(`${label}.ticks：配方耗时必须是正整数`);
+      }
+      for (const field of ['inputs', 'outputs'] as const) {
+        const items = recipe[field];
+        if (!Array.isArray(items) || items.length === 0) {
+          failures.push(`${label}.${field}：至少需要一项且必须为数组`);
+          continue;
+        }
+        items.forEach((item: unknown, itemIndex: number) => {
+          if (item === null || typeof item !== 'object') {
+            failures.push(`${label}.${field}[${itemIndex}]：必须是对象`);
+            return;
+          }
+          const cost = item as Record<string, unknown>;
+          if (!isValidContentId(String(cost.goodId))) {
+            failures.push(`${label}.${field}[${itemIndex}].goodId：货物 ID 非法`);
+          }
+          if (
+            typeof cost.quantity !== 'number' ||
+            !Number.isSafeInteger(cost.quantity) ||
+            cost.quantity < 1
+          ) {
+            failures.push(`${label}.${field}[${itemIndex}].quantity：必须是正整数`);
+          }
+        });
+      }
+    }
     const parsed = parseContentId(entry.id);
     if (parsed !== null && parsed.namespace !== pack.namespace) {
       if (parsed.namespace === BASE_NAMESPACE) {

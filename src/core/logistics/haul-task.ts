@@ -8,8 +8,33 @@ import { addGoods, removeGoods } from '../inventory/inventory.ts';
 import { warehouseCapacity } from '../inventory/warehouse.ts';
 import { findRoadPath } from '../units/pathfinding.ts';
 import { stepMovement } from '../units/movement.ts';
-import { replaceUnit } from './serf.ts';
+import { idleWithoutTask, replaceUnit } from './serf.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
+
+function withNotice(
+  unit: UnitState,
+  context: SystemContext | undefined,
+  code: string,
+  handId: HandId,
+): UnitState {
+  if (context !== undefined && unit.lastNoticeCode !== code) {
+    context.events.push({
+      tick: context.tick,
+      type: 'world_notice',
+      code,
+      messageKey: `alert.${code}`,
+      handId,
+    });
+  }
+  return { ...unit, lastNoticeCode: code };
+}
+
+function clearNotice(unit: UnitState): UnitState {
+  if (unit.lastNoticeCode === undefined) return unit;
+  const { lastNoticeCode, ...rest } = unit;
+  void lastNoticeCode;
+  return rest;
+}
 
 export interface HaulRequest {
   readonly goodId: ContentId;
@@ -80,7 +105,13 @@ function interruptHaul(
       warehouseCapacity(),
     );
     if (added.reason !== null) {
-      return replaceUnit(world, { ...unit, waitTicks: unit.waitTicks + 1 });
+      const waiting = withNotice(
+        { ...unit, waitTicks: unit.waitTicks + 1 },
+        context,
+        added.reason,
+        unit.handId,
+      );
+      return replaceUnit(world, waiting);
     }
     next = added.world;
   }
@@ -171,15 +202,34 @@ export function advanceHaulTask(
         messageKey: `alert.${removed.reason}`,
         handId: unit.handId,
       });
-      return replaceUnit(world, { ...moved.unit, status: 'idle', task: null });
+      const released = releaseReservation(world, task.reservationId, 'cancelled');
+      return replaceUnit(released, idleWithoutTask(moved.unit));
     }
     const returnPath =
       task.destination === null
         ? null
         : findRoadPath(domain.roads, { x: moved.unit.x, y: moved.unit.y }, task.destination);
     if (returnPath === null) {
-      // 目的地路断：把刚取出的货物退回仓库库存并中止任务。
+      // 目的地路断：把刚取出的货物退回仓库库存并中止任务；满仓则携带等待后续退回。
       const refunded = addGoods(removed.world, unit.handId, task.goodId, 1, warehouseCapacity());
+      if (refunded.reason !== null) {
+        const carrying = withNotice(
+          {
+            ...moved.unit,
+            carriedGood: task.goodId,
+            carriedQuantity: 1,
+            status: 'hauling',
+            path: [],
+            pathIndex: 0,
+            waitTicks: 0,
+            task: { ...task, phase: 'to_destination' },
+          },
+          context,
+          refunded.reason,
+          unit.handId,
+        );
+        return replaceUnit(removed.world, carrying);
+      }
       context?.events.push({
         tick: context.tick,
         type: 'world_notice',
@@ -187,13 +237,10 @@ export function advanceHaulTask(
         messageKey: 'alert.haul_interrupted',
         handId: unit.handId,
       });
-      return replaceUnit(releaseReservation(refunded.world, task.reservationId, 'cancelled'), {
-        ...moved.unit,
-        status: 'idle',
-        task: null,
-        carriedGood: null,
-        carriedQuantity: 0,
-      });
+      return replaceUnit(
+        releaseReservation(refunded.world, task.reservationId, 'cancelled'),
+        idleWithoutTask(moved.unit),
+      );
     }
     const picked: UnitState = {
       ...moved.unit,
@@ -210,13 +257,30 @@ export function advanceHaulTask(
 
   if (task.phase === 'to_destination') {
     if (unit.carriedGood !== task.goodId || unit.carriedQuantity !== 1) return world;
+    const reservation =
+      task.reservationId === null
+        ? undefined
+        : world.domain?.reservations.find((item) => item.id === task.reservationId);
+    const isArmyFood = reservation?.target.startsWith('army_food:') === true;
     const targetBuilding =
       task.targetId > 0
         ? world.domain?.buildings.find((building) => building.id === task.targetId)
         : undefined;
     let deliveredWorld = world;
     let failure: string | null = null;
-    if (targetBuilding !== undefined) {
+    let invalidTarget = false;
+    if (isArmyFood && reservation !== undefined) {
+      const squadId = Number(reservation.target.slice('army_food:'.length));
+      const squad = world.domain?.squads.find((item) => item.id === squadId);
+      const hasAlive = squad?.unitIds.some((unitId) => {
+        const member = world.domain?.units.find((candidate) => candidate.id === unitId);
+        return member !== undefined && member.status !== 'dead';
+      });
+      if (squad === undefined || hasAlive !== true) {
+        invalidTarget = true;
+      }
+      // 军队送粮成功：该件面包在送达时直接消耗，不写回仓库库存。
+    } else if (targetBuilding !== undefined) {
       const info = data.buildings.get(targetBuilding.buildingId);
       if (info?.role === 'canteen') {
         if (targetBuilding.foodStock >= targetBuilding.foodCapacity) {
@@ -246,23 +310,35 @@ export function advanceHaulTask(
         }
         deliveredWorld = replaceBuilding(world, { ...targetBuilding, inputStock });
       }
+    } else if (task.targetId > 0) {
+      invalidTarget = true;
     } else {
       const added = addGoods(world, unit.handId, task.goodId, 1, warehouseCapacity());
       if (added.reason !== null) failure = added.reason;
       else deliveredWorld = added.world;
     }
-    if (failure !== null) {
+    if (invalidTarget) {
+      const returned = addGoods(world, unit.handId, task.goodId, 1, warehouseCapacity());
+      if (returned.reason !== null) {
+        const waiting = withNotice(moved.unit, context, returned.reason, unit.handId);
+        return replaceUnit(world, waiting);
+      }
+      const released = releaseReservation(returned.world, task.reservationId, 'cancelled');
       context?.events.push({
         tick: context.tick,
         type: 'world_notice',
-        code: failure,
-        messageKey: `alert.${failure}`,
+        code: isArmyFood ? 'army_food_delivery_failed' : 'haul_interrupted',
+        messageKey: isArmyFood ? 'alert.army_food_delivery_failed' : 'alert.haul_interrupted',
         handId: unit.handId,
       });
-      return replaceUnit(world, moved.unit);
+      return replaceUnit(released, idleWithoutTask(moved.unit));
+    }
+    if (failure !== null) {
+      const waiting = withNotice(moved.unit, context, failure, unit.handId);
+      return replaceUnit(world, waiting);
     }
     const delivered: UnitState = {
-      ...moved.unit,
+      ...clearNotice(moved.unit),
       carriedGood: null,
       carriedQuantity: 0,
       status: 'idle',

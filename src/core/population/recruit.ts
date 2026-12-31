@@ -19,6 +19,19 @@ export function createRecruitSystem(data: GameData) {
             data,
           );
           if (result.reason !== null) {
+            if (result.reason === 'cross_faction') {
+              context.events.push({
+                tick: context.tick,
+                type: 'command_rejected',
+                rejection: {
+                  commandId: command.commandId,
+                  tick: context.tick,
+                  handId: command.handId,
+                  type: command.type,
+                  reason: 'CROSS_FACTION',
+                },
+              });
+            }
             context.events.push({
               tick: context.tick,
               type: 'world_notice',
@@ -31,6 +44,19 @@ export function createRecruitSystem(data: GameData) {
         } else if (command.type === 'CANCEL_RECRUIT') {
           const result = cancelRecruit(next, command.handId, command.payload.entryId);
           if (result.reason !== null) {
+            if (result.reason === 'cross_faction') {
+              context.events.push({
+                tick: context.tick,
+                type: 'command_rejected',
+                rejection: {
+                  commandId: command.commandId,
+                  tick: context.tick,
+                  handId: command.handId,
+                  type: command.type,
+                  reason: 'CROSS_FACTION',
+                },
+              });
+            }
             context.events.push({
               tick: context.tick,
               type: 'world_notice',

@@ -7,7 +7,7 @@ import { entranceRoadCells } from '../buildings/entrance.ts';
 import { addGoods } from '../inventory/inventory.ts';
 import { warehouseCapacity } from '../inventory/warehouse.ts';
 import { findNearestResourceNode, consumeResourceNode } from '../resources/resource-node-state.ts';
-import { replaceUnit } from '../logistics/serf.ts';
+import { idleWithoutTask, replaceUnit } from '../logistics/serf.ts';
 import { findRoadPath } from './pathfinding.ts';
 import { stepMovement } from './movement.ts';
 import type { SystemContext, WorldState } from '../systems/slots.ts';
@@ -164,14 +164,20 @@ export function advanceGatherTask(
     if (!moved.arrived) return replaceUnit(world, moved.unit);
     const added = addGoods(world, unit.handId, carriedGood, 1, warehouseCapacity());
     if (added.reason !== null) {
-      context?.events.push({
-        tick: context.tick,
-        type: 'world_notice',
-        code: added.reason,
-        messageKey: `alert.${added.reason}`,
-        handId: unit.handId,
+      if (context !== undefined && unit.lastNoticeCode !== added.reason) {
+        context.events.push({
+          tick: context.tick,
+          type: 'world_notice',
+          code: added.reason,
+          messageKey: `alert.${added.reason}`,
+          handId: unit.handId,
+        });
+      }
+      return replaceUnit(world, {
+        ...moved.unit,
+        carriedGood,
+        lastNoticeCode: added.reason,
       });
-      return replaceUnit(world, { ...moved.unit, carriedGood });
     }
     context?.events.push({
       tick: context.tick,
@@ -181,11 +187,9 @@ export function advanceGatherTask(
       handId: unit.handId,
     });
     return replaceUnit(added.world, {
-      ...moved.unit,
+      ...idleWithoutTask(moved.unit),
       carriedGood: null,
       carriedQuantity: 0,
-      status: 'idle',
-      task: null,
     });
   }
   return world;
