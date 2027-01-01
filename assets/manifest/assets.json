@@ -6,7 +6,9 @@
       "title": "界面 Mockup 共享自绘图标雪碧图（原创占位）",
       "kind": "ui",
       "source_path": "mockups/shared/icons.svg",
-      "runtime_paths": ["mockups/shared/icons.svg"],
+      "runtime_paths": [
+        "mockups/shared/icons.svg"
+      ],
       "author": "knight-merchant-remastered 项目（AI 辅助起草，PR 人工审阅）",
       "origin": "原创，按 docs/ART_DIRECTION.md 与 docs/design/05-ui-style-baseline.md 自绘；仅用于界面 Mockup 占位",
       "license": "MIT",
@@ -61,7 +63,9 @@
       "title": "等距草地地块占位（菱形几何，仅用于开发与渲染冒烟）",
       "kind": "image",
       "source_path": "assets/source/placeholder/generate-placeholders.mjs",
-      "runtime_paths": ["assets/runtime/placeholder/ground-tile.png"],
+      "runtime_paths": [
+        "assets/runtime/placeholder/ground-tile.png"
+      ],
       "author": "Knight Merchant Remastered 贡献者",
       "origin": "原创程序化生成（assets/source/placeholder/generate-placeholders.mjs）",
       "license": "MIT",
@@ -78,7 +82,9 @@
       "title": "建筑占位（纯色几何屋顶与主体，仅用于开发与渲染冒烟）",
       "kind": "image",
       "source_path": "assets/source/placeholder/generate-placeholders.mjs",
-      "runtime_paths": ["assets/runtime/placeholder/building.png"],
+      "runtime_paths": [
+        "assets/runtime/placeholder/building.png"
+      ],
       "author": "Knight Merchant Remastered 贡献者",
       "origin": "原创程序化生成（assets/source/placeholder/generate-placeholders.mjs）",
       "license": "MIT",
@@ -95,7 +101,9 @@
       "title": "战争迷雾占位（斜线纹理，可见/已探索/未探索仅冒烟）",
       "kind": "image",
       "source_path": "assets/source/placeholder/generate-placeholders.mjs",
-      "runtime_paths": ["assets/runtime/placeholder/fog.png"],
+      "runtime_paths": [
+        "assets/runtime/placeholder/fog.png"
+      ],
       "author": "Knight Merchant Remastered 贡献者",
       "origin": "原创程序化生成（assets/source/placeholder/generate-placeholders.mjs）",
       "license": "MIT",
@@ -106,6 +114,49 @@
       "ai_log": null,
       "status": "planned",
       "stage": "placeholder"
+    },
+    {
+      "id": "reference-scene-blockout",
+      "title": "等距比例标定灰盒场景源（Blender，M8-02-0 / Issue #193）",
+      "kind": "data",
+      "source_path": "assets/source/reference/generate-scene-blockout.py",
+      "runtime_paths": [
+        "assets/source/reference/scene-blockout.blend"
+      ],
+      "author": "Knight Merchant Remastered 项目贡献者（Blender Python 生成脚本由 AI 编程助手辅助编写，PR 人工审阅）",
+      "license": "MIT",
+      "license_evidence": "assets/manifest/licenses/project-original-reference-blockout.md",
+      "acquired_at": "2027-01-01",
+      "modifications": "无",
+      "ai_assisted": false,
+      "ai_log": null,
+      "status": "planned",
+      "stage": "sample",
+      "origin": "原创：仓库脚本以 Blender 5.3.1 确定性生成基本几何体与程序化纯色材质，未使用第三方模型/材质/贴图/字体或生成式 AI 内容；仅作比例、锚点与光照标尺，不是运行时资产"
+    },
+    {
+      "id": "reference-scene-blockout-figures",
+      "title": "等距比例标定参考图（俯视占地图、角色 8 方向/三视图、50%/100%/200% 组合场景）",
+      "kind": "image",
+      "source_path": "assets/source/reference/scene-blockout.blend",
+      "runtime_paths": [
+        "assets/source/reference/reference-topdown.png",
+        "assets/source/reference/reference-characters-8dir.png",
+        "assets/source/reference/reference-characters-three-view.png",
+        "assets/source/reference/reference-scene-50.png",
+        "assets/source/reference/reference-scene-100.png",
+        "assets/source/reference/reference-scene-200.png"
+      ],
+      "author": "Knight Merchant Remastered 项目贡献者（Blender Python 生成脚本由 AI 编程助手辅助编写，PR 人工审阅）",
+      "license": "MIT",
+      "license_evidence": "assets/manifest/licenses/project-original-reference-blockout.md",
+      "acquired_at": "2027-01-01",
+      "modifications": "无",
+      "ai_assisted": false,
+      "ai_log": null,
+      "status": "planned",
+      "stage": "sample",
+      "origin": "原创：由 Blender 5.3.1 从 scene-blockout.blend 渲染生成；仅作标尺参考，不代表最终美术风格，不作为运行时资产"
     }
   ]
 }

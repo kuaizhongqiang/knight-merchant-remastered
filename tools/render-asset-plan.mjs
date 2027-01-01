@@ -870,7 +870,7 @@ lines.push('');
 lines.push('## 5. 单帧尺寸、图集与显存粗算');
 lines.push('');
 lines.push(
-  `- **单帧尺寸基线（由计划行 frameSize 动态汇总）**：地形与道路 ${frameSizesFor((row) => row.family === 'terrain-road')}（地形基准 128×64 px/格、2× 源尺寸 256×128）；建筑基底 ${frameSizesFor((row) => row.family === 'buildings' && !row.overlayType)}；建筑叠加层（屋内工作/旗/烟）${frameSizesFor((row) => row.family === 'buildings' && row.overlayType)}；角色 ${frameSizesFor((row) => row.family === 'characters')}；货物 ${frameSizesFor((row) => row.family === 'goods')}（世界精灵与 UI 图标同尺寸，双输出）；图标 ${frameSizesFor((row) => row.family === 'icons')}；字体与文字样式非逐帧资产（帧数 0）。以上为基线估算，待样张校准。`,
+  `- **单帧尺寸基线（由计划行 frameSize 动态汇总）**：地形与道路 ${frameSizesFor((row) => row.family === 'terrain-road')}（地形基准 128×64 px/格、2× 源尺寸 256×128）；建筑基底 ${frameSizesFor((row) => row.family === 'buildings' && !row.overlayType)}；建筑叠加层（屋内工作/旗/烟）${frameSizesFor((row) => row.family === 'buildings' && row.overlayType)}；角色 ${frameSizesFor((row) => row.family === 'characters')}；货物 ${frameSizesFor((row) => row.family === 'goods')}（世界精灵与 UI 图标同尺寸，双输出）；图标 ${frameSizesFor((row) => row.family === 'icons')}；字体与文字样式非逐帧资产（帧数 0）。像素/格与建筑、角色画布基线已由 M8-02-0 灰盒（#193）标定，其余明细与风格样张仍待样张校准。`,
 );
 lines.push('');
 lines.push('**公式**');
@@ -919,7 +919,7 @@ const p0Summary = plan.scope.families
   .filter(Boolean)
   .join('、');
 lines.push(
-  `范围（由 P0 资产行动态推导）：共 ${p0List.length} 行 / ${p0Frames} 帧：${p0Summary}。锚点/挂点/单帧尺寸均为估算，标「待校准」。`,
+  `范围（由 P0 资产行动态推导）：共 ${p0List.length} 行 / ${p0Frames} 帧：${p0Summary}。锚点/挂点/单帧尺寸以行内状态为准（「已校准（#193）」为 M8-02-0 灰盒标定；「待校准」为仍待样张校准）。`,
 );
 lines.push('');
 lines.push(
@@ -932,7 +932,7 @@ lines.push(
       '每方向帧数',
       '方向数',
       '单帧尺寸',
-      '锚点与挂点（待校准）',
+      '锚点与挂点（状态见行）',
       '输出',
       '帧数合计',
       '阶段',
@@ -959,7 +959,7 @@ for (const family of plan.scope.families) {
         '每方向帧数',
         '方向数',
         '单帧尺寸',
-        '锚点（待校准）',
+        '锚点（状态见行）',
         '输出',
         '帧数合计',
         '优先级',
