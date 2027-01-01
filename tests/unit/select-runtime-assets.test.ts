@@ -84,6 +84,46 @@ describe('运行时资产过滤', () => {
     ).toBe(false);
   });
 
+  it('仅位于 assets/source/ 的源/参考标尺条目在两种模式下都不进入运行时清单（Issue #193）', () => {
+    for (const mode of ['production', 'development'] as const) {
+      expect(
+        isRuntimeAssetAllowed(
+          {
+            status: 'planned',
+            stage: 'sample',
+            runtime_paths: ['assets/source/reference/reference-topdown.png'],
+          },
+          mode,
+        ),
+        mode,
+      ).toBe(false);
+      expect(
+        isRuntimeAssetAllowed(
+          {
+            status: 'planned',
+            stage: 'sample',
+            runtime_paths: [
+              'assets/source/reference/scene-blockout.blend',
+              'assets/source/reference/reference-scene-100.png',
+            ],
+          },
+          mode,
+        ),
+        mode,
+      ).toBe(false);
+    }
+    expect(
+      isRuntimeAssetAllowed(
+        {
+          status: 'planned',
+          stage: 'sample',
+          runtime_paths: ['assets/runtime/sample.png', 'assets/source/reference/x.png'],
+        },
+        'development',
+      ),
+    ).toBe(true);
+  });
+
   it('生产构建把已批准资产按相对路径发射到产物目录', () => {
     const approved = {
       assets: [

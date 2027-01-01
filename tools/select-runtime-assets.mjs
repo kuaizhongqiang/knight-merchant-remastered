@@ -15,7 +15,7 @@ export function normalizePath(value) {
 
 /**
  * 生产构建排除所有非 approved 条目；开发模式允许 planned 的占位与样张，始终排除 deprecated。
- * 仅用于 Mockup 的条目（runtime_paths 全部位于 mockups/ 下）两种模式均排除。
+ * 仅用于 Mockup 的条目与仅位于源目录（assets/source/）的参考标尺条目两种模式均排除。
  * @param {{ status?: string, stage?: string, runtime_paths?: string[] }} entry
  * @param {'production' | 'development'} mode
  */
@@ -23,9 +23,14 @@ export function isRuntimeAssetAllowed(entry, mode) {
   if (!VALID_MODES.has(mode)) {
     throw new Error(`未知运行时资产模式：${String(mode)}`);
   }
-  // 仅用于界面 Mockup 的条目不进入游戏运行时图集（如共享图标雪碧图）。
+  // 仅用于界面 Mockup 或源目录（参考标尺/源文件）的条目不进入游戏运行时图集与虚拟清单。
   const paths = Array.isArray(entry.runtime_paths) ? entry.runtime_paths.map(normalizePath) : [];
-  if (paths.length > 0 && paths.every((path) => path.startsWith('mockups/'))) return false;
+  if (
+    paths.length > 0 &&
+    paths.every((path) => path.startsWith('mockups/') || path.startsWith('assets/source/'))
+  ) {
+    return false;
+  }
   if (entry.status === 'approved') return true;
   if (mode === 'development' && entry.status === 'planned') {
     return entry.stage === 'placeholder' || entry.stage === 'sample';

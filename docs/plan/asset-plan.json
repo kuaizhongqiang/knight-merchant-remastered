@@ -2,7 +2,7 @@
   "schema_version": 1,
   "plan_version": "2.1",
   "issue": 161,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "title": "首版美术资产计划表（世界/界面两级结构与维度字典）",
   "summary": "美术生产路线：Blender 离线 3D 建模 → 风格化渲染 → 2D 精灵图集（AI 仅用于纹理/静态关键图精修，不用于动画帧）；运行时保留 TypeScript + PixiJS。本表是纯计划；assets.json 仍只登记文件已存在的条目。v2.1（2026-12-31，Issue #161；复核修复 #174～#181；#163/#165/#162 同步）：首版范围/原创替代/排除逐项锁定（releaseScope）；动作字典以原版 13 动作类型为基线按职业取子集（矿工首版使用 miner 资源点采集动作集）；建筑首版 6 基础贴图态（damaged 与 haFire 经 #164 决定为后续范围、首版不产出不计帧）+ 屋内工作叠加（haWork1..5）+ 旗/烟叠加；重算 236 条计划行 / 6724 帧。",
   "source": {
@@ -2917,11 +2917,15 @@
         {
           "topic": "#166 自托管字体与 #165 图标覆盖",
           "decision": "Noto Sans/Serif SC 中文 + latin 子集自托管并按 unicode-range 组合；icons.svg 97 symbols 覆盖 30 货物 / 8 资源 / 28 建筑 role / 9 类停工原因"
+        },
+        {
+          "topic": "M8-02-0 等距比例标定灰盒（#193）",
+          "decision": "锁定 2× 源 1 格 = 256×128 px（1× 基准导出 128×64 px）、正交 2:1 固定相机（仰角 30°/方位角 45°）、建筑画布 512×512 与 2×2 逻辑占地菱形 512×256（锚点 (256,448)px=(0.5,0.875)，入口共享边中点 (64,352)px=(0.125,0.6875)）、仓库/农舍门高 1.23/1.12 角色高、角色画布 192×256 与身高 1.10 单位（脚底 (96,236)px=(0.5,0.921875)、carry (96,123.1)px=(0.5,0.4810)、head (96,48)px=(0.5,0.1875)）、左上暖光/右下冷阴影（地面 +X，阴影长 = 1.0 × 高度）；数值与复现命令见 docs/plan/art-pipeline.md §4.1，源文件与参考图见 assets/source/reference/"
         }
       ],
       "items": [
         "数值/耗时（P-4 / M0-01）：配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例、金币链数值（F-03）、资源点采集/生长数值（F-14）；兵种装备外观与轮廓的 P-4 确认（F-12）（#163 已提供三态/播种循环，速率数值待 P-4）",
-        "样张校准（M8-02 / 样张评审）：单帧尺寸、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、锚点/挂点、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
+        "样张校准（M8-02 / 样张评审）：M8-02-0 灰盒（#193）已锁定像素/格映射、仓库/农舍/搬运工/建筑工/士兵/草地与完工道路的画布锚点与挂点（§4.1）；仍待样张校准：其余计划行、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
         "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行",
         "地形与资源范围（F-11，待确认）：地形键与资源点扩展按内容/地图后续更新（当前 versus-01 全为 base:grass，资源点 8 类已同步计划与图标）"
       ]
@@ -5073,16 +5077,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "待校准"
+        "status": "已校准（#193）"
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；待样张校准"
+      "pending": [],
+      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；灰盒标定（#193）锁定尺寸与锚点，质感/色彩待 M8-02 系列样张"
     },
     {
       "id": "terrain-rock",
@@ -5686,16 +5688,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "待校准"
+        "status": "已校准（#193）"
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "16 个 4 向掩码（N=1/E=2/S=4/W=8）全集；完工后并入可通行道路图与连通分量；待样张校准"
+      "pending": [],
+      "notes": "16 个 4 向掩码（N=1/E=2/S=4/W=8）全集；完工后并入可通行道路图与连通分量；灰盒标定（#193）锁定尺寸与锚点，质感/色彩待 M8-02 系列样张"
     },
     {
       "id": "road-constructing",
@@ -5872,33 +5872,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#193）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.125,
+          "y": 0.6875,
+          "label": "入口（content entranceOffset=0,2 逻辑占地共享边中点）",
+          "status": "已校准（#193）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.1061,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#193）"
         }
       ],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=warehouse，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=warehouse，入口偏移 (0,2)；灰盒标定（#193）已锁定画布/占地/锚点/入口/sign 与门高 1.35=1.23 角色高；风格样张待 M8-02 系列；锚点 (256,448)px=(0.5,0.875)；入口 (64,352)px=(0.125,0.6875)；sign (256,54.3)px=(0.5,0.1061)；见 docs/plan/art-pipeline.md §4.1",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6681,33 +6679,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#193）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.125,
+          "y": 0.6875,
+          "label": "入口（content entranceOffset=0,2 逻辑占地共享边中点）",
+          "status": "已校准（#193）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.1612,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#193）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=farm，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=farm，入口偏移 (0,2)；灰盒标定（#193）已锁定画布/占地/锚点/入口/sign 与门高 1.23=1.12 角色高；风格样张待 M8-02 系列；民居代表（农舍）：锚点 (256,448)px=(0.5,0.875)；入口 (64,352)px=(0.125,0.6875)；sign (256,82.5)px=(0.5,0.1612)；见 docs/plan/art-pipeline.md §4.1",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7648,34 +7644,33 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#193）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#193）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
-          "label": "头顶（状态标识）",
-          "status": "待校准"
+          "y": 0.1875,
+          "label": "头顶（状态标识；头顶上方约 15.6px）",
+          "status": "已校准（#193）"
         }
       ],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
         "待确认：货物叠加替代 6 类全身搬运（F-20）"
       ],
-      "notes": "8 方向不镜像；动作集 carrier（walk/walk_booty/walk_booty2/load/unload/eat/die）；动作集 carrier：walk / walk_booty / walk_booty2（+货物叠加）/ load（原创扩展）/ unload（原创扩展）/ eat / die；idle 派生自 walk 首帧；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "notes": "8 方向不镜像；动作集 carrier（walk/walk_booty/walk_booty2/load/unload/eat/die）；动作集 carrier：walk / walk_booty / walk_booty2（+货物叠加）/ load（原创扩展）/ unload（原创扩展）/ eat / die；idle 派生自 walk 首帧；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像"
     },
     {
       "id": "unit-builder",
@@ -7713,33 +7708,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#193）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#193）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
-          "label": "头顶（状态标识）",
-          "status": "待校准"
+          "y": 0.1875,
+          "label": "头顶（状态标识；头顶上方约 15.6px）",
+          "status": "已校准（#193）"
         }
       ],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 builder（walk/work/work1/work2/eat/die）；动作集 builder：walk / work / work1 / work2 / eat / die；施工/修路按脚本映射 work/work1/work2（core 目前仅 build/road，2/6 类）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 builder（walk/work/work1/work2/eat/die）；动作集 builder：walk / work / work1 / work2 / eat / die；施工/修路按脚本映射 work/work1/work2（core 目前仅 build/road，2/6 类）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像"
     },
     {
       "id": "unit-woodcutter",
@@ -7976,33 +7969,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#193）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#193）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
-          "label": "头顶（状态标识）",
-          "status": "待校准"
+          "y": 0.1875,
+          "label": "头顶（状态标识；头顶上方约 15.6px）",
+          "status": "已校准（#193）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像"
     },
     {
       "id": "unit-archer",
