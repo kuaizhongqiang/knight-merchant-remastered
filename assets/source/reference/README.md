@@ -18,6 +18,19 @@
 
 可核验数字（像素/格、建筑画布 512×512 与 2×2 占地、门高/角色身高、入口/锚点/挂点画布坐标、光照与阴影方向/长度）以 [art-pipeline.md](../../../docs/plan/art-pipeline.md) §4.1 为准；`scene-blockout.blend` 的 `blockout_measurements.json` 文本与其一致。
 
+## 复审补充参考包（#202–#207）
+
+| 目录 / 子 Issue | 脚本 | 过程资产与参考图 |
+| --- | --- | --- |
+| `buildings/`（#202 全建筑草模与占格） | `generate-buildings-blockout.py` | `buildings-blockout.blend`、`buildings-measurements.json`、`reference-buildings-topdown/catalog/scene-50/100/200.png` |
+| `style-exploration/`（#203 Shader/贴图风格） | `generate-style-textures.mjs` + `generate-style-exploration.py` | `style-exploration.blend`、`style-exploration-B.blend`、`textures/*.png`(13)、`style-A/B-50/100/200.png`、`style-swatches-A/B.png`、`style-lineart-A.png` |
+| `characters/`（#204 25 单位比例） | `generate-characters-blockout.py` | `characters-blockout.blend`、`characters-measurements.json`、`reference-characters-lineup/three-view-*/8dir-*/all-scene-*.png` |
+| `terrain/`（#205 全地形与道路） | `generate-terrain-blockout.py` | `terrain-blockout.blend`、`terrain-measurements.json`、`reference-terrain-scene-50/100/200/variants/roads.png` |
+| `resources/`（#206 资源点与矿产） | `generate-resources-blockout.py` | `resources-blockout.blend`、`resources-measurements.json`、`reference-resources-sheet/minerals/topdown/scene-*.png` |
+| `goods/`（#207 货物堆放） | `generate-goods-blockout.py` | `goods-blockout.blend`、`goods-measurements.json`、`reference-goods-world-sheet/piles-sheet/carry-sheet/scene-*.png` |
+
+公共代码 `reference_common.py` 提供共享材质/Shader 节点、原创贴图加载与几何/相机/渲染辅助；全部子包沿用上面的 Blender 5.3.1 与隔离命令（将脚本路径替换为对应目录脚本即可），全部为 `planned/sample` 参考资产、不进入运行时。
+
 ## Blender 版本与用法
 
 - 实测版本：Blender **5.3.1**（build hash `6dba84d904e6`，Windows 平台；使用 `bpy` 标准 API 与 Cycles CPU 渲染）。

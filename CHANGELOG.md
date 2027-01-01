@@ -49,6 +49,7 @@
 - 字体落地（Issue `#166`）：`assets/runtime/fonts/` 自托管 SIL OFL 1.1 的 Noto Sans SC / Noto Serif SC 可变字体（Git LFS），`src/styles/token.css` 新增 `@font-face`（不联网加载）；`assets/manifest/assets.json` 登记 `font-noto-sans-sc`/`font-noto-serif-sc`（`approved`）并附许可证全文与来源记录，更新 `THIRD_PARTY_NOTICES.md`、资产清单与 `assets-inventory.md`（F-01 关闭）；新增 `tests/unit/fonts.test.ts` 与 `tests/e2e/fonts.spec.ts` 冒烟。
 - 资产计划 v2.1 残留修复（Issue `#174`/`#178`/`#183`，2026-12-31）：F-04 纳入 `lockDecisions.items`；图标族范围改为资源图标 6（含 icon-resource-coal）；`originalBaseline.buildings` 武器铁匠铺链统一为「长剑/长枪/弩」；`render-asset-plan.mjs` 新增资源点/资源图标覆盖校验与待确认 finding 覆盖校验；同步开放 Issue #162～#166 的 v2.1 基线头。
 - 等距比例标定灰盒（Issue `#193`，M8-02-0）：新增 `assets/source/reference/scene-blockout.blend`（Git LFS）与可一键重建的 Blender 5.3.1 脚本 `generate-scene-blockout.py`（含并发隔离用法），生成俯视占地图、角色 8 方向/三视图与 50%/100%/200% 组合场景参考图；在 `docs/plan/art-pipeline.md` §4.1 锁定 2× 单格 256×128 px、建筑 512×512 画布与 2×2 占地关系、门高 1.23/1.12 角色高、入口/锚点/挂点画布坐标、左暖右冷光照与阴影方向/长度，并回写 `asset-plan.json`（已校准行）与 `assets-inventory.md`；参考图登记为原创 `planned/sample` 且排除出运行时资产清单。
+- M8-02-0 复审补充参考包（Issue `#202`–`#207`）：全建筑 28 栋草模与 KMR PlanYX 占格/画布标定（A）；13 张原创程序化贴图 + 真实 Blender Shader 节点树 + A/B 风格方向与材质 swatches（B）；25 职业/兵种静态草模与同框比例/三视图/8 方向对照（C）；4 类内容地形全部变体 + 8 类扩展地形提案 + 道路 3 态×16 掩码（D）；8 类资源点×full/growing/depleted 与 4 类矿产特写（E）；30 货物单件/堆叠/世界精灵/搬运叠加对照（F）；全部过程资产与参考图登记为原创 `planned/sample`（Git LFS，不进入运行时），数值回写 `docs/plan/art-pipeline.md` §4.2–§4.7 与 `asset-plan.json`/`assets-inventory.md`。
 
 ### Changed
 

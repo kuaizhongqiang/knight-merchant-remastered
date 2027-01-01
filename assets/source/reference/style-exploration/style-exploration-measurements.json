@@ -1,0 +1,92 @@
+{
+  "issue": 203,
+  "blender": "5.3.1",
+  "variants": [
+    {
+      "variant": "A",
+      "materials_with_nodes": 13,
+      "material_names": [
+        "grass_A",
+        "grass_dark_A",
+        "linen_A",
+        "metal_A",
+        "plaster_A",
+        "plaster_warm_A",
+        "roof_A",
+        "soil_A",
+        "stone_A",
+        "stone_warm_A",
+        "thatch_A",
+        "timber_A",
+        "water_A"
+      ],
+      "textures": [
+        "cloth.png",
+        "gold.png",
+        "grass.png",
+        "ink_hatch.png",
+        "metal.png",
+        "paper.png",
+        "plaster.png",
+        "roof_tiles.png",
+        "soil.png",
+        "stone.png",
+        "thatch.png",
+        "water.png",
+        "wood.png"
+      ],
+      "images_loaded": 13,
+      "node_counts": {
+        "grass_A": 13,
+        "grass_dark_A": 13,
+        "plaster_A": 13,
+        "plaster_warm_A": 13,
+        "roof_A": 13,
+        "water_A": 13
+      }
+    },
+    {
+      "variant": "B",
+      "materials_with_nodes": 13,
+      "material_names": [
+        "grass_B",
+        "grass_dark_B",
+        "linen_B",
+        "metal_B",
+        "plaster_B",
+        "plaster_warm_B",
+        "roof_B",
+        "soil_B",
+        "stone_B",
+        "stone_warm_B",
+        "thatch_B",
+        "timber_B",
+        "water_B"
+      ],
+      "textures": [
+        "cloth.png",
+        "gold.png",
+        "grass.png",
+        "ink_hatch.png",
+        "metal.png",
+        "paper.png",
+        "plaster.png",
+        "roof_tiles.png",
+        "soil.png",
+        "stone.png",
+        "thatch.png",
+        "water.png",
+        "wood.png"
+      ],
+      "images_loaded": 13,
+      "node_counts": {
+        "grass_B": 11,
+        "grass_dark_B": 11,
+        "plaster_B": 11,
+        "plaster_warm_B": 11,
+        "roof_B": 11,
+        "water_B": 11
+      }
+    }
+  ]
+}

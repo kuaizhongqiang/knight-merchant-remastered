@@ -1,0 +1,349 @@
+{
+  "issue": 207,
+  "blender": "5.3.1",
+  "worldSpriteCanvas": [
+    128,
+    128
+  ],
+  "worldAnchorNorm": [
+    0.45,
+    0.82
+  ],
+  "uiIconAnchorNorm": [
+    0.5,
+    0.5
+  ],
+  "goods": [
+    {
+      "contentId": "base:wood",
+      "assetId": "good-wood",
+      "zh": "木材",
+      "icon": "icon-log",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:stone",
+      "assetId": "good-stone",
+      "zh": "石料",
+      "icon": "icon-stone",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:plank",
+      "assetId": "good-plank",
+      "zh": "木板",
+      "icon": "icon-plank",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:wheat",
+      "assetId": "good-wheat",
+      "zh": "小麦",
+      "icon": "icon-wheat",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:flour",
+      "assetId": "good-flour",
+      "zh": "面粉",
+      "icon": "icon-flour",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:bread",
+      "assetId": "good-bread",
+      "zh": "面包",
+      "icon": "icon-bread",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:gold_ore",
+      "assetId": "good-gold-ore",
+      "zh": "金矿石",
+      "icon": "icon-gold-ore",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:gold",
+      "assetId": "good-gold",
+      "zh": "金币",
+      "icon": "icon-gold",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:iron_ore",
+      "assetId": "good-iron-ore",
+      "zh": "铁矿石",
+      "icon": "icon-iron-ore",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:iron",
+      "assetId": "good-iron",
+      "zh": "铁锭",
+      "icon": "icon-iron",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:weapon",
+      "assetId": "good-weapon",
+      "zh": "武器",
+      "icon": "icon-sword",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:coal",
+      "assetId": "good-coal",
+      "zh": "煤",
+      "icon": "icon-coal",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:wine",
+      "assetId": "good-wine",
+      "zh": "葡萄酒",
+      "icon": "icon-wine",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:leather",
+      "assetId": "good-leather",
+      "zh": "皮革",
+      "icon": "icon-leather",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:sausage",
+      "assetId": "good-sausage",
+      "zh": "香肠",
+      "icon": "icon-sausage",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:pig",
+      "assetId": "good-pig",
+      "zh": "猪",
+      "icon": "icon-pig",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:skin",
+      "assetId": "good-skin",
+      "zh": "生皮",
+      "icon": "icon-skin",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:wooden_shield",
+      "assetId": "good-wooden-shield",
+      "zh": "木盾",
+      "icon": "icon-shield",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:long_shield",
+      "assetId": "good-long-shield",
+      "zh": "长盾",
+      "icon": "icon-shield",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:leather_armor",
+      "assetId": "good-leather-armor",
+      "zh": "皮甲",
+      "icon": "icon-leather-armor",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:iron_armament",
+      "assetId": "good-iron-armament",
+      "zh": "铁甲",
+      "icon": "icon-iron-armament",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:handaxe",
+      "assetId": "good-handaxe",
+      "zh": "手斧",
+      "icon": "icon-axe",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:longsword",
+      "assetId": "good-longsword",
+      "zh": "长剑",
+      "icon": "icon-sword",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:lance",
+      "assetId": "good-lance",
+      "zh": "长矛",
+      "icon": "icon-lance",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:pike",
+      "assetId": "good-pike",
+      "zh": "长枪",
+      "icon": "icon-pike",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:longbow",
+      "assetId": "good-longbow",
+      "zh": "长弓",
+      "icon": "icon-bow",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:crossbow",
+      "assetId": "good-crossbow",
+      "zh": "弩",
+      "icon": "icon-crossbow",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:horse",
+      "assetId": "good-horse",
+      "zh": "马",
+      "icon": "icon-horse",
+      "carryPose": "walk_booty2",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:fish",
+      "assetId": "good-fish",
+      "zh": "鱼",
+      "icon": "icon-fish",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    },
+    {
+      "contentId": "base:grapes",
+      "assetId": "good-grapes",
+      "zh": "葡萄",
+      "icon": "icon-grapes",
+      "carryPose": "walk_booty",
+      "stackTiers": [
+        "single",
+        "pile"
+      ]
+    }
+  ],
+  "f20Note": "30 goods world overlays feasible at 128x128/2x reference; keep WalkBooty/WalkBooty2 + overlay pending final M8-02 style sample approval."
+}
