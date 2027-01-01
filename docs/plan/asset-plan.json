@@ -2921,11 +2921,15 @@
         {
           "topic": "M8-02-0 等距比例标定灰盒（#193）",
           "decision": "锁定 2× 源 1 格 = 256×128 px（1× 基准导出 128×64 px）、正交 2:1 固定相机（仰角 30°/方位角 45°）、建筑画布 512×512 与 2×2 逻辑占地菱形 512×256（锚点 (256,448)px=(0.5,0.875)，入口共享边中点 (64,352)px=(0.125,0.6875)）、仓库/农舍门高 1.23/1.12 角色高、角色画布 192×256 与身高 1.10 单位（脚底 (96,236)px=(0.5,0.921875)、carry (96,123.1)px=(0.5,0.4810)、head (96,48)px=(0.5,0.1875)）、左上暖光/右下冷阴影（地面 +X，阴影长 = 1.0 × 高度）；数值与复现命令见 docs/plan/art-pipeline.md §4.1，源文件与参考图见 assets/source/reference/"
+        },
+        {
+          "topic": "M8-02-0 复审补充参考包（#202-#207）",
+          "decision": "全建筑 28 栋按 KMR HOUSE_DAT_X.PlanYX 占格掩码交付草模/占地图（占格 2×1 至 4×4 不等；KMR 事实，原版实机核验待 Q-18；运行时 content 仍 2×2 占位，核心迁移另列）；风格探索交付 13 张原创程序贴图 + 真实 Shader 节点树 + A/B 风格方向；25 单位全部静态草模与比例对照（骑乘 knight/scout 画布 256×384，其余 192×256，身高 1.10 单位）；4 内容地形+8 扩展地形提案+道路 3 态×16 掩码；8 资源点×3 态（4 类矿产特写）；30 货物单件/堆叠/世界精灵/搬运叠加；参考资产均为 planned/sample、不进入运行时，过程资产与数值见 docs/plan/art-pipeline.md §4.2-§4.7 与 assets/source/reference/"
         }
       ],
       "items": [
         "数值/耗时（P-4 / M0-01）：配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例、金币链数值（F-03）、资源点采集/生长数值（F-14）；兵种装备外观与轮廓的 P-4 确认（F-12）（#163 已提供三态/播种循环，速率数值待 P-4）",
-        "样张校准（M8-02 / 样张评审）：M8-02-0 灰盒（#193）已锁定像素/格映射、仓库/农舍/搬运工/建筑工/士兵/草地与完工道路的画布锚点与挂点（§4.1）；仍待样张校准：其余计划行、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
+        "样张校准（M8-02 / 样张评审）：M8-02-0 灰盒（#193）已锁定像素/格映射、仓库/农舍/搬运工/建筑工/士兵/草地与完工道路的画布锚点与挂点（§4.1）；仍待样张校准：风格样张/质感（#202-#207 仅灰模与参考风格探索）、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）等；原其余计划行说明：叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）",
         "兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行",
         "地形与资源范围（F-11，待确认）：地形键与资源点扩展按内容/地图后续更新（当前 versus-01 全为 base:grass，资源点 8 类已同步计划与图标）"
       ]
@@ -5077,14 +5081,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "已校准（#193）"
+        "status": "已校准（#205）"
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
       "pending": [],
-      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；灰盒标定（#193）锁定尺寸与锚点，质感/色彩待 M8-02 系列样张"
+      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；灰盒标定（#193）锁定尺寸与锚点，质感/色彩待 M8-02 系列样张；参考包 #205 全地形图版已交付（256×128@2x；变体示意；风格/质感待 M8-02 系列）"
     },
     {
       "id": "terrain-rock",
@@ -5116,16 +5120,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "待校准"
+        "status": "已校准（#205）"
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；待样张校准"
+      "pending": [],
+      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；；参考包 #205 全地形图版已交付（256×128@2x；变体示意；风格/质感待 M8-02 系列）"
     },
     {
       "id": "terrain-water",
@@ -5149,16 +5151,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "待校准"
+        "status": "已校准（#205）"
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "4 帧循环水波；基准 128×64 px/格，2× 源尺寸 256×128；待样张校准"
+      "pending": [],
+      "notes": "4 帧循环水波；基准 128×64 px/格，2× 源尺寸 256×128；；参考包 #205 全地形图版已交付（256×128@2x；4 相位循环；风格/质感待 M8-02 系列）"
     },
     {
       "id": "terrain-forest",
@@ -5190,16 +5190,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "待校准"
+        "status": "已校准（#205）"
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；待样张校准"
+      "pending": [],
+      "notes": "2:1 等距地块，基准 128×64 px/格，2× 源尺寸 256×128；低频质感噪点；；参考包 #205 全地形图版已交付（256×128@2x；变体示意；风格/质感待 M8-02 系列）"
     },
     {
       "id": "resource-wood",
@@ -5232,7 +5230,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5240,16 +5238,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "resource-wheat",
@@ -5282,7 +5278,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5290,16 +5286,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "resource-stone",
@@ -5332,7 +5326,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5340,16 +5334,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "resource-gold-ore",
@@ -5382,7 +5374,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5390,17 +5382,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准",
-        "待 P-4 锁定"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；金矿链中间产物命名与数值待 P-4 锁定；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；金矿链中间产物命名与数值待 P-4 锁定；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "resource-iron-ore",
@@ -5433,7 +5422,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5441,16 +5430,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；与货物图标形状区分；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "resource-coal",
@@ -5483,7 +5470,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5491,16 +5478,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；#178 新增煤矿资源点（versus-01，供矿工采集 base:coal）；与货物图标形状区分；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；#178 新增煤矿资源点（versus-01，供矿工采集 base:coal）；与货物图标形状区分；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "resource-grapes",
@@ -5533,7 +5518,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5541,16 +5526,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；#163/#188 新增葡萄资源点（versus-01，供农夫采葡萄与 vineyard 酿酒链）；与货物图标形状区分；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；#163/#188 新增葡萄资源点（versus-01，供农夫采葡萄与 vineyard 酿酒链）；与货物图标形状区分；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "resource-fish",
@@ -5583,7 +5566,7 @@
         "x": 0.5,
         "y": 0.9,
         "label": "底部居中（资源点落点）",
-        "status": "待校准"
+        "status": "已校准（#206）"
       },
       "hangPoints": [
         {
@@ -5591,16 +5574,14 @@
           "x": 0.5,
           "y": 0.72,
           "label": "采集工作点",
-          "status": "待校准"
+          "status": "已校准（#206）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "3 态：充盈/耗尽/生长；#163/#188 新增渔场资源点（versus-01，供渔夫采集 base:fish）；与货物图标形状区分；待样张校准"
+      "pending": [],
+      "notes": "3 态：充盈/耗尽/生长；#163/#188 新增渔场资源点（versus-01，供渔夫采集 base:fish）；与货物图标形状区分；；参考包 #206 已交付 8 类资源点×full/growing/depleted 草模与矿产特写（1 格/256×256@2x，anchor 0.5,0.9，harvest 0.5,0.72）；风格样张待 M8-02 系列"
     },
     {
       "id": "fog-overlay",
@@ -5688,14 +5669,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "已校准（#193）"
+        "status": "已校准（#205）"
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
       "pending": [],
-      "notes": "16 个 4 向掩码（N=1/E=2/S=4/W=8）全集；完工后并入可通行道路图与连通分量；灰盒标定（#193）锁定尺寸与锚点，质感/色彩待 M8-02 系列样张"
+      "notes": "16 个 4 向掩码（N=1/E=2/S=4/W=8）全集；完工后并入可通行道路图与连通分量；灰盒标定（#193）锁定尺寸与锚点，质感/色彩待 M8-02 系列样张；参考包 #205 已交付 3 态×16 掩码图版（256×128@2x，N=1/E=2/S=4/W=8，斜向阶梯）"
     },
     {
       "id": "road-constructing",
@@ -5741,16 +5722,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "待校准"
+        "status": "已校准（#205）"
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "Q-23=A 规划→施工中→完工；施工中状态保留 16 掩码，可辨未完工；待样张校准"
+      "pending": [],
+      "notes": "Q-23=A 规划→施工中→完工；施工中状态保留 16 掩码，可辨未完工；；参考包 #205 已交付 3 态×16 掩码图版（256×128@2x，N=1/E=2/S=4/W=8，斜向阶梯）"
     },
     {
       "id": "road-planned",
@@ -5796,16 +5775,14 @@
         "x": 0.5,
         "y": 0.5,
         "label": "菱形中心",
-        "status": "待校准"
+        "status": "已校准（#205）"
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "Q-23=A 规划态叠加标记；16 掩码；待样张校准"
+      "pending": [],
+      "notes": "Q-23=A 规划态叠加标记；16 掩码；；参考包 #205 已交付 3 态×16 掩码图版（256×128@2x，N=1/E=2/S=4/W=8，斜向阶梯）"
     },
     {
       "id": "env-cloud-shadow",
@@ -5864,8 +5841,8 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
@@ -5874,29 +5851,29 @@
         "x": 0.5,
         "y": 0.875,
         "label": "占地底部中心",
-        "status": "已校准（#193）"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.125,
-          "y": 0.6875,
-          "label": "入口（content entranceOffset=0,2 逻辑占地共享边中点）",
-          "status": "已校准（#193）"
+          "x": 0.25,
+          "y": 0.75,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.1061,
+          "y": 0.1219,
           "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
-          "status": "已校准（#193）"
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
       "pending": [],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=warehouse，入口偏移 (0,2)；灰盒标定（#193）已锁定画布/占地/锚点/入口/sign 与门高 1.35=1.23 角色高；风格样张待 M8-02 系列；锚点 (256,448)px=(0.5,0.875)；入口 (64,352)px=(0.125,0.6875)；sign (256,54.3)px=(0.5,0.1061)；见 docs/plan/art-pipeline.md §4.1",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-warehouse-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=warehouse，入口偏移 (0,2)；灰盒标定（#193）已锁定画布/占地/锚点/入口/sign 与门高 1.35=1.23 角色高；风格样张待 M8-02 系列；锚点 (256,448)px=(0.5,0.875)；入口 (64,352)px=(0.125,0.6875)；sign (256,54.3)px=(0.5,0.1061)；见 docs/plan/art-pipeline.md §4.1；参考包 #202 已核定占格：3×3 bbox/9 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.25,0.75)；sign (0.5,0.1219)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -5905,6 +5882,88 @@
           "y": 2
         },
         "role": "warehouse"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 3,
+        "occupiedCells": 9,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        "label": "WAREHOUSE",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          576.0
+        ],
+        "entranceNorm": [
+          0.25,
+          0.75
+        ],
+        "signPx": [
+          384.0,
+          93.6
+        ],
+        "signNorm": [
+          0.5,
+          0.1219
+        ]
       }
     },
     {
@@ -5970,41 +6029,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.0833,
+          "y": 0.6667,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-sawmill-work；附加叠加 building-sawmill-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=sawmill，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-sawmill-work；附加叠加 building-sawmill-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=sawmill，入口偏移 (0,2)；参考包 #202 已核定占格：4×2 bbox/8 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.0833,0.6667)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6013,6 +6070,85 @@
           "y": 2
         },
         "role": "sawmill"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 2,
+        "occupiedCells": 8,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "SAWMILL",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          64.0,
+          512.0
+        ],
+        "entranceNorm": [
+          0.0833,
+          0.6667
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -6118,41 +6254,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 640,
+        "height": 640
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.2,
+          "y": 0.725,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.1192,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-mill-work；附加叠加 building-mill-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=mill，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-mill-work；附加叠加 building-mill-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=mill，入口偏移 (0,2)；参考包 #202 已核定占格：3×2 bbox/6 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 640×640；锚点 (0.5,0.875)；入口归一化 (0.2,0.725)；sign (0.5,0.1192)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6161,6 +6295,83 @@
           "y": 2
         },
         "role": "mill"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 2,
+        "occupiedCells": 6,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "label": "MILL",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchorPx": [
+          320.0,
+          560.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          128.0,
+          464.0
+        ],
+        "entranceNorm": [
+          0.2,
+          0.725
+        ],
+        "signPx": [
+          320.0,
+          76.3
+        ],
+        "signNorm": [
+          0.5,
+          0.1192
+        ]
       }
     },
     {
@@ -6264,41 +6475,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.4167,
+          "y": 0.8333,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-bakery-work；附加叠加 building-bakery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=bakery，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-bakery-work；附加叠加 building-bakery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=bakery，入口偏移 (0,2)；参考包 #202 已核定占格：3×3 bbox/9 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.4167,0.8333)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6307,6 +6516,88 @@
           "y": 2
         },
         "role": "bakery"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 3,
+        "occupiedCells": 9,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          2,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        "label": "BAKERY",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          320.0,
+          640.0
+        ],
+        "entranceNorm": [
+          0.4167,
+          0.8333
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -6412,42 +6703,41 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.25,
+          "y": 0.75,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
         "待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03）"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-mint-work；附加叠加 building-mint-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=mint，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-mint-work；附加叠加 building-mint-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=mint，入口偏移 (0,2)；参考包 #202 已核定占格：3×3 bbox/9 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.25,0.75)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6456,6 +6746,88 @@
           "y": 2
         },
         "role": "mint"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 3,
+        "occupiedCells": 9,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        "label": "MINT (custom)",
+        "source": "custom original-design footprint (pending review)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          576.0
+        ],
+        "entranceNorm": [
+          0.25,
+          0.75
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -6563,41 +6935,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 640,
+        "height": 640
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.4,
+          "y": 0.825,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.1805,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-woodcutter-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=woodcutter，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-woodcutter-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=woodcutter，入口偏移 (0,2)；参考包 #202 已核定占格：3×2 bbox/6 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 640×640；锚点 (0.5,0.875)；入口归一化 (0.4,0.825)；sign (0.5,0.1805)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6606,6 +6976,83 @@
           "y": 2
         },
         "role": "woodcutter"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 2,
+        "occupiedCells": 6,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          2,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            2,
+            0
+          ]
+        ],
+        "label": "WOODCUTTER HUT",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchorPx": [
+          320.0,
+          560.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          256.0,
+          528.0
+        ],
+        "entranceNorm": [
+          0.4,
+          0.825
+        ],
+        "signPx": [
+          320.0,
+          115.5
+        ],
+        "signNorm": [
+          0.5,
+          0.1805
+        ]
       }
     },
     {
@@ -6671,8 +7118,8 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 896,
+        "height": 896
       },
       "outputs": [
         "world-sprite"
@@ -6681,29 +7128,29 @@
         "x": 0.5,
         "y": 0.875,
         "label": "占地底部中心",
-        "status": "已校准（#193）"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.125,
-          "y": 0.6875,
-          "label": "入口（content entranceOffset=0,2 逻辑占地共享边中点）",
-          "status": "已校准（#193）"
+          "x": 0.1429,
+          "y": 0.6964,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.1612,
+          "y": 0.2812,
           "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
-          "status": "已校准（#193）"
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
       "pending": [],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=farm，入口偏移 (0,2)；灰盒标定（#193）已锁定画布/占地/锚点/入口/sign 与门高 1.23=1.12 角色高；风格样张待 M8-02 系列；民居代表（农舍）：锚点 (256,448)px=(0.5,0.875)；入口 (64,352)px=(0.125,0.6875)；sign (256,82.5)px=(0.5,0.1612)；见 docs/plan/art-pipeline.md §4.1",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=farm，入口偏移 (0,2)；灰盒标定（#193）已锁定画布/占地/锚点/入口/sign 与门高 1.23=1.12 角色高；风格样张待 M8-02 系列；民居代表（农舍）：锚点 (256,448)px=(0.5,0.875)；入口 (64,352)px=(0.125,0.6875)；sign (256,82.5)px=(0.5,0.1612)；见 docs/plan/art-pipeline.md §4.1；参考包 #202 已核定占格：4×3 bbox/12 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 896×896；锚点 (0.5,0.875)；入口归一化 (0.1429,0.6964)；sign (0.5,0.2812)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6712,6 +7159,91 @@
           "y": 2
         },
         "role": "farm"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 3,
+        "occupiedCells": 12,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "FARM",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          896,
+          896
+        ],
+        "anchorPx": [
+          448.0,
+          784.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          128.0,
+          624.0
+        ],
+        "entranceNorm": [
+          0.1429,
+          0.6964
+        ],
+        "signPx": [
+          448.0,
+          251.98
+        ],
+        "signNorm": [
+          0.5,
+          0.2812
+        ]
       }
     },
     {
@@ -6777,41 +7309,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 640,
+        "height": 640
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.2,
+          "y": 0.725,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2662,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-quarry-work；附加叠加 building-quarry-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=quarry，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-quarry-work；附加叠加 building-quarry-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=quarry，入口偏移 (0,2)；参考包 #202 已核定占格：3×2 bbox/6 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 640×640；锚点 (0.5,0.875)；入口归一化 (0.2,0.725)；sign (0.5,0.2662)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6820,6 +7350,83 @@
           "y": 2
         },
         "role": "quarry"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 2,
+        "occupiedCells": 6,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "label": "QUARRY",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchorPx": [
+          320.0,
+          560.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          128.0,
+          464.0
+        ],
+        "entranceNorm": [
+          0.2,
+          0.725
+        ],
+        "signPx": [
+          320.0,
+          170.36
+        ],
+        "signNorm": [
+          0.5,
+          0.2662
+        ]
       }
     },
     {
@@ -6933,33 +7540,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.375,
+          "y": 0.8125,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2849,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-gold-mine-work；附加叠加 building-gold-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=gold_mine，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-gold-mine-work；附加叠加 building-gold-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=gold_mine，入口偏移 (0,2)；参考包 #202 已核定占格：2×1 bbox/2 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 512×512；锚点 (0.5,0.875)；入口归一化 (0.375,0.8125)；sign (0.5,0.2849)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -6968,6 +7573,77 @@
           "y": 2
         },
         "role": "gold_mine"
+      },
+      "referenceFootprint": {
+        "width": 2,
+        "height": 1,
+        "occupiedCells": 2,
+        "cells": [
+          [
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          0
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0
+          ]
+        ],
+        "label": "GOLD MINE",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          512,
+          512
+        ],
+        "anchorPx": [
+          256.0,
+          448.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          416.0
+        ],
+        "entranceNorm": [
+          0.375,
+          0.8125
+        ],
+        "signPx": [
+          256.0,
+          145.88
+        ],
+        "signNorm": [
+          0.5,
+          0.2849
+        ]
       }
     },
     {
@@ -7073,41 +7749,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.25,
+          "y": 0.75,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2239,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-school-work；附加叠加 building-school-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=school，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-school-work；附加叠加 building-school-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=school，入口偏移 (0,2)；参考包 #202 已核定占格：3×3 bbox/9 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.25,0.75)；sign (0.5,0.2239)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7116,6 +7790,88 @@
           "y": 2
         },
         "role": "school"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 3,
+        "occupiedCells": 9,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        "label": "SCHOOL",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          576.0
+        ],
+        "entranceNorm": [
+          0.25,
+          0.75
+        ],
+        "signPx": [
+          384.0,
+          171.98
+        ],
+        "signNorm": [
+          0.5,
+          0.2239
+        ]
       }
     },
     {
@@ -7222,42 +7978,41 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.0833,
+          "y": 0.6667,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
         "待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03）"
       ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-smelter-work；附加叠加 building-smelter-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=smelter，入口偏移 (0,2)；待样张校准",
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-smelter-work；附加叠加 building-smelter-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；我方原创替代建筑（我方设计屋内动画模板）；占地 2×2，role=smelter，入口偏移 (0,2)；参考包 #202 已核定占格：4×2 bbox/8 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.0833,0.6667)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7266,6 +8021,85 @@
           "y": 2
         },
         "role": "smelter"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 2,
+        "occupiedCells": 8,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "SMELTER (custom)",
+        "source": "custom original-design footprint (pending review)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          64.0,
+          512.0
+        ],
+        "entranceNorm": [
+          0.0833,
+          0.6667
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -7374,41 +8208,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 1024,
+        "height": 1024
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.1875,
+          "y": 0.7188,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2936,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-barracks-work；附加叠加 building-barracks-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=barracks，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-barracks-work；附加叠加 building-barracks-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=barracks，入口偏移 (0,2)；参考包 #202 已核定占格：4×4 bbox/16 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 1024×1024；锚点 (0.5,0.875)；入口归一化 (0.1875,0.7188)；sign (0.5,0.2936)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7417,6 +8249,97 @@
           "y": 2
         },
         "role": "barracks"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 4,
+        "occupiedCells": 16,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          3
+        ],
+        "kmrMask4x4": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "BARRACKS",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          1024,
+          1024
+        ],
+        "anchorPx": [
+          512.0,
+          896.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          736.0
+        ],
+        "entranceNorm": [
+          0.1875,
+          0.7188
+        ],
+        "signPx": [
+          512.0,
+          300.63
+        ],
+        "signNorm": [
+          0.5,
+          0.2936
+        ]
       }
     },
     {
@@ -7522,41 +8445,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 896,
+        "height": 896
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.1429,
+          "y": 0.6964,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2812,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-canteen-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=canteen，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-canteen-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=canteen，入口偏移 (0,2)；参考包 #202 已核定占格：4×3 bbox/11 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 896×896；锚点 (0.5,0.875)；入口归一化 (0.1429,0.6964)；sign (0.5,0.2812)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -7565,6 +8486,91 @@
           "y": 2
         },
         "role": "canteen"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 3,
+        "occupiedCells": 11,
+        "cells": [
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "CANTEEN (INN)",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          896,
+          896
+        ],
+        "anchorPx": [
+          448.0,
+          784.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          128.0,
+          624.0
+        ],
+        "entranceNorm": [
+          0.1429,
+          0.6964
+        ],
+        "signPx": [
+          448.0,
+          251.98
+        ],
+        "signNorm": [
+          0.5,
+          0.2812
+        ]
       }
     },
     {
@@ -7646,7 +8652,7 @@
         "x": 0.5,
         "y": 0.921875,
         "label": "脚底中心",
-        "status": "已校准（#193）"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
@@ -7654,14 +8660,14 @@
           "x": 0.5,
           "y": 0.481,
           "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
-          "status": "已校准（#193）"
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
           "y": 0.1875,
-          "label": "头顶（状态标识；头顶上方约 15.6px）",
-          "status": "已校准（#193）"
+          "label": "头顶（状态标识）",
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P0",
@@ -7670,7 +8676,7 @@
       "pending": [
         "待确认：货物叠加替代 6 类全身搬运（F-20）"
       ],
-      "notes": "8 方向不镜像；动作集 carrier（walk/walk_booty/walk_booty2/load/unload/eat/die）；动作集 carrier：walk / walk_booty / walk_booty2（+货物叠加）/ load（原创扩展）/ unload（原创扩展）/ eat / die；idle 派生自 walk 首帧；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像"
+      "notes": "8 方向不镜像；动作集 carrier（walk/walk_booty/walk_booty2/load/unload/eat/die）；动作集 carrier：walk / walk_booty / walk_booty2（+货物叠加）/ load（原创扩展）/ unload（原创扩展）/ eat / die；idle 派生自 walk 首帧；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=None；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-builder",
@@ -7710,7 +8716,7 @@
         "x": 0.5,
         "y": 0.921875,
         "label": "脚底中心",
-        "status": "已校准（#193）"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
@@ -7718,21 +8724,21 @@
           "x": 0.5,
           "y": 0.481,
           "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
-          "status": "已校准（#193）"
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
           "y": 0.1875,
-          "label": "头顶（状态标识；头顶上方约 15.6px）",
-          "status": "已校准（#193）"
+          "label": "头顶（状态标识）",
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
       "pending": [],
-      "notes": "8 方向不镜像；动作集 builder（walk/work/work1/work2/eat/die）；动作集 builder：walk / work / work1 / work2 / eat / die；施工/修路按脚本映射 work/work1/work2（core 目前仅 build/road，2/6 类）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像"
+      "notes": "8 方向不镜像；动作集 builder（walk/work/work1/work2/eat/die）；动作集 builder：walk / work / work1 / work2 / eat / die；施工/修路按脚本映射 work/work1/work2（core 目前仅 build/road，2/6 类）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=mallet；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-woodcutter",
@@ -7771,33 +8777,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 woodcutter（walk/walk_tool/walk_booty/walk_tool2/work/eat/die）；动作集 woodcutter：walk / walk_tool / walk_booty / walk_tool2 / work / eat / die；砍树 work×15 / 种树 work×12；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 woodcutter（walk/walk_tool/walk_booty/walk_tool2/work/eat/die）；动作集 woodcutter：walk / walk_tool / walk_booty / walk_tool2 / work / eat / die；砍树 work×15 / 种树 work×12；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=axe；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-farmer",
@@ -7839,33 +8843,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 farmer（walk/walk_tool/walk_booty/walk_tool2/walk_booty2/work/work1/work2/eat/die）；动作集 farmer：walk / walk_tool / walk_booty / walk_tool2 / walk_booty2 / work / work1 / work2 / eat / die；收玉米 work、播玉米 work1、采葡萄 work2（旧 harvestGrapes 已移除）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 farmer（walk/walk_tool/walk_booty/walk_tool2/walk_booty2/work/work1/work2/eat/die）；动作集 farmer：walk / walk_tool / walk_booty / walk_tool2 / walk_booty2 / work / work1 / work2 / eat / die；收玉米 work、播玉米 work1、采葡萄 work2（旧 harvestGrapes 已移除）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=sickle；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-miner",
@@ -7904,33 +8906,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 miner（walk/walk_tool/walk_booty/walk_booty2/work/eat/die）；首版 core 资源点采集模型（#163）由表现层按阶段映射去程/采掘/背矿回；原版矿工不走出建筑、矿洞 haWork* 叠加列为后续样张迭代；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 miner（walk/walk_tool/walk_booty/walk_booty2/work/eat/die）；首版 core 资源点采集模型（#163）由表现层按阶段映射去程/采掘/背矿回；原版矿工不走出建筑、矿洞 haWork* 叠加列为后续样张迭代；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=pick；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-soldier",
@@ -7971,7 +8971,7 @@
         "x": 0.5,
         "y": 0.921875,
         "label": "脚底中心",
-        "status": "已校准（#193）"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
@@ -7979,21 +8979,21 @@
           "x": 0.5,
           "y": 0.481,
           "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
-          "status": "已校准（#193）"
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
           "y": 0.1875,
-          "label": "头顶（状态标识；头顶上方约 15.6px）",
-          "status": "已校准（#193）"
+          "label": "头顶（状态标识）",
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
       "pending": [],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像"
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；灰盒标定（#193）已锁定 192×256 画布、身高 1.10 单位、脚底/carry/head 锚点与挂点；风格样张待 M8-02 系列；脚底 (96,236)px=(0.5,0.921875)；carry (96,123.1)px=(0.5,0.4810)；head (96,48)px=(0.5,0.1875)；8 方向不镜像；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=spear；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-archer",
@@ -8032,33 +9032,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryRanged（walk/walk_arm/work/hit/rout/eat/die）；军事·弓手 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryRanged（walk/walk_arm/work/hit/rout/eat/die）；军事·弓手 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=bow；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-knight",
@@ -8089,41 +9087,39 @@
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
-        "width": 192,
-        "height": 256
+        "width": 256,
+        "height": 384
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.2932,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.0974,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；骑乘（马+骑手总高 1.92 单位，画布 256×384）；工具/装备参考=sword；脚底 (0.5,0.921875)、carry (0.5,0.2932)、head (0.5,0.0974)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-recruit",
@@ -8158,33 +9154,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 recruit（walk/eat/die）；动作集 recruit：walk / eat / die；学堂训练/兵营换装/瞭望塔投石由建筑动画或投射物表现；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 recruit（walk/eat/die）；动作集 recruit：walk / eat / die；学堂训练/兵营换装/瞭望塔投石由建筑动画或投射物表现；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=None；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "good-wood",
@@ -8209,24 +9203,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-stone",
@@ -8251,24 +9243,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-plank",
@@ -8293,24 +9283,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-wheat",
@@ -8335,24 +9323,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-flour",
@@ -8377,24 +9363,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-bread",
@@ -8419,24 +9403,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P0",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-gold-ore",
@@ -8461,14 +9443,14 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
@@ -8476,10 +9458,9 @@
       "phase": "计划",
       "status": "计划",
       "pending": [
-        "待样张校准",
         "待 P-4 锁定"
       ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；金矿链中间产物命名/数值待 P-4 锁定；mockup icons.svg 已补 icon-gold-ore（#165）"
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；金矿链中间产物命名/数值待 P-4 锁定；mockup icons.svg 已补 icon-gold-ore（#165）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-gold",
@@ -8504,24 +9485,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-iron-ore",
@@ -8546,24 +9525,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；mockup icons.svg 已补 icon-iron-ore（#165）"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；mockup icons.svg 已补 icon-iron-ore（#165）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-iron",
@@ -8588,24 +9565,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-weapon",
@@ -8630,24 +9605,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；待样张校准"
+      "pending": [],
+      "notes": "一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；羊皮纸 + 手绘物品 + 墨线；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "icon-resource-wood",
@@ -10992,41 +11965,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.25,
+          "y": 0.75,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-iron-smithy-work；附加叠加 building-iron-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=iron_smithy，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-iron-smithy-work；附加叠加 building-iron-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=iron_smithy，入口偏移 (0,2)；参考包 #202 已核定占格：4×2 bbox/8 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.25,0.75)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11035,6 +12006,85 @@
           "y": 2
         },
         "role": "iron_smithy"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 2,
+        "occupiedCells": 8,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          2,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            1
+          ]
+        ],
+        "label": "IRON SMITHY",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          576.0
+        ],
+        "entranceNorm": [
+          0.25,
+          0.75
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -11140,41 +12190,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.0833,
+          "y": 0.6667,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-weapon-smithy-work；附加叠加 building-weapon-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=weapon_smithy，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-weapon-smithy-work；附加叠加 building-weapon-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=weapon_smithy，入口偏移 (0,2)；参考包 #202 已核定占格：4×2 bbox/8 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.0833,0.6667)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11183,6 +12231,85 @@
           "y": 2
         },
         "role": "weapon_smithy"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 2,
+        "occupiedCells": 8,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "WEAPON SMITHY",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          64.0,
+          512.0
+        ],
+        "entranceNorm": [
+          0.0833,
+          0.6667
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -11291,41 +12418,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 640,
+        "height": 640
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.2,
+          "y": 0.725,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2662,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-coal-mine-work；附加叠加 building-coal-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=coal_mine，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-coal-mine-work；附加叠加 building-coal-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=coal_mine，入口偏移 (0,2)；参考包 #202 已核定占格：3×2 bbox/6 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 640×640；锚点 (0.5,0.875)；入口归一化 (0.2,0.725)；sign (0.5,0.2662)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11334,6 +12459,83 @@
           "y": 2
         },
         "role": "coal_mine"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 2,
+        "occupiedCells": 6,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        "label": "COAL MINE",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchorPx": [
+          320.0,
+          560.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          128.0,
+          464.0
+        ],
+        "entranceNorm": [
+          0.2,
+          0.725
+        ],
+        "signPx": [
+          320.0,
+          170.36
+        ],
+        "signNorm": [
+          0.5,
+          0.2662
+        ]
       }
     },
     {
@@ -11447,33 +12649,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.125,
+          "y": 0.6875,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2224,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-iron-mine-work；附加叠加 building-iron-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=iron_mine，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-iron-mine-work；附加叠加 building-iron-mine-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=iron_mine，入口偏移 (0,2)；参考包 #202 已核定占格：3×1 bbox/3 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 512×512；锚点 (0.5,0.875)；入口归一化 (0.125,0.6875)；sign (0.5,0.2224)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11482,6 +12682,78 @@
           "y": 2
         },
         "role": "iron_mine"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 1,
+        "occupiedCells": 3,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          0
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "label": "IRON MINE",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          512,
+          512
+        ],
+        "anchorPx": [
+          256.0,
+          448.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          64.0,
+          352.0
+        ],
+        "entranceNorm": [
+          0.125,
+          0.6875
+        ],
+        "signPx": [
+          256.0,
+          113.88
+        ],
+        "signNorm": [
+          0.5,
+          0.2224
+        ]
       }
     },
     {
@@ -11587,41 +12859,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 640,
+        "height": 640
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.0,
+          "y": 0.625,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.1805,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-fisherman-hut-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=fisherman_hut，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 无；附加叠加 building-fisherman-hut-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=fisherman_hut，入口偏移 (0,2)；参考包 #202 已核定占格：3×2 bbox/5 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 640×640；锚点 (0.5,0.875)；入口归一化 (0.0,0.625)；sign (0.5,0.1805)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11630,6 +12900,83 @@
           "y": 2
         },
         "role": "fisherman_hut"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 2,
+        "occupiedCells": 5,
+        "cells": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          0,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "FISHERMAN HUT",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchorPx": [
+          320.0,
+          560.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          0.0,
+          400.0
+        ],
+        "entranceNorm": [
+          0.0,
+          0.625
+        ],
+        "signPx": [
+          320.0,
+          115.5
+        ],
+        "signNorm": [
+          0.5,
+          0.1805
+        ]
       }
     },
     {
@@ -11695,41 +13042,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 896,
+        "height": 896
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.1429,
+          "y": 0.6964,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.3075,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-armor-smithy-work；附加叠加 building-armor-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=armor_smithy，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-armor-smithy-work；附加叠加 building-armor-smithy-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=armor_smithy，入口偏移 (0,2)；参考包 #202 已核定占格：4×3 bbox/10 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 896×896；锚点 (0.5,0.875)；入口归一化 (0.1429,0.6964)；sign (0.5,0.3075)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11738,6 +13083,91 @@
           "y": 2
         },
         "role": "armor_smithy"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 3,
+        "occupiedCells": 10,
+        "cells": [
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "ARMOR SMITHY",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          896,
+          896
+        ],
+        "anchorPx": [
+          448.0,
+          784.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          128.0,
+          624.0
+        ],
+        "entranceNorm": [
+          0.1429,
+          0.6964
+        ],
+        "signPx": [
+          448.0,
+          275.5
+        ],
+        "signNorm": [
+          0.5,
+          0.3075
+        ]
       }
     },
     {
@@ -11845,41 +13275,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 896,
+        "height": 896
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.2857,
+          "y": 0.7679,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2812,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-stables-work；附加叠加 building-stables-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=stables，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-stables-work；附加叠加 building-stables-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=stables，入口偏移 (0,2)；参考包 #202 已核定占格：4×3 bbox/12 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 896×896；锚点 (0.5,0.875)；入口归一化 (0.2857,0.7679)；sign (0.5,0.2812)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -11888,6 +13316,91 @@
           "y": 2
         },
         "role": "stables"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 3,
+        "occupiedCells": 12,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          2,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            1
+          ]
+        ],
+        "label": "STABLES",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          896,
+          896
+        ],
+        "anchorPx": [
+          448.0,
+          784.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          256.0,
+          688.0
+        ],
+        "entranceNorm": [
+          0.2857,
+          0.7679
+        ],
+        "signPx": [
+          448.0,
+          251.98
+        ],
+        "signNorm": [
+          0.5,
+          0.2812
+        ]
       }
     },
     {
@@ -11995,41 +13508,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.25,
+          "y": 0.75,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-metallurgist-shop-work；附加叠加 building-metallurgist-shop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=metallurgist_shop，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-metallurgist-shop-work；附加叠加 building-metallurgist-shop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=metallurgist_shop，入口偏移 (0,2)；参考包 #202 已核定占格：3×3 bbox/9 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.25,0.75)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12038,6 +13549,88 @@
           "y": 2
         },
         "role": "metallurgist_shop"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 3,
+        "occupiedCells": 9,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        "label": "METALLURGIST",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          576.0
+        ],
+        "entranceNorm": [
+          0.25,
+          0.75
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -12144,41 +13737,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 896,
+        "height": 896
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.4286,
+          "y": 0.8393,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.3075,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-swine-farm-work；附加叠加 building-swine-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=swine_farm，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-swine-farm-work；附加叠加 building-swine-farm-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=swine_farm，入口偏移 (0,2)；参考包 #202 已核定占格：4×3 bbox/11 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 896×896；锚点 (0.5,0.875)；入口归一化 (0.4286,0.8393)；sign (0.5,0.3075)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12187,6 +13778,91 @@
           "y": 2
         },
         "role": "swine_farm"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 3,
+        "occupiedCells": 11,
+        "cells": [
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          3,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        "label": "SWINE FARM",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          896,
+          896
+        ],
+        "anchorPx": [
+          448.0,
+          784.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          384.0,
+          752.0
+        ],
+        "entranceNorm": [
+          0.4286,
+          0.8393
+        ],
+        "signPx": [
+          448.0,
+          275.5
+        ],
+        "signNorm": [
+          0.5,
+          0.3075
+        ]
       }
     },
     {
@@ -12299,33 +13975,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.375,
+          "y": 0.8125,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": -0.4206,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-watchtower-work；附加叠加 building-watchtower-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=watchtower，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-watchtower-work；附加叠加 building-watchtower-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=watchtower，入口偏移 (0,2)；参考包 #202 已核定占格：2×2 bbox/4 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 512×512；锚点 (0.5,0.875)；入口归一化 (0.375,0.8125)；sign (0.5,-0.4206)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12334,6 +14008,81 @@
           "y": 2
         },
         "role": "watchtower"
+      },
+      "referenceFootprint": {
+        "width": 2,
+        "height": 2,
+        "occupiedCells": 4,
+        "cells": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0
+          ]
+        ],
+        "label": "WATCHTOWER",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          512,
+          512
+        ],
+        "anchorPx": [
+          256.0,
+          448.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          192.0,
+          416.0
+        ],
+        "entranceNorm": [
+          0.375,
+          0.8125
+        ],
+        "signPx": [
+          256.0,
+          -215.33
+        ],
+        "signNorm": [
+          0.5,
+          -0.4206
+        ]
       }
     },
     {
@@ -12437,41 +14186,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.0833,
+          "y": 0.6667,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-weapons-workshop-work；附加叠加 building-weapons-workshop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=weapons_workshop，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-weapons-workshop-work；附加叠加 building-weapons-workshop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=weapons_workshop，入口偏移 (0,2)；参考包 #202 已核定占格：4×2 bbox/8 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.0833,0.6667)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12480,6 +14227,85 @@
           "y": 2
         },
         "role": "weapons_workshop"
+      },
+      "referenceFootprint": {
+        "width": 4,
+        "height": 2,
+        "occupiedCells": 8,
+        "cells": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "WEAPONS WORKSHOP",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          64.0,
+          512.0
+        ],
+        "entranceNorm": [
+          0.0833,
+          0.6667
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -12587,41 +14413,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.0833,
+          "y": 0.6667,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-armory-workshop-work；附加叠加 building-armory-workshop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=armory_workshop，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-armory-workshop-work；附加叠加 building-armory-workshop-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=armory_workshop，入口偏移 (0,2)；参考包 #202 已核定占格：3×3 bbox/8 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.0833,0.6667)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12630,6 +14454,88 @@
           "y": 2
         },
         "role": "armory_workshop"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 3,
+        "occupiedCells": 8,
+        "cells": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          0,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1,
+            1
+          ]
+        ],
+        "label": "ARMORY WORKSHOP",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          64.0,
+          512.0
+        ],
+        "entranceNorm": [
+          0.0833,
+          0.6667
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -12735,41 +14641,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 768,
+        "height": 768
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.4167,
+          "y": 0.8333,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.2546,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-butchery-work；附加叠加 building-butchery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=butchery，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-butchery-work；附加叠加 building-butchery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=butchery，入口偏移 (0,2)；参考包 #202 已核定占格：3×3 bbox/8 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 768×768；锚点 (0.5,0.875)；入口归一化 (0.4167,0.8333)；sign (0.5,0.2546)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12778,6 +14682,88 @@
           "y": 2
         },
         "role": "butchery"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 3,
+        "occupiedCells": 8,
+        "cells": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          2,
+          2
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        "label": "BUTCHERY",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          768,
+          768
+        ],
+        "anchorPx": [
+          384.0,
+          672.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          320.0,
+          640.0
+        ],
+        "entranceNorm": [
+          0.4167,
+          0.8333
+        ],
+        "signPx": [
+          384.0,
+          195.5
+        ],
+        "signNorm": [
+          0.5,
+          0.2546
+        ]
       }
     },
     {
@@ -12885,41 +14871,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 640,
+        "height": 640
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.2,
+          "y": 0.725,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.1805,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-tannery-work；附加叠加 building-tannery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=tannery，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-tannery-work；附加叠加 building-tannery-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=tannery，入口偏移 (0,2)；参考包 #202 已核定占格：3×2 bbox/6 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 640×640；锚点 (0.5,0.875)；入口归一化 (0.2,0.725)；sign (0.5,0.1805)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -12928,6 +14912,83 @@
           "y": 2
         },
         "role": "tannery"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 2,
+        "occupiedCells": 6,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          1,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        "label": "TANNERY",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchorPx": [
+          320.0,
+          560.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          128.0,
+          464.0
+        ],
+        "entranceNorm": [
+          0.2,
+          0.725
+        ],
+        "signPx": [
+          320.0,
+          115.5
+        ],
+        "signNorm": [
+          0.5,
+          0.1805
+        ]
       }
     },
     {
@@ -13032,41 +15093,39 @@
       "framesPerDirection": 1,
       "directions": 1,
       "frameSize": {
-        "width": 512,
-        "height": 512
+        "width": 640,
+        "height": 640
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.88,
+        "y": 0.875,
         "label": "占地底部中心",
-        "status": "待校准"
+        "status": "已校准（#202）"
       },
       "hangPoints": [
         {
           "name": "entrance",
-          "x": 0.5,
-          "y": 0.96,
-          "label": "入口（content entranceOffset=0,2）",
-          "status": "待校准"
+          "x": 0.4,
+          "y": 0.825,
+          "label": "入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考）",
+          "status": "已校准（#202）"
         },
         {
           "name": "sign",
           "x": 0.5,
-          "y": 0.35,
-          "label": "状态/队伍标识挂点",
-          "status": "待校准"
+          "y": 0.1805,
+          "label": "状态/队伍标识挂点（屋脊顶点上方 18px）",
+          "status": "已校准（#202）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-vineyard-work；附加叠加 building-vineyard-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=vineyard，入口偏移 (0,2)；待样张校准",
+      "pending": [],
+      "notes": "固定朝向；6 个基础贴图态（constructing 按原版拆 constructing_wood=hbsWood / constructing_stone=hbsStone，core progress 前半/后半映射；waiting_materials/stalled 为我方设计语义槽；damaged 经 #164 决定首版不产出、列为后续范围、不计帧）；屋内工作叠加 building-vineyard-work；附加叠加 building-vineyard-fx（旗/烟；haFire 随 damaged 经 #164 列为后续范围（首版不计帧））；占地 2×2，role=vineyard，入口偏移 (0,2)；参考包 #202 已核定占格：3×2 bbox/6 格（KMR PlanYX 对照，原版实机核验待 Q-18）；画布 640×640；锚点 (0.5,0.875)；入口归一化 (0.4,0.825)；sign (0.5,0.1805)；运行时 content 仍为 2×2 占位，核心迁移另列；风格样张待 M8-02 系列",
       "contentMeta": {
         "width": 2,
         "height": 2,
@@ -13075,6 +15134,83 @@
           "y": 2
         },
         "role": "vineyard"
+      },
+      "referenceFootprint": {
+        "width": 3,
+        "height": 2,
+        "occupiedCells": 6,
+        "cells": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "doorCell": [
+          2,
+          1
+        ],
+        "kmrMask4x4": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        "label": "VINEYARD",
+        "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+        "canvas": [
+          640,
+          640
+        ],
+        "anchorPx": [
+          320.0,
+          560.0
+        ],
+        "anchorNorm": [
+          0.5,
+          0.875
+        ],
+        "entrancePx": [
+          256.0,
+          528.0
+        ],
+        "entranceNorm": [
+          0.4,
+          0.825
+        ],
+        "signPx": [
+          320.0,
+          115.5
+        ],
+        "signNorm": [
+          0.5,
+          0.1805
+        ]
       }
     },
     {
@@ -13191,33 +15327,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 stonemason（walk/walk_tool/work/eat/die）；动作集 stonemason：walk / walk_tool / work / eat / die；采石 work×8 + 带石回矿场 walk_tool；采石场屋内加工见 building-quarry-work；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 stonemason（walk/walk_tool/work/eat/die）；动作集 stonemason：walk / walk_tool / work / eat / die；采石 work×8 + 带石回矿场 walk_tool；采石场屋内加工见 building-quarry-work；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=hammer；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-carpenter",
@@ -13252,33 +15386,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由锯木厂/武器工坊/盔甲工坊 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由锯木厂/武器工坊/盔甲工坊 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=saw；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-baker",
@@ -13313,33 +15445,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由磨坊/面包房 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由磨坊/面包房 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=basket；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-animal-breeder",
@@ -13374,33 +15504,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由养猪场/马厩 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由养猪场/马厩 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=staff；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-butcher",
@@ -13435,33 +15563,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由屠宰场/制革坊 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由屠宰场/制革坊 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=cleaver；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-fisherman",
@@ -13501,33 +15627,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 fisherman（walk/walk_tool/work/work1/work2/work_end/eat/die）；动作集 fisherman：walk / walk_tool / work / work1 / work2 / work_end / eat / die；WorkEnd 仅渔夫使用；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 fisherman（walk/walk_tool/work/work1/work2/work_end/eat/die）；动作集 fisherman：walk / walk_tool / work / work1 / work2 / work_end / eat / die；WorkEnd 仅渔夫使用；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=rod；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-metallurgist",
@@ -13562,33 +15686,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由炼金厂/铁工坊 haWork* 叠加表现（#163；mint/smelter 兼容见 RS-03）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由炼金厂/铁工坊 haWork* 叠加表现（#163；mint/smelter 兼容见 RS-03）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=tongs；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-blacksmith",
@@ -13623,33 +15745,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由武器/盔甲铁匠铺 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 indoorWorker（walk/eat/die）；动作集 indoorWorker：walk / eat / die；原版完全不出门，作业由武器/盔甲铁匠铺 haWork* 叠加表现（#163 首版口径）；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=hammer；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-militia",
@@ -13688,33 +15808,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=sword；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-axe-fighter",
@@ -13753,33 +15871,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=axe；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-sword-fighter",
@@ -13818,33 +15934,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=sword；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-bowman",
@@ -13883,33 +15997,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryRanged（walk/walk_arm/work/hit/rout/eat/die）；军事·弓手 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryRanged（walk/walk_arm/work/hit/rout/eat/die）；军事·弓手 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=bow；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-crossbowman",
@@ -13949,33 +16061,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryCrossbow（walk/walk_arm/work/spec/hit/rout/eat/die）；军事·弩手 动作集（military：walk / walk_arm / work / spec / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryCrossbow（walk/walk_arm/work/spec/hit/rout/eat/die）；军事·弩手 动作集（military：walk / walk_arm / work / spec / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=crossbow；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-lance-carrier",
@@ -14014,33 +16124,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=lance；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-pikeman",
@@ -14079,33 +16187,31 @@
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.481,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.1875,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；步行 192×256；工具/装备参考=pike；脚底 (0.5,0.921875)、carry (0.5,0.481)、head (0.5,0.1873)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "unit-scout",
@@ -14136,41 +16242,39 @@
       "directions": 8,
       "directionMode": "8-dir-no-mirror",
       "frameSize": {
-        "width": 192,
-        "height": 256
+        "width": 256,
+        "height": 384
       },
       "outputs": [
         "world-sprite"
       ],
       "anchor": {
         "x": 0.5,
-        "y": 0.92,
+        "y": 0.921875,
         "label": "脚底中心",
-        "status": "待校准"
+        "status": "已校准（#204）"
       },
       "hangPoints": [
         {
           "name": "carry",
           "x": 0.5,
-          "y": 0.48,
-          "label": "背负/手持挂点",
-          "status": "待校准"
+          "y": 0.2932,
+          "label": "背负/手持挂点（肩背高度 0.72 世界单位）",
+          "status": "已校准（#204）"
         },
         {
           "name": "head",
           "x": 0.5,
-          "y": 0.12,
+          "y": 0.0974,
           "label": "头顶（状态标识）",
-          "status": "待校准"
+          "status": "已校准（#204）"
         }
       ],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；待样张校准"
+      "pending": [],
+      "notes": "8 方向不镜像；动作集 militaryMelee（walk/walk_arm/work/hit/rout/eat/die）；军事·近战 动作集（military：walk / walk_arm / work / hit（原创扩展）/ rout（原创扩展）/ eat / die）；着甲行军 walk_arm；攻击复用 work（弓手射箭用 work，弩手特殊射击用 spec）；hit/rout 为原创扩展；walk 首帧静止作待命；队伍色经可替换区域/染色表达，不按阵营重复绘制；脚底锚点一致不滑步；参考包 #204 已建静态草模与比例标定：身高 1.10 单位/172.4px@2x，头身比约 1:5.5；骑乘（马+骑手总高 1.92 单位，画布 256×384）；工具/装备参考=staff；脚底 (0.5,0.921875)、carry (0.5,0.2932)、head (0.5,0.0974)；风格样张与动作帧待 #195/#199"
     },
     {
       "id": "good-coal",
@@ -14195,24 +16299,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-wine",
@@ -14237,24 +16339,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-leather",
@@ -14279,24 +16379,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-sausage",
@@ -14321,24 +16419,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-pig",
@@ -14363,24 +16459,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-skin",
@@ -14405,24 +16499,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-wooden-shield",
@@ -14447,24 +16539,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-long-shield",
@@ -14489,24 +16579,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-leather-armor",
@@ -14531,24 +16619,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-iron-armament",
@@ -14573,24 +16659,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-handaxe",
@@ -14615,24 +16699,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-longsword",
@@ -14657,24 +16739,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-lance",
@@ -14699,24 +16779,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-pike",
@@ -14741,24 +16819,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-longbow",
@@ -14783,24 +16859,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-crossbow",
@@ -14825,24 +16899,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-horse",
@@ -14867,24 +16939,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-fish",
@@ -14909,24 +16979,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；待样张校准"
+      "pending": [],
+      "notes": "原版 Ware Types 货物；一条资产两个输出（世界精灵 + UI 图标，形状颜色一致）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "good-grapes",
@@ -14951,24 +17019,22 @@
         "x": 0.45,
         "y": 0.82,
         "label": "世界精灵底部居中",
-        "status": "待校准"
+        "status": "已校准（#207）"
       },
       "outputAnchorOverrides": {
         "ui-icon": {
           "x": 0.5,
           "y": 0.5,
           "label": "图标中心",
-          "status": "待校准"
+          "status": "已校准（#207）"
         }
       },
       "hangPoints": [],
       "priority": "P1",
       "phase": "计划",
       "status": "计划",
-      "pending": [
-        "待样张校准"
-      ],
-      "notes": "原创原料货物（原版仓库货物表无此项，供葡萄园配方）；一条资产两个输出（世界精灵 + UI 图标）；待样张校准"
+      "pending": [],
+      "notes": "原创原料货物（原版仓库货物表无此项，供葡萄园配方）；一条资产两个输出（世界精灵 + UI 图标）；参考包 #207 已交付单件/堆叠草模、世界精灵 128×128@2x 构图（anchor 0.45,0.82）、UI 图标中心 (0.5,0.5) 与搬运叠加参考；F-20 最终样张评审待 M8-02 系列"
     },
     {
       "id": "icon-building-iron-smithy",
@@ -15605,8 +17671,8 @@
     {
       "id": "F-11",
       "title": "地形瓦片视觉范围与 src/content 不一致",
-      "status": "待确认",
-      "detail": "ROADMAP 与 ART_DIRECTION 提到草甸、麦田、翻耕土、水岸、树篱、果园等地面表现，但 src/content/terrain.ts 只有 4 个地形键（base:grass/rock/water/forest），versus-01 全部铺 base:grass，且无麦田/翻耕土/水岸/树篱/果园内容键与地形边角/自动拼接规则。本表按内容键覆盖 4 类地形瓦片（含水域 4 帧循环、草地/石地/林地变化）；其余地面类型待内容扩展后再补资产行，不凭空编造内容键。"
+      "status": "待确认（#205 已覆盖全地形/道路视觉示意；内容键扩展仍待拍板）",
+      "detail": "Issue #205 已交付地形/道路参考图版：4 个内容键（grass/rock/water/forest）全部变异 + 道路 3 态×16 掩码 + 文档列出的扩展提案（麦田/翻耕土/水岸/树篱/果园/菜畦/土路/碎石路，均标注无内容键、待 F-11 拍板）；扩展地形不新增 src/content 键。ROADMAP 与 ART_DIRECTION 提到草甸、麦田、翻耕土、水岸、树篱、果园等地面表现，但 src/content/terrain.ts 只有 4 个地形键（base:grass/rock/water/forest），versus-01 全部铺 base:grass，且无麦田/翻耕土/水岸/树篱/果园内容键与地形边角/自动拼接规则。本表按内容键覆盖 4 类地形瓦片（含水域 4 帧循环、草地/石地/林地变化）；其余地面类型待内容扩展后再补资产行，不凭空编造内容键。"
     },
     {
       "id": "F-12",
@@ -15660,7 +17726,7 @@
       "id": "F-20",
       "title": "6 类全身搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍待样张确认",
       "status": "待确认（已列入 lockDecisions.items：样张校准）",
-      "detail": "原版仅有 WalkBooty/WalkBooty2 两种搬运行走（货物外观叠加）；本计划将旧 6 类全身搬运体态（carryLong/Plank/Heavy/Sack/Small/Ore，各 4 帧×8 方向）替换为 2 套搬运步态 + 30 个货物世界精灵叠加，每单位省 4 套全身动作帧；ART_DIRECTION 的货物区分由叠加外观表达；若 M8-02 样张评审认为可读性不足，再按原创扩展追加分类体态并重算帧数（已列入 lockDecisions.items 样张校准项）。"
+      "detail": "Issue #207 已交付 30 货物草模/堆叠/搬运叠加参考，30 个 world-sprite 在 128×128@2x、carry 挂点 (0.5,0.481) 下可行，建议保留 WalkBooty/WalkBooty2+货物叠加，最终由样张评审确认。原版仅有 WalkBooty/WalkBooty2 两种搬运行走（货物外观叠加）；本计划将旧 6 类全身搬运体态（carryLong/Plank/Heavy/Sack/Small/Ore，各 4 帧×8 方向）替换为 2 套搬运步态 + 30 个货物世界精灵叠加，每单位省 4 套全身动作帧；ART_DIRECTION 的货物区分由叠加外观表达；若 M8-02 样张评审认为可读性不足，再按原创扩展追加分类体态并重算帧数（已列入 lockDecisions.items 样张校准项）。"
     }
   ],
   "professionAudit": [

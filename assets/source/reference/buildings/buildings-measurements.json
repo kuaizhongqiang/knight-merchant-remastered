@@ -1,0 +1,2248 @@
+{
+  "issue": 202,
+  "blender": "5.3.1",
+  "footprints": {
+    "base:warehouse": {
+      "width": 3,
+      "height": 3,
+      "occupiedCells": 9,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "label": "WAREHOUSE",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        576.0
+      ],
+      "entranceNorm": [
+        0.25,
+        0.75
+      ],
+      "signPx": [
+        384.0,
+        93.6
+      ],
+      "signNorm": [
+        0.5,
+        0.1219
+      ]
+    },
+    "base:sawmill": {
+      "width": 4,
+      "height": 2,
+      "occupiedCells": 8,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "SAWMILL",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        64.0,
+        512.0
+      ],
+      "entranceNorm": [
+        0.0833,
+        0.6667
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:mill": {
+      "width": 3,
+      "height": 2,
+      "occupiedCells": 6,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "label": "MILL",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        640,
+        640
+      ],
+      "anchorPx": [
+        320.0,
+        560.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        128.0,
+        464.0
+      ],
+      "entranceNorm": [
+        0.2,
+        0.725
+      ],
+      "signPx": [
+        320.0,
+        76.3
+      ],
+      "signNorm": [
+        0.5,
+        0.1192
+      ]
+    },
+    "base:bakery": {
+      "width": 3,
+      "height": 3,
+      "occupiedCells": 9,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        2,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "label": "BAKERY",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        320.0,
+        640.0
+      ],
+      "entranceNorm": [
+        0.4167,
+        0.8333
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:woodcutter_hut": {
+      "width": 3,
+      "height": 2,
+      "occupiedCells": 6,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        2,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0
+        ]
+      ],
+      "label": "WOODCUTTER HUT",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        640,
+        640
+      ],
+      "anchorPx": [
+        320.0,
+        560.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        256.0,
+        528.0
+      ],
+      "entranceNorm": [
+        0.4,
+        0.825
+      ],
+      "signPx": [
+        320.0,
+        115.5
+      ],
+      "signNorm": [
+        0.5,
+        0.1805
+      ]
+    },
+    "base:farm": {
+      "width": 4,
+      "height": 3,
+      "occupiedCells": 12,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "FARM",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        896,
+        896
+      ],
+      "anchorPx": [
+        448.0,
+        784.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        128.0,
+        624.0
+      ],
+      "entranceNorm": [
+        0.1429,
+        0.6964
+      ],
+      "signPx": [
+        448.0,
+        251.98
+      ],
+      "signNorm": [
+        0.5,
+        0.2812
+      ]
+    },
+    "base:quarry": {
+      "width": 3,
+      "height": 2,
+      "occupiedCells": 6,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "label": "QUARRY",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        640,
+        640
+      ],
+      "anchorPx": [
+        320.0,
+        560.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        128.0,
+        464.0
+      ],
+      "entranceNorm": [
+        0.2,
+        0.725
+      ],
+      "signPx": [
+        320.0,
+        170.36
+      ],
+      "signNorm": [
+        0.5,
+        0.2662
+      ]
+    },
+    "base:gold_mine": {
+      "width": 2,
+      "height": 1,
+      "occupiedCells": 2,
+      "cells": [
+        [
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        0
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ]
+      ],
+      "label": "GOLD MINE",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchorPx": [
+        256.0,
+        448.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        416.0
+      ],
+      "entranceNorm": [
+        0.375,
+        0.8125
+      ],
+      "signPx": [
+        256.0,
+        145.88
+      ],
+      "signNorm": [
+        0.5,
+        0.2849
+      ]
+    },
+    "base:school": {
+      "width": 3,
+      "height": 3,
+      "occupiedCells": 9,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "label": "SCHOOL",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        576.0
+      ],
+      "entranceNorm": [
+        0.25,
+        0.75
+      ],
+      "signPx": [
+        384.0,
+        171.98
+      ],
+      "signNorm": [
+        0.5,
+        0.2239
+      ]
+    },
+    "base:barracks": {
+      "width": 4,
+      "height": 4,
+      "occupiedCells": 16,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        3
+      ],
+      "kmrMask4x4": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "BARRACKS",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        1024,
+        1024
+      ],
+      "anchorPx": [
+        512.0,
+        896.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        736.0
+      ],
+      "entranceNorm": [
+        0.1875,
+        0.7188
+      ],
+      "signPx": [
+        512.0,
+        300.63
+      ],
+      "signNorm": [
+        0.5,
+        0.2936
+      ]
+    },
+    "base:canteen": {
+      "width": 4,
+      "height": 3,
+      "occupiedCells": 11,
+      "cells": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "CANTEEN (INN)",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        896,
+        896
+      ],
+      "anchorPx": [
+        448.0,
+        784.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        128.0,
+        624.0
+      ],
+      "entranceNorm": [
+        0.1429,
+        0.6964
+      ],
+      "signPx": [
+        448.0,
+        251.98
+      ],
+      "signNorm": [
+        0.5,
+        0.2812
+      ]
+    },
+    "base:iron_smithy": {
+      "width": 4,
+      "height": 2,
+      "occupiedCells": 8,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        2,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "label": "IRON SMITHY",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        576.0
+      ],
+      "entranceNorm": [
+        0.25,
+        0.75
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:weapon_smithy": {
+      "width": 4,
+      "height": 2,
+      "occupiedCells": 8,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "WEAPON SMITHY",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        64.0,
+        512.0
+      ],
+      "entranceNorm": [
+        0.0833,
+        0.6667
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:coal_mine": {
+      "width": 3,
+      "height": 2,
+      "occupiedCells": 6,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "label": "COAL MINE",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        640,
+        640
+      ],
+      "anchorPx": [
+        320.0,
+        560.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        128.0,
+        464.0
+      ],
+      "entranceNorm": [
+        0.2,
+        0.725
+      ],
+      "signPx": [
+        320.0,
+        170.36
+      ],
+      "signNorm": [
+        0.5,
+        0.2662
+      ]
+    },
+    "base:iron_mine": {
+      "width": 3,
+      "height": 1,
+      "occupiedCells": 3,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        0
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "label": "IRON MINE",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchorPx": [
+        256.0,
+        448.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        64.0,
+        352.0
+      ],
+      "entranceNorm": [
+        0.125,
+        0.6875
+      ],
+      "signPx": [
+        256.0,
+        113.88
+      ],
+      "signNorm": [
+        0.5,
+        0.2224
+      ]
+    },
+    "base:fisherman_hut": {
+      "width": 3,
+      "height": 2,
+      "occupiedCells": 5,
+      "cells": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        0,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "FISHERMAN HUT",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        640,
+        640
+      ],
+      "anchorPx": [
+        320.0,
+        560.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        0.0,
+        400.0
+      ],
+      "entranceNorm": [
+        0.0,
+        0.625
+      ],
+      "signPx": [
+        320.0,
+        115.5
+      ],
+      "signNorm": [
+        0.5,
+        0.1805
+      ]
+    },
+    "base:armor_smithy": {
+      "width": 4,
+      "height": 3,
+      "occupiedCells": 10,
+      "cells": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "ARMOR SMITHY",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        896,
+        896
+      ],
+      "anchorPx": [
+        448.0,
+        784.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        128.0,
+        624.0
+      ],
+      "entranceNorm": [
+        0.1429,
+        0.6964
+      ],
+      "signPx": [
+        448.0,
+        275.5
+      ],
+      "signNorm": [
+        0.5,
+        0.3075
+      ]
+    },
+    "base:stables": {
+      "width": 4,
+      "height": 3,
+      "occupiedCells": 12,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        2,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "label": "STABLES",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        896,
+        896
+      ],
+      "anchorPx": [
+        448.0,
+        784.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        256.0,
+        688.0
+      ],
+      "entranceNorm": [
+        0.2857,
+        0.7679
+      ],
+      "signPx": [
+        448.0,
+        251.98
+      ],
+      "signNorm": [
+        0.5,
+        0.2812
+      ]
+    },
+    "base:metallurgist_shop": {
+      "width": 3,
+      "height": 3,
+      "occupiedCells": 9,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "label": "METALLURGIST",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        576.0
+      ],
+      "entranceNorm": [
+        0.25,
+        0.75
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:swine_farm": {
+      "width": 4,
+      "height": 3,
+      "occupiedCells": 11,
+      "cells": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        3,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "label": "SWINE FARM",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        896,
+        896
+      ],
+      "anchorPx": [
+        448.0,
+        784.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        384.0,
+        752.0
+      ],
+      "entranceNorm": [
+        0.4286,
+        0.8393
+      ],
+      "signPx": [
+        448.0,
+        275.5
+      ],
+      "signNorm": [
+        0.5,
+        0.3075
+      ]
+    },
+    "base:watchtower": {
+      "width": 2,
+      "height": 2,
+      "occupiedCells": 4,
+      "cells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ]
+      ],
+      "label": "WATCHTOWER",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchorPx": [
+        256.0,
+        448.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        416.0
+      ],
+      "entranceNorm": [
+        0.375,
+        0.8125
+      ],
+      "signPx": [
+        256.0,
+        -215.33
+      ],
+      "signNorm": [
+        0.5,
+        -0.4206
+      ]
+    },
+    "base:weapons_workshop": {
+      "width": 4,
+      "height": 2,
+      "occupiedCells": 8,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "WEAPONS WORKSHOP",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        64.0,
+        512.0
+      ],
+      "entranceNorm": [
+        0.0833,
+        0.6667
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:armory_workshop": {
+      "width": 3,
+      "height": 3,
+      "occupiedCells": 8,
+      "cells": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        0,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "ARMORY WORKSHOP",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        64.0,
+        512.0
+      ],
+      "entranceNorm": [
+        0.0833,
+        0.6667
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:butchery": {
+      "width": 3,
+      "height": 3,
+      "occupiedCells": 8,
+      "cells": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        2,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "label": "BUTCHERY",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        320.0,
+        640.0
+      ],
+      "entranceNorm": [
+        0.4167,
+        0.8333
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:tannery": {
+      "width": 3,
+      "height": 2,
+      "occupiedCells": 6,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ]
+      ],
+      "label": "TANNERY",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        640,
+        640
+      ],
+      "anchorPx": [
+        320.0,
+        560.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        128.0,
+        464.0
+      ],
+      "entranceNorm": [
+        0.2,
+        0.725
+      ],
+      "signPx": [
+        320.0,
+        115.5
+      ],
+      "signNorm": [
+        0.5,
+        0.1805
+      ]
+    },
+    "base:vineyard": {
+      "width": 3,
+      "height": 2,
+      "occupiedCells": 6,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        2,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "label": "VINEYARD",
+      "source": "KMR HOUSE_DAT_X.PlanYX (KMR fact, original legal verification pending)",
+      "canvas": [
+        640,
+        640
+      ],
+      "anchorPx": [
+        320.0,
+        560.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        256.0,
+        528.0
+      ],
+      "entranceNorm": [
+        0.4,
+        0.825
+      ],
+      "signPx": [
+        320.0,
+        115.5
+      ],
+      "signNorm": [
+        0.5,
+        0.1805
+      ]
+    },
+    "base:mint": {
+      "width": 3,
+      "height": 3,
+      "occupiedCells": 9,
+      "cells": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        2
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "label": "MINT (custom)",
+      "source": "custom original-design footprint (pending review)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        192.0,
+        576.0
+      ],
+      "entranceNorm": [
+        0.25,
+        0.75
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    },
+    "base:smelter": {
+      "width": 4,
+      "height": 2,
+      "occupiedCells": 8,
+      "cells": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "doorCell": [
+        1,
+        1
+      ],
+      "kmrMask4x4": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "label": "SMELTER (custom)",
+      "source": "custom original-design footprint (pending review)",
+      "canvas": [
+        768,
+        768
+      ],
+      "anchorPx": [
+        384.0,
+        672.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.875
+      ],
+      "entrancePx": [
+        64.0,
+        512.0
+      ],
+      "entranceNorm": [
+        0.0833,
+        0.6667
+      ],
+      "signPx": [
+        384.0,
+        195.5
+      ],
+      "signNorm": [
+        0.5,
+        0.2546
+      ]
+    }
+  }
+}

@@ -1,0 +1,981 @@
+{
+  "issue": 204,
+  "blender": "5.3.1",
+  "units": [
+    {
+      "role": "carrier",
+      "contentId": "base:carrier",
+      "zh": "搬运工",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": null,
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "builder",
+      "contentId": "base:builder",
+      "zh": "建筑工",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "mallet",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "stonemason",
+      "contentId": "base:stonemason",
+      "zh": "石匠",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "hammer",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "woodcutter",
+      "contentId": "base:woodcutter",
+      "zh": "伐木工",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "axe",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "carpenter",
+      "contentId": "base:carpenter",
+      "zh": "木匠",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "saw",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "farmer",
+      "contentId": "base:farmer",
+      "zh": "农夫",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "sickle",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "baker",
+      "contentId": "base:baker",
+      "zh": "面包师",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "basket",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "animal_breeder",
+      "contentId": "base:animal_breeder",
+      "zh": "饲养员",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "staff",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "butcher",
+      "contentId": "base:butcher",
+      "zh": "屠夫",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "cleaver",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "fisherman",
+      "contentId": "base:fisherman",
+      "zh": "渔夫",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "rod",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "metallurgist",
+      "contentId": "base:metallurgist",
+      "zh": "冶炼工",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "tongs",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "blacksmith",
+      "contentId": "base:blacksmith",
+      "zh": "铁匠",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "hammer",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "miner",
+      "contentId": "base:miner",
+      "zh": "矿工",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": "pick",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "recruit",
+      "contentId": "base:recruit",
+      "zh": "新兵",
+      "group": "civilian",
+      "mounted": false,
+      "equipmentOrTool": null,
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "militia",
+      "contentId": "base:militia",
+      "zh": "民兵",
+      "group": "military",
+      "mounted": false,
+      "equipmentOrTool": "sword",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "axe_fighter",
+      "contentId": "base:axe_fighter",
+      "zh": "斧兵",
+      "group": "military",
+      "mounted": false,
+      "equipmentOrTool": "axe",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "sword_fighter",
+      "contentId": "base:sword_fighter",
+      "zh": "剑士",
+      "group": "military",
+      "mounted": false,
+      "equipmentOrTool": "sword",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "bowman",
+      "contentId": "base:bowman",
+      "zh": "长弓手",
+      "group": "military",
+      "mounted": false,
+      "equipmentOrTool": "bow",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "crossbowman",
+      "contentId": "base:crossbowman",
+      "zh": "弩手",
+      "group": "military",
+      "mounted": false,
+      "equipmentOrTool": "crossbow",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "lance_carrier",
+      "contentId": "base:lance_carrier",
+      "zh": "长矛兵",
+      "group": "military",
+      "mounted": false,
+      "equipmentOrTool": "lance",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "pikeman",
+      "contentId": "base:pikeman",
+      "zh": "长枪兵",
+      "group": "military",
+      "mounted": false,
+      "equipmentOrTool": "pike",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "scout",
+      "contentId": "base:scout",
+      "zh": "斥候",
+      "group": "military",
+      "mounted": true,
+      "equipmentOrTool": "staff",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.92,
+      "canvas": [
+        256,
+        384
+      ],
+      "anchorPx": [
+        128.0,
+        354.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        128.0,
+        112.58
+      ],
+      "carryNorm": [
+        0.5,
+        0.2932
+      ],
+      "headPx": [
+        128.0,
+        37.41
+      ],
+      "headNorm": [
+        0.5,
+        0.0974
+      ],
+      "crownPxY": 53.01
+    },
+    {
+      "role": "knight",
+      "contentId": "base:knight",
+      "zh": "骑士",
+      "group": "military",
+      "mounted": true,
+      "equipmentOrTool": "sword",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.92,
+      "canvas": [
+        256,
+        384
+      ],
+      "anchorPx": [
+        128.0,
+        354.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        128.0,
+        112.58
+      ],
+      "carryNorm": [
+        0.5,
+        0.2932
+      ],
+      "headPx": [
+        128.0,
+        37.41
+      ],
+      "headNorm": [
+        0.5,
+        0.0974
+      ],
+      "crownPxY": 53.01
+    },
+    {
+      "role": "soldier",
+      "contentId": "base:soldier",
+      "zh": "士兵",
+      "group": "compat",
+      "mounted": false,
+      "equipmentOrTool": "spear",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    },
+    {
+      "role": "archer",
+      "contentId": "base:archer",
+      "zh": "通用弓手",
+      "group": "compat",
+      "mounted": false,
+      "equipmentOrTool": "bow",
+      "bodyHeightUnits": 1.1,
+      "riderOnMountTotalHeightUnits": 1.1,
+      "canvas": [
+        192,
+        256
+      ],
+      "anchorPx": [
+        96.0,
+        236.0
+      ],
+      "anchorNorm": [
+        0.5,
+        0.921875
+      ],
+      "carryPx": [
+        96.0,
+        123.13
+      ],
+      "carryNorm": [
+        0.5,
+        0.481
+      ],
+      "headPx": [
+        96.0,
+        47.96
+      ],
+      "headNorm": [
+        0.5,
+        0.1873
+      ],
+      "crownPxY": 63.56
+    }
+  ]
+}

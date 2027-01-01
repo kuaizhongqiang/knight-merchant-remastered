@@ -1,0 +1,187 @@
+{
+  "issue": 206,
+  "blender": "5.3.1",
+  "states": [
+    "full",
+    "growing",
+    "depleted"
+  ],
+  "resources": [
+    {
+      "id": "resource-wood",
+      "contentId": "base:wood",
+      "kind": "wood",
+      "group": "organic",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "resource-wheat",
+      "contentId": "base:wheat",
+      "kind": "wheat",
+      "group": "organic",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "resource-stone",
+      "contentId": "base:stone",
+      "kind": "stone",
+      "group": "mineral",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "resource-gold-ore",
+      "contentId": "base:gold_ore",
+      "kind": "gold_ore",
+      "group": "mineral",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "resource-iron-ore",
+      "contentId": "base:iron_ore",
+      "kind": "iron_ore",
+      "group": "mineral",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "resource-coal",
+      "contentId": "base:coal",
+      "kind": "coal",
+      "group": "mineral",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "resource-grapes",
+      "contentId": "base:grapes",
+      "kind": "grapes",
+      "group": "organic",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "resource-fish",
+      "contentId": "base:fish",
+      "kind": "fish",
+      "group": "organic",
+      "canvas": [
+        256,
+        256
+      ],
+      "anchorNorm": [
+        0.5,
+        0.9
+      ],
+      "harvestHangNorm": [
+        0.5,
+        0.72
+      ],
+      "footprintTiles": [
+        1,
+        1
+      ]
+    }
+  ]
+}

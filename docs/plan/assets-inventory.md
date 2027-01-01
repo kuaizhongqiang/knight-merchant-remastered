@@ -359,8 +359,9 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 - 已锁定 · #164 建筑损毁/火叠加与 #163 职业审计处置：damaged（28 帧）与 haFire（224 帧）经 #164 决定不进入首版、列为后续范围；#163 职业核心行为（葡萄/播种收割、兵营 11 兵种、远程/骑兵、Q-25 送粮、combatStatus）与矿工首版动作集 miner 已落地；#162 渲染接入与 #165 图标同步（含 grapes/fish 资源）已完成
 - 已锁定 · #166 自托管字体与 #165 图标覆盖：Noto Sans/Serif SC 中文 + latin 子集自托管并按 unicode-range 组合；icons.svg 97 symbols 覆盖 30 货物 / 8 资源 / 28 建筑 role / 9 类停工原因
 - 已锁定 · M8-02-0 等距比例标定灰盒（#193）：锁定 2× 源 1 格 = 256×128 px（1× 基准导出 128×64 px）、正交 2:1 固定相机（仰角 30°/方位角 45°）、建筑画布 512×512 与 2×2 逻辑占地菱形 512×256（锚点 (256,448)px=(0.5,0.875)，入口共享边中点 (64,352)px=(0.125,0.6875)）、仓库/农舍门高 1.23/1.12 角色高、角色画布 192×256 与身高 1.10 单位（脚底 (96,236)px=(0.5,0.921875)、carry (96,123.1)px=(0.5,0.4810)、head (96,48)px=(0.5,0.1875)）、左上暖光/右下冷阴影（地面 +X，阴影长 = 1.0 × 高度）；数值与复现命令见 docs/plan/art-pipeline.md §4.1，源文件与参考图见 assets/source/reference/
+- 已锁定 · M8-02-0 复审补充参考包（#202-#207）：全建筑 28 栋按 KMR HOUSE_DAT_X.PlanYX 占格掩码交付草模/占地图（占格 2×1 至 4×4 不等；KMR 事实，原版实机核验待 Q-18；运行时 content 仍 2×2 占位，核心迁移另列）；风格探索交付 13 张原创程序贴图 + 真实 Shader 节点树 + A/B 风格方向；25 单位全部静态草模与比例对照（骑乘 knight/scout 画布 256×384，其余 192×256，身高 1.10 单位）；4 内容地形+8 扩展地形提案+道路 3 态×16 掩码；8 资源点×3 态（4 类矿产特写）；30 货物单件/堆叠/世界精灵/搬运叠加；参考资产均为 planned/sample、不进入运行时，过程资产与数值见 docs/plan/art-pipeline.md §4.2-§4.7 与 assets/source/reference/
 - 仍待锁定：数值/耗时（P-4 / M0-01）：配方投入产出数量与耗时、建造成本/耗时、解锁顺序、单位攻防/装备数值、训练周期与比例、金币链数值（F-03）、资源点采集/生长数值（F-14）；兵种装备外观与轮廓的 P-4 确认（F-12）（#163 已提供三态/播种循环，速率数值待 P-4）
-- 仍待锁定：样张校准（M8-02 / 样张评审）：M8-02-0 灰盒（#193）已锁定像素/格映射、仓库/农舍/搬运工/建筑工/士兵/草地与完工道路的画布锚点与挂点（§4.1）；仍待样张校准：其余计划行、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）
+- 仍待锁定：样张校准（M8-02 / 样张评审）：M8-02-0 灰盒（#193）已锁定像素/格映射、仓库/农舍/搬运工/建筑工/士兵/草地与完工道路的画布锚点与挂点（§4.1）；仍待样张校准：风格样张/质感（#202-#207 仅灰模与参考风格探索）、叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）等；原其余计划行说明：叠加层 256×256 与帧数（haWork 子动作 4 帧、旗 4 帧、烟 4 帧）、constructing 的 progress 切分阈值（F-19）；6 类搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍（F-20）；队伍色表达（F-07）；道路活跃度压痕/季节天气（F-06）；图集单页尺寸与视觉回归阈值（F-05）、2× 无压缩显存估算超 512 MB 预算与图集压缩格式/压缩比/分族分包策略（F-04，M8-01 实测锁定）
 - 仍待锁定：兼容项回退：mint/smelter/weapon/grapes/soldier/archer 若经 ADR/P-4 切回原版链（Metallurgist's/Iron Smithy/Weapon Smithy/Armor Smithy/9 兵种），同步降级对应兼容资产行
 - 仍待锁定：地形与资源范围（F-11，待确认）：地形键与资源点扩展按内容/地图后续更新（当前 versus-01 全为 base:grass，资源点 8 类已同步计划与图标）
 
@@ -576,12 +577,12 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | 层级 | 资产族 | 条目数 | 输出帧数 | 原始 RGBA 显存 | 图集页数（2048²，85%） | 压缩粗算 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 世界 | 地形与道路 | 17 | 91 | 17.9 MB | 2 | 4.5 MB |
-| 世界 | 建筑 | 79 | 636 | 285.0 MB | 21 | 71.3 MB |
-| 世界 | 人物 | 25 | 5856 | 1098.0 MB | 81 | 274.5 MB |
+| 世界 | 建筑 | 79 | 636 | 478.5 MB | 36 | 119.6 MB |
+| 世界 | 人物 | 25 | 5856 | 1200.0 MB | 89 | 300.0 MB |
 | 世界 | 货物 | 30 | 60 | 3.8 MB | 1 | 960.0 KB |
 | 界面 | 图标 | 81 | 81 | 3.0 MB | 1 | 756.0 KB |
 | 界面 | 字体与文字样式 | 4 | 0 | 0 B | 0 | 0 B |
-| 合计 | 全部资产族 | 236 | 6724 | 1407.6 MB | 106 | 351.9 MB |
+| 合计 | 全部资产族 | 236 | 6724 | 1703.1 MB | 129 | 425.8 MB |
 
 **按优先级**
 
@@ -612,7 +613,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 ## 5. 单帧尺寸、图集与显存粗算
 
-- **单帧尺寸基线（由计划行 frameSize 动态汇总）**：地形与道路 256×128、256×256、512×512（地形基准 128×64 px/格、2× 源尺寸 256×128）；建筑基底 512×512；建筑叠加层（屋内工作/旗/烟）256×256；角色 192×256；货物 128×128（世界精灵与 UI 图标同尺寸，双输出）；图标 128×128、64×64；字体与文字样式非逐帧资产（帧数 0）。像素/格与建筑、角色画布基线已由 M8-02-0 灰盒（#193）标定，其余明细与风格样张仍待样张校准。
+- **单帧尺寸基线（由计划行 frameSize 动态汇总）**：地形与道路 256×128、256×256、512×512（地形基准 128×64 px/格、2× 源尺寸 256×128）；建筑基底 1024×1024、512×512、640×640、768×768、896×896；建筑叠加层（屋内工作/旗/烟）256×256；角色 192×256、256×384；货物 128×128（世界精灵与 UI 图标同尺寸，双输出）；图标 128×128、64×64；字体与文字样式非逐帧资产（帧数 0）。像素/格与建筑、角色画布基线已由 M8-02-0 灰盒（#193）标定，其余明细与风格样张仍待样张校准。
 
 **公式**
 
@@ -627,7 +628,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 - 图集单页 2048×2048（85% 填充率），按族分包；单页尺寸与格式按 Q-15b=A 留 M8-01 锁定；此处以 2048×2048、85% 填充率粗算；图集按族分包组织。
 - 显存口径：原始 RGBA8 无压缩按 4 B/px；压缩粗算按 1 B/px；压缩按 Basis/KTX2 约 1 B/px 粗算，实际压缩比与 GPU 格式待 M8-01 实测锁定。
 - 标签页显存预算 512.0 MB（536,870,912 B）；1 MB = 1,048,576 B。
-- 结果：全部 236 条、6724 输出帧；原始 RGBA 显存约 1407.6 MB（精确 1475952640 B），已超 512.0 MB 标签页预算；压缩粗算约 351.9 MB（精确 368988160 B）；图集页数合计 106 页（按族分包向上取整求和，各族分项之和见 §4）。角色动画占原始显存约 78.0%。结论：2× 无压缩不可行，M8-01 需采用 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体格式与压缩比在 M8-01 实测锁定。
+- 结果：全部 236 条、6724 输出帧；原始 RGBA 显存约 1703.1 MB（精确 1785806848 B），已超 512.0 MB 标签页预算；压缩粗算约 425.8 MB（精确 446451712 B）；图集页数合计 129 页（按族分包向上取整求和，各族分项之和见 §4）。角色动画占原始显存约 70.5%。结论：2× 无压缩不可行，M8-01 需采用 2× + Basis/KTX2 压缩 + 按族分包懒加载，具体格式与压缩比在 M8-01 实测锁定。
 
 ## 6. P0 首批样张完整明细
 
@@ -635,18 +636,18 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 | 资产 ID | 族 | content ID | 变体轴与动作明细 | 每方向帧数 | 方向数 | 单帧尺寸 | 锚点与挂点（状态见行） | 输出 | 帧数合计 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `road-complete` | 地形与道路 | — | mask×16（0/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15） | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#193） | world-sprite | 16 | 计划 | 计划 |
-| `road-constructing` | 地形与道路 | — | mask×16（0/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15） | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 16 | 计划 | 计划；待样张校准 |
-| `road-planned` | 地形与道路 | — | mask×16（0/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15） | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 16 | 计划 | 计划；待样张校准 |
-| `building-warehouse` | 建筑 | `base:warehouse` | state×6（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled） | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.875) 已校准（#193）；挂点：entrance 入口（content entranceOffset=0,2 逻辑占地共享边中点） (0.125,0.6875) 已校准（#193）；sign 状态/队伍标识挂点（屋脊顶点上方 18px） (0.5,0.1061) 已校准（#193） | world-sprite | 6 | 计划 | 计划 |
+| `road-complete` | 地形与道路 | — | mask×16（0/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15） | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 16 | 计划 | 计划 |
+| `road-constructing` | 地形与道路 | — | mask×16（0/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15） | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 16 | 计划 | 计划 |
+| `road-planned` | 地形与道路 | — | mask×16（0/1/2/3/4/5/6/7/8/9/10/11/12/13/14/15） | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 16 | 计划 | 计划 |
+| `building-warehouse` | 建筑 | `base:warehouse` | state×6（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled） | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202）；挂点：entrance 入口（content entranceOffset 逻辑入口格共享边中点；KMR doorCell 参考） (0.25,0.75) 已校准（#202）；sign 状态/队伍标识挂点（屋脊顶点上方 18px） (0.5,0.1219) 已校准（#202） | world-sprite | 6 | 计划 | 计划 |
 | `building-warehouse-fx` | 建筑 | `base:warehouse` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `unit-carrier` | 人物 | `base:carrier` | 动作集 carrier（walk×6/walk_booty×4/walk_booty2×4/load×4/unload×4/eat×4/die×4） | 30 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#193）；挂点：carry 背负/手持挂点（肩背高度 0.72 世界单位） (0.5,0.481) 已校准（#193）；head 头顶（状态标识；头顶上方约 15.6px） (0.5,0.1875) 已校准（#193） | world-sprite | 240 | 计划 | 计划；待确认：货物叠加替代 6 类全身搬运（F-20） |
-| `unit-builder` | 人物 | `base:builder` | 动作集 builder（walk×6/work×6/work1×6/work2×6/eat×4/die×4） | 32 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#193）；挂点：carry 背负/手持挂点（肩背高度 0.72 世界单位） (0.5,0.481) 已校准（#193）；head 头顶（状态标识；头顶上方约 15.6px） (0.5,0.1875) 已校准（#193） | world-sprite | 256 | 计划 | 计划 |
-| `good-wood` | 货物 | `base:wood` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
-| `good-stone` | 货物 | `base:stone` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
-| `good-plank` | 货物 | `base:plank` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
-| `good-wheat` | 货物 | `base:wheat` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
-| `good-bread` | 货物 | `base:bread` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | 计划 | 计划；待样张校准 |
+| `unit-carrier` | 人物 | `base:carrier` | 动作集 carrier（walk×6/walk_booty×4/walk_booty2×4/load×4/unload×4/eat×4/die×4） | 30 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204）；挂点：carry 背负/手持挂点（肩背高度 0.72 世界单位） (0.5,0.481) 已校准（#204）；head 头顶（状态标识） (0.5,0.1875) 已校准（#204） | world-sprite | 240 | 计划 | 计划；待确认：货物叠加替代 6 类全身搬运（F-20） |
+| `unit-builder` | 人物 | `base:builder` | 动作集 builder（walk×6/work×6/work1×6/work2×6/eat×4/die×4） | 32 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204）；挂点：carry 背负/手持挂点（肩背高度 0.72 世界单位） (0.5,0.481) 已校准（#204）；head 头顶（状态标识） (0.5,0.1875) 已校准（#204） | world-sprite | 256 | 计划 | 计划 |
+| `good-wood` | 货物 | `base:wood` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | 计划 | 计划 |
+| `good-stone` | 货物 | `base:stone` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | 计划 | 计划 |
+| `good-plank` | 货物 | `base:plank` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | 计划 | 计划 |
+| `good-wheat` | 货物 | `base:wheat` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | 计划 | 计划 |
+| `good-bread` | 货物 | `base:bread` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | 计划 | 计划 |
 | `font-noto-serif-sc` | 字体与文字样式 | — | weight×4（regular-400/medium-600/bold-700/black-900） | — | — | — | — | font-file | 0 | 已落地 | 已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）；待样张校准 |
 | `font-noto-sans-sc` | 字体与文字样式 | — | weight×4（regular-400/medium-600/bold-700/black-900） | — | — | — | — | font-file | 0 | 已落地 | 已落地（Issue #166：自托管 woff2 + OFL 1.1 登记）；待样张校准 |
 | `text-style-menu` | 字体与文字样式 | — | role×4（menu-title/menu-item/button/caption） | — | — | — | — | style-spec | 0 | 计划 | 待样张校准；待样张校准 |
@@ -657,105 +658,105 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 | 资产 ID | 名称 | 族 | content ID | 变体轴 | 每方向帧数 | 方向数 | 单帧尺寸 | 锚点（状态见行） | 输出 | 帧数合计 | 优先级 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `terrain-grass` | 地形瓦片：草地 | 地形与道路 | `base:grass` | variation×4 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#193） | world-sprite | 4 | P1 | 计划 | 计划 |
-| `terrain-rock` | 地形瓦片：石地 | 地形与道路 | `base:rock` | variation×2 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 2 | P1 | 计划 | 计划；待样张校准 |
-| `terrain-water` | 地形瓦片：水域 | 地形与道路 | `base:water` | 逐帧动画×4 | 4 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 4 | P1 | 计划 | 计划；待样张校准 |
-| `terrain-forest` | 地形瓦片：林地 | 地形与道路 | `base:forest` | variation×2 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 2 | P1 | 计划 | 计划；待样张校准 |
-| `resource-wood` | 资源点精灵：木材 | 地形与道路 | `base:wood` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
-| `resource-wheat` | 资源点精灵：小麦 | 地形与道路 | `base:wheat` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
-| `resource-stone` | 资源点精灵：石料 | 地形与道路 | `base:stone` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
-| `resource-gold-ore` | 资源点精灵：金矿石 | 地形与道路 | `base:gold_ore` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准；待 P-4 锁定 |
-| `resource-iron-ore` | 资源点精灵：铁矿石 | 地形与道路 | `base:iron_ore` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
-| `resource-coal` | 资源点精灵：煤 | 地形与道路 | `base:coal` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
-| `resource-grapes` | 资源点精灵：葡萄 | 地形与道路 | `base:grapes` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
-| `resource-fish` | 资源点精灵：鱼 | 地形与道路 | `base:fish` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
+| `terrain-grass` | 地形瓦片：草地 | 地形与道路 | `base:grass` | variation×4 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 4 | P1 | 计划 | 计划 |
+| `terrain-rock` | 地形瓦片：石地 | 地形与道路 | `base:rock` | variation×2 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 2 | P1 | 计划 | 计划 |
+| `terrain-water` | 地形瓦片：水域 | 地形与道路 | `base:water` | 逐帧动画×4 | 4 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 4 | P1 | 计划 | 计划 |
+| `terrain-forest` | 地形瓦片：林地 | 地形与道路 | `base:forest` | variation×2 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 2 | P1 | 计划 | 计划 |
+| `resource-wood` | 资源点精灵：木材 | 地形与道路 | `base:wood` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
+| `resource-wheat` | 资源点精灵：小麦 | 地形与道路 | `base:wheat` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
+| `resource-stone` | 资源点精灵：石料 | 地形与道路 | `base:stone` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
+| `resource-gold-ore` | 资源点精灵：金矿石 | 地形与道路 | `base:gold_ore` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
+| `resource-iron-ore` | 资源点精灵：铁矿石 | 地形与道路 | `base:iron_ore` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
+| `resource-coal` | 资源点精灵：煤 | 地形与道路 | `base:coal` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
+| `resource-grapes` | 资源点精灵：葡萄 | 地形与道路 | `base:grapes` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
+| `resource-fish` | 资源点精灵：鱼 | 地形与道路 | `base:fish` | state×3 | 1 | 1 | 256×256 | 底部居中（资源点落点） (0.5,0.9) 已校准（#206） | world-sprite | 3 | P1 | 计划 | 计划 |
 | `fog-overlay` | 战争迷雾遮罩（未探索/已探索/可见） | 地形与道路 | — | state×3 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 3 | P1 | 计划 | 计划；待样张校准 |
-| `road-complete` | 道路（完工）自动拼接 | 地形与道路 | — | mask×16 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#193） | world-sprite | 16 | P0 | 计划 | 计划 |
-| `road-constructing` | 道路（施工中）自动拼接 | 地形与道路 | — | mask×16 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 16 | P0 | 计划 | 计划；待样张校准 |
-| `road-planned` | 道路（规划）自动拼接 | 地形与道路 | — | mask×16 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 待校准 | world-sprite | 16 | P0 | 计划 | 计划；待样张校准 |
+| `road-complete` | 道路（完工）自动拼接 | 地形与道路 | — | mask×16 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 16 | P0 | 计划 | 计划 |
+| `road-constructing` | 道路（施工中）自动拼接 | 地形与道路 | — | mask×16 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 16 | P0 | 计划 | 计划 |
+| `road-planned` | 道路（规划）自动拼接 | 地形与道路 | — | mask×16 | 1 | 1 | 256×128 | 菱形中心 (0.5,0.5) 已校准（#205） | world-sprite | 16 | P0 | 计划 | 计划 |
 | `env-cloud-shadow` | 环境氛围：云影（可选） | 地形与道路 | — | 逐帧动画×4 | 4 | 1 | 512×512 | 中心 (0.5,0.5) 待校准 | world-sprite | 4 | P2 | 计划 | 待样张校准（可选）；待样张校准 |
 
 ### 建筑（buildings，79 条）
 
 | 资产 ID | 名称 | 族 | content ID | 变体轴 | 每方向帧数 | 方向数 | 单帧尺寸 | 锚点（状态见行） | 输出 | 帧数合计 | 优先级 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `building-warehouse` | 建筑：仓库 | 建筑 | `base:warehouse` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.875) 已校准（#193） | world-sprite | 6 | P0 | 计划 | 计划 |
+| `building-warehouse` | 建筑：仓库 | 建筑 | `base:warehouse` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P0 | 计划 | 计划 |
 | `building-warehouse-fx` | 建筑叠加动画：仓库旗 | 建筑 | `base:warehouse` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P0 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-sawmill` | 建筑：锯木厂 | 建筑 | `base:sawmill` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-sawmill` | 建筑：锯木厂 | 建筑 | `base:sawmill` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-sawmill-work` | 建筑叠加动画：锯木厂屋内工作（haWork1/haWork2/haWork5） | 建筑 | `base:sawmill` | 动作（haWork1×4/haWork2×4/haWork5×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-sawmill-fx` | 建筑叠加动画：锯木厂旗 | 建筑 | `base:sawmill` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-mill` | 建筑：磨坊 | 建筑 | `base:mill` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-mill` | 建筑：磨坊 | 建筑 | `base:mill` | state×6 | 1 | 1 | 640×640 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-mill-work` | 建筑叠加动画：磨坊屋内工作（haWork2） | 建筑 | `base:mill` | 动作（haWork2×4） | 4 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 4 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-mill-fx` | 建筑叠加动画：磨坊旗 | 建筑 | `base:mill` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-bakery` | 建筑：面包房 | 建筑 | `base:bakery` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-bakery` | 建筑：面包房 | 建筑 | `base:bakery` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-bakery-work` | 建筑叠加动画：面包房屋内工作（haWork2/haWork3） | 建筑 | `base:bakery` | 动作（haWork2×4/haWork3×4） | 8 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 8 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-bakery-fx` | 建筑叠加动画：面包房旗/烟 | 建筑 | `base:bakery` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-mint` | 建筑：铸币厂 | 建筑 | `base:mint` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准；待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03） |
+| `building-mint` | 建筑：铸币厂 | 建筑 | `base:mint` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划；待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03） |
 | `building-mint-work` | 建筑叠加动画：铸币厂屋内工作（haWork1/haWork2/haWork3/haWork5） | 建筑 | `base:mint` | 动作（haWork1×4/haWork2×4/haWork3×4/haWork5×4） | 16 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 16 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-mint-fx` | 建筑叠加动画：铸币厂旗/烟 | 建筑 | `base:mint` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-woodcutter` | 建筑：伐木屋 | 建筑 | `base:woodcutter_hut` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-woodcutter` | 建筑：伐木屋 | 建筑 | `base:woodcutter_hut` | state×6 | 1 | 1 | 640×640 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-woodcutter-fx` | 建筑叠加动画：伐木屋旗 | 建筑 | `base:woodcutter_hut` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-farm` | 建筑：农舍 | 建筑 | `base:farm` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.875) 已校准（#193） | world-sprite | 6 | P1 | 计划 | 计划 |
+| `building-farm` | 建筑：农舍 | 建筑 | `base:farm` | state×6 | 1 | 1 | 896×896 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-farm-fx` | 建筑叠加动画：农舍旗 | 建筑 | `base:farm` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-quarry` | 建筑：采石场 | 建筑 | `base:quarry` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-quarry` | 建筑：采石场 | 建筑 | `base:quarry` | state×6 | 1 | 1 | 640×640 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-quarry-work` | 建筑叠加动画：采石场屋内工作（haWork1/haWork2/haWork5） | 建筑 | `base:quarry` | 动作（haWork1×4/haWork2×4/haWork5×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-quarry-fx` | 建筑叠加动画：采石场旗 | 建筑 | `base:quarry` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-gold-mine` | 建筑：金矿 | 建筑 | `base:gold_mine` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-gold-mine` | 建筑：金矿 | 建筑 | `base:gold_mine` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-gold-mine-work` | 建筑叠加动画：金矿屋内工作（haWork1/haWork2/haWork5） | 建筑 | `base:gold_mine` | 动作（haWork1×4/haWork2×4/haWork5×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-gold-mine-fx` | 建筑叠加动画：金矿旗 | 建筑 | `base:gold_mine` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-school` | 建筑：学堂 | 建筑 | `base:school` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-school` | 建筑：学堂 | 建筑 | `base:school` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-school-work` | 建筑叠加动画：学堂屋内工作（haWork2/haWork3/haWork4/haWork5） | 建筑 | `base:school` | 动作（haWork2×4/haWork3×4/haWork4×4/haWork5×4） | 16 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 16 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-school-fx` | 建筑叠加动画：学堂旗 | 建筑 | `base:school` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-smelter` | 建筑：冶炼厂 | 建筑 | `base:smelter` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准；待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03） |
+| `building-smelter` | 建筑：冶炼厂 | 建筑 | `base:smelter` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划；待确认：我方原创替代（Q-20a=A 保留；切换原版链需 ADR/P-4，F-03） |
 | `building-smelter-work` | 建筑叠加动画：冶炼厂屋内工作（haWork1/haWork2/haWork3/haWork4/haWork5） | 建筑 | `base:smelter` | 动作（haWork1×4/haWork2×4/haWork3×4/haWork4×4/haWork5×4） | 20 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 20 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-smelter-fx` | 建筑叠加动画：冶炼厂旗/烟 | 建筑 | `base:smelter` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-barracks` | 建筑：兵营 | 建筑 | `base:barracks` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-barracks` | 建筑：兵营 | 建筑 | `base:barracks` | state×6 | 1 | 1 | 1024×1024 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-barracks-work` | 建筑叠加动画：兵营屋内工作（haWork1/haWork2/haWork5） | 建筑 | `base:barracks` | 动作（haWork1×4/haWork2×4/haWork5×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-barracks-fx` | 建筑叠加动画：兵营旗 | 建筑 | `base:barracks` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-canteen` | 建筑：食堂 | 建筑 | `base:canteen` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-canteen` | 建筑：食堂 | 建筑 | `base:canteen` | state×6 | 1 | 1 | 896×896 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-canteen-fx` | 建筑叠加动画：食堂旗/烟 | 建筑 | `base:canteen` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-iron-smithy` | 建筑：炼铁坊 | 建筑 | `base:iron_smithy` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-iron-smithy` | 建筑：炼铁坊 | 建筑 | `base:iron_smithy` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-iron-smithy-work` | 建筑叠加动画：炼铁坊屋内工作（haWork2/haWork3） | 建筑 | `base:iron_smithy` | 动作（haWork2×4/haWork3×4） | 8 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 8 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-iron-smithy-fx` | 建筑叠加动画：炼铁坊旗/烟 | 建筑 | `base:iron_smithy` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-weapon-smithy` | 建筑：武器铁匠铺 | 建筑 | `base:weapon_smithy` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-weapon-smithy` | 建筑：武器铁匠铺 | 建筑 | `base:weapon_smithy` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-weapon-smithy-work` | 建筑叠加动画：武器铁匠铺屋内工作（haWork1/haWork2/haWork3/haWork4/haWork5） | 建筑 | `base:weapon_smithy` | 动作（haWork1×4/haWork2×4/haWork3×4/haWork4×4/haWork5×4） | 20 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 20 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-weapon-smithy-fx` | 建筑叠加动画：武器铁匠铺旗/烟 | 建筑 | `base:weapon_smithy` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-coal-mine` | 建筑：煤矿 | 建筑 | `base:coal_mine` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-coal-mine` | 建筑：煤矿 | 建筑 | `base:coal_mine` | state×6 | 1 | 1 | 640×640 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-coal-mine-work` | 建筑叠加动画：煤矿屋内工作（haWork1/haWork2/haWork5） | 建筑 | `base:coal_mine` | 动作（haWork1×4/haWork2×4/haWork5×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-coal-mine-fx` | 建筑叠加动画：煤矿旗 | 建筑 | `base:coal_mine` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-iron-mine` | 建筑：铁矿 | 建筑 | `base:iron_mine` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-iron-mine` | 建筑：铁矿 | 建筑 | `base:iron_mine` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-iron-mine-work` | 建筑叠加动画：铁矿屋内工作（haWork1/haWork2/haWork5） | 建筑 | `base:iron_mine` | 动作（haWork1×4/haWork2×4/haWork5×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-iron-mine-fx` | 建筑叠加动画：铁矿旗 | 建筑 | `base:iron_mine` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-fisherman-hut` | 建筑：渔夫小屋 | 建筑 | `base:fisherman_hut` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-fisherman-hut` | 建筑：渔夫小屋 | 建筑 | `base:fisherman_hut` | state×6 | 1 | 1 | 640×640 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-fisherman-hut-fx` | 建筑叠加动画：渔夫小屋旗 | 建筑 | `base:fisherman_hut` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-armor-smithy` | 建筑：盔甲铁匠铺 | 建筑 | `base:armor_smithy` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-armor-smithy` | 建筑：盔甲铁匠铺 | 建筑 | `base:armor_smithy` | state×6 | 1 | 1 | 896×896 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-armor-smithy-work` | 建筑叠加动画：盔甲铁匠铺屋内工作（haWork2/haWork3/haWork4/haWork5） | 建筑 | `base:armor_smithy` | 动作（haWork2×4/haWork3×4/haWork4×4/haWork5×4） | 16 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 16 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-armor-smithy-fx` | 建筑叠加动画：盔甲铁匠铺旗/烟 | 建筑 | `base:armor_smithy` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-stables` | 建筑：马厩 | 建筑 | `base:stables` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-stables` | 建筑：马厩 | 建筑 | `base:stables` | state×6 | 1 | 1 | 896×896 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-stables-work` | 建筑叠加动画：马厩屋内工作（haWork1/haWork2/haWork3/haWork4/haWork5） | 建筑 | `base:stables` | 动作（haWork1×4/haWork2×4/haWork3×4/haWork4×4/haWork5×4） | 20 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 20 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-stables-fx` | 建筑叠加动画：马厩旗 | 建筑 | `base:stables` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-metallurgist-shop` | 建筑：炼金厂 | 建筑 | `base:metallurgist_shop` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-metallurgist-shop` | 建筑：炼金厂 | 建筑 | `base:metallurgist_shop` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-metallurgist-shop-work` | 建筑叠加动画：炼金厂屋内工作（haWork2/haWork3/haWork4） | 建筑 | `base:metallurgist_shop` | 动作（haWork2×4/haWork3×4/haWork4×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-metallurgist-shop-fx` | 建筑叠加动画：炼金厂旗/烟 | 建筑 | `base:metallurgist_shop` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-swine-farm` | 建筑：养猪场 | 建筑 | `base:swine_farm` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-swine-farm` | 建筑：养猪场 | 建筑 | `base:swine_farm` | state×6 | 1 | 1 | 896×896 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-swine-farm-work` | 建筑叠加动画：养猪场屋内工作（haWork2/haWork3） | 建筑 | `base:swine_farm` | 动作（haWork2×4/haWork3×4） | 8 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 8 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-swine-farm-fx` | 建筑叠加动画：养猪场旗 | 建筑 | `base:swine_farm` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-watchtower` | 建筑：瞭望塔 | 建筑 | `base:watchtower` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-watchtower` | 建筑：瞭望塔 | 建筑 | `base:watchtower` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-watchtower-work` | 建筑叠加动画：瞭望塔屋内工作（haWork2） | 建筑 | `base:watchtower` | 动作（haWork2×4） | 4 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 4 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-watchtower-fx` | 建筑叠加动画：瞭望塔旗 | 建筑 | `base:watchtower` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-weapons-workshop` | 建筑：武器工坊 | 建筑 | `base:weapons_workshop` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-weapons-workshop` | 建筑：武器工坊 | 建筑 | `base:weapons_workshop` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-weapons-workshop-work` | 建筑叠加动画：武器工坊屋内工作（haWork1/haWork2/haWork3/haWork4/haWork5） | 建筑 | `base:weapons_workshop` | 动作（haWork1×4/haWork2×4/haWork3×4/haWork4×4/haWork5×4） | 20 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 20 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-weapons-workshop-fx` | 建筑叠加动画：武器工坊旗 | 建筑 | `base:weapons_workshop` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-armory-workshop` | 建筑：盔甲工坊 | 建筑 | `base:armory_workshop` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-armory-workshop` | 建筑：盔甲工坊 | 建筑 | `base:armory_workshop` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-armory-workshop-work` | 建筑叠加动画：盔甲工坊屋内工作（haWork2/haWork3/haWork4） | 建筑 | `base:armory_workshop` | 动作（haWork2×4/haWork3×4/haWork4×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-armory-workshop-fx` | 建筑叠加动画：盔甲工坊旗 | 建筑 | `base:armory_workshop` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-butchery` | 建筑：屠宰场 | 建筑 | `base:butchery` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-butchery` | 建筑：屠宰场 | 建筑 | `base:butchery` | state×6 | 1 | 1 | 768×768 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-butchery-work` | 建筑叠加动画：屠宰场屋内工作（haWork1/haWork2/haWork3/haWork4） | 建筑 | `base:butchery` | 动作（haWork1×4/haWork2×4/haWork3×4/haWork4×4） | 16 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 16 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-butchery-fx` | 建筑叠加动画：屠宰场旗/烟 | 建筑 | `base:butchery` | 动作（haFlagpole×1/haFlag×4/haSmoke×4） | 9 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 9 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-tannery` | 建筑：制革坊 | 建筑 | `base:tannery` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-tannery` | 建筑：制革坊 | 建筑 | `base:tannery` | state×6 | 1 | 1 | 640×640 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-tannery-work` | 建筑叠加动画：制革坊屋内工作（haWork1/haWork2） | 建筑 | `base:tannery` | 动作（haWork1×4/haWork2×4） | 8 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 8 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-tannery-fx` | 建筑叠加动画：制革坊旗 | 建筑 | `base:tannery` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
-| `building-vineyard` | 建筑：葡萄园 | 建筑 | `base:vineyard` | state×6 | 1 | 1 | 512×512 | 占地底部中心 (0.5,0.88) 待校准 | world-sprite | 6 | P1 | 计划 | 计划；待样张校准 |
+| `building-vineyard` | 建筑：葡萄园 | 建筑 | `base:vineyard` | state×6 | 1 | 1 | 640×640 | 占地底部中心 (0.5,0.875) 已校准（#202） | world-sprite | 6 | P1 | 计划 | 计划 |
 | `building-vineyard-work` | 建筑叠加动画：葡萄园屋内工作（haWork1/haWork2/haWork5） | 建筑 | `base:vineyard` | 动作（haWork1×4/haWork2×4/haWork5×4） | 12 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 12 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 | `building-vineyard-fx` | 建筑叠加动画：葡萄园旗 | 建筑 | `base:vineyard` | 动作（haFlagpole×1/haFlag×4） | 5 | 1 | 256×256 | 叠加层中心（覆盖建筑画布） (0.5,0.5) 待校准 | world-sprite | 5 | P1 | 计划 | 计划；待样张校准；待确认：叠加层帧尺寸/帧数为本计划估算（F-19） |
 
@@ -763,66 +764,66 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 
 | 资产 ID | 名称 | 族 | content ID | 变体轴 | 每方向帧数 | 方向数 | 单帧尺寸 | 锚点（状态见行） | 输出 | 帧数合计 | 优先级 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `unit-carrier` | 角色：搬运工 | 人物 | `base:carrier` | 动作集 carrier（walk×6/walk_booty×4/walk_booty2×4/load×4/unload×4/eat×4/die×4） | 30 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#193） | world-sprite | 240 | P0 | 计划 | 计划；待确认：货物叠加替代 6 类全身搬运（F-20） |
-| `unit-builder` | 角色：建筑工 | 人物 | `base:builder` | 动作集 builder（walk×6/work×6/work1×6/work2×6/eat×4/die×4） | 32 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#193） | world-sprite | 256 | P0 | 计划 | 计划 |
-| `unit-woodcutter` | 角色：伐木工 | 人物 | `base:woodcutter` | 动作集 woodcutter（walk×6/walk_tool×6/walk_booty×4/walk_tool2×6/work×6/eat×4/die×4） | 36 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 288 | P1 | 计划 | 计划；待样张校准 |
-| `unit-farmer` | 角色：农夫 | 人物 | `base:farmer` | 动作集 farmer（walk×6/walk_tool×6/walk_booty×4/walk_tool2×6/walk_booty2×4/work×6/work1×6/work2×6/eat×4/die×4） | 52 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 416 | P1 | 计划 | 计划；待样张校准 |
-| `unit-miner` | 角色：矿工 | 人物 | `base:miner` | 动作集 miner（walk×6/walk_tool×6/walk_booty×4/walk_booty2×4/work×6/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-soldier` | 角色：士兵 | 人物 | `base:soldier` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#193） | world-sprite | 272 | P1 | 计划 | 计划 |
-| `unit-archer` | 角色：通用弓手 | 人物 | `base:archer` | 动作集 militaryRanged（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-knight` | 角色：骑士 | 人物 | `base:knight` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-recruit` | 角色：新兵 | 人物 | `base:recruit` | 动作集 recruit（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 112 | P1 | 计划 | 计划；待样张校准 |
-| `unit-stonemason` | 角色：石匠 | 人物 | `base:stonemason` | 动作集 stonemason（walk×6/walk_tool×6/work×6/eat×4/die×4） | 26 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 208 | P1 | 计划 | 计划；待样张校准 |
-| `unit-carpenter` | 角色：木匠 | 人物 | `base:carpenter` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 112 | P1 | 计划 | 计划；待样张校准 |
-| `unit-baker` | 角色：面包师 | 人物 | `base:baker` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 112 | P1 | 计划 | 计划；待样张校准 |
-| `unit-animal-breeder` | 角色：饲养员 | 人物 | `base:animal_breeder` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 112 | P1 | 计划 | 计划；待样张校准 |
-| `unit-butcher` | 角色：屠夫 | 人物 | `base:butcher` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 112 | P1 | 计划 | 计划；待样张校准 |
-| `unit-fisherman` | 角色：渔夫 | 人物 | `base:fisherman` | 动作集 fisherman（walk×6/walk_tool×6/work×6/work1×6/work2×6/work_end×6/eat×4/die×4） | 44 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 352 | P1 | 计划 | 计划；待样张校准 |
-| `unit-metallurgist` | 角色：冶炼工 | 人物 | `base:metallurgist` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 112 | P1 | 计划 | 计划；待样张校准 |
-| `unit-blacksmith` | 角色：铁匠 | 人物 | `base:blacksmith` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 112 | P1 | 计划 | 计划；待样张校准 |
-| `unit-militia` | 角色：民兵 | 人物 | `base:militia` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-axe-fighter` | 角色：斧兵 | 人物 | `base:axe_fighter` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-sword-fighter` | 角色：剑士 | 人物 | `base:sword_fighter` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-bowman` | 角色：长弓手 | 人物 | `base:bowman` | 动作集 militaryRanged（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-crossbowman` | 角色：弩手 | 人物 | `base:crossbowman` | 动作集 militaryCrossbow（walk×6/walk_arm×6/work×6/spec×6/hit×4/rout×4/eat×4/die×4） | 40 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 320 | P1 | 计划 | 计划；待样张校准 |
-| `unit-lance-carrier` | 角色：长矛兵 | 人物 | `base:lance_carrier` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-pikeman` | 角色：长枪兵 | 人物 | `base:pikeman` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
-| `unit-scout` | 角色：斥候 | 人物 | `base:scout` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.92) 待校准 | world-sprite | 272 | P1 | 计划 | 计划；待样张校准 |
+| `unit-carrier` | 角色：搬运工 | 人物 | `base:carrier` | 动作集 carrier（walk×6/walk_booty×4/walk_booty2×4/load×4/unload×4/eat×4/die×4） | 30 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 240 | P0 | 计划 | 计划；待确认：货物叠加替代 6 类全身搬运（F-20） |
+| `unit-builder` | 角色：建筑工 | 人物 | `base:builder` | 动作集 builder（walk×6/work×6/work1×6/work2×6/eat×4/die×4） | 32 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 256 | P0 | 计划 | 计划 |
+| `unit-woodcutter` | 角色：伐木工 | 人物 | `base:woodcutter` | 动作集 woodcutter（walk×6/walk_tool×6/walk_booty×4/walk_tool2×6/work×6/eat×4/die×4） | 36 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 288 | P1 | 计划 | 计划 |
+| `unit-farmer` | 角色：农夫 | 人物 | `base:farmer` | 动作集 farmer（walk×6/walk_tool×6/walk_booty×4/walk_tool2×6/walk_booty2×4/work×6/work1×6/work2×6/eat×4/die×4） | 52 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 416 | P1 | 计划 | 计划 |
+| `unit-miner` | 角色：矿工 | 人物 | `base:miner` | 动作集 miner（walk×6/walk_tool×6/walk_booty×4/walk_booty2×4/work×6/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-soldier` | 角色：士兵 | 人物 | `base:soldier` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-archer` | 角色：通用弓手 | 人物 | `base:archer` | 动作集 militaryRanged（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-knight` | 角色：骑士 | 人物 | `base:knight` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 256×384 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-recruit` | 角色：新兵 | 人物 | `base:recruit` | 动作集 recruit（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 112 | P1 | 计划 | 计划 |
+| `unit-stonemason` | 角色：石匠 | 人物 | `base:stonemason` | 动作集 stonemason（walk×6/walk_tool×6/work×6/eat×4/die×4） | 26 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 208 | P1 | 计划 | 计划 |
+| `unit-carpenter` | 角色：木匠 | 人物 | `base:carpenter` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 112 | P1 | 计划 | 计划 |
+| `unit-baker` | 角色：面包师 | 人物 | `base:baker` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 112 | P1 | 计划 | 计划 |
+| `unit-animal-breeder` | 角色：饲养员 | 人物 | `base:animal_breeder` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 112 | P1 | 计划 | 计划 |
+| `unit-butcher` | 角色：屠夫 | 人物 | `base:butcher` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 112 | P1 | 计划 | 计划 |
+| `unit-fisherman` | 角色：渔夫 | 人物 | `base:fisherman` | 动作集 fisherman（walk×6/walk_tool×6/work×6/work1×6/work2×6/work_end×6/eat×4/die×4） | 44 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 352 | P1 | 计划 | 计划 |
+| `unit-metallurgist` | 角色：冶炼工 | 人物 | `base:metallurgist` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 112 | P1 | 计划 | 计划 |
+| `unit-blacksmith` | 角色：铁匠 | 人物 | `base:blacksmith` | 动作集 indoorWorker（walk×6/eat×4/die×4） | 14 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 112 | P1 | 计划 | 计划 |
+| `unit-militia` | 角色：民兵 | 人物 | `base:militia` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-axe-fighter` | 角色：斧兵 | 人物 | `base:axe_fighter` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-sword-fighter` | 角色：剑士 | 人物 | `base:sword_fighter` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-bowman` | 角色：长弓手 | 人物 | `base:bowman` | 动作集 militaryRanged（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-crossbowman` | 角色：弩手 | 人物 | `base:crossbowman` | 动作集 militaryCrossbow（walk×6/walk_arm×6/work×6/spec×6/hit×4/rout×4/eat×4/die×4） | 40 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 320 | P1 | 计划 | 计划 |
+| `unit-lance-carrier` | 角色：长矛兵 | 人物 | `base:lance_carrier` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-pikeman` | 角色：长枪兵 | 人物 | `base:pikeman` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 192×256 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
+| `unit-scout` | 角色：斥候 | 人物 | `base:scout` | 动作集 militaryMelee（walk×6/walk_arm×6/work×6/hit×4/rout×4/eat×4/die×4） | 34 | 8 | 256×384 | 脚底中心 (0.5,0.921875) 已校准（#204） | world-sprite | 272 | P1 | 计划 | 计划 |
 
 ### 货物（goods，30 条）
 
 | 资产 ID | 名称 | 族 | content ID | 变体轴 | 每方向帧数 | 方向数 | 单帧尺寸 | 锚点（状态见行） | 输出 | 帧数合计 | 优先级 | 阶段 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `good-wood` | 货物：木材（世界精灵 + UI 图标） | 货物 | `base:wood` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P0 | 计划 | 计划；待样张校准 |
-| `good-stone` | 货物：石料（世界精灵 + UI 图标） | 货物 | `base:stone` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P0 | 计划 | 计划；待样张校准 |
-| `good-plank` | 货物：木板（世界精灵 + UI 图标） | 货物 | `base:plank` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P0 | 计划 | 计划；待样张校准 |
-| `good-wheat` | 货物：小麦（世界精灵 + UI 图标） | 货物 | `base:wheat` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P0 | 计划 | 计划；待样张校准 |
-| `good-flour` | 货物：面粉（世界精灵 + UI 图标） | 货物 | `base:flour` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-bread` | 货物：面包（世界精灵 + UI 图标） | 货物 | `base:bread` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P0 | 计划 | 计划；待样张校准 |
-| `good-gold-ore` | 货物：金矿石（世界精灵 + UI 图标） | 货物 | `base:gold_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准；待 P-4 锁定 |
-| `good-gold` | 货物：金币（世界精灵 + UI 图标） | 货物 | `base:gold` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-iron-ore` | 货物：铁矿石（世界精灵 + UI 图标） | 货物 | `base:iron_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-iron` | 货物：铁锭（世界精灵 + UI 图标） | 货物 | `base:iron` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-weapon` | 货物：武器（世界精灵 + UI 图标） | 货物 | `base:weapon` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-coal` | 货物：煤（世界精灵 + UI 图标） | 货物 | `base:coal` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-wine` | 货物：葡萄酒（世界精灵 + UI 图标） | 货物 | `base:wine` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-leather` | 货物：皮革（世界精灵 + UI 图标） | 货物 | `base:leather` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-sausage` | 货物：香肠（世界精灵 + UI 图标） | 货物 | `base:sausage` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-pig` | 货物：猪（世界精灵 + UI 图标） | 货物 | `base:pig` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-skin` | 货物：生皮（世界精灵 + UI 图标） | 货物 | `base:skin` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-wooden-shield` | 货物：木盾（世界精灵 + UI 图标） | 货物 | `base:wooden_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-long-shield` | 货物：长盾（世界精灵 + UI 图标） | 货物 | `base:long_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-leather-armor` | 货物：皮甲（世界精灵 + UI 图标） | 货物 | `base:leather_armor` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-iron-armament` | 货物：铁甲（世界精灵 + UI 图标） | 货物 | `base:iron_armament` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-handaxe` | 货物：手斧（世界精灵 + UI 图标） | 货物 | `base:handaxe` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-longsword` | 货物：长剑（世界精灵 + UI 图标） | 货物 | `base:longsword` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-lance` | 货物：长矛（世界精灵 + UI 图标） | 货物 | `base:lance` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-pike` | 货物：长枪（世界精灵 + UI 图标） | 货物 | `base:pike` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-longbow` | 货物：长弓（世界精灵 + UI 图标） | 货物 | `base:longbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-crossbow` | 货物：弩（世界精灵 + UI 图标） | 货物 | `base:crossbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-horse` | 货物：马（世界精灵 + UI 图标） | 货物 | `base:horse` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-fish` | 货物：鱼（世界精灵 + UI 图标） | 货物 | `base:fish` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
-| `good-grapes` | 货物：葡萄（原创原料）（世界精灵 + UI 图标） | 货物 | `base:grapes` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 待校准；ui-icon: 图标中心 (0.5,0.5) 待校准 | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待样张校准 |
+| `good-wood` | 货物：木材（世界精灵 + UI 图标） | 货物 | `base:wood` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P0 | 计划 | 计划 |
+| `good-stone` | 货物：石料（世界精灵 + UI 图标） | 货物 | `base:stone` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P0 | 计划 | 计划 |
+| `good-plank` | 货物：木板（世界精灵 + UI 图标） | 货物 | `base:plank` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P0 | 计划 | 计划 |
+| `good-wheat` | 货物：小麦（世界精灵 + UI 图标） | 货物 | `base:wheat` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P0 | 计划 | 计划 |
+| `good-flour` | 货物：面粉（世界精灵 + UI 图标） | 货物 | `base:flour` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-bread` | 货物：面包（世界精灵 + UI 图标） | 货物 | `base:bread` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P0 | 计划 | 计划 |
+| `good-gold-ore` | 货物：金矿石（世界精灵 + UI 图标） | 货物 | `base:gold_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划；待 P-4 锁定 |
+| `good-gold` | 货物：金币（世界精灵 + UI 图标） | 货物 | `base:gold` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-iron-ore` | 货物：铁矿石（世界精灵 + UI 图标） | 货物 | `base:iron_ore` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-iron` | 货物：铁锭（世界精灵 + UI 图标） | 货物 | `base:iron` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-weapon` | 货物：武器（世界精灵 + UI 图标） | 货物 | `base:weapon` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-coal` | 货物：煤（世界精灵 + UI 图标） | 货物 | `base:coal` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-wine` | 货物：葡萄酒（世界精灵 + UI 图标） | 货物 | `base:wine` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-leather` | 货物：皮革（世界精灵 + UI 图标） | 货物 | `base:leather` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-sausage` | 货物：香肠（世界精灵 + UI 图标） | 货物 | `base:sausage` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-pig` | 货物：猪（世界精灵 + UI 图标） | 货物 | `base:pig` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-skin` | 货物：生皮（世界精灵 + UI 图标） | 货物 | `base:skin` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-wooden-shield` | 货物：木盾（世界精灵 + UI 图标） | 货物 | `base:wooden_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-long-shield` | 货物：长盾（世界精灵 + UI 图标） | 货物 | `base:long_shield` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-leather-armor` | 货物：皮甲（世界精灵 + UI 图标） | 货物 | `base:leather_armor` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-iron-armament` | 货物：铁甲（世界精灵 + UI 图标） | 货物 | `base:iron_armament` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-handaxe` | 货物：手斧（世界精灵 + UI 图标） | 货物 | `base:handaxe` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-longsword` | 货物：长剑（世界精灵 + UI 图标） | 货物 | `base:longsword` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-lance` | 货物：长矛（世界精灵 + UI 图标） | 货物 | `base:lance` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-pike` | 货物：长枪（世界精灵 + UI 图标） | 货物 | `base:pike` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-longbow` | 货物：长弓（世界精灵 + UI 图标） | 货物 | `base:longbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-crossbow` | 货物：弩（世界精灵 + UI 图标） | 货物 | `base:crossbow` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-horse` | 货物：马（世界精灵 + UI 图标） | 货物 | `base:horse` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-fish` | 货物：鱼（世界精灵 + UI 图标） | 货物 | `base:fish` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
+| `good-grapes` | 货物：葡萄（原创原料）（世界精灵 + UI 图标） | 货物 | `base:grapes` | 单帧（2 输出） | 1 | 1 | 128×128 | 世界精灵底部居中 (0.45,0.82) 已校准（#207）；ui-icon: 图标中心 (0.5,0.5) 已校准（#207） | world-sprite / ui-icon | 2 | P1 | 计划 | 计划 |
 
 ### 图标（icons，81 条）
 
@@ -963,7 +964,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | F-08 | 面板与控件、音频不进本表 | 已确认 | 面板与控件由 React + DOM/CSS 实现（src/styles/components.css 与 mockups），不是出图资产；音频为独立族，由 M8-03 处理（docs/AUDIO_DIRECTION.md）。本表范围不含二者。 |
 | F-09 | 农民葡萄作业与 src/content 缺口 | 已解决（#163：葡萄资源点、vineyard 酿酒链与播种—收割周期已接入） | Issue #163 已解决：versus-01 加入玩家/AI 葡萄资源点（base:grapes）与渔场资源点（base:fish）；gather-task.ts 的 farmer 可采集 base:wheat/base:grapes，作物耗尽后进入 sowing 阶段（SOW_TICKS=10、SOW_AMOUNT=5）补回存量后继续收割，resourceNodeStage 提供 full/growing/depleted 三态；base:vineyard 的 base:wine_recipe 可由采集葡萄加工；新增 tests/unit/profession-audit.test.ts 覆盖。旧 harvestGrapes 已移除，动作按 work/work1/work2 表现映射。 |
 | F-10 | 建筑状态与停工原因映射（core / 文档 / 资产表） | 已解决（#164：首版 6 基础贴图态 + 9 类停工原因与图标对齐；damaged/haFire 后续范围） | Issue #164 已决策并同步：首版建筑状态与贴图态为 6 个基础态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled；constructing 按 progress 前半/后半拆 hbsWood/hbsStone；waiting_materials/stalled 为我方语义槽），core 以 stalled 或 complete + stallReason 表达停工；核心 BuildingStatus 保持 5 值，不加入 damaged，受损/废弃与 haFire 列为后续范围（首版不产出、不计帧；若后续纳入需补核心状态/规则并重算 +28 状态帧 +224 火帧）。9 类 StallReason 已写入 docs/ART_DIRECTION.md、docs/design/systems/construction.md 与 docs/UX_CONTROLS.md §3.1，并全部由 mockups/shared/icons.svg 的 icon-status-* 覆盖（#165 落地）。 |
-| F-11 | 地形瓦片视觉范围与 src/content 不一致 | 待确认 | ROADMAP 与 ART_DIRECTION 提到草甸、麦田、翻耕土、水岸、树篱、果园等地面表现，但 src/content/terrain.ts 只有 4 个地形键（base:grass/rock/water/forest），versus-01 全部铺 base:grass，且无麦田/翻耕土/水岸/树篱/果园内容键与地形边角/自动拼接规则。本表按内容键覆盖 4 类地形瓦片（含水域 4 帧循环、草地/石地/林地变化）；其余地面类型待内容扩展后再补资产行，不凭空编造内容键。 |
+| F-11 | 地形瓦片视觉范围与 src/content 不一致 | 待确认（#205 已覆盖全地形/道路视觉示意；内容键扩展仍待拍板） | Issue #205 已交付地形/道路参考图版：4 个内容键（grass/rock/water/forest）全部变异 + 道路 3 态×16 掩码 + 文档列出的扩展提案（麦田/翻耕土/水岸/树篱/果园/菜畦/土路/碎石路，均标注无内容键、待 F-11 拍板）；扩展地形不新增 src/content 键。ROADMAP 与 ART_DIRECTION 提到草甸、麦田、翻耕土、水岸、树篱、果园等地面表现，但 src/content/terrain.ts 只有 4 个地形键（base:grass/rock/water/forest），versus-01 全部铺 base:grass，且无麦田/翻耕土/水岸/树篱/果园内容键与地形边角/自动拼接规则。本表按内容键覆盖 4 类地形瓦片（含水域 4 帧循环、草地/石地/林地变化）；其余地面类型待内容扩展后再补资产行，不凭空编造内容键。 |
 | F-12 | 装备与兵种视觉范围待 P-4 锁定 | 已解决（#163：兵营多兵种训练入口 + 弓手远程/骑士冲锋核心规则与可观察状态；装备外观待样张） | Issue #163 已实现：新增 SET_BARRACKS_UNIT 命令（契约/命令队列校验/存档校验/bootstrap 与 CommandPanel 复用招募入口），兵营可经 setBarracksUnit 选择 11 个军事兵种（含 base:archer/base:knight），训练时按目标兵种消耗对应装备并经 TRAINING_TICKS 队列产出；combat.ts 中远程兵种（archer/bowman/crossbowman）攻击无视目标阵型防御，骑兵（knight/scout）获得 MOUNTED_CHARGE_BONUS=+1 攻击（原创近似，待 P-4/样张核验）；SquadState.combatStatus（idle/engaged/routed）与 UnitState.lastHitTick 写入核心状态与存档校验，供 #162 快照/渲染观察；具体装备外观与专属动画仍待样张/P-4。 |
 | F-13 | 渲染层与快照未接入权威世界状态，正式资产无法使用 | 已解决（#162：WorldSnapshot.world 权威视图 + 分层实体 + 资产 ID 选择与占位回退） | Issue #162 已实现：src/contracts/snapshot.ts 的 WorldSnapshot 新增 world 只读视图（本地玩家可见的 tiles/visibility/roads（16 掩码+3 态）/buildings（6 基础贴图态 visualState + stallReason + progress）/units（8 方向、动作、携货、装备、squadId）/resourceNodes（full/growing/depleted 三态）/squads）；核心 buildSnapshot 从 world.domain 与 LOCAL_PLAYER_HAND_ID 权威可见性构建并冻结，不再由起始建筑距离推导。src/render/fog.ts 改为 createFogFromVisibility；场景逻辑层仍为 ground/road/building/unit/fog/overlay；renderer.ts 将道路置于地面层，建筑/单位/资源点/世界内叠加（工作/旗/烟/携带货物）进入统一按深度排序的 world 容器，fog 覆盖世界实体，overlay 只保留选中光标等 UI；按视口与迷雾剔除、精灵池复用，并优先按资产计划 assetId 取纹理、缺失正式资产时回退占位纹理；地面按 terrain-* 资产 ID 选择（当前 grass 变化）。src/app/world-entities.ts 将快照映射为道路（road-<status>-<mask>）、建筑（building-<slug>-<visualState> + work/fx 叠加）、资源点（resource-<good>-<stage>）、单位（unit-<slug>-<action>-<direction> + 携带货物叠加）实体，动作映射按资产计划 actionSetsByRole 对齐（builder walk；stonemason/fisherman 携货 walk_tool；miner 使用 miner 动作集）；world-view 改用快照驱动并暴露世界数据属性供 e2e 断言。resource-grapes/fish 与 icon-resource-grapes/fish 计划行同步补齐。与 M8-01/M8-02 关系：本 Issue 仅完成渲染消费侧接入，不产出正式美术；M8-01 图集元数据/校验与 M8-02 首批样张仍按原计划产出正式纹理并以 assetId 替换占位回退，不阻塞本 Issue。新增 tests/unit/snapshot-world.test.ts 与更新 tests/unit/fog.test.ts、tests/e2e/render-smoke.spec.ts。 |
 | F-14 | 资源点生长态当前不可达 | 待确认（#163 已提供三态与播种循环；采集/生长速率数值仍待 P-4） | Issue #163 已新增 resourceNodeStage（full/growing/depleted）与农夫播种—收割周期（SOW_TICKS/SOW_AMOUNT），versus-01 新增葡萄与渔场资源点；采集/生长速率数值（regrowPerTick、SOW 参数）仍为原创占位并保留在 lockDecisions.items 数值项待 P-4 锁定。 |
@@ -972,7 +973,7 @@ RS-01～RS-07 已逐项给出首版纳入/原创替代/排除与原因/Issue 链
 | F-17 | 首版范围锁定与 P-4 数值待定（A1/A6/A7） | 已锁定（v2.1，2026-12-31；待确认项见 lockDecisions.items） | releaseScope 已逐项锁定首版处置：原版 14 平民 + TSK 9 军事 + 2 兼容兵种、26 建筑 + mint/smelter 原创设计、28 货物 + weapon/grapes 均纳入首版资产计划，排除项 Town Hall/Vehicles Workshop/TPR 佣兵/攻城器械/Market/_Unused_；RS-01～RS-07 给出每项原因与 Issue 链接。仍待确认项统一列于 originalBaseline.lockDecisions.items（数值/耗时、样张校准 F-19/F-20、#164 损毁/火叠加、#163 兵种外观与职业行为 F-12/F-14 等），不存在未列出的阻塞项；核心行为缺口归 #163。 |
 | F-18 | 建筑屋内工作动画与叠加态计帧（A5） | 已确认（v2.1 + #164：首版 6 贴图态 + 屋内工作/旗/烟叠加；damaged/haFire 后续范围不计帧） | v2.1 首版建筑基底 6 贴图态（foundation/waiting_materials/constructing_wood/constructing_stone/complete/stalled；constructing 按原版拆 hbsWood→hbsStone；waiting_materials/stalled 为我方设计语义槽）；damaged（损毁）与 haFire（火 8 帧）经 #164 决定首版不产出、不计帧（已写入 releaseScope RS-04 与 lockDecisions.items；若纳入需补 core 状态并加回 28 状态帧 + 224 火帧）。屋内工作动画为独立叠加行 building-<slug>-work（haWork1..5 所需子集，每子动作 4 帧、256×256）；附加动画为叠加行 building-<slug>-fx（旗杆 1 帧 + 旗 4 帧；9 栋烟囱/炉火建筑加烟 4 帧）；haIdle 不单列（由旗/烟循环承载）；mint/smelter/barracks 屋内动画为我方设计模板。建筑族合计：基底 168 帧 + 屋内工作叠加 292 帧 + 附加叠加（旗/烟）176 帧 = 636 帧（基底 512×512，叠加 256×256）。 |
 | F-19 | 建筑叠加层帧尺寸/帧数与施工阶段切分为计划基线估算 | 待确认（已列入 lockDecisions.items：样张校准） | 叠加层 256×256、haWork 子动作 4 帧、旗 4 帧、烟 4 帧（haFire 8 帧随 damaged #164 暂不计入首版帧数）、以及 constructing 按 progress 前半/后半映射 hbsWood/hbsStone 均为本计划基线估算；待 M8-02 首批样张（含 P0 仓库叠加）与 #163 渲染接入时校准/锁定（已列入 lockDecisions.items）；原版 ha* 实际帧数未做原版拆包核验。 |
-| F-20 | 6 类全身搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍待样张确认 | 待确认（已列入 lockDecisions.items：样张校准） | 原版仅有 WalkBooty/WalkBooty2 两种搬运行走（货物外观叠加）；本计划将旧 6 类全身搬运体态（carryLong/Plank/Heavy/Sack/Small/Ore，各 4 帧×8 方向）替换为 2 套搬运步态 + 30 个货物世界精灵叠加，每单位省 4 套全身动作帧；ART_DIRECTION 的货物区分由叠加外观表达；若 M8-02 样张评审认为可读性不足，再按原创扩展追加分类体态并重算帧数（已列入 lockDecisions.items 样张校准项）。 |
+| F-20 | 6 类全身搬运体态改为 WalkBooty/WalkBooty2 + 货物叠加的取舍待样张确认 | 待确认（已列入 lockDecisions.items：样张校准） | Issue #207 已交付 30 货物草模/堆叠/搬运叠加参考，30 个 world-sprite 在 128×128@2x、carry 挂点 (0.5,0.481) 下可行，建议保留 WalkBooty/WalkBooty2+货物叠加，最终由样张评审确认。原版仅有 WalkBooty/WalkBooty2 两种搬运行走（货物外观叠加）；本计划将旧 6 类全身搬运体态（carryLong/Plank/Heavy/Sack/Small/Ore，各 4 帧×8 方向）替换为 2 套搬运步态 + 30 个货物世界精灵叠加，每单位省 4 套全身动作帧；ART_DIRECTION 的货物区分由叠加外观表达；若 M8-02 样张评审认为可读性不足，再按原创扩展追加分类体态并重算帧数（已列入 lockDecisions.items 样张校准项）。 |
 
 ## 10. 相关文档
 

@@ -74,10 +74,11 @@ describe('Issue #193 M8-02-0 等距比例标定回写', () => {
   it('已标定的建筑/角色/地块锚点与挂点写回 asset-plan 并标明已校准', () => {
     for (const assetId of ['building-warehouse', 'building-farm']) {
       expectCalibratedAnchor(assetId, 'anchor', null, 0.5, 0.875);
-      expectCalibratedAnchor(assetId, 'hangPoint', 'entrance', 0.125, 0.6875);
     }
-    expectCalibratedAnchor('building-warehouse', 'hangPoint', 'sign', 0.5, 0.1061);
-    expectCalibratedAnchor('building-farm', 'hangPoint', 'sign', 0.5, 0.1612);
+    expectCalibratedAnchor('building-warehouse', 'hangPoint', 'entrance', 0.25, 0.75);
+    expectCalibratedAnchor('building-warehouse', 'hangPoint', 'sign', 0.5, 0.1219);
+    expectCalibratedAnchor('building-farm', 'hangPoint', 'entrance', 0.1429, 0.6964);
+    expectCalibratedAnchor('building-farm', 'hangPoint', 'sign', 0.5, 0.2812);
 
     for (const assetId of ['unit-carrier', 'unit-builder', 'unit-soldier']) {
       expectCalibratedAnchor(assetId, 'anchor', null, 0.5, 0.921875);

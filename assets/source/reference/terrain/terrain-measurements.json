@@ -1,0 +1,86 @@
+{
+  "issue": 205,
+  "blender": "5.3.1",
+  "existingContentTerrains": [
+    {
+      "id": "base:grass",
+      "variants": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "walkable": true,
+      "buildable": true,
+      "tilePx2x": [
+        256,
+        128
+      ]
+    },
+    {
+      "id": "base:rock",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "walkable": true,
+      "buildable": true,
+      "tilePx2x": [
+        256,
+        128
+      ]
+    },
+    {
+      "id": "base:water",
+      "variants": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "frames": 4,
+      "walkable": false,
+      "buildable": false,
+      "tilePx2x": [
+        256,
+        128
+      ]
+    },
+    {
+      "id": "base:forest",
+      "variants": [
+        "a",
+        "b"
+      ],
+      "walkable": true,
+      "buildable": false,
+      "tilePx2x": [
+        256,
+        128
+      ]
+    }
+  ],
+  "documentedExtensionsNoContentKey": [
+    "wheat_field",
+    "plowed_soil",
+    "shore_bank",
+    "hedge",
+    "orchard",
+    "veg_patch",
+    "road_dirt",
+    "road_stone"
+  ],
+  "roadStates": [
+    "complete",
+    "constructing",
+    "planned"
+  ],
+  "roadMasks": 16,
+  "maskBits": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+  },
+  "tileUnit": "256x128 px @2x (128x64 @1x), anchor diamond centre (0.5,0.5)"
+}
