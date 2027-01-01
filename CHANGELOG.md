@@ -48,6 +48,7 @@
 - Mockup 图标对齐（Issue `#165`）：`mockups/shared/icons.svg` 由 63 增至 95 个自绘 symbol，补齐 14 个货物专用图标、3 个建筑 role 专用图标、6 个资源图标与 9 类 `StallReason` 停工原因状态图标，并确认 `weapon`/`handaxe`/`longsword`/`longbow`/`wooden_shield`/`long_shield` 与 16 栋建筑的复用符号映射；同步 `mockups/styleguide/index.html` 展示、`docs/design/05-ui-style-baseline.md` §6 映射表、`mockups/README.md`、提示词记录与资产计划（F-02 已解决）；新增 `tests/unit/icons.test.ts` 与 `tests/e2e/mockup-icons.spec.ts`。
 - 字体落地（Issue `#166`）：`assets/runtime/fonts/` 自托管 SIL OFL 1.1 的 Noto Sans SC / Noto Serif SC 可变字体（Git LFS），`src/styles/token.css` 新增 `@font-face`（不联网加载）；`assets/manifest/assets.json` 登记 `font-noto-sans-sc`/`font-noto-serif-sc`（`approved`）并附许可证全文与来源记录，更新 `THIRD_PARTY_NOTICES.md`、资产清单与 `assets-inventory.md`（F-01 关闭）；新增 `tests/unit/fonts.test.ts` 与 `tests/e2e/fonts.spec.ts` 冒烟。
 - 资产计划 v2.1 残留修复（Issue `#174`/`#178`/`#183`，2026-12-31）：F-04 纳入 `lockDecisions.items`；图标族范围改为资源图标 6（含 icon-resource-coal）；`originalBaseline.buildings` 武器铁匠铺链统一为「长剑/长枪/弩」；`render-asset-plan.mjs` 新增资源点/资源图标覆盖校验与待确认 finding 覆盖校验；同步开放 Issue #162～#166 的 v2.1 基线头。
+- 等距比例标定灰盒（Issue `#193`，M8-02-0）：新增 `assets/source/reference/scene-blockout.blend`（Git LFS）与可一键重建的 Blender 5.3.1 脚本 `generate-scene-blockout.py`（含并发隔离用法），生成俯视占地图、角色 8 方向/三视图与 50%/100%/200% 组合场景参考图；在 `docs/plan/art-pipeline.md` §4.1 锁定 2× 单格 256×128 px、建筑 512×512 画布与 2×2 占地关系、门高 1.23/1.12 角色高、入口/锚点/挂点画布坐标、左暖右冷光照与阴影方向/长度，并回写 `asset-plan.json`（已校准行）与 `assets-inventory.md`；参考图登记为原创 `planned/sample` 且排除出运行时资产清单。
 
 ### Changed
 
